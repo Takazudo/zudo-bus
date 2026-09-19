@@ -31,6 +31,12 @@ The documentation is automatically deployed to Netlify:
 
 ## Technical Architecture
 
+### Component records and validation
+
+Load `.claude/skills/component-cNNN/SKILL.md` for the exact LCSC part being changed. Each bundle contains source evidence, fitted pin maps, design decisions and unresolved checks. Load related component records when changing a shared protection or regulator path. `components/review-notes.json` is maintained research; `scripts/components.py --write` generates skills, human pages and the purchasing BOM. Run `--check` with KiCad's Python after changes, plus ERC and PCB DRC with zone refill and schematic parity. See `doc/docs/components/validation.md` for commands.
+
+Current schematic/netlist and source-backed records supersede historical planning notes. The board remains untested. In particular, TVS diodes are on raw input nets before the PTCs, F4 is after JP1, and the new C4749189 connector maps pins 1–2 to -12 V. Do not infer a board current rating or ceramic-capacitor stability from nominal part ratings.
+
 The bus board provides:
 
 1. **Power Input**: Screw terminal connection from USB-PD power supply

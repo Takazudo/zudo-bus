@@ -1,0 +1,652 @@
+{
+  "schema_version": 1,
+  "lcsc": "C14663",
+  "manufacturer": "YAGEO",
+  "mpn": "CC0603KRX7R9BB104",
+  "role": "C101-C108 and C201-C208 bypass each connector's negative and positive 12 V rails.",
+  "source": {
+    "manufacturer": "YAGEO",
+    "mpn": "CC0603KRX7R9BB104",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8667086713681608704",
+    "local_path": "components/sources/C14663.pdf",
+    "sha256": "61a606825ab314ea318cfb5362848a62fdffb851efa9818d642e9a541c56a648",
+    "page_count": 29,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C14663"
+  },
+  "reviewed_page_locators": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "facts": [
+    "YAGEO CC0603KRX7R9BB104: 100 nF, 50 V, X7R, 10% tolerance, 0603.",
+    "Nonpolar MLCC: mounting on the negative rail does not require an electrolytic-style polarity reversal.",
+    "The series specification covers package dimensions, dielectric behavior and ordering-code interpretation; it does not establish board-level transient performance."
+  ],
+  "design_decisions": [
+    "Retain all sixteen capacitors and short local rail-to-ground loops.",
+    "100 nF bypass capacitors do not replace bulk capacitance at a module or guarantee the source/cable impedance."
+  ],
+  "open_checks": [
+    "Check rail noise and load-step response at the farthest connector with representative modules.",
+    "Review DC-bias, assembly bending stress and crack risk for the fitted 0603 parts."
+  ],
+  "related_parts": [
+    "C4749189",
+    "C353317"
+  ],
+  "hardware_tested": false,
+  "placements": [
+    {
+      "reference": "C101",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            55.25,
+            23.75
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            53.85,
+            23.75
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C102",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            91.35,
+            23.6
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            89.95,
+            23.6
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C103",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            127.4,
+            23.7
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            126.0,
+            23.7
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C104",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            163.4,
+            23.8
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            162.0,
+            23.8
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C105",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            37.6,
+            15.25
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            39.0,
+            15.25
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C106",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            73.6,
+            15.2
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            75.0,
+            15.2
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C107",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            109.59,
+            15.2
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            110.99,
+            15.2
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C108",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            145.59,
+            15.15
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            146.99,
+            15.15
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C201",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            45.3,
+            23.8
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            46.7,
+            23.8
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C202",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            81.2,
+            23.7
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            82.6,
+            23.7
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C203",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            117.25,
+            23.8
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            118.65,
+            23.8
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C204",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            153.2,
+            23.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            154.6,
+            23.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C205",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            47.8,
+            15.15
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            46.4,
+            15.15
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C206",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            83.75,
+            15.15
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            82.35,
+            15.15
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C207",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            119.75,
+            15.05
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            118.35,
+            15.05
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C208",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            155.75,
+            15.2
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            154.35,
+            15.2
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ]
+}

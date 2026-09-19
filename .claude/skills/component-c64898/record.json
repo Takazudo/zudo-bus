@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "lcsc": "C64898",
+  "manufacturer": "MDD Microdiode Semiconductor",
+  "mpn": "SM4007PL",
+  "role": "D2, D4 and D6 provide series reverse-polarity blocking.",
+  "source": {
+    "manufacturer": "MDD Microdiode Semiconductor",
+    "mpn": "SM4007PL",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8586175619906613248",
+    "local_path": "components/sources/C64898.pdf",
+    "sha256": "7849a016afabf2017a5c4bf769a3134fcc66afb54c5749930c80074f8ff58e6c",
+    "page_count": 3,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C64898"
+  },
+  "reviewed_page_locators": [
+    1,
+    2,
+    3
+  ],
+  "facts": [
+    "MDD SM4007PL: 1000 V reverse rating, 1 A average forward rating, maximum 1.1 V forward drop at 1 A, 25 A single 8.3 ms half-sine surge.",
+    "Package is SOD-123FL; the datasheet gives 180 C/W typical junction-to-ambient under its stated mounting conditions.",
+    "The cathode is identified by the body polarity marking; symbol pad 1 is cathode, pad 2 is anode."
+  ],
+  "design_decisions": [
+    "Positive rails use anode toward input and cathode toward output. The negative rail's diode direction is reversed relative to the positive rails.",
+    "These are series blocking diodes, not shunt clamps. Include their loss in rail-voltage and heat budgets.",
+    "F1's 2 A and F2/F3's 1.5 A hold ratings exceed this diode's 1 A rating; PTC hold current is not a permitted continuous system load."
+  ],
+  "open_checks": [
+    "Resolve diode/PTC fault-energy coordination and define continuous load limits before production.",
+    "Measure positive and negative rail droop at representative loads and temperatures."
+  ],
+  "related_parts": [
+    "C960026",
+    "C883154",
+    "C2480"
+  ],
+  "hardware_tested": false,
+  "placements": [
+    {
+      "reference": "D2",
+      "value": "SM4007PL",
+      "symbol": "zudo-bus:SM4007PL",
+      "footprint": "easyeda2kicad:SOD-123F_L2.8-W1.8-LS3.7-RD",
+      "pins": {
+        "1": "+12V rail",
+        "2": "Net-(D2-A)"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            12.75,
+            10.6
+          ],
+          "size_mm": [
+            1.0,
+            1.2
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "Net-(D2-A)",
+          "xy_mm": [
+            12.75,
+            13.9
+          ],
+          "size_mm": [
+            1.0,
+            1.2
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "D4",
+      "value": "SM4007PL",
+      "symbol": "zudo-bus:SM4007PL",
+      "footprint": "easyeda2kicad:SOD-123F_L2.8-W1.8-LS3.7-RD",
+      "pins": {
+        "1": "Net-(D4-C)",
+        "2": "-12V rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "Net-(D4-C)",
+          "xy_mm": [
+            12.67,
+            2.05
+          ],
+          "size_mm": [
+            1.0,
+            1.2
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "-12V rail",
+          "xy_mm": [
+            15.97,
+            2.05
+          ],
+          "size_mm": [
+            1.0,
+            1.2
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "D6",
+      "value": "SM4007PL",
+      "symbol": "zudo-bus:SM4007PL",
+      "footprint": "easyeda2kicad:SOD-123F_L2.8-W1.8-LS3.7-RD",
+      "pins": {
+        "1": "+5V PSU",
+        "2": "Net-(D6-A)"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+5V PSU",
+          "xy_mm": [
+            16.6,
+            36.87
+          ],
+          "size_mm": [
+            1.0,
+            1.2
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "Net-(D6-A)",
+          "xy_mm": [
+            13.3,
+            36.87
+          ],
+          "size_mm": [
+            1.0,
+            1.2
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ]
+}

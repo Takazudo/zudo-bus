@@ -42,12 +42,131 @@
   "components": {
     "pages": [
       {
-        "docId": "components/ams1117",
-        "title": "AMS1117-5.0 - +5V LDO Regulator",
+        "docId": "components/catalog",
+        "title": "Component catalog",
         "position": 2
+      },
+      {
+        "docId": "components/integration",
+        "title": "Integration findings — hardware remains untested",
+        "position": 3
+      },
+      {
+        "docId": "components/ams1117",
+        "title": "AMS1117-5.0",
+        "position": 4
+      },
+      {
+        "docId": "components/validation",
+        "title": "Validation of the connector and component revision",
+        "position": 999
       }
     ],
-    "subcategories": []
+    "subcategories": [
+      {
+        "key": "records",
+        "title": "records",
+        "docId": "components/records/index",
+        "position": 999,
+        "pages": [
+          {
+            "docId": "components/records/c14663",
+            "title": "CC0603KRX7R9BB104 (C14663)",
+            "position": 999
+          },
+          {
+            "docId": "components/records/c15850",
+            "title": "CL21A106KAYNNNE (C15850)",
+            "position": 999
+          },
+          {
+            "docId": "components/records/c19171392",
+            "title": "YLED0603YG (C19171392)",
+            "position": 999
+          },
+          {
+            "docId": "components/records/c2286",
+            "title": "KT-0603R (C2286)",
+            "position": 999
+          },
+          {
+            "docId": "components/records/c2480",
+            "title": "SS14 (C2480)",
+            "position": 999
+          },
+          {
+            "docId": "components/records/c25623",
+            "title": "0805W8J0102T5E (C25623)",
+            "position": 999
+          },
+          {
+            "docId": "components/records/c305825",
+            "title": "1217754-1 (C305825)",
+            "position": 999
+          },
+          {
+            "docId": "components/records/c353317",
+            "title": "SMF12CA (C353317)",
+            "position": 999
+          },
+          {
+            "docId": "components/records/c45783",
+            "title": "CL21A226MAQNNNE (C45783)",
+            "position": 999
+          },
+          {
+            "docId": "components/records/c4749189",
+            "title": "DW254P-2X8-L0 (C4749189)",
+            "position": 999
+          },
+          {
+            "docId": "components/records/c49257",
+            "title": "2.54-1*3P针 (C49257)",
+            "position": 999
+          },
+          {
+            "docId": "components/records/c5382145",
+            "title": "NCD1608A1 (C5382145)",
+            "position": 999
+          },
+          {
+            "docId": "components/records/c6187",
+            "title": "AMS1117-5.0 (C6187)",
+            "position": 999
+          },
+          {
+            "docId": "components/records/c64898",
+            "title": "SM4007PL (C64898)",
+            "position": 999
+          },
+          {
+            "docId": "components/records/c8465",
+            "title": "WJ500V-5.08-2P (C8465)",
+            "position": 999
+          },
+          {
+            "docId": "components/records/c883150",
+            "title": "BSMD1812-110-33V (C883150)",
+            "position": 999
+          },
+          {
+            "docId": "components/records/c883154",
+            "title": "BSMD1812-150-33V (C883154)",
+            "position": 999
+          },
+          {
+            "docId": "components/records/c908214",
+            "title": "SMF5.0CA (C908214)",
+            "position": 999
+          },
+          {
+            "docId": "components/records/c960026",
+            "title": "BSMD1812-200-30V (C960026)",
+            "position": 999
+          }
+        ]
+      }
+    ]
   },
   "learning": {
     "pages": [],

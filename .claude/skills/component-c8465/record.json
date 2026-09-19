@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "lcsc": "C8465",
+  "manufacturer": "Ningbo Kangnex Elec",
+  "mpn": "WJ500V-5.08-2P",
+  "role": "P1/P2 are the two-pole screw-terminal power inputs.",
+  "source": {
+    "manufacturer": "Ningbo Kangnex Elec",
+    "mpn": "WJ500V-5.08-2P",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588887098661752832",
+    "local_path": "components/sources/C8465.pdf",
+    "sha256": "d88d1c0cf380aac9c05bc7b9f4de84a368ba6fefcd0d4797db3d2d6f128604b9",
+    "page_count": 1,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C8465"
+  },
+  "reviewed_page_locators": [
+    1
+  ],
+  "facts": [
+    "Kangnex WJ500V-5.08-2P: 5.08 mm pitch. Drawing recommends diameter 1.20 mm PCB holes with 0.05 mm tolerance.",
+    "The drawing distinguishes UL 300 V / 15 A and IEC 250 V / 18 A ratings, with 30-14 AWG wire and 6-7 mm strip length.",
+    "Ratings of the terminal alone do not rate the bus-board traces, fuses or diodes."
+  ],
+  "design_decisions": [
+    "P1 pin 1 is GND, pin 2 is -12 V input; P2 pin 1 is +5 V input, pin 2 is +12 V input.",
+    "Preserve terminal-facing polarity labels and verify the assembled viewpoint.",
+    "The footprint has the correct 5.08 mm pitch despite its P5.00 filename. Existing 1.30 mm drills are larger than the drawing's 1.20 mm recommendation; retain them pending assembly-process approval."
+  ],
+  "open_checks": [
+    "Verify footprint drills, wire access and enclosure clearance with the purchased part.",
+    "Check wire gauge, torque and strain relief for the actual installation."
+  ],
+  "related_parts": [
+    "C960026",
+    "C883154"
+  ],
+  "hardware_tested": false,
+  "placements": [
+    {
+      "reference": "P1",
+      "value": "WJ500V-5.08-2P-14-00A",
+      "symbol": "zudo-bus:WJ500V-5.08-2P-14-00A",
+      "footprint": "easyeda2kicad:CONN-TH_2P-P5.00_WJ500V-5.08-2P",
+      "pins": {
+        "1": "GND",
+        "2": "-12V in"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "GND",
+          "xy_mm": [
+            6.0,
+            15.58
+          ],
+          "size_mm": [
+            2.0,
+            2.0
+          ],
+          "drill_mm": 1.300023
+        },
+        {
+          "pin": "2",
+          "net": "-12V in",
+          "xy_mm": [
+            6.0,
+            10.5
+          ],
+          "size_mm": [
+            2.0,
+            2.0
+          ],
+          "drill_mm": 1.300023
+        }
+      ]
+    },
+    {
+      "reference": "P2",
+      "value": "WJ500V-5.08-2P-14-00A",
+      "symbol": "zudo-bus:WJ500V-5.08-2P-14-00A",
+      "footprint": "easyeda2kicad:CONN-TH_2P-P5.00_WJ500V-5.08-2P",
+      "pins": {
+        "1": "+5V in",
+        "2": "+12V in"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+5V in",
+          "xy_mm": [
+            6.0,
+            28.58
+          ],
+          "size_mm": [
+            2.0,
+            2.0
+          ],
+          "drill_mm": 1.300023
+        },
+        {
+          "pin": "2",
+          "net": "+12V in",
+          "xy_mm": [
+            6.0,
+            23.5
+          ],
+          "size_mm": [
+            2.0,
+            2.0
+          ],
+          "drill_mm": 1.300023
+        }
+      ]
+    }
+  ]
+}

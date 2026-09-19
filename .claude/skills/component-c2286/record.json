@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "lcsc": "C2286",
+  "manufacturer": "Hubei KENTO Elec",
+  "mpn": "KT-0603R",
+  "role": "LED1 indicates the negative 12 V rail.",
+  "source": {
+    "manufacturer": "Hubei KENTO Elec",
+    "mpn": "KT-0603R",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8550723991833485312",
+    "local_path": "components/sources/C2286.pdf",
+    "sha256": "118728d09c94bb2902f52079b27b5e0e52d75ddf3a6188fd20f24e99d6c9df4f",
+    "page_count": 8,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C2286"
+  },
+  "reviewed_page_locators": [
+    2,
+    3
+  ],
+  "facts": [
+    "KENTO KT-0603R: red 0603 LED, 20 mA maximum forward current, 5 V reverse rating.",
+    "The retrieved manufacturer's electrical table gives Vf 1.9-2.2 V at 20 mA and dominant wavelength 615-630 nm."
+  ],
+  "design_decisions": [
+    "The cathode faces the negative supply path and the anode faces ground through the circuit's series path; use the exported pin map to check the actual nets.",
+    "Preserve LED1 as the electrical reference; descriptive rail text must not replace the reference with LED1/-12V."
+  ],
+  "open_checks": [
+    "Confirm package cathode marking against reel samples and measure current/brightness at the actual rail voltage."
+  ],
+  "related_parts": [
+    "C25623"
+  ],
+  "hardware_tested": false,
+  "placements": [
+    {
+      "reference": "LED1",
+      "value": "Red",
+      "symbol": "zudo-bus:KT-0603R",
+      "footprint": "easyeda2kicad:LED0603-RD",
+      "pins": {
+        "1": "-12V rail",
+        "2": "Net-(LED1-A)"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            25.5,
+            10.75
+          ],
+          "size_mm": [
+            0.8,
+            0.8
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "Net-(LED1-A)",
+          "xy_mm": [
+            27.0,
+            10.75
+          ],
+          "size_mm": [
+            0.8,
+            0.8
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ]
+}

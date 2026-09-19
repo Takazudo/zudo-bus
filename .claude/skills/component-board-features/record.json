@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "placements": [
+    {
+      "reference": "H1",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H2",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H3",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H4",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H5",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H6",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H7",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H8",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H9",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H10",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "TP1",
+      "value": "TestPoint +12V Rail",
+      "symbol": "Connector:TestPoint",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "+12V rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            21.5,
+            2.16
+          ],
+          "size_mm": [
+            1.5,
+            1.5
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "TP2",
+      "value": "TestPoint -12V Rail",
+      "symbol": "Connector:TestPoint",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "-12V rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            18.5,
+            2.16
+          ],
+          "size_mm": [
+            1.5,
+            1.5
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "TP3",
+      "value": "TestPoint +5V IN",
+      "symbol": "Connector:TestPoint",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "+5V PSU"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+5V PSU",
+          "xy_mm": [
+            20.0,
+            36.75
+          ],
+          "size_mm": [
+            1.5,
+            1.5
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "TP4",
+      "value": "TestPoint LDO +5V",
+      "symbol": "Connector:TestPoint",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "Net-(D7-A)"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "Net-(D7-A)",
+          "xy_mm": [
+            24.5,
+            2.16
+          ],
+          "size_mm": [
+            1.5,
+            1.5
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "TP5",
+      "value": "TestPoint +5V Rail",
+      "symbol": "Connector:TestPoint",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "Net-(F4-Pad1)"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "Net-(F4-Pad1)",
+          "xy_mm": [
+            33.75,
+            28.5
+          ],
+          "size_mm": [
+            1.5,
+            1.5
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "TP6",
+      "value": "TestPoint GND",
+      "symbol": "Connector:TestPoint",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "GND",
+          "xy_mm": [
+            27.5,
+            2.16
+          ],
+          "size_mm": [
+            1.5,
+            1.5
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "hardware_tested": false,
+  "open_checks": [
+    "Check M3 screw-head and standoff clearance in the enclosure.",
+    "TP5 measures the selector output before F4; measure the final 5 V at a connector.",
+    "Use insulated probes; continuity and rail isolation must be checked before applying power."
+  ]
+}

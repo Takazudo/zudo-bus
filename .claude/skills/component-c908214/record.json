@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "lcsc": "C908214",
+  "manufacturer": "FUXINSEMI",
+  "mpn": "SMF5.0CA",
+  "role": "D5 is the external 5 V input's bidirectional transient suppressor.",
+  "source": {
+    "manufacturer": "FUXINSEMI",
+    "mpn": "SMF5.0CA",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588905405728894976",
+    "local_path": "components/sources/C908214.pdf",
+    "sha256": "e2cef6be71471517a095e6be64422d3b548d9c1991b7f9f57fb853c3ef65d319",
+    "page_count": 5,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C908214"
+  },
+  "reviewed_page_locators": [
+    1,
+    2,
+    4,
+    5
+  ],
+  "facts": [
+    "FUXINSEMI SMF5.0CA: 5 V standoff, 6.40-7.25 V breakdown, 9.2 V clamp at 21.7 A; 200 W on a 10/1000 us waveform.",
+    "Manufacturer package is SOD-123, body 2.7 by 1.8 mm nominal and 3.7 mm terminal span, each with stated tolerances.",
+    "CA is bidirectional; the two terminals are electrically interchangeable."
+  ],
+  "design_decisions": [
+    "Correct the previous 11.7 A pulse-current claim; use the exact manufacturer's table.",
+    "The existing design uses the project's SOD-123FL-named footprint. Similar package names are not proof of land-pattern compatibility.",
+    "A 9.2 V clamp cannot by itself protect every nominal 5 V load.",
+    "Measured pad centres are 3.40 mm apart with 1.20 by 1.40 mm lands. These overlap the nominal SOD-123 terminal envelope; this dimensional check does not establish assembly tolerance or solder-joint acceptance."
+  ],
+  "open_checks": [
+    "Confirm the actual D5 land pattern and solder-joint acceptance against this SOD-123 drawing before assembly.",
+    "D5 is before F3, directly across the raw supply. Validate upstream current limiting/fusing for a shorted TVS, normal-supply tolerance and transient residual voltage."
+  ],
+  "related_parts": [
+    "C883154",
+    "C64898"
+  ],
+  "hardware_tested": false,
+  "placements": [
+    {
+      "reference": "D5",
+      "value": "SMF5.0CA_C908214",
+      "symbol": "zudo-bus-protection:SMF5.0CA_C908214",
+      "footprint": "zudo-bus:SOD-123FL_L2.8-W1.8-LS3.7-BI",
+      "pins": {
+        "1": "+5V in",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+5V in",
+          "xy_mm": [
+            8.75,
+            33.55
+          ],
+          "size_mm": [
+            1.2,
+            1.4
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            8.75,
+            36.95
+          ],
+          "size_mm": [
+            1.2,
+            1.4
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ]
+}

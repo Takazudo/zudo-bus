@@ -4,624 +4,81 @@ sidebar_position: 3
 
 # Circuit Diagrams
 
-Complete circuit configuration shown in stages. Each diagram represents a functional block of the zudo-bus power distribution board.
+This describes the actual KiCad netlist after the connector revision. Detailed per-pin connections are in the [component catalog](../components/catalog.md). The hardware remains untested; see the [integration findings](../components/integration.md).
 
-## Power Flow Overview
-
-This diagram shows the complete power distribution chain from input terminals to IDC module headers, including the relationship between all circuit diagrams.
+## Input and protection
 
 ```mermaid
-flowchart TD
-    IN["Power Input
-    Diagram1
-    P1, P2 Screw Terminals"]
-
-    PROT12["Protection +12V
-    Diagram2
-    F1 → D1 TVS → D2"]
-
-    PROTN12["Protection -12V
-    Diagram3
-    F2 → D3 TVS → D4"]
-
-    PROT5["Protection +5V
-    Diagram4
-    F3 → D5 TVS → D6"]
-
-    SEL5["+5V Selection
-    Diagram5
-    U1, D7/D8, JP1, F4"]
-
-    DIST["Chaining Output
-    Diagram6
-    P3, P4, P5, P6 FASTON"]
-
-    IDC["IDC Headers
-    Diagram7
-    J101-J108 + Caps"]
-
-    LED["Status LEDs
-    Diagram8
-    LED1-3 + R1-3"]
-
-    TP["Test Points
-    Diagram9
-    TP1-TP6"]
-
-    OUT1["+12V to Modules"]
-    OUT2["-12V to Modules"]
-    OUT3["+5V to Modules"]
-
-    IN -->|"+12V"| PROT12
-    IN -->|"-12V"| PROTN12
-    IN -->|"+5V PSU"| PROT5
-    IN -->|"+12V"| SEL5
-
-    PROT12 --> IDC
-    PROTN12 --> IDC
-    PROT5 --> SEL5
-    SEL5 --> IDC
-
-    PROT12 --> DIST
-    PROTN12 --> DIST
-    SEL5 --> DIST
-
-    IDC --> OUT1
-    IDC --> OUT2
-    IDC --> OUT3
-
-    PROT12 --> LED
-    PROTN12 --> LED
-    SEL5 --> LED
-
-    PROT12 --> TP
-    PROTN12 --> TP
-    PROT5 --> TP
-    SEL5 --> TP
+flowchart LR
+  P12["P2.2 / P5: +12V in"] --> F1["F1: 2 A hold"] --> D2["D2: series rectifier"] --> R12["+12V rail"]
+  P12 --- D1["D1: bidirectional TVS"] --- GND["GND"]
+  PN12["P1.2 / P3: -12V in"] --> F2["F2: 1.5 A hold"] --> D4["D4: reversed series rectifier"] --> RN12["-12V rail"]
+  PN12 --- D3["D3: bidirectional TVS"] --- GND
+  P5V["P2.1 / P6: +5V in"] --> F3["F3: 1.5 A hold"] --> D6["D6: series rectifier"] --> PSU5["+5V PSU"]
+  P5V --- D5["D5: bidirectional TVS"] --- GND
 ```
 
-**Power Distribution Strategy:**
+The arrows describe the supply path, not conventional current direction on the negative rail. D2/D6 have their anodes toward the fuse; D4 has its cathode toward the fuse and its anode toward the negative output rail.
 
-- **+12V rail**: Input → PTC F1 → TVS D1 → Reverse D2 → Distribution → IDC Headers
-- **-12V rail**: Input → PTC F2 → TVS D3 → Reverse D4 → Distribution → IDC Headers
-- **+5V PSU path**: Input → PTC F3 → TVS D5 → Reverse D6 → `+5V PSU` → OR-ing D8 → JP1 → F4 → `+5V rail`
-- **+5V LDO path**: `+12V rail` → U1 LDO → OR-ing D7 → JP1 → F4 → `+5V rail`
+**D1, D3 and D5 connect to the raw input side of F1, F2 and F3.** The board PTCs cannot interrupt a shorted TVS. Upstream supply protection must handle that fault. The former documentation incorrectly showed the TVS diodes after the PTCs.
 
-## Schematic File Structure
+FASTON terminals P3/P4/P5/P6 connect to raw -12 V/GND/+12 V/+5 V respectively. They share the screw-terminal input nets and do not export this board's protected module rails. Both physical solder tails of each FASTON terminal share its net.
 
-The KiCad schematic is organized as a hierarchical design with separate sheets for clarity:
+## Selectable 5 V
 
-| Sheet File           | Contents                                 | Diagrams         |
-| -------------------- | ---------------------------------------- | ---------------- |
-| `zudo-bus.kicad_sch` | Top-level sheet with hierarchical blocks | -                |
-| `in-out.kicad_sch`   | Input, protection, LDO, chaining         | 1, 2, 3, 4, 5, 6 |
-| `rail.kicad_sch`     | IDC headers and decoupling capacitors    | 7                |
+```text
++12V rail -> U1 input (pin 3)
+              | C1: 10 uF to GND
+U1 output (pin 2 and tab) -> D7 anode -> D7 cathode -> JP1 pin 1
+              | C2: 22 uF to GND
+U1 GND (pin 1) -> GND
 
-**Hierarchical Labels** connect the sheets via power rails:
-
-- `-12V rail` - Protected -12V distribution
-- `GND` - System ground
-- `+12V rail` - Protected +12V distribution
-- `+5V rail` - Selected +5V (after jumper)
-
-## Diagram1: Power Input Section
-
-Screw terminals P1 and P2 receive power from the external PSU (zudo-pd or other Eurorack PSU).
-
-```
-Power Input Terminals:
-
-P1 (5.08mm Screw Terminal - 2 positions):
-┌─────────────────────────────────────┐
-│  Pin 1: GND ────────────────────────┼──→ System GND
-│  Pin 2: -12V input ─────────────────┼──→ To Protection (Diagram3)
-└─────────────────────────────────────┘
-
-P2 (5.08mm Screw Terminal - 2 positions):
-┌─────────────────────────────────────┐
-│  Pin 1: +5V input ──────────────────┼──→ To Protection (Diagram4)
-│  Pin 2: +12V input ─────────────────┼──→ To Protection (Diagram2)
-└─────────────────────────────────────┘
++5V PSU -> D8 anode -> D8 cathode -> JP1 pin 3
+JP1 pin 2 -> F4 (1.1 A hold) -> +5V rail
 ```
 
-<details>
-<summary>Connection List</summary>
+Fit a shunt on JP1 pins 1–2 for the LDO source or 2–3 for the external source. With no shunt the 5 V distribution is disconnected. D7 and D8 feed separate selector contacts; they are not directly shorted together. The header's purchasing part does not include a selected mating shunt.
 
-**Components:**
+The distribution voltage includes diode and fuse losses. U1 thermal capacity and stability with the fitted ceramic C2 require bench verification; neither a 1 A chip rating nor the earlier 300 mA estimate is a tested board rating.
 
-| Ref | Part                     | Description        | KiCad Symbol                   |
-| --- | ------------------------ | ------------------ | ------------------------------ |
-| P1  | 5.08mm Screw Terminal 2P | -12V and GND input | zudo-bus:WJ500V-5.08-2P-14-00A |
-| P2  | 5.08mm Screw Terminal 2P | +12V and +5V input | zudo-bus:WJ500V-5.08-2P-14-00A |
+## Eight module connectors
 
-**Net Connections:**
+J101–J108 use DEALON **DW254P-2X8-L0 / C4749189**, a shrouded right-angle connector.
 
-| Component | Pin | Net     | Description      |
-| --------- | --- | ------- | ---------------- |
-| P1        | 1   | GND     | System ground    |
-| P1        | 2   | -12V in | To F2 (Diagram3) |
-| P2        | 1   | +5V in  | To F3 (Diagram4) |
-| P2        | 2   | +12V in | To F1 (Diagram2) |
+| Pins  | Net                             |
+| ----- | ------------------------------- |
+| 1–2   | -12V rail; cable red-stripe end |
+| 3–8   | GND                             |
+| 9–10  | +12V rail                       |
+| 11–12 | +5V rail                        |
+| 13–14 | CV rail                         |
+| 15–16 | GATE rail                       |
 
-</details>
+CV and GATE are separate shared buses with no on-board driver. Confirm connected modules' bus behavior before use. For each connector J1xx, C1xx bypasses -12 V to GND and C2xx bypasses +12 V to GND; all sixteen capacitors are 100 nF.
 
-## Diagram2: +12V Protection Path
+The former custom footprint numbered the physical positions in reverse. The replacement maps new pin `n` to old pad `17-n` in both schematic and PCB. Physical copper nets and connector placement remain consistent. The circle in the schematic and triangle on the PCB identify the new pin 1.
 
-The +12V rail protection consists of a PTC fuse, TVS clamp diode, and reverse polarity diode in series.
+## Indicators and test points
 
-```
-+12V Protection Path:
+| Indicator          | Current path                                | Resistor     |
+| ------------------ | ------------------------------------------- | ------------ |
+| LED1, red          | GND → R1 → LED1 anode → cathode → -12V rail | 1 kohm, 0805 |
+| LED2, yellow-green | +12V rail → LED2 anode → cathode → R2 → GND | 1 kohm, 0805 |
+| LED3, ice-blue     | +5V rail → LED3 anode → cathode → R3 → GND  | 1 kohm, 0805 |
 
-+12V in ──► F1 ──┬──► D2 ──► +12V rail
-(from P2)   PTC  │   SM4007
-            2A   │   reverse protect
-            hold │
-                 └── D1 (TVS) ── GND
-                     SMF12CA
-                     clamp @19.9V
-```
+LED suppliers use different pin-number conventions; use the exact component records. Check the 125 mW resistors' worst-case dissipation and temperature derating.
 
-<details>
-<summary>Connection List</summary>
+| Test point | Measurement relative to TP6          |
+| ---------- | ------------------------------------ |
+| TP1        | +12V rail after D2                   |
+| TP2        | -12V rail after D4                   |
+| TP3        | External +5V PSU after D6, before D8 |
+| TP4        | U1 output before D7                  |
+| TP5        | JP1 common contact, before F4        |
+| TP6        | GND                                  |
 
-**Components:**
+Measure the final +5V distribution at connector pins 11–12; TP5 is upstream of F4.
 
-| Ref | Part             | Description                            |
-| --- | ---------------- | -------------------------------------- |
-| F1  | BSMD1812-200-30V | PTC fuse, 2A hold, 4A trip             |
-| D1  | SMF12CA          | TVS diode, 12V standoff, clamps @19.9V |
-| D2  | SM4007PL         | 1N4007 equivalent, reverse protection  |
+## Schematic files
 
-**Connections:**
-
-| Component | Pin | Net        | Description     |
-| --------- | --- | ---------- | --------------- |
-| F1        | 1   | +12V in    | From P2 Pin 2   |
-| F1        | 2   | (junction) | To D1 and D2    |
-| D1        | A1  | (junction) | TVS clamp       |
-| D1        | A2  | GND        | TVS to ground   |
-| D2        | 2   | (junction) | Anode from F1   |
-| D2        | 1   | +12V rail  | Cathode to rail |
-
-</details>
-
-## Diagram3: -12V Protection Path
-
-The -12V rail uses the same protection topology as +12V but with appropriate polarity.
-
-```
--12V Protection Path:
-
--12V in ──► F2 ──┬──► D4 ──► -12V rail
-(from P1)   PTC  │   SM4007
-            2A   │   reverse protect
-            hold │   (REVERSED polarity)
-                 └── D3 (TVS) ── GND
-                     SMF12CA
-                     clamp @19.9V
-
-Note: D4 is oriented OPPOSITE to D2 (+12V path).
-      Cathode at input, Anode at rail.
-```
-
-<details>
-<summary>Connection List</summary>
-
-**Components:**
-
-| Ref | Part             | Description                            |
-| --- | ---------------- | -------------------------------------- |
-| F2  | BSMD1812-200-30V | PTC fuse, 2A hold, 4A trip             |
-| D3  | SMF12CA          | TVS diode, 12V standoff, clamps @19.9V |
-| D4  | SM4007PL         | 1N4007 equivalent, reverse protection  |
-
-**Connections:**
-
-| Component | Pin | Net        | Description              |
-| --------- | --- | ---------- | ------------------------ |
-| F2        | 1   | -12V in    | From P1 Pin 2            |
-| F2        | 2   | (junction) | To D3 and D4             |
-| D3        | A1  | (junction) | TVS clamp                |
-| D3        | A2  | GND        | TVS to ground            |
-| D4        | 1   | (junction) | Cathode from F2 (note!)  |
-| D4        | 2   | -12V rail  | Anode to rail (reversed) |
-
-</details>
-
-## Diagram4: +5V Protection Path (PSU Direct)
-
-When using PSU-provided +5V (not LDO), this protection path is active.
-
-```
-+5V Protection Path:
-
-+5V in ──► F3 ──┬──► D6 ──► +5V PSU
-(from P2)  PTC  │   SM4007
-           1.5A │   reverse protect
-           hold │
-                └── D5 (TVS) ── GND
-                    SMF5.0CA
-                    clamp @9.2V
-
-Then to +5V selection (Diagram5):
-+5V PSU ──► Schottky OR-ing ──► H1 jumper ──► +5V rail
-```
-
-<details>
-<summary>Connection List</summary>
-
-**Components:**
-
-| Ref | Part             | Description                          |
-| --- | ---------------- | ------------------------------------ |
-| F3  | BSMD1812-150-33V | PTC fuse, 1.5A hold                  |
-| D5  | SMF5.0CA         | TVS diode, 5V standoff, clamps @9.2V |
-| D6  | SM4007PL         | Reverse protection                   |
-
-**Connections:**
-
-| Component | Pin | Net        | Description       |
-| --------- | --- | ---------- | ----------------- |
-| F3        | 1   | +5V in     | From P2 Pin 1     |
-| F3        | 2   | (junction) | To D5 and D6      |
-| D5        | A1  | (junction) | TVS clamp         |
-| D5        | A2  | GND        | TVS to ground     |
-| D6        | 2   | (junction) | Anode from F3     |
-| D6        | 1   | +5V PSU    | Cathode to OR-ing |
-
-</details>
-
-## Diagram5: +5V Selection (LDO and Jumper)
-
-The +5V rail can be sourced from either:
-
-1. On-board LDO (from +12V via U1)
-2. External PSU direct (+5V PSU from Diagram4)
-
-Schottky diodes D7 and D8 form OR-ing protection to prevent backfeed. F4 provides output protection for the +5V rail.
-
-```
-+5V Source Selection:
-
-                        +5V Selection with OR-ing
-
-+12V rail ──► U1 ──┬──► D7 (SS14) ──┐
-             LDO   │    Schottky    │
-             5V    │    cathode     │
-                   │                ├──► JP1 ──► F4 ──► +5V rail
-             C1    C2 (22µF)        │   Jumper   PTC
-             10µF  to GND           │            1.1A
-             to GND                 │
-                                    │
-+5V PSU ───────────► D8 (SS14) ─────┘
-(from Diagram4)      Schottky
-                     cathode
-
-U1 (AMS1117-5.0):
-- Pin 3 (VI): Input from +12V rail
-- Pin 2 (VO): +5V output to D7
-- Pin 1 (GND): Ground
-
-JP1 Jumper (1x3 Header):
-┌─────┐
-│  1  │ LDO +5V output (via D7)
-│  2  │ To F4 (+5V rail output)
-│  3  │ PSU +5V (via D8)
-└─────┘
-
-Jumper positions:
-- 1-2: Use LDO (on-board 5V from 12V)
-- 2-3: Use PSU direct +5V
-
-F4 (Output Protection):
-- Placed after JP1, before +5V rail
-- Protects +5V distribution from module shorts
-- Works for both LDO and PSU sources
-
-OR-ing Diodes (D7, D8):
-- Prevent backfeed between LDO and PSU
-- Allow safe operation with any jumper configuration
-- ~0.55V forward drop (Schottky)
-```
-
-<details>
-<summary>Connection List</summary>
-
-**Components:**
-
-| Ref | Part             | Description                        |
-| --- | ---------------- | ---------------------------------- |
-| U1  | AMS1117-5.0      | +5V LDO regulator (1A max)         |
-| C1  | 10µF             | LDO input capacitor                |
-| C2  | 22µF             | LDO output capacitor (required)    |
-| D7  | SS14             | Schottky diode, LDO output OR-ing  |
-| D8  | SS14             | Schottky diode, PSU +5V OR-ing     |
-| JP1 | Header 1x3       | +5V source selection jumper        |
-| F4  | BSMD1812-110-33V | PTC fuse 1.1A, +5V rail protection |
-
-**Connections:**
-
-| Component | Pin | Net       | Description            |
-| --------- | --- | --------- | ---------------------- |
-| U1        | 3   | +12V rail | VI from protected rail |
-| U1        | 2   | (node)    | VO to D7               |
-| U1        | 1   | GND       | Ground                 |
-| C1        | 1   | +12V rail | At U1 VI               |
-| C1        | 2   | GND       | Decoupling             |
-| C2        | 1   | (node)    | At U1 VO               |
-| C2        | 2   | GND       | Stability (required)   |
-| D7        | 2   | (node)    | Anode from U1 VO       |
-| D7        | 1   | (node)    | Cathode to JP1 pin 1   |
-| D8        | 2   | +5V PSU   | Anode from Diagram4    |
-| D8        | 1   | (node)    | Cathode to JP1 pin 3   |
-| JP1       | 1   | (node)    | LDO output via D7      |
-| JP1       | 2   | (node)    | To F4 input            |
-| JP1       | 3   | (node)    | PSU +5V via D8         |
-| F4        | 1   | (node)    | From JP1 pin 2         |
-| F4        | 2   | +5V rail  | To distribution        |
-
-</details>
-
-## Diagram6: Bus Board Chaining (FASTON Connectors)
-
-FASTON 250 terminals allow daisy-chaining multiple bus boards or parallel power input.
-
-```
-Bus Board Chaining (Input Side):
-
--12V in ──────► P3 ──────► To/from another bus board -12V
-GND     ──────► P4 ──────► To/from another bus board GND
-+12V in ──────► P5 ──────► To/from another bus board +12V
-+5V in  ──────► P6 ──────► To/from another bus board +5V
-
-FASTON 250 terminals (1217754-1):
-- Quick connect/disconnect for modular expansion
-- 7A rated per terminal
-- Compatible with standard 6.3mm FASTON receptacles
-- Connected to input nets (each board has its own protection)
-```
-
-<details>
-<summary>Connection List</summary>
-
-**Components:**
-
-| Ref | Part      | Description         |
-| --- | --------- | ------------------- |
-| P3  | 1217754-1 | -12V chain (FASTON) |
-| P4  | 1217754-1 | GND chain (FASTON)  |
-| P5  | 1217754-1 | +12V chain (FASTON) |
-| P6  | 1217754-1 | +5V chain (FASTON)  |
-
-**Connections:**
-
-| Component | Pin | Net     | Description            |
-| --------- | --- | ------- | ---------------------- |
-| P3        | 1   | -12V in | To next bus board -12V |
-| P4        | 1   | GND     | To next bus board GND  |
-| P5        | 1   | +12V in | To next bus board +12V |
-| P6        | 1   | +5V in  | To next bus board +5V  |
-
-</details>
-
-## Diagram7: IDC Headers and Decoupling
-
-8 IDC headers (J101-J108) provide power to Eurorack modules. Each header has dedicated decoupling capacitors.
-
-```
-Component Numbering Scheme:
-
-J1XX = IDC headers         (J101, J102, J103...)
-C1XX = -12V decoupling     (C101, C102, C103... matches header)
-C2XX = +12V decoupling     (C201, C202, C203... matches header)
-
-Example - IDC Unit 1:
-┌─────────────────────────────────────────────────────┐
-│  J101 (IDC header)                                  │
-│  C101 (0.1µF) - -12V decoupling                     │
-│  C201 (0.1µF) - +12V decoupling                     │
-└─────────────────────────────────────────────────────┘
-
-Each IDC Header (2541WR-2X08P, 16-pin):
-┌─────────────────────────────────────┐
-│  Pins 1-2:   -12V                   │
-│  Pins 3-8:   GND (x6)               │
-│  Pins 9-12:  +12V (x4)              │
-│  Pins 13-14: +5V (x2)               │
-│  Pins 15-16: CV/GATE (optional)     │
-└─────────────────────────────────────┘
-
-Decoupling per header:
-
--12V rail ──┬── C1XX (0.1µF) ── GND
-            └── To IDC pins 1-2
-
-+12V rail ──┬── C2XX (0.1µF) ── GND
-            └── To IDC pins 9-12
-```
-
-<details>
-<summary>Connection List</summary>
-
-**Components:**
-
-| Ref      | Part              | Description           |
-| -------- | ----------------- | --------------------- |
-| J101-108 | 2541WR-2X08P      | IDC header 16-pin     |
-| C101-108 | CC0603KRX7R9BB104 | 0.1µF -12V decoupling |
-| C201-208 | CC0603KRX7R9BB104 | 0.1µF +12V decoupling |
-
-**Component Assignment (per unit):**
-
-| Unit | Header | -12V Cap | +12V Cap |
-| ---- | ------ | -------- | -------- |
-| 1    | J101   | C101     | C201     |
-| 2    | J102   | C102     | C202     |
-| 3    | J103   | C103     | C203     |
-| 4    | J104   | C104     | C204     |
-| 5    | J105   | C105     | C205     |
-| 6    | J106   | C106     | C206     |
-| 7    | J107   | C107     | C207     |
-| 8    | J108   | C108     | C208     |
-
-**IDC Pin Connections (each header):**
-
-- `Pins 1, 2` → `-12V rail`
-- `Pins 3, 4, 5, 6, 7, 8` → `GND`
-- `Pins 9, 10, 11, 12` → `+12V rail`
-- `Pins 13, 14` → `+5V rail`
-- `Pins 15, 16` → `CV rail`, `GATE rail` (optional)
-
-</details>
-
-## Diagram8: Status LED Circuit
-
-Three LEDs indicate power rail status - one for each rail.
-
-```
-Status LEDs:
-
--12V rail ──► R1 (1kΩ) ──► LED1 (Red) ──► GND
-              │
-              └── -12V indicator (~10mA)
-
-+12V rail ──► R2 (1kΩ) ──► LED2 (Green) ──► GND
-              │
-              └── +12V indicator (~10mA)
-
-+5V rail  ──► R3 (1kΩ) ──► LED3 (Blue) ──► GND
-              │
-              └── +5V indicator (~2mA)
-
-LED Colors:
-- LED1 (Red):   -12V active
-- LED2 (Green): +12V active
-- LED3 (Blue):  +5V active
-
-Current limiting:
-- R1, R2: (12V - 2V) / 1kΩ ≈ 10mA
-- R3: (5V - 3V) / 1kΩ ≈ 2mA
-```
-
-<details>
-<summary>Connection List</summary>
-
-**Components:**
-
-| Ref  | Part          | Description      |
-| ---- | ------------- | ---------------- |
-| LED1 | KT-0603R      | Red LED (-12V)   |
-| LED2 | YLED0603YG    | Green LED (+12V) |
-| LED3 | NCD1608A1     | Blue LED (+5V)   |
-| R1   | RC0603FR-071K | 1kΩ for LED1     |
-| R2   | RC0603FR-071K | 1kΩ for LED2     |
-| R3   | RC0603FR-071K | 1kΩ for LED3     |
-
-**Connections:**
-
-| Component | Pin     | Net       | Description            |
-| --------- | ------- | --------- | ---------------------- |
-| R1        | 1       | -12V rail | Current limiting input |
-| R1        | 2       | (node)    | To LED1 anode          |
-| LED1      | Anode   | (node)    | From R1                |
-| LED1      | Cathode | GND       | To ground              |
-| R2        | 1       | +12V rail | Current limiting input |
-| R2        | 2       | (node)    | To LED2 anode          |
-| LED2      | Anode   | (node)    | From R2                |
-| LED2      | Cathode | GND       | To ground              |
-| R3        | 1       | +5V rail  | Current limiting input |
-| R3        | 2       | (node)    | To LED3 anode          |
-| LED3      | Anode   | (node)    | From R3                |
-| LED3      | Cathode | GND       | To ground              |
-
-</details>
-
-## Diagram9: Test Points
-
-Test points are placed on key nodes for debugging and verification during board bring-up.
-
-```
-Test Point Locations:
-
-+12V in ──► F1 ──► D1 ──► D2 ──●──► +12V rail
-                              │
-                             TP1 (TestPoint +12V Rail)
-
--12V in ──► F2 ──► D3 ──► D4 ──●──► -12V rail
-                              │
-                             TP2 (TestPoint -12V Rail)
-
-+5V in ──► F3 ──► D5 ──► D6 ──●──► +5V PSU
-                              │
-                             TP3 (TestPoint +5V IN)
-
-+12V rail ──► U1 ──●──► D7 ──► JP1 ──●──► F4 ──► +5V rail
-             LDO  │           pin 1   │
-                  │                   │
-                 TP4                 TP5
-          (TestPoint LDO +5V)  (TestPoint +5V Rail)
-
-GND ──●──► GND distribution
-      │
-     TP6 (TestPoint GND)
-```
-
-<details>
-<summary>Test Point Details</summary>
-
-**Components:**
-
-| Ref | Location                      | Purpose                                      |
-| --- | ----------------------------- | -------------------------------------------- |
-| TP1 | +12V rail (after D2)          | Verify +12V protection output                |
-| TP2 | -12V rail (after D4)          | Verify -12V protection output                |
-| TP3 | +5V PSU (after D6, before D8) | Verify +5V PSU input before source selection |
-| TP4 | U1 output (before D7)         | Verify LDO +5V output directly               |
-| TP5 | JP1 pin 2 (before F4)         | Verify +5V after source selection            |
-| TP6 | GND                           | Ground reference for all measurements        |
-
-**Usage:**
-
-- Compare TP3 vs TP4 to verify which +5V source is active
-- TP5 shows +5V after jumper selection but before output fuse F4
-- Always use TP6 as ground reference for accurate measurements
-
-</details>
-
-## Component Summary
-
-### All Components by Diagram
-
-| Diagram  | Components                            |
-| -------- | ------------------------------------- |
-| Diagram1 | P1, P2                                |
-| Diagram2 | F1, D1 (TVS), D2, TP1                 |
-| Diagram3 | F2, D3 (TVS), D4, TP2                 |
-| Diagram4 | F3, D5 (TVS), D6, TP3                 |
-| Diagram5 | U1, C1, C2, D7, D8, JP1, F4, TP4, TP5 |
-| Diagram6 | P3, P4, P5, P6 (FASTON)               |
-| Diagram7 | J101-J108, C101-C208                  |
-| Diagram8 | LED1-3, R1-R3                         |
-| Diagram9 | TP1-TP6 (Test Points)                 |
-
-### Net Names
-
-| Net       | Description                           |
-| --------- | ------------------------------------- |
-| +12V in   | Input from PSU before protection      |
-| -12V in   | Input from PSU before protection      |
-| +5V in    | Input from PSU before protection      |
-| +12V rail | Protected +12V distribution           |
-| -12V rail | Protected -12V distribution           |
-| +5V PSU   | Protected PSU +5V (before OR-ing)     |
-| +5V LDO   | LDO output (before OR-ing)            |
-| +5V rail  | Selected +5V (after jumper selection) |
-| GND       | System ground                         |
-| CV rail   | Optional CV bus                       |
-| GATE rail | Optional GATE bus                     |
-
-## See Also
-
-- [Technical Overview](./overview.md) - Design rationale
-- [Bill of Materials](./bom.md) - Component list
-- [Current Status](../inbox/current-status.md) - Detailed connection list
+`zudo-bus.kicad_sch` contains `in-out.kicad_sch` for input/protection/selection/indicators/test points and `rail.kicad_sch` for the eight connectors and their capacitors. The project-local symbol and footprint tables resolve the reusable libraries.

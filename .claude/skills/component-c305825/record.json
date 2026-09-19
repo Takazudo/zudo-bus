@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "lcsc": "C305825",
+  "manufacturer": "TE Connectivity",
+  "mpn": "1217754-1",
+  "role": "P3-P6 are FASTON terminals for the chained supply connections.",
+  "source": {
+    "manufacturer": "TE Connectivity",
+    "mpn": "1217754-1",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588897361498148864",
+    "local_path": "components/sources/C305825.pdf",
+    "sha256": "90a06a32e8a4d28e2f15f2975a0b335a5f10c754b8fb364d29de5b3b1305b5fd",
+    "page_count": 1,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C305825"
+  },
+  "reviewed_page_locators": [
+    1
+  ],
+  "facts": [
+    "TE 1217754-1 drawing C-1217754 revision D1: 6.35 mm tab, nominal 0.8 mm tab thickness and 5.08 mm PCB-tail pitch.",
+    "Recommended PCB holes are diameter 1.40 mm with 0.05 mm tolerance. The -1 variant uses tin over nickel; -2 has a different finish.",
+    "The dimensional drawing does not establish the previously claimed 7 A system current rating."
+  ],
+  "design_decisions": [
+    "Retain the custom power-faston-pin footprint and reconcile schematic assignments with the actual board footprint.",
+    "Both physical solder tails belong to the same electrical terminal. Use the pin map to distinguish raw chained supply nets from protected module-output rails.",
+    "Measured PCB geometry matches the drawing's 5.08 mm tail pitch and 1.40 mm drills; both tails are on the same intended raw supply net."
+  ],
+  "open_checks": [
+    "Verify the assembled tab's fit, receptacle retention and insertion-force support; the pin/drill geometry has been checked against the TE drawing.",
+    "Establish mating receptacle, wire, insertion-force and strain-relief requirements; test chain current separately from protected module current."
+  ],
+  "related_parts": [
+    "C8465",
+    "C960026",
+    "C883154"
+  ],
+  "hardware_tested": false,
+  "placements": [
+    {
+      "reference": "P3",
+      "value": "Faston -12V",
+      "symbol": "zudo-bus:1217754-1",
+      "footprint": "zudo-bus:power-faston-pin",
+      "pins": {
+        "1": "-12V in",
+        "2": "-12V in"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V in",
+          "xy_mm": [
+            179.5525,
+            31.5
+          ],
+          "size_mm": [
+            2.2,
+            2.2
+          ],
+          "drill_mm": 1.399997
+        },
+        {
+          "pin": "2",
+          "net": "-12V in",
+          "xy_mm": [
+            184.6325,
+            31.5
+          ],
+          "size_mm": [
+            2.2,
+            2.2
+          ],
+          "drill_mm": 1.399997
+        }
+      ]
+    },
+    {
+      "reference": "P4",
+      "value": "Faston GND",
+      "symbol": "zudo-bus:1217754-1",
+      "footprint": "zudo-bus:power-faston-pin",
+      "pins": {
+        "1": "GND",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "GND",
+          "xy_mm": [
+            179.5525,
+            23.5
+          ],
+          "size_mm": [
+            2.2,
+            2.2
+          ],
+          "drill_mm": 1.399997
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            184.6325,
+            23.5
+          ],
+          "size_mm": [
+            2.2,
+            2.2
+          ],
+          "drill_mm": 1.399997
+        }
+      ]
+    },
+    {
+      "reference": "P5",
+      "value": "Faston +12V",
+      "symbol": "zudo-bus:1217754-1",
+      "footprint": "zudo-bus:power-faston-pin",
+      "pins": {
+        "1": "+12V in",
+        "2": "+12V in"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V in",
+          "xy_mm": [
+            179.5525,
+            15.5
+          ],
+          "size_mm": [
+            2.2,
+            2.2
+          ],
+          "drill_mm": 1.399997
+        },
+        {
+          "pin": "2",
+          "net": "+12V in",
+          "xy_mm": [
+            184.6325,
+            15.5
+          ],
+          "size_mm": [
+            2.2,
+            2.2
+          ],
+          "drill_mm": 1.399997
+        }
+      ]
+    },
+    {
+      "reference": "P6",
+      "value": "Faston +5V",
+      "symbol": "zudo-bus:1217754-1",
+      "footprint": "zudo-bus:power-faston-pin",
+      "pins": {
+        "1": "+5V in",
+        "2": "+5V in"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+5V in",
+          "xy_mm": [
+            179.5525,
+            7.72
+          ],
+          "size_mm": [
+            2.2,
+            2.2
+          ],
+          "drill_mm": 1.399997
+        },
+        {
+          "pin": "2",
+          "net": "+5V in",
+          "xy_mm": [
+            184.6325,
+            7.72
+          ],
+          "size_mm": [
+            2.2,
+            2.2
+          ],
+          "drill_mm": 1.399997
+        }
+      ]
+    }
+  ]
+}

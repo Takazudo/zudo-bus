@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "lcsc": "C15850",
+  "manufacturer": "Samsung Electro Mechanics",
+  "mpn": "CL21A106KAYNNNE",
+  "role": "C1 is the regulator input bypass/bulk capacitor.",
+  "source": {
+    "manufacturer": "Samsung Electro Mechanics",
+    "mpn": "CL21A106KAYNNNE",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579706853615591424",
+    "local_path": "components/sources/C15850.pdf",
+    "sha256": "96baebe4bd0ce363e87be28b5b003f511f1502e084a6fc4f02333ded56c808f6",
+    "page_count": 84,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C15850"
+  },
+  "reviewed_page_locators": [
+    5,
+    6,
+    21,
+    63,
+    64,
+    65
+  ],
+  "facts": [
+    "Samsung CL21A106KAYNNNE: 10 uF, 25 V, X5R, 10% tolerance, 0805.",
+    "Samsung's catalog lists the CL21A106KAYNNN family in the X5R table; the final packaging code completes the purchased MPN.",
+    "This is a nonpolar ceramic capacitor. Applied DC voltage, temperature and aging affect available capacitance."
+  ],
+  "design_decisions": [
+    "Keep close to U1 input and ground; the schematic and PCB use C0805.",
+    "A generic claim that all 25 V X5R capacitors retain 65% at 12 V is unsupported; use the exact part's bias curve."
+  ],
+  "open_checks": [
+    "Obtain part-specific DC-bias data or measure capacitance at the actual input voltage.",
+    "Scope regulator-input disturbances with the intended cable and PSU."
+  ],
+  "related_parts": [
+    "C6187",
+    "C45783"
+  ],
+  "hardware_tested": false,
+  "placements": [
+    {
+      "reference": "C1",
+      "value": "10uF",
+      "symbol": "samsung-caps:CL21A106KAYNNNE",
+      "footprint": "samsung-caps:C0805",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            17.75,
+            14.0
+          ],
+          "size_mm": [
+            1.41,
+            1.35
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            15.75,
+            14.0
+          ],
+          "size_mm": [
+            1.41,
+            1.35
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ]
+}

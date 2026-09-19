@@ -7,6 +7,8 @@ slug: project-overview
 
 Technical specifications and design rationale for the zudo-bus board.
 
+For the fitted topology and parts, use the [circuit diagrams](circuit-diagrams.mdx), [component catalog](../components/catalog.md) and [integration findings](../components/integration.md). The design is untested and has no validated continuous-current rating.
+
 ## System Architecture
 
 ```
@@ -102,6 +104,6 @@ By generating +5V on the bus board:
 All components selected for:
 
 - JLCPCB SMT assembly availability
-- Adequate current ratings
-- Thermal performance
+- Current-rating review (system limits remain unvalidated)
+- Thermal-performance review (bench measurements pending)
 - Cost effectiveness

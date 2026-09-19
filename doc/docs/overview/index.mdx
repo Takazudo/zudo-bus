@@ -10,6 +10,8 @@ import CategoryNav from '@site/src/components/CategoryNav';
 
 Documentation for Eurorack bus board with +5V generation capability.
 
+Current status: eight DEALON DW254P-2X8-L0 shrouded connectors, with [component records](../components/catalog.md) and [unresolved integration checks](../components/integration.md). Hardware has not been bench tested.
+
 ## Project Features
 
 ### Power Distribution
@@ -35,7 +37,7 @@ Documentation for Eurorack bus board with +5V generation capability.
    - User can choose preferred connection method
 
 2. **+5V Generation**
-   - On-board LDO regulator (L78L05ABUTR)
+   - On-board LDO regulator (AMS1117-5.0; thermal capacity and ceramic-capacitor stability require validation)
    - Generated from +12V rail
    - 3-pin header with jumper for ON/OFF selection
    - Can bypass and use direct +5V from PSU

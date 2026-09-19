@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "lcsc": "C19171392",
+  "manufacturer": "YONGYUTAI",
+  "mpn": "YLED0603YG",
+  "role": "LED2 indicates the positive 12 V rail.",
+  "source": {
+    "manufacturer": "YONGYUTAI",
+    "mpn": "YLED0603YG",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8603110051368755200",
+    "local_path": "components/sources/C19171392.pdf",
+    "sha256": "1c592577fc582c498de531eb62edbe840d552daed9ebcc893bb9a02bd66b4fdb",
+    "page_count": 7,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C19171392"
+  },
+  "reviewed_page_locators": [
+    1,
+    2
+  ],
+  "facts": [
+    "YONGYUTAI YLED0603YG: yellow-green, 1.6 by 0.8 by 0.6 mm package, 30 mA maximum forward current, 5 V reverse rating.",
+    "Drawing explicitly labels pin 1 positive and pin 2 negative; Vf range 1.8-2.4 V at 20 mA."
+  ],
+  "design_decisions": [
+    "This LED's numbering is 1=anode, 2=cathode. Do not apply the red LED's pin-number convention to it.",
+    "Use LED0603-FD and preserve the supplier-specific polarity mapping."
+  ],
+  "open_checks": [
+    "Check reel polarity and actual brightness/current with the 1 kilohm resistor."
+  ],
+  "related_parts": [
+    "C25623",
+    "C2286"
+  ],
+  "hardware_tested": false,
+  "placements": [
+    {
+      "reference": "LED2",
+      "value": "Green",
+      "symbol": "zudo-bus:YLED0603YG",
+      "footprint": "easyeda2kicad:LED0603-FD",
+      "pins": {
+        "1": "+12V rail",
+        "2": "Net-(LED2-K)"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            25.25,
+            12.75
+          ],
+          "size_mm": [
+            1.0,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "Net-(LED2-K)",
+          "xy_mm": [
+            26.95,
+            12.75
+          ],
+          "size_mm": [
+            1.0,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ]
+}

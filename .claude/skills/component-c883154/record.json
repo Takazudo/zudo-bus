@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "lcsc": "C883154",
+  "manufacturer": "BHFUSE",
+  "mpn": "BSMD1812-150-33V",
+  "role": "F2 protects the negative 12 V input; F3 protects the external 5 V input.",
+  "source": {
+    "manufacturer": "BHFUSE",
+    "mpn": "BSMD1812-150-33V",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588907217613426688",
+    "local_path": "components/sources/C883150.pdf",
+    "sha256": "a7f7e8936d26d547302e2920acc580c907da40b475082b3ba077d570dd14c5e2",
+    "page_count": 10,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C883154"
+  },
+  "reviewed_page_locators": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "facts": [
+    "BHFUSE BSMD1812-150-33V: 1.5 A hold, 3 A trip at 25 C, 33 V maximum, 40 A maximum fault current.",
+    "The 2025 series table specifies 0.5 s maximum trip time at 8 A, Rmin 0.040 ohm and R1max 0.160 ohm.",
+    "1812 nonpolar part; thermal derating and post-trip resistance matter."
+  ],
+  "design_decisions": [
+    "F2 and F3 share a purchasing part but serve different rails; preserve their independent net maps.",
+    "The 1.5 A hold rating exceeds the following SM4007PL's 1 A average-current rating.",
+    "The existing shared F1812 land pattern differs from the 2025 drawing; see the C960026 record for the measured dimensions and assembly-review requirement."
+  ],
+  "open_checks": [
+    "Verify coordination with D3/D5 and D4/D6 under the actual PSU's current limit.",
+    "Measure normal and post-trip voltage drop and high-temperature hold behavior."
+  ],
+  "related_parts": [
+    "C64898",
+    "C353317",
+    "C908214"
+  ],
+  "hardware_tested": false,
+  "placements": [
+    {
+      "reference": "F2",
+      "value": "BSMD1812-150-33V",
+      "symbol": "zudo-bus-protection:BSMD1812-150-33V",
+      "footprint": "zudo-bus:F1812",
+      "pins": {
+        "1": "-12V in",
+        "2": "Net-(D4-C)"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V in",
+          "xy_mm": [
+            2.31,
+            4.17
+          ],
+          "size_mm": [
+            1.41,
+            3.5
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "Net-(D4-C)",
+          "xy_mm": [
+            6.01,
+            4.17
+          ],
+          "size_mm": [
+            1.41,
+            3.5
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "F3",
+      "value": "BSMD1812-150-33V",
+      "symbol": "zudo-bus-protection:BSMD1812-150-33V",
+      "footprint": "zudo-bus:F1812",
+      "pins": {
+        "1": "+5V in",
+        "2": "Net-(D6-A)"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+5V in",
+          "xy_mm": [
+            2.3,
+            35.25
+          ],
+          "size_mm": [
+            1.41,
+            3.5
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "Net-(D6-A)",
+          "xy_mm": [
+            6.0,
+            35.25
+          ],
+          "size_mm": [
+            1.41,
+            3.5
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ]
+}

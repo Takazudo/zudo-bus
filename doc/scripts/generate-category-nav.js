@@ -17,7 +17,7 @@ const OUTPUT_FILE = path.join(__dirname, '../src/data/category-nav.json');
 const CATEGORY_STRUCTURE = {
   overview: [],
   inbox: [],
-  components: [],
+  components: ['records'],
   learning: [],
 };
 

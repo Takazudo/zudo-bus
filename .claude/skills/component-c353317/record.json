@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "lcsc": "C353317",
+  "manufacturer": "Shandong Jingdao Microelectronics",
+  "mpn": "SMF12CA",
+  "role": "D1 and D3 shunt transients on the positive and negative 12 V input protection nodes.",
+  "source": {
+    "manufacturer": "Shandong Jingdao Microelectronics",
+    "mpn": "SMF12CA",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588884802044891136",
+    "local_path": "components/sources/C353317.pdf",
+    "sha256": "815402489fb370678b50ec2cc9ec01b51917b7d4b54d25eae2ef6e473fde1ecf",
+    "page_count": 4,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C353317"
+  },
+  "reviewed_page_locators": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "facts": [
+    "Jingdao SMF12CA is bidirectional: 12 V standoff, 13.3-14.7 V breakdown, 19.9 V maximum clamp at 10.1 A.",
+    "Peak power is 200 W for the specified 10/1000 us waveform, derated with temperature; it is not continuous power.",
+    "SOD-123FL, electrically symmetric terminals for the CA variant."
+  ],
+  "design_decisions": [
+    "Retain the bidirectional CA variant on both rails and short shunt-current return paths.",
+    "A 19.9 V clamp does not prove safety for loads rated only 15-18 V. Account for waveform, lead inductance, source impedance and downstream limits.",
+    "The netlist places this TVS on the raw input side of the board PTC. That PTC cannot interrupt a short in this TVS; upstream supply protection must handle it."
+  ],
+  "open_checks": [
+    "Check maximum normal PSU voltage against the 12 V standoff, including tolerances.",
+    "Validate surge and sustained-overvoltage response with representative source impedance."
+  ],
+  "related_parts": [
+    "C960026",
+    "C883154",
+    "C64898"
+  ],
+  "hardware_tested": false,
+  "placements": [
+    {
+      "reference": "D1",
+      "value": "SMF12CA_C353317",
+      "symbol": "zudo-bus-new-protection:SMF12CA_C353317",
+      "footprint": "zudo-bus:SOD-123FL_L2.8-W1.8-LS3.7-BI",
+      "pins": {
+        "1": "+12V in",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V in",
+          "xy_mm": [
+            12.64,
+            20.66
+          ],
+          "size_mm": [
+            1.2,
+            1.4
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            12.64,
+            17.26
+          ],
+          "size_mm": [
+            1.2,
+            1.4
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "D3",
+      "value": "SMF12CA_C353317",
+      "symbol": "zudo-bus-new-protection:SMF12CA_C353317",
+      "footprint": "zudo-bus:SOD-123FL_L2.8-W1.8-LS3.7-BI",
+      "pins": {
+        "1": "-12V in",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V in",
+          "xy_mm": [
+            8.68,
+            5.84
+          ],
+          "size_mm": [
+            1.2,
+            1.4
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            8.68,
+            2.44
+          ],
+          "size_mm": [
+            1.2,
+            1.4
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "lcsc": "C5382145",
+  "manufacturer": "Foshan NationStar Optoelectronics",
+  "mpn": "NCD1608A1",
+  "role": "LED3 indicates the selected 5 V distribution rail.",
+  "source": {
+    "manufacturer": "Foshan NationStar Optoelectronics",
+    "mpn": "NCD1608A1",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8603165916616683520",
+    "local_path": "components/sources/C5382145.pdf",
+    "sha256": "eb772657a1037de7fd9493973b85dd0319bd624089011057a1f40a194ed0fdac",
+    "page_count": 9,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C5382145"
+  },
+  "reviewed_page_locators": [
+    2,
+    3,
+    4
+  ],
+  "facts": [
+    "NationStar NCD1608A1 is an ice-blue 0603 LED; the datasheet release is 2022-12-05.",
+    "Maximum forward current is 25 mA and reverse voltage is 5 V; package drawing includes the cathode mark.",
+    "Forward voltage is 2.7-3.3 V, 3.0 V typical, at the datasheet's 10 mA test current."
+  ],
+  "design_decisions": [
+    "The indicator sees the actual protected distribution voltage, including the source path's diode/fuse losses.",
+    "Use the device drawing's cathode marking rather than a generic blue-LED footprint assumption."
+  ],
+  "open_checks": [
+    "Confirm polarity on reel samples and useful brightness at the lowest delivered 5 V rail voltage."
+  ],
+  "related_parts": [
+    "C25623",
+    "C2480",
+    "C883150"
+  ],
+  "hardware_tested": false,
+  "placements": [
+    {
+      "reference": "LED3",
+      "value": "Blue",
+      "symbol": "zudo-bus:NCD1608A1",
+      "footprint": "easyeda2kicad:LED0603-RD",
+      "pins": {
+        "1": "Net-(LED3--)",
+        "2": "+5V rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "Net-(LED3--)",
+          "xy_mm": [
+            25.5,
+            14.75
+          ],
+          "size_mm": [
+            0.8,
+            0.8
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "+5V rail",
+          "xy_mm": [
+            27.0,
+            14.75
+          ],
+          "size_mm": [
+            0.8,
+            0.8
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ]
+}

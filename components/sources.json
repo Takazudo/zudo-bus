@@ -1,0 +1,192 @@
+{
+  "C2286": {
+    "manufacturer": "Hubei KENTO Elec",
+    "mpn": "KT-0603R",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8550723991833485312",
+    "local_path": "components/sources/C2286.pdf",
+    "sha256": "118728d09c94bb2902f52079b27b5e0e52d75ddf3a6188fd20f24e99d6c9df4f",
+    "page_count": 8,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C2286"
+  },
+  "C2480": {
+    "manufacturer": "MDD Microdiode Semiconductor",
+    "mpn": "SS14",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579710789139152896",
+    "local_path": "components/sources/C2480.pdf",
+    "sha256": "6ccbdeadee5ceba8c43b51b08a3abff52c039b8dc76bfce4b6452bc596c8ac15",
+    "page_count": 3,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C2480"
+  },
+  "C6187": {
+    "manufacturer": "Advanced Monolithic Systems",
+    "mpn": "AMS1117-5.0",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8756672206577377280",
+    "local_path": "components/sources/C6187.pdf",
+    "sha256": "189a2651878a87d590b768eaa9b44217a3fdf460352ce6ecaff127221282a3f0",
+    "page_count": 8,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C6187"
+  },
+  "C8465": {
+    "manufacturer": "Ningbo Kangnex Elec",
+    "mpn": "WJ500V-5.08-2P",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588887098661752832",
+    "local_path": "components/sources/C8465.pdf",
+    "sha256": "d88d1c0cf380aac9c05bc7b9f4de84a368ba6fefcd0d4797db3d2d6f128604b9",
+    "page_count": 1,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C8465"
+  },
+  "C14663": {
+    "manufacturer": "YAGEO",
+    "mpn": "CC0603KRX7R9BB104",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8667086713681608704",
+    "local_path": "components/sources/C14663.pdf",
+    "sha256": "61a606825ab314ea318cfb5362848a62fdffb851efa9818d642e9a541c56a648",
+    "page_count": 29,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C14663"
+  },
+  "C15850": {
+    "manufacturer": "Samsung Electro Mechanics",
+    "mpn": "CL21A106KAYNNNE",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579706853615591424",
+    "local_path": "components/sources/C15850.pdf",
+    "sha256": "96baebe4bd0ce363e87be28b5b003f511f1502e084a6fc4f02333ded56c808f6",
+    "page_count": 84,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C15850"
+  },
+  "C25623": {
+    "manufacturer": "UNI ROYAL Uniroyal Elec",
+    "mpn": "0805W8J0102T5E",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588882091857612800",
+    "local_path": "components/sources/C25623.pdf",
+    "sha256": "11cd644d5d8a34a6d12775afb80bf58d8fc11f0c3b700dbd0f7a59942ceaa5ef",
+    "page_count": 9,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C25623"
+  },
+  "C45783": {
+    "manufacturer": "Samsung Electro Mechanics",
+    "mpn": "CL21A226MAQNNNE",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579706866429190144",
+    "local_path": "components/sources/C15850.pdf",
+    "sha256": "96baebe4bd0ce363e87be28b5b003f511f1502e084a6fc4f02333ded56c808f6",
+    "page_count": 84,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C45783"
+  },
+  "C49257": {
+    "manufacturer": "BOOMELE Boom Precision Elec",
+    "mpn": "2.54-1*3P针",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588886905576427520",
+    "local_path": "components/sources/C49257.pdf",
+    "sha256": "83aea2d818db61d75d04564de76087854f99860926c47cd4fd9d70862346b198",
+    "page_count": 1,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C49257"
+  },
+  "C64898": {
+    "manufacturer": "MDD Microdiode Semiconductor",
+    "mpn": "SM4007PL",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8586175619906613248",
+    "local_path": "components/sources/C64898.pdf",
+    "sha256": "7849a016afabf2017a5c4bf769a3134fcc66afb54c5749930c80074f8ff58e6c",
+    "page_count": 3,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C64898"
+  },
+  "C305825": {
+    "manufacturer": "TE Connectivity",
+    "mpn": "1217754-1",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588897361498148864",
+    "local_path": "components/sources/C305825.pdf",
+    "sha256": "90a06a32e8a4d28e2f15f2975a0b335a5f10c754b8fb364d29de5b3b1305b5fd",
+    "page_count": 1,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C305825"
+  },
+  "C353317": {
+    "manufacturer": "Shandong Jingdao Microelectronics",
+    "mpn": "SMF12CA",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588884802044891136",
+    "local_path": "components/sources/C353317.pdf",
+    "sha256": "815402489fb370678b50ec2cc9ec01b51917b7d4b54d25eae2ef6e473fde1ecf",
+    "page_count": 4,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C353317"
+  },
+  "C883150": {
+    "manufacturer": "BHFUSE",
+    "mpn": "BSMD1812-110-33V",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588917689461190656",
+    "local_path": "components/sources/C883150.pdf",
+    "sha256": "a7f7e8936d26d547302e2920acc580c907da40b475082b3ba077d570dd14c5e2",
+    "page_count": 10,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C883150"
+  },
+  "C883154": {
+    "manufacturer": "BHFUSE",
+    "mpn": "BSMD1812-150-33V",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588907217613426688",
+    "local_path": "components/sources/C883150.pdf",
+    "sha256": "a7f7e8936d26d547302e2920acc580c907da40b475082b3ba077d570dd14c5e2",
+    "page_count": 10,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C883154"
+  },
+  "C908214": {
+    "manufacturer": "FUXINSEMI",
+    "mpn": "SMF5.0CA",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588905405728894976",
+    "local_path": "components/sources/C908214.pdf",
+    "sha256": "e2cef6be71471517a095e6be64422d3b548d9c1991b7f9f57fb853c3ef65d319",
+    "page_count": 5,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C908214"
+  },
+  "C960026": {
+    "manufacturer": "BHFUSE",
+    "mpn": "BSMD1812-200-30V",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588893375924092928",
+    "local_path": "components/sources/C883150.pdf",
+    "sha256": "a7f7e8936d26d547302e2920acc580c907da40b475082b3ba077d570dd14c5e2",
+    "page_count": 10,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C960026"
+  },
+  "C4749189": {
+    "manufacturer": "DEALON",
+    "mpn": "DW254P-2X8-L0",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/cd388d3820852585c56159de3a102de5.pdf?productCode=C4749189",
+    "local_path": "components/sources/C4749189.pdf",
+    "sha256": "89bf18a109d96979d1ed7c7b5232a2a2465e067503cb3c3608d4e44c4126b478",
+    "page_count": 1,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C4749189"
+  },
+  "C5382145": {
+    "manufacturer": "Foshan NationStar Optoelectronics",
+    "mpn": "NCD1608A1",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8603165916616683520",
+    "local_path": "components/sources/C5382145.pdf",
+    "sha256": "eb772657a1037de7fd9493973b85dd0319bd624089011057a1f40a194ed0fdac",
+    "page_count": 9,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C5382145"
+  },
+  "C19171392": {
+    "manufacturer": "YONGYUTAI",
+    "mpn": "YLED0603YG",
+    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8603110051368755200",
+    "local_path": "components/sources/C19171392.pdf",
+    "sha256": "1c592577fc582c498de531eb62edbe840d552daed9ebcc893bb9a02bd66b4fdb",
+    "page_count": 7,
+    "retrieved_on": "2026-09-20",
+    "identity_source": "https://jlcpcb.com/partdetail/C19171392"
+  }
+}

@@ -12,6 +12,8 @@ TP5 moved from (33.75, 29.75) to (33.75, 28.5) mm, with its connected trace endp
 
 ## Physical verification still required
 
+A [one-piece resin cover for the four unused FASTON terminals](faston-cover.md) is available as a prototype, with STL downloads and fit-check results. Integral rails slide into the retained edge slots; no screws or separate retaining plate are needed.
+
 ![KiCad view of the new outward-facing shrouded connectors](/images/connector-revision.png)
 
 - Mate a real keyed IDC cable and verify red-stripe/-12 V orientation and full seating.

@@ -1,0 +1,53 @@
+$ /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3 <project>/scripts/components.py --check
+Verified 63 artifacts; 19 purchasing parts, 52 purchased placements, 16 board features; all fitted pins match the netlist.
+./src/common/stdpbase.cpp(59): assert ""traits"" failed in Get(): create wxApp before calling this
+
+$ /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli pcb drc --refill-zones --save-board --schematic-parity --format json -o <project>/manufacturing/jlcpcb/2026-09-20/checks/drc.json <project>/manufacturing/jlcpcb/2026-09-20/source/zudo-bus.kicad_pcb
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to /Users/takazudo/repos/circuits/zudo-bus/manufacturing/jlcpcb/2026-09-20/checks/drc.json
+Saved board
+Fontconfig error: Cannot load default config file: No such file: (null)
+
+$ /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli sch erc --format json -o <project>/manufacturing/jlcpcb/2026-09-20/checks/erc.json <project>/manufacturing/jlcpcb/2026-09-20/source/zudo-bus.kicad_sch
+Found 0 violations
+Saved ERC Report to /Users/takazudo/repos/circuits/zudo-bus/manufacturing/jlcpcb/2026-09-20/checks/erc.json
+Fontconfig error: Cannot load default config file: No such file: (null)
+
+$ /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli sch export netlist --format kicadxml -o <project>/manufacturing/jlcpcb/2026-09-20/raw/netlist.xml <project>/manufacturing/jlcpcb/2026-09-20/source/zudo-bus.kicad_sch
+Fontconfig error: Cannot load default config file: No such file: (null)
+
+$ /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli pcb export pos --format csv --units mm --use-drill-file-origin --exclude-dnp -o <project>/manufacturing/jlcpcb/2026-09-20/raw/positions.csv <project>/manufacturing/jlcpcb/2026-09-20/source/zudo-bus.kicad_pcb
+Wrote position data to '/Users/takazudo/repos/circuits/zudo-bus/manufacturing/jlcpcb/2026-09-20/raw/positions.csv'.
+
+$ /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli pcb export gerbers -l F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts,F.Paste,B.Paste --use-drill-file-origin --subtract-soldermask --disable-aperture-macros -o <project>/manufacturing/jlcpcb/2026-09-20/pcb/gerbers <project>/manufacturing/jlcpcb/2026-09-20/source/zudo-bus.kicad_pcb
+Plotted to '/Users/takazudo/repos/circuits/zudo-bus/manufacturing/jlcpcb/2026-09-20/pcb/gerbers/zudo-bus-F_Cu.gtl'.
+Plotted to '/Users/takazudo/repos/circuits/zudo-bus/manufacturing/jlcpcb/2026-09-20/pcb/gerbers/zudo-bus-B_Cu.gbl'.
+Plotted to '/Users/takazudo/repos/circuits/zudo-bus/manufacturing/jlcpcb/2026-09-20/pcb/gerbers/zudo-bus-F_Paste.gtp'.
+Plotted to '/Users/takazudo/repos/circuits/zudo-bus/manufacturing/jlcpcb/2026-09-20/pcb/gerbers/zudo-bus-B_Paste.gbp'.
+Plotted to '/Users/takazudo/repos/circuits/zudo-bus/manufacturing/jlcpcb/2026-09-20/pcb/gerbers/zudo-bus-F_Silkscreen.gto'.
+Plotted to '/Users/takazudo/repos/circuits/zudo-bus/manufacturing/jlcpcb/2026-09-20/pcb/gerbers/zudo-bus-B_Silkscreen.gbo'.
+Plotted to '/Users/takazudo/repos/circuits/zudo-bus/manufacturing/jlcpcb/2026-09-20/pcb/gerbers/zudo-bus-F_Mask.gts'.
+Plotted to '/Users/takazudo/repos/circuits/zudo-bus/manufacturing/jlcpcb/2026-09-20/pcb/gerbers/zudo-bus-B_Mask.gbs'.
+Plotted to '/Users/takazudo/repos/circuits/zudo-bus/manufacturing/jlcpcb/2026-09-20/pcb/gerbers/zudo-bus-Edge_Cuts.gm1'.
+
+$ /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli pcb export drill --format excellon --drill-origin plot --excellon-units mm --excellon-separate-th --excellon-oval-format route -o <project>/manufacturing/jlcpcb/2026-09-20/pcb/gerbers <project>/manufacturing/jlcpcb/2026-09-20/source/zudo-bus.kicad_pcb
+Created file '/Users/takazudo/repos/circuits/zudo-bus/manufacturing/jlcpcb/2026-09-20/pcb/gerbers/zudo-bus-PTH.drl'
+Created file '/Users/takazudo/repos/circuits/zudo-bus/manufacturing/jlcpcb/2026-09-20/pcb/gerbers/zudo-bus-NPTH.drl'
+Done.
+
+$ /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet --sketch-pads-on-fab-layers -l F.Cu,F.Fab,F.Silkscreen,Edge.Cuts -o <project>/manufacturing/jlcpcb/2026-09-20/pcb/assembly-top.svg <project>/manufacturing/jlcpcb/2026-09-20/source/zudo-bus.kicad_pcb
+Plotted to '/Users/takazudo/repos/circuits/zudo-bus/manufacturing/jlcpcb/2026-09-20/pcb/assembly-top.svg'.
+Done.
+
+$ /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet --sketch-pads-on-fab-layers -l B.Cu,B.Fab,B.Silkscreen,Edge.Cuts -o <project>/manufacturing/jlcpcb/2026-09-20/pcb/assembly-bottom.svg --mirror <project>/manufacturing/jlcpcb/2026-09-20/source/zudo-bus.kicad_pcb
+Plotted to '/Users/takazudo/repos/circuits/zudo-bus/manufacturing/jlcpcb/2026-09-20/pcb/assembly-bottom.svg'.
+Done.
+
+$ git rev-parse HEAD
+a65f1e38198b7aacb7679373175600b8171e723d
+
+$ /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli --version
+10.0.0
+

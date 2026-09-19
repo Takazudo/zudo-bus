@@ -21,6 +21,8 @@ const sidebars = {
     'overview/circuit-diagrams',
     'overview/bom',
     'overview/mechanical-design',
+    'overview/faston-cover',
+    'overview/ordering',
   ],
   componentsSidebar: [
     'components/index',

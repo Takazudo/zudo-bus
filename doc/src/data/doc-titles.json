@@ -13,7 +13,7 @@
   "components/records/c353317": "SMF12CA (C353317)",
   "components/records/c45783": "CL21A226MAQNNNE (C45783)",
   "components/records/c4749189": "DW254P-2X8-L0 (C4749189)",
-  "components/records/c49257": "2.54-1*3P针 (C49257)",
+  "components/records/c49257": "2.54-1\\*3P针 (C49257)",
   "components/records/c5382145": "NCD1608A1 (C5382145)",
   "components/records/c6187": "AMS1117-5.0 (C6187)",
   "components/records/c64898": "SM4007PL (C64898)",
@@ -37,7 +37,9 @@
   "misc/index": "Misc",
   "overview/bom": "Bill of Materials",
   "overview/circuit-diagrams": "Circuit Diagrams",
+  "overview/faston-cover": "Cover for the four unused FASTON terminals",
   "overview/index": "Overview",
   "overview/mechanical-design": "Mechanical Design",
+  "overview/ordering": "Prototype order files",
   "overview/overview": "Technical Overview"
 }

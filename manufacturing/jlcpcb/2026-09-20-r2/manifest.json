@@ -1,0 +1,550 @@
+{
+  "status": "prototype quotation and placement review; not production-qualified",
+  "created_from": "current working tree, including uncommitted changes",
+  "git_commit": "a65f1e38198b7aacb7679373175600b8171e723d",
+  "kicad_version": "10.0.0",
+  "source_hashes": {
+    "zudo-bus.kicad_pcb": "b3445bca7d01f1c2f7f252a6923941639253bea113fc0bad2e0eb387c73be19e",
+    "zudo-bus.kicad_sch": "f5c969c5e79af8c2a4124ac6d0a2ea1ea12815b739fd80b214a67a9951f769f5",
+    "rail.kicad_sch": "96b1a3e956063adf3457ac87003f28060979cda920a239fa6566c07de2630f9f",
+    "in-out.kicad_sch": "ce09812a087f57cf8bcab973ca95bb7b3820a68e78e409c9540268f48bce9cf3",
+    "zudo-bus.kicad_pro": "0f2bd99a8269c3062bd7d5d175efc4f58f30e83195339abcd4c71ca759ba2d89",
+    "fp-lib-table": "9793cceb3aa574f778b518385c9c7aa1ff1370eaad96f893918e4a21f92318e2",
+    "sym-lib-table": "76a537a78bea33653ef74769c8b63b0051d5a1a831e791af34d0ec470f6f35de",
+    "components/bom.csv": "93e6cc8f0376e3cc5261aff22fd9351b0957afed4db580f723719aa97c794621",
+    "components/placements.json": "bbfb8770eaca0f20016b97251e2cbebd6b4c8b2e95bbb7627f4e23460908d509",
+    "components/sources.json": "e392732c227db6591628a5c79d345277ce94c961773f1b7c8f7266a983352d98",
+    "components/review-notes.json": "2fcaf71b70fa1839f14494559436a68ddfb12b70b8290822c1de25115f788c6f",
+    "doc/docs/components/integration.md": "7e0d9bce5239f8e33b2d26c503a6b192a27123001680ac96529844efb956e165",
+    "manufacturing/ORDER-NOTES.md": "a2f52edbe8e191df3fe5456f703b4f68ad57ddc831fd00eb2948adebbcf488da",
+    "mechanical/faston-cover/build.py": "fc80ead9dda8466c4ef2c4d3f5678c44e46f937fc983c511bf08e268ad9ba51d",
+    "mechanical/faston-cover/parameters.json": "328fca1df8e4a21741e187357c2fbb1761f095f84513b5541f0991b7e46e5098",
+    "mechanical/faston-cover/requirements.txt": "8bae02ed9123fb2d4180d22cd870a9d302afbffa691ae7ab6f003c90f886c3a0",
+    "scripts/export-jlcpcb.py": "ac21a0e93127ea1e001cca4fa6a3d90e3ffdc8d86ed0462e7c48f16763887285",
+    "scripts/verify-jlcpcb.py": "9e4c51c575eabd1256f110f0be52f7dd558bc43c8d34e3e6bffc1a112fc575ae",
+    "scripts/test-jlcpcb.py": "62c0ad6c07a63c9f91240834df66c77e295700bd1be3fd1c8297a7e6c2322496",
+    "manufacturing/requirements.txt": "3d8931b1d86674727134bff0df381e37a955bd561bf497f31ee925cbcbb4e942",
+    "manufacturing/README.md": "d9c4d03c96c9f2715859cb21809a32a51a4fee5842688e7deb2e67a2c710083a",
+    "manufacturing/jlcpcb-rotation-corrections.json": "45445f5045b68b93519cd273215206609ed0010b37b9105535a0d59b5acb9bdb",
+    "symbols/dealon.kicad_sym": "d3a4f9b735b38454b9e1161bf7bde6b748d5006c121834d9de5340a8dc19d89c",
+    "symbols/samsung-caps.kicad_sym": "1b4f6f798f9b3eefa3aa36965f9c86b4287a20d9061819eeed720ece412c784e",
+    "symbols/zudo-bus-new-protection.kicad_sym": "73447fdf7b82af7bc1c6e250e49c21cc16933eca9f7ae86a112955b4796716bb",
+    "symbols/zudo-bus-protection.kicad_sym": "71a37ddc0a91d35de552103083de2812f500d38fb84d4ed3f9e77c78b9cdf86a",
+    "symbols/zudo-bus.kicad_sym": "881094af21316459d3f533169991cd468d807b02b8605abd3c21431df3aab1b8",
+    "footprints/kicad/C0603.kicad_mod": "8311b08999bbe90beb4e794912ed4f97b80ac01b824c59a7e6006952a778c99d",
+    "footprints/kicad/C0805.kicad_mod": "0a98a32627756f97604b0f283cd280c4aac538e0cf685096600b2ce39b377584",
+    "footprints/kicad/CONN-TH_1217754-1.kicad_mod": "210658d08ee92f9c75dce350df0249eec591e670ab450eebee6304c96855b4a1",
+    "footprints/kicad/CONN-TH_2P-P5.00_WJ500V-5.08-2P.kicad_mod": "c5b56e07b2907d17f4705045343ea67afda5837a62ae722adb3537a36f253ab1",
+    "footprints/kicad/F1812.kicad_mod": "27c53dcdfcf2242bede13aca12fa9b3363c3daf6b9090392ba4ffe7e1ffbad53",
+    "footprints/kicad/HDR-TH_16P-P2.54-H-M-R2-C8-S2.54.kicad_mod": "389578b8d35beca800472b34489b0681cdbd05b23dc2002364d9b1d94a1e606a",
+    "footprints/kicad/HDR-TH_3P-P2.54-V-M-1.kicad_mod": "35c99499f484b9e59e52fabca03c9514c1ecfbfe56855510f6394070155ba62c",
+    "footprints/kicad/LED0603-FD.kicad_mod": "193d5c84332809f246d46ce359bf135fd708a72274aa1d545292c46e273e1cc7",
+    "footprints/kicad/LED0603-RD.kicad_mod": "213f23bbf9cf7aa5e33de5cab263a87430627b3a7268cbbdb40f0168f74a6a06",
+    "footprints/kicad/R0603.kicad_mod": "517c473bffdaf565582754201adb0569e584733d70d3da0431cbb4c7fdf19da8",
+    "footprints/kicad/SOD-123F_L2.8-W1.8-LS3.7-RD.kicad_mod": "005847392731d4e522cf0a29f1f6712f3fc10cb03b78d346a3b80cb43e9498ff",
+    "footprints/kicad/SOD-123_L2.8-W1.8-LS3.7-BI.kicad_mod": "4b96a825534d0af3fef55c0f68185bf7bdec1cb9b1676078fdf5b00e57391cae",
+    "footprints/kicad/SOT-223_L6.5-W3.5-P2.30-LS7.0-BR.kicad_mod": "6ab388d79c14f1a193ed962cf4f433baaec11245e7e3088223a354230d9b8f9b",
+    "footprints/kicad/SOT-89-3_L4.5-W2.5-P1.50-LS4.1-BR-1.kicad_mod": "3ffe0019ec82dc607059d5fa5b15725d1fc811a7ec5c6c5005e94bc5aa46cd61",
+    "footprints/kicad/zudo-bus.pretty/C0603.kicad_mod": "7765c8a5ca70bbb6de62f7aa9a9d89337190e6f1075c6224e6303d6f162b96f2",
+    "footprints/kicad/zudo-bus.pretty/C0805.kicad_mod": "dbe0692c5211d10796695b6616aa1b2de2e04110b1645029de82d7f820d703f5",
+    "footprints/kicad/zudo-bus.pretty/CONN-TH_1217754-1.kicad_mod": "45a5a892b77d676308a903a5a6e3d18d0d8f3d6de0f6097f5b0545b5ed04b4c1",
+    "footprints/kicad/zudo-bus.pretty/CONN-TH_2P-P5.00_WJ500V-5.08-2P.kicad_mod": "f0a4d4cb0f42f18f02b838b1c8dcbf18f95f2a58d161c65e9771fd54996f7f1d",
+    "footprints/kicad/zudo-bus.pretty/DEALON_DW254P-2X8-L0.kicad_mod": "ec79b355655247d15aa9ecfec7a68f50f01a96f43f9284ca97671c06de842469",
+    "footprints/kicad/zudo-bus.pretty/F1812.kicad_mod": "4d31ef40882790a1affaf93180966318f8392eb64f41da231ed747d6c7d5dceb",
+    "footprints/kicad/zudo-bus.pretty/HDR-TH_16P-P2.54-H-M-R2-C8-S2.54.kicad_mod": "fe4b899783027f6760ca53e75f665c6aad52e8d48eb81ef89b3e358b663352c0",
+    "footprints/kicad/zudo-bus.pretty/HDR-TH_3P-P2.54-V-M-1.kicad_mod": "dec70be42e9c7a8a0fb320e9c841da0b669d29d823fdbd6ba15357f6c2954d4a",
+    "footprints/kicad/zudo-bus.pretty/LED0603-FD.kicad_mod": "2e306910def4f1ac25f65070567f36e33b22203b75a0245af89392bed274d46f",
+    "footprints/kicad/zudo-bus.pretty/LED0603-RD.kicad_mod": "062d33c880e64204461938c85c7ff18f39c6588fed031a840003ac8a3828e52d",
+    "footprints/kicad/zudo-bus.pretty/R0603.kicad_mod": "f8a549b4c77f47a23b5d3a8fe363368d03b5eef8cdcfc94339b290ac88a820f9",
+    "footprints/kicad/zudo-bus.pretty/R0805.kicad_mod": "d9680cf55c2c2f3fca81227d7d8e794dabf0dc585e717112315ac5b55bab8a76",
+    "footprints/kicad/zudo-bus.pretty/SMA_L4.2-W2.6-LS5.0-RD_1.kicad_mod": "dd2c547f5e6b7d9cb6cef1f7ad9f5c79488709bc5494a18a68e8183bd96265e7",
+    "footprints/kicad/zudo-bus.pretty/SOD-123FL_L2.8-W1.8-LS3.7-BI.kicad_mod": "e85cbe51100745ce4c07f98c318fde380d041f96fbe5c289a146dc8cf1b8e195",
+    "footprints/kicad/zudo-bus.pretty/SOD-123F_L2.8-W1.8-LS3.7-RD.kicad_mod": "41089946261e5476bdb20289234a5f4ec4695795ad000f38da38be271d9563e7",
+    "footprints/kicad/zudo-bus.pretty/SOD-123_L2.8-W1.8-LS3.7-BI.kicad_mod": "39261d3c1015b14a43b37e3fb1fadf53d92955472c84f1bf83adebcb7a86393f",
+    "footprints/kicad/zudo-bus.pretty/SOT-223_L6.5-W3.5-P2.30-LS7.0-BR.kicad_mod": "1cab9d1559c96597bb967e33408430026072540a84052ef9c1634fb5573ef9ee",
+    "footprints/kicad/zudo-bus.pretty/eurorack-power-16pin.kicad_mod": "38ec8e9edc40417e66071bfd7fee781b9185828f4ab54db257213e9f57c1d49d",
+    "footprints/kicad/zudo-bus.pretty/power-faston-pin.kicad_mod": "b4dbb06894cee1aab8637175cf9b41c222d9fd4949e9e5f9d46d307c8988a73f",
+    "components/sources/C14663.pdf": "61a606825ab314ea318cfb5362848a62fdffb851efa9818d642e9a541c56a648",
+    "components/sources/C15850.pdf": "96baebe4bd0ce363e87be28b5b003f511f1502e084a6fc4f02333ded56c808f6",
+    "components/sources/C19171392.pdf": "1c592577fc582c498de531eb62edbe840d552daed9ebcc893bb9a02bd66b4fdb",
+    "components/sources/C2286.pdf": "118728d09c94bb2902f52079b27b5e0e52d75ddf3a6188fd20f24e99d6c9df4f",
+    "components/sources/C2480.pdf": "6ccbdeadee5ceba8c43b51b08a3abff52c039b8dc76bfce4b6452bc596c8ac15",
+    "components/sources/C25623.pdf": "11cd644d5d8a34a6d12775afb80bf58d8fc11f0c3b700dbd0f7a59942ceaa5ef",
+    "components/sources/C305825.pdf": "90a06a32e8a4d28e2f15f2975a0b335a5f10c754b8fb364d29de5b3b1305b5fd",
+    "components/sources/C353317.pdf": "815402489fb370678b50ec2cc9ec01b51917b7d4b54d25eae2ef6e473fde1ecf",
+    "components/sources/C4749189.pdf": "89bf18a109d96979d1ed7c7b5232a2a2465e067503cb3c3608d4e44c4126b478",
+    "components/sources/C49257.pdf": "83aea2d818db61d75d04564de76087854f99860926c47cd4fd9d70862346b198",
+    "components/sources/C5382145.pdf": "eb772657a1037de7fd9493973b85dd0319bd624089011057a1f40a194ed0fdac",
+    "components/sources/C6187.pdf": "189a2651878a87d590b768eaa9b44217a3fdf460352ce6ecaff127221282a3f0",
+    "components/sources/C64898.pdf": "7849a016afabf2017a5c4bf769a3134fcc66afb54c5749930c80074f8ff58e6c",
+    "components/sources/C8465.pdf": "d88d1c0cf380aac9c05bc7b9f4de84a368ba6fefcd0d4797db3d2d6f128604b9",
+    "components/sources/C883150.pdf": "a7f7e8936d26d547302e2920acc580c907da40b475082b3ba077d570dd14c5e2",
+    "components/sources/C908214.pdf": "e2cef6be71471517a095e6be64422d3b548d9c1991b7f9f57fb853c3ef65d319"
+  },
+  "export_board_sha256": "ef2fe32ee3088fd9dff87b7c1e72f3071f8d5d9f6434a8d992c6865bc0c1cac6",
+  "source_snapshot_changes": "KiCad zone refill/save only; raw pre-refill PCB retained; 3D model files omitted",
+  "population": {
+    "parts": 52,
+    "bom_lines": 19,
+    "excluded_pcb_features": 16,
+    "sides": {
+      "Top": 52
+    },
+    "technology": {
+      "SMD": 37,
+      "THT": 15
+    }
+  },
+  "board": {
+    "layers": 2,
+    "thickness_mm": 1.6,
+    "outline_mm": [
+      203.05,
+      39.05
+    ],
+    "origin_mm": [
+      0.0,
+      0.0
+    ]
+  },
+  "placements": {
+    "C1": {
+      "x_mm": 16.75,
+      "y_mm": 14.0,
+      "rotation": 180.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C15850"
+    },
+    "C2": {
+      "x_mm": 20.5,
+      "y_mm": 13.0,
+      "rotation": 90.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C45783"
+    },
+    "C101": {
+      "x_mm": 54.55,
+      "y_mm": 23.75,
+      "rotation": 180.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C14663"
+    },
+    "C102": {
+      "x_mm": 90.65,
+      "y_mm": 23.6,
+      "rotation": 180.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C14663"
+    },
+    "C103": {
+      "x_mm": 126.7,
+      "y_mm": 23.7,
+      "rotation": 180.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C14663"
+    },
+    "C104": {
+      "x_mm": 162.7,
+      "y_mm": 23.8,
+      "rotation": 180.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C14663"
+    },
+    "C105": {
+      "x_mm": 38.3,
+      "y_mm": 15.25,
+      "rotation": 0.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C14663"
+    },
+    "C106": {
+      "x_mm": 74.3,
+      "y_mm": 15.2,
+      "rotation": 0.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C14663"
+    },
+    "C107": {
+      "x_mm": 110.29,
+      "y_mm": 15.2,
+      "rotation": 0.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C14663"
+    },
+    "C108": {
+      "x_mm": 146.29,
+      "y_mm": 15.15,
+      "rotation": 0.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C14663"
+    },
+    "C201": {
+      "x_mm": 46.0,
+      "y_mm": 23.8,
+      "rotation": 0.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C14663"
+    },
+    "C202": {
+      "x_mm": 81.9,
+      "y_mm": 23.7,
+      "rotation": 0.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C14663"
+    },
+    "C203": {
+      "x_mm": 117.95,
+      "y_mm": 23.8,
+      "rotation": 0.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C14663"
+    },
+    "C204": {
+      "x_mm": 153.9,
+      "y_mm": 23.9,
+      "rotation": 0.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C14663"
+    },
+    "C205": {
+      "x_mm": 47.1,
+      "y_mm": 15.15,
+      "rotation": 180.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C14663"
+    },
+    "C206": {
+      "x_mm": 83.05,
+      "y_mm": 15.15,
+      "rotation": 180.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C14663"
+    },
+    "C207": {
+      "x_mm": 119.05,
+      "y_mm": 15.05,
+      "rotation": 180.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C14663"
+    },
+    "C208": {
+      "x_mm": 155.05,
+      "y_mm": 15.2,
+      "rotation": 180.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C14663"
+    },
+    "D1": {
+      "x_mm": 12.64,
+      "y_mm": 18.96,
+      "rotation": 90.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C353317"
+    },
+    "D2": {
+      "x_mm": 12.75,
+      "y_mm": 12.25,
+      "rotation": 270.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C64898"
+    },
+    "D3": {
+      "x_mm": 8.68,
+      "y_mm": 4.14,
+      "rotation": 90.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C353317"
+    },
+    "D4": {
+      "x_mm": 14.32,
+      "y_mm": 2.05,
+      "rotation": 0.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C64898"
+    },
+    "D5": {
+      "x_mm": 8.75,
+      "y_mm": 35.25,
+      "rotation": 270.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C908214"
+    },
+    "D6": {
+      "x_mm": 14.95,
+      "y_mm": 36.87,
+      "rotation": 180.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C64898"
+    },
+    "D7": {
+      "x_mm": 19.25,
+      "y_mm": 26.93,
+      "rotation": 180.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C2480"
+    },
+    "D8": {
+      "x_mm": 20.18,
+      "y_mm": 30.31,
+      "rotation": 180.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C2480"
+    },
+    "F1": {
+      "x_mm": 13.93,
+      "y_mm": 25.01,
+      "rotation": 90.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C960026"
+    },
+    "F2": {
+      "x_mm": 4.16,
+      "y_mm": 4.17,
+      "rotation": 0.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C883154"
+    },
+    "F3": {
+      "x_mm": 4.15,
+      "y_mm": 35.25,
+      "rotation": 0.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C883154"
+    },
+    "F4": {
+      "x_mm": 27.5,
+      "y_mm": 26.65,
+      "rotation": 90.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C883150"
+    },
+    "J101": {
+      "x_mm": 46.51,
+      "y_mm": 27.21,
+      "rotation": 0.0,
+      "side": "Top",
+      "technology": "THT",
+      "lcsc": "C4749189"
+    },
+    "J102": {
+      "x_mm": 82.4825,
+      "y_mm": 27.21,
+      "rotation": 0.0,
+      "side": "Top",
+      "technology": "THT",
+      "lcsc": "C4749189"
+    },
+    "J103": {
+      "x_mm": 118.4825,
+      "y_mm": 27.21,
+      "rotation": 0.0,
+      "side": "Top",
+      "technology": "THT",
+      "lcsc": "C4749189"
+    },
+    "J104": {
+      "x_mm": 154.47,
+      "y_mm": 27.21,
+      "rotation": 0.0,
+      "side": "Top",
+      "technology": "THT",
+      "lcsc": "C4749189"
+    },
+    "J105": {
+      "x_mm": 46.51,
+      "y_mm": 11.79,
+      "rotation": 180.0,
+      "side": "Top",
+      "technology": "THT",
+      "lcsc": "C4749189"
+    },
+    "J106": {
+      "x_mm": 82.4825,
+      "y_mm": 11.79,
+      "rotation": 180.0,
+      "side": "Top",
+      "technology": "THT",
+      "lcsc": "C4749189"
+    },
+    "J107": {
+      "x_mm": 118.4825,
+      "y_mm": 11.79,
+      "rotation": 180.0,
+      "side": "Top",
+      "technology": "THT",
+      "lcsc": "C4749189"
+    },
+    "J108": {
+      "x_mm": 154.47,
+      "y_mm": 11.79,
+      "rotation": 180.0,
+      "side": "Top",
+      "technology": "THT",
+      "lcsc": "C4749189"
+    },
+    "JP1": {
+      "x_mm": 24.5,
+      "y_mm": 34.25,
+      "rotation": 270.0,
+      "side": "Top",
+      "technology": "THT",
+      "lcsc": "C49257"
+    },
+    "LED1": {
+      "x_mm": 26.25,
+      "y_mm": 10.75,
+      "rotation": 0.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C2286"
+    },
+    "LED2": {
+      "x_mm": 26.1,
+      "y_mm": 12.75,
+      "rotation": 0.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C19171392"
+    },
+    "LED3": {
+      "x_mm": 26.25,
+      "y_mm": 14.75,
+      "rotation": 0.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C5382145"
+    },
+    "P1": {
+      "x_mm": 6.0,
+      "y_mm": 13.04,
+      "rotation": 90.0,
+      "side": "Top",
+      "technology": "THT",
+      "lcsc": "C8465"
+    },
+    "P2": {
+      "x_mm": 6.0,
+      "y_mm": 26.04,
+      "rotation": 90.0,
+      "side": "Top",
+      "technology": "THT",
+      "lcsc": "C8465"
+    },
+    "P3": {
+      "x_mm": 182.0925,
+      "y_mm": 31.5,
+      "rotation": 90.0,
+      "side": "Top",
+      "technology": "THT",
+      "lcsc": "C305825"
+    },
+    "P4": {
+      "x_mm": 182.0925,
+      "y_mm": 23.5,
+      "rotation": 90.0,
+      "side": "Top",
+      "technology": "THT",
+      "lcsc": "C305825"
+    },
+    "P5": {
+      "x_mm": 182.0925,
+      "y_mm": 15.5,
+      "rotation": 90.0,
+      "side": "Top",
+      "technology": "THT",
+      "lcsc": "C305825"
+    },
+    "P6": {
+      "x_mm": 182.0925,
+      "y_mm": 7.72,
+      "rotation": 90.0,
+      "side": "Top",
+      "technology": "THT",
+      "lcsc": "C305825"
+    },
+    "R1": {
+      "x_mm": 27.5,
+      "y_mm": 8.25,
+      "rotation": 180.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C25623"
+    },
+    "R2": {
+      "x_mm": 27.5,
+      "y_mm": 19.0,
+      "rotation": 270.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C25623"
+    },
+    "R3": {
+      "x_mm": 25.25,
+      "y_mm": 17.75,
+      "rotation": 270.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C25623"
+    },
+    "U1": {
+      "x_mm": 20.05,
+      "y_mm": 19.67,
+      "rotation": 270.0,
+      "side": "Top",
+      "technology": "SMD",
+      "lcsc": "C6187"
+    }
+  },
+  "coordinate_convention": "KiCad CSV X-right/Y-up, same plot origin for Gerbers/drills/CPL; no second reflection",
+  "rotation_corrections": {
+    "U1": {
+      "lcsc": "C6187",
+      "footprint": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+      "side": "Top",
+      "expected_native_degrees": 270,
+      "offset_degrees": 180,
+      "confirmed_on": "2026-09-20",
+      "evidence": "User confirmed a 180-degree rotation was needed in the JLCPCB placement preview after review.",
+      "expected_orientation": "Three small leads toward C1/C2, wide tab toward D7, pin 1 upper-right in the top view.",
+      "scope": "JLCPCB CPL only. Keep the PCB footprint unchanged; apply once to native KiCad rotation, yielding 90 degrees."
+    }
+  },
+  "rotation_review": "Native KiCad rotations plus recorded vendor corrections; U1 +180 degrees confirmed by user. Review new uploads; do not apply the correction twice.",
+  "erc_findings": 0,
+  "drc_findings": 0,
+  "unconnected": 0,
+  "schematic_parity": 0,
+  "stock_checked": false,
+  "physical_hardware_tested": false,
+  "order_submitted": false
+}

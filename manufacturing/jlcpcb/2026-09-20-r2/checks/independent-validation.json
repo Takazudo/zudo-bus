@@ -1,0 +1,57 @@
+{
+  "bom_cpl_identity": "PASS",
+  "source_and_snapshot_hashes": "PASS",
+  "snapshot_geometry_preserved": "PASS",
+  "coordinates_sides_rotations": "PASS",
+  "pad_net_mapping": "PASS",
+  "gerber_zip_parse": "PASS",
+  "edge_slots": "PASS",
+  "separate_plated_nonplated_drills": "PASS",
+  "cover_mesh": "PASS",
+  "drill_positions_and_diameters": "PASS",
+  "drill_counts": {
+    "PTH": 234,
+    "NPTH": 10
+  },
+  "excellon_position_comparison_tolerance_mm": 0.000501,
+  "excellon_tool_comparison_tolerance_mm": 0.000501,
+  "outline_bounds_mm_including_stroke": [
+    203.05,
+    39.05
+  ],
+  "population": {
+    "parts": 52,
+    "bom_lines": 19,
+    "excluded_pcb_features": 16,
+    "sides": {
+      "Top": 52
+    },
+    "technology": {
+      "SMD": 37,
+      "THT": 15
+    }
+  },
+  "erc_findings": 0,
+  "drc_findings": 0,
+  "schematic_parity": 0,
+  "unconnected": 0,
+  "parser_warnings": [
+    "/var/folders/rh/yslrhq516hx43rh8ln83vmfh0000gn/T/tmpdzk22pxd/input/zudo-bus-NPTH.drl:12 \"G90\": G90 header statement found after end of header",
+    "/var/folders/rh/yslrhq516hx43rh8ln83vmfh0000gn/T/tmpdzk22pxd/input/zudo-bus-PTH.drl:22 \"G90\": G90 header statement found after end of header"
+  ],
+  "vendor_placement_preview_reviewed": false,
+  "user_confirmed_rotation_corrections": {
+    "U1": {
+      "lcsc": "C6187",
+      "footprint": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+      "side": "Top",
+      "expected_native_degrees": 270,
+      "offset_degrees": 180,
+      "confirmed_on": "2026-09-20",
+      "evidence": "User confirmed a 180-degree rotation was needed in the JLCPCB placement preview after review.",
+      "expected_orientation": "Three small leads toward C1/C2, wide tab toward D7, pin 1 upper-right in the top view.",
+      "scope": "JLCPCB CPL only. Keep the PCB footprint unchanged; apply once to native KiCad rotation, yielding 90 degrees."
+    }
+  },
+  "physical_hardware_tested": false
+}

@@ -12,6 +12,16 @@
         "position": 3
       },
       {
+        "docId": "overview/faston-cover",
+        "title": "Cover for the four unused FASTON terminals",
+        "position": 6
+      },
+      {
+        "docId": "overview/ordering",
+        "title": "Prototype order files",
+        "position": 7
+      },
+      {
         "docId": "overview/bom",
         "title": "Bill of Materials",
         "position": 999
@@ -121,7 +131,7 @@
           },
           {
             "docId": "components/records/c49257",
-            "title": "2.54-1*3P针 (C49257)",
+            "title": "2.54-1\\*3P针 (C49257)",
             "position": 999
           },
           {

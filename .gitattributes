@@ -1,1 +1,4 @@
 components/sources/*.pdf binary
+manufacturing/**/*.pdf binary
+manufacturing/jlcpcb/** -text
+doc/static/orders/** -text

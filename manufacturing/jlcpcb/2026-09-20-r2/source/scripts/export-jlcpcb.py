@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""Export a dated prototype order from the working tree without editing the board.
+
+Run with KiCad's Python (pcbnew), then run verify-jlcpcb.py with Gerbonara.
+"""
+import argparse
+import collections
+import csv
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import zipfile
+
+import pcbnew as pcb
+
+from components import natural, footprint_id
+
+ROOT = Path(__file__).resolve().parents[1]
+LAYERS = 'F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts,F.Paste,B.Paste'
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write_csv(path, fields, rows, **kwargs):
+    with path.open('w', newline='', encoding='utf-8') as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields, **kwargs)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--converter', type=Path, default=Path.home() / '.claude/skills/jlcpcb-bom-generate-from-kicad/scripts/convert_to_jlcpcb.py')
+    args = parser.parse_args()
+    dest = args.output.resolve()
+    require(not dest.exists(), 'Refusing to overwrite an existing order snapshot')
+    require(args.converter.is_file(), 'Missing BOM converter; supply --converter')
+    cli = shutil.which('kicad-cli')
+    require(cli, 'kicad-cli must be on PATH')
+    for sub in ['source', 'raw', 'checks', 'pcb/gerbers', 'jlc3dp']:
+        (dest / sub).mkdir(parents=True, exist_ok=True)
+    log = dest / 'checks/commands.log'
+
+    def run(command):
+        command = [str(a) for a in command]
+        result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
+        with log.open('a') as stream:
+            stream.write('$ ' + ' '.join(command).replace(str(ROOT), '<project>') + '\n' + result.stdout + result.stderr + '\n')
+        require(result.returncode == 0, 'Command failed; see checks/commands.log')
+        return result.stdout.strip()
+
+    run([sys.executable, ROOT / 'scripts/components.py', '--check'])
+    original_hashes = {}
+
+    def snapshot(relative):
+        path = ROOT / relative
+        original_hashes[str(relative)] = digest(path)
+        target = dest / 'source' / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, target)
+
+    for name in ['zudo-bus.kicad_pcb', 'zudo-bus.kicad_sch', 'rail.kicad_sch', 'in-out.kicad_sch', 'zudo-bus.kicad_pro', 'fp-lib-table', 'sym-lib-table',
+                 'components/bom.csv', 'components/placements.json', 'components/sources.json', 'components/review-notes.json',
+                 'doc/docs/components/integration.md', 'manufacturing/ORDER-NOTES.md',
+                 'mechanical/faston-cover/build.py', 'mechanical/faston-cover/parameters.json',
+                 'mechanical/faston-cover/requirements.txt', 'scripts/export-jlcpcb.py', 'scripts/verify-jlcpcb.py',
+                 'scripts/test-jlcpcb.py', 'manufacturing/requirements.txt', 'manufacturing/README.md',
+                 'manufacturing/jlcpcb-rotation-corrections.json']:
+        snapshot(Path(name))
+    for folder, pattern in [('symbols', '*.kicad_sym'), ('footprints/kicad', '*.kicad_mod'), ('components/sources', '*.pdf')]:
+        for path in sorted((ROOT / folder).rglob(pattern)):
+            snapshot(path.relative_to(ROOT))
+    board_path = dest / 'source/zudo-bus.kicad_pcb'
+    schematic = dest / 'source/zudo-bus.kicad_sch'
+    shutil.copyfile(board_path, dest / 'raw/zudo-bus-before-refill.kicad_pcb')
+    run([cli, 'pcb', 'drc', '--refill-zones', '--save-board', '--schematic-parity', '--format', 'json',
+         '-o', dest / 'checks/drc.json', board_path])
+    drc = json.loads((dest / 'checks/drc.json').read_text())
+    require(not any(drc.get(k) for k in ['violations', 'unconnected_items', 'schematic_parity']), 'DRC/parity findings; review before releasing')
+    run([cli, 'sch', 'erc', '--format', 'json', '-o', dest / 'checks/erc.json', schematic])
+    erc = json.loads((dest / 'checks/erc.json').read_text())
+    require(not any(s['violations'] for s in erc['sheets']), 'ERC findings; review before releasing')
+    run([cli, 'sch', 'export', 'netlist', '--format', 'kicadxml', '-o', dest / 'raw/netlist.xml', schematic])
+
+    board = pcb.LoadBoard(str(board_path))
+    origin = board.GetDesignSettings().GetAuxOrigin()
+    ox, oy = pcb.ToMM(origin.x), pcb.ToMM(origin.y)
+    groups = list(csv.DictReader((ROOT / 'components/bom.csv').open()))
+    wanted = {}
+    raw_bom = []
+    for row in groups:
+        refs = sorted([r.strip() for r in row['Designators'].split(',')], key=natural)
+        require(len(refs) == int(row['Quantity']), 'BOM quantity mismatch')
+        for ref in refs:
+            require(ref not in wanted, 'Duplicate purchasing reference')
+            wanted[ref] = row
+        raw_bom.append({'Designator': ','.join(refs), 'Designation': row['MPN'], 'Footprint': row['Footprint'], 'Quantity': len(refs)})
+    require(len(wanted) == 52 and len(groups) == 19, 'Unexpected purchasing population')
+    fps = {f.GetReference(): f for f in board.GetFootprints()}
+    require(len(fps) == len(list(board.GetFootprints())), 'Duplicate board reference')
+    require(set(wanted) <= set(fps), 'Missing assembly footprint')
+    excluded, metadata = [], {}
+    board_features = {p['reference'] for p in json.loads((ROOT / 'components/placements.json').read_text())['board-features']}
+    for ref, fp in sorted(fps.items(), key=lambda item: natural(item[0])):
+        if ref not in wanted:
+            require(ref in board_features, 'Unregistered exclusion: ' + ref)
+            excluded.append({'Designator': ref, 'Reason': 'Fabricated PCB feature, not a purchased component'})
+            continue
+        require(not fp.IsDNP() and not fp.IsExcludedFromBOM() and not fp.IsExcludedFromPosFiles(), 'Fitted part excluded: ' + ref)
+        require(footprint_id(fp) == wanted[ref]['Footprint'], 'Footprint mismatch: ' + ref)
+        pos = fp.GetPosition()
+        metadata[ref] = {'x_mm': pcb.ToMM(pos.x), 'y_mm': pcb.ToMM(pos.y),
+                         'rotation': fp.GetOrientationDegrees() % 360,
+                         'side': 'Bottom' if fp.IsFlipped() else 'Top',
+                         'technology': 'THT' if any(p.GetDrillSize().x for p in fp.Pads()) else 'SMD',
+                         'lcsc': wanted[ref]['LCSC Part']}
+    require(len(excluded) == 16, 'Unexpected board-only population')
+    write_csv(dest / 'raw/bom.csv', ['Designator', 'Designation', 'Footprint', 'Quantity'], raw_bom, delimiter=';')
+    module_spec = importlib.util.spec_from_file_location('bom_converter', args.converter)
+    converter = importlib.util.module_from_spec(module_spec)
+    module_spec.loader.exec_module(converter)
+    bom = converter.convert_bom(dest / 'raw/bom.csv', dest / 'pcb/bom.csv')
+    for row in bom:
+        row['JLCPCB Part #'] = wanted[row['Designator'].split(',')[0]]['LCSC Part']
+    write_csv(dest / 'pcb/bom.csv', ['Comment', 'Designator', 'Footprint', 'JLCPCB Part #'], bom)
+    run([cli, 'pcb', 'export', 'pos', '--format', 'csv', '--units', 'mm', '--use-drill-file-origin', '--exclude-dnp',
+         '-o', dest / 'raw/positions.csv', board_path])
+    placements = list(csv.DictReader((dest / 'raw/positions.csv').open()))
+    corrections = json.loads((ROOT / 'manufacturing/jlcpcb-rotation-corrections.json').read_text())
+    require(set(corrections) <= set(wanted), 'Rotation correction targets an unfitted component')
+    cpl = []
+    for row in placements:
+        ref = row['Ref']
+        if ref not in wanted:
+            continue
+        expected = metadata[ref]
+        x, y = float(row['PosX']), float(row['PosY'])
+        require(abs(x - (expected['x_mm'] - ox)) < 0.0001 and abs(y - (oy - expected['y_mm'])) < 0.0001, 'CPL origin mismatch: ' + ref)
+        rotation = float(row['Rot']) % 360
+        correction = corrections.get(ref)
+        if correction:
+            require(correction['lcsc'] == wanted[ref]['LCSC Part'] and correction['footprint'] == wanted[ref]['Footprint']
+                    and correction['side'] == row['Side'].capitalize()
+                    and abs(rotation - correction['expected_native_degrees']) < .0001,
+                    'Rotation correction needs revalidation: ' + ref)
+            rotation = (rotation + correction['offset_degrees']) % 360
+        # JLCPCB's KiCad 10 guide preserves exported Cartesian PosY; do not reflect it again.
+        cpl.append({'Designator': ref, 'Mid X': f'{x:.4f}mm', 'Mid Y': f'{y:.4f}mm',
+                    'Layer': row['Side'].capitalize(), 'Rotation': f'{rotation:g}'})
+    require(len(cpl) == len(wanted) and {r['Designator'] for r in cpl} == set(wanted), 'BOM/CPL mismatch')
+    write_csv(dest / 'pcb/cpl.csv', ['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'], sorted(cpl, key=lambda r: natural(r['Designator'])))
+    write_csv(dest / 'pcb/excluded.csv', ['Designator', 'Reason'], excluded)
+    write_csv(dest / 'pcb/through-hole-review.csv', ['Designator', 'LCSC Part', 'Process'],
+              [{'Designator': ref, 'LCSC Part': item['lcsc'], 'Process': 'Confirm vendor THT assembly and solder profile'}
+               for ref, item in metadata.items() if item['technology'] == 'THT'])
+
+    gerbers = dest / 'pcb/gerbers'
+    run([cli, 'pcb', 'export', 'gerbers', '-l', LAYERS, '--use-drill-file-origin', '--subtract-soldermask', '--disable-aperture-macros', '-o', gerbers, board_path])
+    run([cli, 'pcb', 'export', 'drill', '--format', 'excellon', '--drill-origin', 'plot', '--excellon-units', 'mm',
+         '--excellon-separate-th', '--excellon-oval-format', 'route', '-o', gerbers, board_path])
+    require({'.gtl', '.gbl', '.gts', '.gbs', '.gto', '.gbo', '.gm1', '.gtp', '.gbp', '.drl'} <= {p.suffix for p in gerbers.iterdir()}, 'Missing Gerber layer')
+    with zipfile.ZipFile(dest / 'pcb/zudo-bus-gerbers.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
+        for path in sorted(gerbers.iterdir()):
+            archive.write(path, path.name)
+    for side, layer in [('top', 'F'), ('bottom', 'B')]:
+        run([cli, 'pcb', 'export', 'svg', '--mode-single', '--fit-page-to-board', '--exclude-drawing-sheet',
+             '--sketch-pads-on-fab-layers', '-l', f'{layer}.Cu,{layer}.Fab,{layer}.Silkscreen,Edge.Cuts',
+             '-o', dest / f'pcb/assembly-{side}.svg', *(['--mirror'] if side == 'bottom' else []), board_path])
+
+    cover_dir = ROOT / 'doc/static/models/faston-cover'
+    cover_report = json.loads((cover_dir / 'fit-report.json').read_text())
+    require(cover_report['pcb_sha256'] == original_hashes['zudo-bus.kicad_pcb'], 'Cover check is stale for this PCB')
+    require(digest(cover_dir / 'faston-cover-v2.stl') == cover_report['meshes']['cover']['sha256'], 'Cover mesh hash mismatch')
+    for name in ['faston-cover-v2.stl', 'faston-cover-v2.step', 'faston-cover-fit-assembly.step',
+                 'fit-report.json', 'exploded.png', 'underside.png', 'rails.png', 'fitted.png']:
+        shutil.copyfile(cover_dir / name, dest / 'jlc3dp' / name)
+    shutil.copyfile(ROOT / 'mechanical/faston-cover/README.md', dest / 'jlc3dp/DESIGN-NOTES.md')
+    shutil.copyfile(ROOT / 'manufacturing/ORDER-NOTES.md', dest / 'ORDER-NOTES.md')
+    bounds = board.GetBoardEdgesBoundingBox()
+    manifest = {'status': 'prototype quotation and placement review; not production-qualified',
+                'created_from': 'current working tree, including uncommitted changes',
+                'git_commit': run(['git', 'rev-parse', 'HEAD']), 'kicad_version': run([cli, '--version']),
+                'source_hashes': original_hashes, 'export_board_sha256': digest(board_path),
+                'source_snapshot_changes': 'KiCad zone refill/save only; raw pre-refill PCB retained; 3D model files omitted',
+                'population': {'parts': len(wanted), 'bom_lines': len(bom), 'excluded_pcb_features': len(excluded),
+                               'sides': dict(collections.Counter(m['side'] for m in metadata.values())),
+                               'technology': dict(collections.Counter(m['technology'] for m in metadata.values()))},
+                'board': {'layers': board.GetCopperLayerCount(), 'thickness_mm': pcb.ToMM(board.GetDesignSettings().GetBoardThickness()),
+                          'outline_mm': [pcb.ToMM(bounds.GetWidth()), pcb.ToMM(bounds.GetHeight())], 'origin_mm': [ox, oy]},
+                'placements': metadata, 'coordinate_convention': 'KiCad CSV X-right/Y-up, same plot origin for Gerbers/drills/CPL; no second reflection',
+                'rotation_corrections': corrections, 'rotation_review': 'Native KiCad rotations plus recorded vendor corrections; U1 +180 degrees confirmed by user. Review new uploads; do not apply the correction twice.',
+                'erc_findings': 0, 'drc_findings': 0, 'unconnected': 0, 'schematic_parity': 0,
+                'stock_checked': False, 'physical_hardware_tested': False, 'order_submitted': False}
+    (dest / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+    for relative, expected in original_hashes.items():
+        require(digest(ROOT / relative) == expected, 'Working source changed during export: ' + relative)
+    print(json.dumps(manifest['population'], indent=2))
+    print('Export complete. Run verify-jlcpcb.py before using this package.')
+
+
+if __name__ == '__main__':
+    main()

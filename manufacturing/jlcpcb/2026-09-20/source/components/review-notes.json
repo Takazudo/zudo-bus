@@ -1,0 +1,514 @@
+{
+  "C4749189": {
+    "role": "Eight shrouded right-angle Eurorack module outputs; replaces custom printed shrouds.",
+    "pages": [
+      1
+    ],
+    "facts": [
+      "DEALON drawing DW2.54-2X1-L0, 2015-05-04: the 16P row gives A=27.94 mm, B=17.78 mm, C=25.64 mm.",
+      "Two rows on 2.54 mm pitch; 0.64 mm square pins; recommended PCB holes diameter 1.02 mm; nominal tail length 3.0 mm.",
+      "3 A per contact, contact resistance at most 20 milliohms, PBT with 30% glass fibre; soldering specification is 220 C for 4 seconds maximum.",
+      "Housing depth is 8.85 mm with 9.0 mm outer feature; side dimension to rear pin centre is 13.5 mm. The imported EasyEDA STEP is a visualization aid, not dimensional authority."
+    ],
+    "decisions": [
+      "Use the manufacturer hole size and a project footprint with full pin-and-body courtyard. Circular pads retain routing clearance; the silkscreen triangle identifies pin 1.",
+      "New pin n occupies old pad 17-n. Both schematic pin numbers and board pad assignments were changed, preserving the physical rail locations.",
+      "Pins 1-2: -12V; 3-8: GND; 9-10: +12V; 11-12: +5V; 13-14: CV; 15-16: GATE.",
+      "Retain connector origins and rotations, fill the obsolete long-edge shroud recesses, retain the two right-edge slots, and move TP5 to y=28.5 mm for probe clearance."
+    ],
+    "open_checks": [
+      "Check a physical keyed IDC cable: red stripe at -12V, full seating, latch/key orientation, and clearance with the case. Housing polarity cannot validate cable assembly wiring.",
+      "Confirm the assembly vendor can satisfy the drawing's solder-temperature limit; catalog wave-solder availability does not approve an arbitrary solder profile.",
+      "Validate retention, mating cycles and aggregate cable/contact current under actual module load."
+    ],
+    "related": [
+      "C14663",
+      "C960026",
+      "C883154",
+      "C883150"
+    ]
+  },
+  "C6187": {
+    "role": "U1 generates the optional 5 V source from the positive supply.",
+    "pages": [
+      1,
+      2,
+      4,
+      5,
+      6
+    ],
+    "facts": [
+      "AMS1117-5.0: fixed 5 V regulator, 1 A family rating, maximum dropout 1.3 V under specified conditions.",
+      "SOT-223 pin 1 is GND, pin 2 and tab are output, pin 3 is input.",
+      "The stability section specifies 22 uF solid tantalum to cover all operating conditions. It does not establish unconditional stability with the fitted low-ESR ceramic capacitor.",
+      "The datasheet's SOT-223 regulation test power limit is 1.2 W; allowable operation depends on junction temperature and board heat removal."
+    ],
+    "decisions": [
+      "Add missing C6187 purchasing metadata while retaining the standard SOT-223 symbol/footprint.",
+      "Estimate dissipation from measured regulator input: P=(VIN-5)*IOUT. A direct 12-to-5 V drop at 0.3 A would be 2.1 W; 300 mA is not a validated continuous board rating.",
+      "D7 is downstream of the regulator, so the distribution rail is below U1's nominal 5 V."
+    ],
+    "open_checks": [
+      "Scope startup and load transients over temperature with the actual C2; resolve ceramic/ESR stability before production.",
+      "Measure tab and case temperature in the enclosure and establish a continuous-current limit.",
+      "Verify authentic manufacturer marking and pinout of the assembled C6187."
+    ],
+    "related": [
+      "C45783",
+      "C15850",
+      "C2480",
+      "C883150"
+    ]
+  },
+  "C64898": {
+    "role": "D2, D4 and D6 provide series reverse-polarity blocking.",
+    "pages": [
+      1,
+      2,
+      3
+    ],
+    "facts": [
+      "MDD SM4007PL: 1000 V reverse rating, 1 A average forward rating, maximum 1.1 V forward drop at 1 A, 25 A single 8.3 ms half-sine surge.",
+      "Package is SOD-123FL; the datasheet gives 180 C/W typical junction-to-ambient under its stated mounting conditions.",
+      "The cathode is identified by the body polarity marking; symbol pad 1 is cathode, pad 2 is anode."
+    ],
+    "decisions": [
+      "Positive rails use anode toward input and cathode toward output. The negative rail's diode direction is reversed relative to the positive rails.",
+      "These are series blocking diodes, not shunt clamps. Include their loss in rail-voltage and heat budgets.",
+      "F1's 2 A and F2/F3's 1.5 A hold ratings exceed this diode's 1 A rating; PTC hold current is not a permitted continuous system load."
+    ],
+    "open_checks": [
+      "Resolve diode/PTC fault-energy coordination and define continuous load limits before production.",
+      "Measure positive and negative rail droop at representative loads and temperatures."
+    ],
+    "related": [
+      "C960026",
+      "C883154",
+      "C2480"
+    ]
+  },
+  "C2480": {
+    "role": "D7 and D8 block backfeed between the selectable LDO and external 5 V sources.",
+    "pages": [
+      1,
+      2,
+      3
+    ],
+    "facts": [
+      "MDD SS14: 40 V reverse rating, 1 A average forward current, maximum 0.55 V forward drop at 1 A.",
+      "The cathode band identifies pad 1; pad 2 is the anode. SMA / DO-214AC package.",
+      "Typical thermal resistance assumes the datasheet's large PCB copper areas; it is not a measured property of this board."
+    ],
+    "decisions": [
+      "D7 anode receives U1 output, D8 anode receives the protected external 5 V path; cathodes feed the two outer selector contacts.",
+      "The selected distribution voltage includes the Schottky drop; the external path additionally includes D6 and fuse resistance."
+    ],
+    "open_checks": [
+      "Measure minimum delivered 5 V under both source selections and load steps against connected module requirements.",
+      "Verify reverse leakage and source isolation with either supply absent and with both present.",
+      "Coordinate F4's 1.1 A hold rating with the 1 A rectifier ratings; do not infer protection from nominal ratings alone."
+    ],
+    "related": [
+      "C6187",
+      "C64898",
+      "C49257",
+      "C883150"
+    ]
+  },
+  "C353317": {
+    "role": "D1 and D3 shunt transients on the positive and negative 12 V input protection nodes.",
+    "pages": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "facts": [
+      "Jingdao SMF12CA is bidirectional: 12 V standoff, 13.3-14.7 V breakdown, 19.9 V maximum clamp at 10.1 A.",
+      "Peak power is 200 W for the specified 10/1000 us waveform, derated with temperature; it is not continuous power.",
+      "SOD-123FL, electrically symmetric terminals for the CA variant."
+    ],
+    "decisions": [
+      "Retain the bidirectional CA variant on both rails and short shunt-current return paths.",
+      "A 19.9 V clamp does not prove safety for loads rated only 15-18 V. Account for waveform, lead inductance, source impedance and downstream limits.",
+      "The netlist places this TVS on the raw input side of the board PTC. That PTC cannot interrupt a short in this TVS; upstream supply protection must handle it."
+    ],
+    "open_checks": [
+      "Check maximum normal PSU voltage against the 12 V standoff, including tolerances.",
+      "Validate surge and sustained-overvoltage response with representative source impedance."
+    ],
+    "related": [
+      "C960026",
+      "C883154",
+      "C64898"
+    ]
+  },
+  "C908214": {
+    "role": "D5 is the external 5 V input's bidirectional transient suppressor.",
+    "pages": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "facts": [
+      "FUXINSEMI SMF5.0CA: 5 V standoff, 6.40-7.25 V breakdown, 9.2 V clamp at 21.7 A; 200 W on a 10/1000 us waveform.",
+      "Manufacturer package is SOD-123, body 2.7 by 1.8 mm nominal and 3.7 mm terminal span, each with stated tolerances.",
+      "CA is bidirectional; the two terminals are electrically interchangeable."
+    ],
+    "decisions": [
+      "Correct the previous 11.7 A pulse-current claim; use the exact manufacturer's table.",
+      "The existing design uses the project's SOD-123FL-named footprint. Similar package names are not proof of land-pattern compatibility.",
+      "A 9.2 V clamp cannot by itself protect every nominal 5 V load.",
+      "Measured pad centres are 3.40 mm apart with 1.20 by 1.40 mm lands. These overlap the nominal SOD-123 terminal envelope; this dimensional check does not establish assembly tolerance or solder-joint acceptance."
+    ],
+    "open_checks": [
+      "Confirm the actual D5 land pattern and solder-joint acceptance against this SOD-123 drawing before assembly.",
+      "D5 is before F3, directly across the raw supply. Validate upstream current limiting/fusing for a shorted TVS, normal-supply tolerance and transient residual voltage."
+    ],
+    "related": [
+      "C883154",
+      "C64898"
+    ]
+  },
+  "C960026": {
+    "role": "F1 is the positive 12 V input resettable fuse.",
+    "pages": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "facts": [
+      "BHFUSE BSMD1812-200-30V: 2 A hold, 4 A trip at 25 C, 30 V maximum, 40 A maximum fault current.",
+      "The 2025 series table specifies 2 s maximum trip time at 8 A, Rmin 0.020 ohm and R1max 0.100 ohm.",
+      "1812 package; device is nonpolar. Hold/trip behavior changes with ambient temperature and thermal environment."
+    ],
+    "decisions": [
+      "Use the exact 200-30V row, not a neighboring 200-16V or 200-33V part.",
+      "Do not label the board as 2 A capable merely because F1 holds 2 A; D2 is a 1 A rectifier.",
+      "The existing F1812 lands are 1.41 by 3.50 mm on 3.70 mm centres (2.29 mm inner gap). The 2025 drawing recommends 1.78 by 3.15 mm lands with a 3.45 mm inner gap; obtain assembly approval for the existing land pattern."
+    ],
+    "open_checks": [
+      "Validate trip time with the actual current-limited PSU, copper area and ambient temperature.",
+      "Check normal-load voltage drop, nuisance trips and cooling/reset behavior."
+    ],
+    "related": [
+      "C64898",
+      "C353317"
+    ]
+  },
+  "C883154": {
+    "role": "F2 protects the negative 12 V input; F3 protects the external 5 V input.",
+    "pages": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "facts": [
+      "BHFUSE BSMD1812-150-33V: 1.5 A hold, 3 A trip at 25 C, 33 V maximum, 40 A maximum fault current.",
+      "The 2025 series table specifies 0.5 s maximum trip time at 8 A, Rmin 0.040 ohm and R1max 0.160 ohm.",
+      "1812 nonpolar part; thermal derating and post-trip resistance matter."
+    ],
+    "decisions": [
+      "F2 and F3 share a purchasing part but serve different rails; preserve their independent net maps.",
+      "The 1.5 A hold rating exceeds the following SM4007PL's 1 A average-current rating.",
+      "The existing shared F1812 land pattern differs from the 2025 drawing; see the C960026 record for the measured dimensions and assembly-review requirement."
+    ],
+    "open_checks": [
+      "Verify coordination with D3/D5 and D4/D6 under the actual PSU's current limit.",
+      "Measure normal and post-trip voltage drop and high-temperature hold behavior."
+    ],
+    "related": [
+      "C64898",
+      "C353317",
+      "C908214"
+    ]
+  },
+  "C883150": {
+    "role": "F4 protects the selected 5 V distribution output after JP1.",
+    "pages": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "facts": [
+      "BHFUSE BSMD1812-110-33V: 1.1 A hold, 2.2 A trip at 25 C, 33 V maximum, 40 A maximum fault current.",
+      "The 2025 table specifies 0.3 s maximum trip time at 8 A, Rmin 0.045 ohm and R1max 0.250 ohm.",
+      "The hold-current specification is a thermal condition, not a fast electronic current limit."
+    ],
+    "decisions": [
+      "F4 is after source selection, not in the LDO input. TP5 is before F4 and does not directly measure the final distribution rail.",
+      "Include F4 resistance in the already-reduced 5 V voltage budget.",
+      "The existing shared F1812 land pattern differs from the 2025 drawing; see the C960026 record for the measured dimensions and assembly-review requirement."
+    ],
+    "open_checks": [
+      "Check whether the available fault current will trip F4 promptly, particularly with U1 current limiting.",
+      "Validate D7/D8 and U1 fault temperatures and recovery."
+    ],
+    "related": [
+      "C6187",
+      "C2480",
+      "C49257"
+    ]
+  },
+  "C15850": {
+    "role": "C1 is the regulator input bypass/bulk capacitor.",
+    "pages": [
+      5,
+      6,
+      21,
+      63,
+      64,
+      65
+    ],
+    "facts": [
+      "Samsung CL21A106KAYNNNE: 10 uF, 25 V, X5R, 10% tolerance, 0805.",
+      "Samsung's catalog lists the CL21A106KAYNNN family in the X5R table; the final packaging code completes the purchased MPN.",
+      "This is a nonpolar ceramic capacitor. Applied DC voltage, temperature and aging affect available capacitance."
+    ],
+    "decisions": [
+      "Keep close to U1 input and ground; the schematic and PCB use C0805.",
+      "A generic claim that all 25 V X5R capacitors retain 65% at 12 V is unsupported; use the exact part's bias curve."
+    ],
+    "open_checks": [
+      "Obtain part-specific DC-bias data or measure capacitance at the actual input voltage.",
+      "Scope regulator-input disturbances with the intended cable and PSU."
+    ],
+    "related": [
+      "C6187",
+      "C45783"
+    ]
+  },
+  "C45783": {
+    "role": "C2 is the regulator output capacitor before D7.",
+    "pages": [
+      5,
+      6,
+      21,
+      63,
+      64,
+      65
+    ],
+    "facts": [
+      "Samsung CL21A226MAQNNNE: 22 uF, 25 V, X5R, 20% tolerance, 0805.",
+      "The exact MPN uses MAQNNNE, not MAYNNNE. It is a nonpolar ceramic capacitor.",
+      "Nominal capacitance and voltage rating do not specify effective capacitance or ESR at the regulator's operating point."
+    ],
+    "decisions": [
+      "Treat C2/U1 stability as unresolved: the AMS1117 stability guarantee cites solid tantalum, not this ceramic.",
+      "C2 sees the regulator's approximately 5 V output, not the 12 V input; apply bias derating at its actual voltage."
+    ],
+    "open_checks": [
+      "Verify minimum effective capacitance and ESR over voltage, tolerance, temperature and aging.",
+      "Scope startup and load-step ringing/oscillation using the assembled U1 and C2."
+    ],
+    "related": [
+      "C6187",
+      "C2480"
+    ]
+  },
+  "C14663": {
+    "role": "C101-C108 and C201-C208 bypass each connector's negative and positive 12 V rails.",
+    "pages": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "facts": [
+      "YAGEO CC0603KRX7R9BB104: 100 nF, 50 V, X7R, 10% tolerance, 0603.",
+      "Nonpolar MLCC: mounting on the negative rail does not require an electrolytic-style polarity reversal.",
+      "The series specification covers package dimensions, dielectric behavior and ordering-code interpretation; it does not establish board-level transient performance."
+    ],
+    "decisions": [
+      "Retain all sixteen capacitors and short local rail-to-ground loops.",
+      "100 nF bypass capacitors do not replace bulk capacitance at a module or guarantee the source/cable impedance."
+    ],
+    "open_checks": [
+      "Check rail noise and load-step response at the farthest connector with representative modules.",
+      "Review DC-bias, assembly bending stress and crack risk for the fitted 0603 parts."
+    ],
+    "related": [
+      "C4749189",
+      "C353317"
+    ]
+  },
+  "C25623": {
+    "role": "R1-R3 limit current through the rail indicator LEDs.",
+    "pages": [
+      2,
+      4,
+      5
+    ],
+    "facts": [
+      "Uniroyal 0805W8J0102T5E: 1 kilohm, 5%, 0805, 1/8 W rated at 70 C with temperature derating.",
+      "W8 encodes 1/8 W and J encodes 5% tolerance; this is not a YAGEO 0603 resistor."
+    ],
+    "decisions": [
+      "Correct the stale 0603 symbol identity in the human BOM while retaining the fitted 0805 footprint and C25623.",
+      "At a nominal 12 V rail and 2 V LED drop, current is about 10 mA and resistor dissipation about 0.10 W; that is close enough to 0.125 W to require worst-case analysis."
+    ],
+    "open_checks": [
+      "Calculate (Vrail-Vf)^2/R using maximum rail voltage, minimum LED Vf and minimum resistor value, then apply ambient derating.",
+      "Measure enclosure temperatures and brightness before accepting these values for production."
+    ],
+    "related": [
+      "C2286",
+      "C19171392",
+      "C5382145"
+    ]
+  },
+  "C2286": {
+    "role": "LED1 indicates the negative 12 V rail.",
+    "pages": [
+      2,
+      3
+    ],
+    "facts": [
+      "KENTO KT-0603R: red 0603 LED, 20 mA maximum forward current, 5 V reverse rating.",
+      "The retrieved manufacturer's electrical table gives Vf 1.9-2.2 V at 20 mA and dominant wavelength 615-630 nm."
+    ],
+    "decisions": [
+      "The cathode faces the negative supply path and the anode faces ground through the circuit's series path; use the exported pin map to check the actual nets.",
+      "Preserve LED1 as the electrical reference; descriptive rail text must not replace the reference with LED1/-12V."
+    ],
+    "open_checks": [
+      "Confirm package cathode marking against reel samples and measure current/brightness at the actual rail voltage."
+    ],
+    "related": [
+      "C25623"
+    ]
+  },
+  "C19171392": {
+    "role": "LED2 indicates the positive 12 V rail.",
+    "pages": [
+      1,
+      2
+    ],
+    "facts": [
+      "YONGYUTAI YLED0603YG: yellow-green, 1.6 by 0.8 by 0.6 mm package, 30 mA maximum forward current, 5 V reverse rating.",
+      "Drawing explicitly labels pin 1 positive and pin 2 negative; Vf range 1.8-2.4 V at 20 mA."
+    ],
+    "decisions": [
+      "This LED's numbering is 1=anode, 2=cathode. Do not apply the red LED's pin-number convention to it.",
+      "Use LED0603-FD and preserve the supplier-specific polarity mapping."
+    ],
+    "open_checks": [
+      "Check reel polarity and actual brightness/current with the 1 kilohm resistor."
+    ],
+    "related": [
+      "C25623",
+      "C2286"
+    ]
+  },
+  "C5382145": {
+    "role": "LED3 indicates the selected 5 V distribution rail.",
+    "pages": [
+      2,
+      3,
+      4
+    ],
+    "facts": [
+      "NationStar NCD1608A1 is an ice-blue 0603 LED; the datasheet release is 2022-12-05.",
+      "Maximum forward current is 25 mA and reverse voltage is 5 V; package drawing includes the cathode mark.",
+      "Forward voltage is 2.7-3.3 V, 3.0 V typical, at the datasheet's 10 mA test current."
+    ],
+    "decisions": [
+      "The indicator sees the actual protected distribution voltage, including the source path's diode/fuse losses.",
+      "Use the device drawing's cathode marking rather than a generic blue-LED footprint assumption."
+    ],
+    "open_checks": [
+      "Confirm polarity on reel samples and useful brightness at the lowest delivered 5 V rail voltage."
+    ],
+    "related": [
+      "C25623",
+      "C2480",
+      "C883150"
+    ]
+  },
+  "C8465": {
+    "role": "P1/P2 are the two-pole screw-terminal power inputs.",
+    "pages": [
+      1
+    ],
+    "facts": [
+      "Kangnex WJ500V-5.08-2P: 5.08 mm pitch. Drawing recommends diameter 1.20 mm PCB holes with 0.05 mm tolerance.",
+      "The drawing distinguishes UL 300 V / 15 A and IEC 250 V / 18 A ratings, with 30-14 AWG wire and 6-7 mm strip length.",
+      "Ratings of the terminal alone do not rate the bus-board traces, fuses or diodes."
+    ],
+    "decisions": [
+      "P1 pin 1 is GND, pin 2 is -12 V input; P2 pin 1 is +5 V input, pin 2 is +12 V input.",
+      "Preserve terminal-facing polarity labels and verify the assembled viewpoint.",
+      "The footprint has the correct 5.08 mm pitch despite its P5.00 filename. Existing 1.30 mm drills are larger than the drawing's 1.20 mm recommendation; retain them pending assembly-process approval."
+    ],
+    "open_checks": [
+      "Verify footprint drills, wire access and enclosure clearance with the purchased part.",
+      "Check wire gauge, torque and strain relief for the actual installation."
+    ],
+    "related": [
+      "C960026",
+      "C883154"
+    ]
+  },
+  "C305825": {
+    "role": "P3-P6 are FASTON terminals for the chained supply connections.",
+    "pages": [
+      1
+    ],
+    "facts": [
+      "TE 1217754-1 drawing C-1217754 revision D1: 6.35 mm tab, nominal 0.8 mm tab thickness and 5.08 mm PCB-tail pitch.",
+      "Recommended PCB holes are diameter 1.40 mm with 0.05 mm tolerance. The -1 variant uses tin over nickel; -2 has a different finish.",
+      "The dimensional drawing does not establish the previously claimed 7 A system current rating."
+    ],
+    "decisions": [
+      "Retain the custom power-faston-pin footprint and reconcile schematic assignments with the actual board footprint.",
+      "Both physical solder tails belong to the same electrical terminal. Use the pin map to distinguish raw chained supply nets from protected module-output rails.",
+      "Measured PCB geometry matches the drawing's 5.08 mm tail pitch and 1.40 mm drills; both tails are on the same intended raw supply net."
+    ],
+    "open_checks": [
+      "Verify the assembled tab's fit, receptacle retention and insertion-force support; the pin/drill geometry has been checked against the TE drawing.",
+      "Establish mating receptacle, wire, insertion-force and strain-relief requirements; test chain current separately from protected module current."
+    ],
+    "related": [
+      "C8465",
+      "C960026",
+      "C883154"
+    ]
+  },
+  "C49257": {
+    "role": "JP1 selects the on-board or external 5 V source.",
+    "pages": [
+      1
+    ],
+    "facts": [
+      "BOOMELE single-row three-pin header: 2.54 mm pitch, 0.64 mm square pins, 6 mm mating length, 3 mm PCB tail and recommended 1.0 mm holes.",
+      "Drawing specifies 3 A DC per contact; the removable shunt is a separate mating component and is not included by the header's LCSC number."
+    ],
+    "decisions": [
+      "Bridge pins 1-2 for the LDO path and 2-3 for the external 5 V path; with no shunt the 5 V distribution is disconnected.",
+      "Procure a compatible insulated 2.54 mm shunt with suitable current/contact ratings. Do not assume C49257 buys the shunt.",
+      "The board footprint uses 1.20 mm drills rather than the drawing's 1.0 mm recommendation; assess through-hole solder fill and mechanical retention with the assembly process."
+    ],
+    "open_checks": [
+      "Select and verify the actual shunt and confirm selector labels from the assembled viewing direction.",
+      "Test both selections and the open position with the external and LDO sources independently energized."
+    ],
+    "related": [
+      "C2480",
+      "C883150",
+      "C6187"
+    ]
+  }
+}

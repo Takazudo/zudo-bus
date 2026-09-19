@@ -1,0 +1,5 @@
+PASS: rejected wrong-part
+PASS: rejected reflected-y
+PASS: rejected wrong-rotation
+PASS: rejected missing-gerber
+PASS: rejected changed-cover

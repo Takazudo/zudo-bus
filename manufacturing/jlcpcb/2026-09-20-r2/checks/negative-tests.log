@@ -1,0 +1,6 @@
+PASS: rejected wrong-part
+PASS: rejected reflected-y
+PASS: rejected wrong-rotation
+PASS: rejected u1-missing-or-double-correction
+PASS: rejected missing-gerber
+PASS: rejected changed-cover

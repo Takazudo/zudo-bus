@@ -45,7 +45,6 @@ env/
 ERC.rpt
 DRC.rpt
 fp-info-cache
-sym-lib-table
 test-*.kicad_sch
 report.txt
 

@@ -106,7 +106,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "zudo-bus:2541WR-2X08P"
+		(symbol "dealon:DW254P-2X8-L0"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -118,7 +118,7 @@
 					)
 				)
 			)
-			(property "Value" "2541WR-2X08P"
+			(property "Value" "DW254P-2X8-L0"
 				(at 0 -13.97 0)
 				(effects
 					(font
@@ -126,7 +126,7 @@
 					)
 				)
 			)
-			(property "Footprint" "easyeda2kicad:HDR-TH_16P-P2.54-H-M-R2-C8-S2.54"
+			(property "Footprint" "zudo-bus:DEALON_DW254P-2X8-L0"
 				(at 0 -16.51 0)
 				(effects
 					(font
@@ -135,7 +135,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Datasheet" "https://www.lcsc.com/datasheet/C4749189.pdf"
 				(at 0 0 0)
 				(effects
 					(font
@@ -153,7 +153,7 @@
 					(hide yes)
 				)
 			)
-			(property "LCSC Part" "C5383092"
+			(property "LCSC Part" "C4749189"
 				(at 0 -19.05 0)
 				(effects
 					(font
@@ -162,7 +162,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "2541WR-2X08P_0_1"
+			(symbol "DW254P-2X8-L0_0_1"
 				(rectangle
 					(start -5.08 11.43)
 					(end 5.08 -11.43)
@@ -175,7 +175,7 @@
 					)
 				)
 				(circle
-					(center -3.81 10.16)
+					(center 3.81 -10.16)
 					(radius 0.38)
 					(stroke
 						(width 0)
@@ -185,17 +185,17 @@
 						(type none)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -7.62 8.89 0)
 					(length 2.54)
-					(name "1"
+					(name "16"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "1"
+					(number "16"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -203,242 +203,8 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -7.62 6.35 0)
-					(length 2.54)
-					(name "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at -7.62 3.81 0)
-					(length 2.54)
-					(name "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at -7.62 1.27 0)
-					(length 2.54)
-					(name "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at -7.62 -1.27 0)
-					(length 2.54)
-					(name "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at -7.62 -3.81 0)
-					(length 2.54)
-					(name "11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at -7.62 -6.35 0)
-					(length 2.54)
-					(name "13"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "13"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at -7.62 -8.89 0)
-					(length 2.54)
-					(name "15"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "15"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at 7.62 8.89 180)
-					(length 2.54)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at 7.62 6.35 180)
-					(length 2.54)
-					(name "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at 7.62 3.81 180)
-					(length 2.54)
-					(name "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at 7.62 1.27 180)
-					(length 2.54)
-					(name "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at 7.62 -1.27 180)
-					(length 2.54)
-					(name "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at 7.62 -3.81 180)
-					(length 2.54)
-					(name "12"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "12"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at 7.62 -6.35 180)
 					(length 2.54)
 					(name "14"
 						(effects
@@ -455,17 +221,251 @@
 						)
 					)
 				)
-				(pin unspecified line
-					(at 7.62 -8.89 180)
+				(pin passive line
+					(at -7.62 3.81 0)
 					(length 2.54)
-					(name "16"
+					(name "12"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "16"
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 1.27 0)
+					(length 2.54)
+					(name "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 -1.27 0)
+					(length 2.54)
+					(name "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 -3.81 0)
+					(length 2.54)
+					(name "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 -6.35 0)
+					(length 2.54)
+					(name "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 -8.89 0)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 8.89 180)
+					(length 2.54)
+					(name "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 6.35 180)
+					(length 2.54)
+					(name "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 3.81 180)
+					(length 2.54)
+					(name "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 1.27 180)
+					(length 2.54)
+					(name "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -1.27 180)
+					(length 2.54)
+					(name "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -3.81 180)
+					(length 2.54)
+					(name "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -6.35 180)
+					(length 2.54)
+					(name "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -8.89 180)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -581,7 +581,7 @@
 						(type none)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at -5.08 0 0)
 					(length 2.54)
 					(name "1"
@@ -599,7 +599,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 5.08 0 180)
 					(length 2.54)
 					(name "2"
@@ -5706,7 +5706,7 @@
 		)
 	)
 	(symbol
-		(lib_id "zudo-bus:2541WR-2X08P")
+		(lib_id "dealon:DW254P-2X8-L0")
 		(at 179.07 92.71 180)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5723,7 +5723,7 @@
 				)
 			)
 		)
-		(property "Value" "2541WR-2X08P"
+		(property "Value" "DW254P-2X8-L0"
 			(at 179.07 106.68 0)
 			(effects
 				(font
@@ -5732,7 +5732,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "easyeda2kicad:HDR-TH_16P-P2.54-H-M-R2-C8-S2.54"
+		(property "Footprint" "zudo-bus:DEALON_DW254P-2X8-L0"
 			(at 179.07 76.2 0)
 			(effects
 				(font
@@ -5741,7 +5741,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C4749189.pdf"
 			(at 179.07 92.71 0)
 			(effects
 				(font
@@ -5759,7 +5759,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part" "C5383092"
+		(property "LCSC Part" "C4749189"
 			(at 179.07 73.66 0)
 			(effects
 				(font
@@ -5768,52 +5768,52 @@
 				(hide yes)
 			)
 		)
-		(pin "15"
+		(pin "2"
 			(uuid "22ccf1a6-bf5b-4384-b0b6-286459f1c8f8")
 		)
-		(pin "13"
+		(pin "4"
 			(uuid "54e6ebc4-13bf-4d92-9ac3-1427e28cfc36")
 		)
-		(pin "11"
+		(pin "6"
 			(uuid "c6b1a194-62e1-4f45-babd-42a46ff16cd5")
 		)
-		(pin "9"
+		(pin "8"
 			(uuid "24335b5b-aefa-4641-b81d-71e89f011fab")
 		)
-		(pin "7"
+		(pin "10"
 			(uuid "a6380f22-726f-4dba-9c8e-c4a928c83863")
 		)
-		(pin "5"
+		(pin "12"
 			(uuid "7d47b3d0-b6ae-4eb1-888b-ca2ab12e35f2")
 		)
-		(pin "3"
+		(pin "14"
 			(uuid "838b8df8-a42d-4df0-82e4-a2f9f8b1b785")
 		)
-		(pin "1"
+		(pin "16"
 			(uuid "ef2eb3d1-2096-4ff9-824c-b2fa5867e7ec")
 		)
-		(pin "2"
+		(pin "15"
 			(uuid "19b7dca4-a550-4c08-893e-ed079beddc20")
 		)
-		(pin "4"
+		(pin "13"
 			(uuid "7289e2e3-9a89-4885-9e73-d46e36dedb5a")
 		)
-		(pin "6"
+		(pin "11"
 			(uuid "436d311a-9750-46ed-8e8d-0e4840be1bfb")
 		)
-		(pin "8"
+		(pin "9"
 			(uuid "6a56d546-aaa5-401d-a042-1bf652e8ac4e")
 		)
-		(pin "10"
+		(pin "7"
 			(uuid "755a8e43-b131-4475-8c19-a6cdd46aa2fe")
 		)
-		(pin "12"
+		(pin "5"
 			(uuid "183f4737-4c45-4d06-b8bb-2fe00c58d27c")
 		)
-		(pin "14"
+		(pin "3"
 			(uuid "ff749847-c83f-4718-88ce-aff2915dad05")
 		)
-		(pin "16"
+		(pin "1"
 			(uuid "be52c591-0743-4d56-96b8-6b5944184b92")
 		)
 		(instances
@@ -6102,7 +6102,7 @@
 		)
 	)
 	(symbol
-		(lib_id "zudo-bus:2541WR-2X08P")
+		(lib_id "dealon:DW254P-2X8-L0")
 		(at 100.33 43.18 180)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6119,7 +6119,7 @@
 				)
 			)
 		)
-		(property "Value" "2541WR-2X08P"
+		(property "Value" "DW254P-2X8-L0"
 			(at 100.33 57.15 0)
 			(effects
 				(font
@@ -6128,7 +6128,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "easyeda2kicad:HDR-TH_16P-P2.54-H-M-R2-C8-S2.54"
+		(property "Footprint" "zudo-bus:DEALON_DW254P-2X8-L0"
 			(at 100.33 26.67 0)
 			(effects
 				(font
@@ -6137,7 +6137,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C4749189.pdf"
 			(at 100.33 43.18 0)
 			(effects
 				(font
@@ -6155,7 +6155,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part" "C5383092"
+		(property "LCSC Part" "C4749189"
 			(at 100.33 24.13 0)
 			(effects
 				(font
@@ -6164,52 +6164,52 @@
 				(hide yes)
 			)
 		)
-		(pin "15"
+		(pin "2"
 			(uuid "1240b8a2-b26e-448a-bfcf-841bb05bac57")
 		)
-		(pin "13"
+		(pin "4"
 			(uuid "5112fdbf-0a4b-4f8d-8538-480068cbdfeb")
 		)
-		(pin "11"
+		(pin "6"
 			(uuid "dd828c9b-1b5f-46e5-b110-41be2899a014")
 		)
-		(pin "9"
+		(pin "8"
 			(uuid "26d1a434-4144-4abd-9e88-58cc8abdc8f2")
 		)
-		(pin "7"
+		(pin "10"
 			(uuid "b301f405-e364-4eed-a934-37cbb0c30372")
 		)
-		(pin "5"
+		(pin "12"
 			(uuid "6120ae3b-e74c-4e5c-8c60-e87aa2ba1679")
 		)
-		(pin "3"
+		(pin "14"
 			(uuid "5aa51d93-626f-4391-a962-0d462823a5e0")
 		)
-		(pin "1"
+		(pin "16"
 			(uuid "38b8429d-78c7-423b-9dfa-9e977606831d")
 		)
-		(pin "2"
+		(pin "15"
 			(uuid "45f279e4-946a-4dab-ae9a-87334eb5083f")
 		)
-		(pin "4"
+		(pin "13"
 			(uuid "077c0c43-0305-49b5-90c5-5e26b81a1c67")
 		)
-		(pin "6"
+		(pin "11"
 			(uuid "4a13e547-776b-4b81-bea2-0030dcffbc3f")
 		)
-		(pin "8"
+		(pin "9"
 			(uuid "82b40e5c-ada7-4bc6-9301-bd3bb8aa64a1")
 		)
-		(pin "10"
+		(pin "7"
 			(uuid "d9c0c10b-78d1-428c-9ace-123d4a028dd6")
 		)
-		(pin "12"
+		(pin "5"
 			(uuid "53070840-93be-4795-9c4d-2579c978f36d")
 		)
-		(pin "14"
+		(pin "3"
 			(uuid "809919eb-616a-4877-9b70-9c6d8fac8fc9")
 		)
-		(pin "16"
+		(pin "1"
 			(uuid "0f5562bb-bb21-4538-a8a6-7aec7aaf1baf")
 		)
 		(instances
@@ -6366,7 +6366,7 @@
 		)
 	)
 	(symbol
-		(lib_id "zudo-bus:2541WR-2X08P")
+		(lib_id "dealon:DW254P-2X8-L0")
 		(at 100.33 92.71 180)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6383,7 +6383,7 @@
 				)
 			)
 		)
-		(property "Value" "2541WR-2X08P"
+		(property "Value" "DW254P-2X8-L0"
 			(at 100.33 106.68 0)
 			(effects
 				(font
@@ -6392,7 +6392,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "easyeda2kicad:HDR-TH_16P-P2.54-H-M-R2-C8-S2.54"
+		(property "Footprint" "zudo-bus:DEALON_DW254P-2X8-L0"
 			(at 100.33 76.2 0)
 			(effects
 				(font
@@ -6401,7 +6401,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C4749189.pdf"
 			(at 100.33 92.71 0)
 			(effects
 				(font
@@ -6419,7 +6419,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part" "C5383092"
+		(property "LCSC Part" "C4749189"
 			(at 100.33 73.66 0)
 			(effects
 				(font
@@ -6428,52 +6428,52 @@
 				(hide yes)
 			)
 		)
-		(pin "15"
+		(pin "2"
 			(uuid "d4b465dc-df2b-4566-b1c2-64a63d8e9145")
 		)
-		(pin "13"
+		(pin "4"
 			(uuid "9e576c4e-a6f5-48a2-9cae-b5e05962f11e")
 		)
-		(pin "11"
+		(pin "6"
 			(uuid "6deea933-cf34-4235-bc08-4fc32f466914")
 		)
-		(pin "9"
+		(pin "8"
 			(uuid "306912f5-981f-4460-9b53-0befb7aaafdb")
 		)
-		(pin "7"
+		(pin "10"
 			(uuid "54500027-0b5b-407c-bbde-f058fd9e445a")
 		)
-		(pin "5"
+		(pin "12"
 			(uuid "6738ec14-6b67-42b7-b8b1-7ad5b6d78e63")
 		)
-		(pin "3"
+		(pin "14"
 			(uuid "64976b36-f4c2-405b-9e77-c5c8cdcc18b0")
 		)
-		(pin "1"
+		(pin "16"
 			(uuid "819ab7ed-7745-4eed-8f77-f92c9c7d73dc")
 		)
-		(pin "2"
+		(pin "15"
 			(uuid "e0a11914-1864-400b-ba9d-d3257e03d4a8")
 		)
-		(pin "4"
+		(pin "13"
 			(uuid "eb3b3d5e-1e09-4f2b-b29d-85d5158b5433")
 		)
-		(pin "6"
+		(pin "11"
 			(uuid "ca057ffd-3d06-4095-ad7a-701ad877ae2e")
 		)
-		(pin "8"
+		(pin "9"
 			(uuid "802a4da4-400a-473f-b5b0-813d88385ffb")
 		)
-		(pin "10"
+		(pin "7"
 			(uuid "e946a401-ef71-4c94-8239-42fe73784942")
 		)
-		(pin "12"
+		(pin "5"
 			(uuid "20a6c498-bf05-4ba5-86b2-5b7591e32464")
 		)
-		(pin "14"
+		(pin "3"
 			(uuid "9b259f7d-d292-421c-8bfd-2cdb4a745617")
 		)
-		(pin "16"
+		(pin "1"
 			(uuid "91dd8fe1-714c-4464-b6a4-830fdc83a31a")
 		)
 		(instances
@@ -6642,7 +6642,7 @@
 		)
 	)
 	(symbol
-		(lib_id "zudo-bus:2541WR-2X08P")
+		(lib_id "dealon:DW254P-2X8-L0")
 		(at 179.07 140.97 180)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6659,7 +6659,7 @@
 				)
 			)
 		)
-		(property "Value" "2541WR-2X08P"
+		(property "Value" "DW254P-2X8-L0"
 			(at 179.07 154.94 0)
 			(effects
 				(font
@@ -6668,7 +6668,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "easyeda2kicad:HDR-TH_16P-P2.54-H-M-R2-C8-S2.54"
+		(property "Footprint" "zudo-bus:DEALON_DW254P-2X8-L0"
 			(at 179.07 124.46 0)
 			(effects
 				(font
@@ -6677,7 +6677,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C4749189.pdf"
 			(at 179.07 140.97 0)
 			(effects
 				(font
@@ -6695,7 +6695,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part" "C5383092"
+		(property "LCSC Part" "C4749189"
 			(at 179.07 121.92 0)
 			(effects
 				(font
@@ -6704,52 +6704,52 @@
 				(hide yes)
 			)
 		)
-		(pin "15"
+		(pin "2"
 			(uuid "887c396b-99ac-4ccc-99e9-eca26ef63e99")
 		)
-		(pin "13"
+		(pin "4"
 			(uuid "d32986cc-e951-4511-bb16-606bd64effdc")
 		)
-		(pin "11"
+		(pin "6"
 			(uuid "5580025d-e49d-4885-97a0-cd1390d7d65c")
 		)
-		(pin "9"
+		(pin "8"
 			(uuid "86679554-349e-484f-b08a-a58e1c91463e")
 		)
-		(pin "7"
+		(pin "10"
 			(uuid "808dd553-51fc-4cd2-af00-89b2a26ae359")
 		)
-		(pin "5"
+		(pin "12"
 			(uuid "a6215066-f28c-4c09-9499-219b54d9c6ed")
 		)
-		(pin "3"
+		(pin "14"
 			(uuid "54122c93-9c96-4137-bdfa-3dd59c6c644b")
 		)
-		(pin "1"
+		(pin "16"
 			(uuid "ba8f63e2-b0ed-48e2-8930-080ab3f180fb")
 		)
-		(pin "2"
+		(pin "15"
 			(uuid "cb19861d-e26a-4782-a5af-00276ff17e6b")
 		)
-		(pin "4"
+		(pin "13"
 			(uuid "b8fd12eb-1cb5-4b94-955f-4eaca5e8d79c")
 		)
-		(pin "6"
+		(pin "11"
 			(uuid "bd852c2a-ad47-4bea-b73a-a61c9289707f")
 		)
-		(pin "8"
+		(pin "9"
 			(uuid "a28cd2d2-4cd0-4c46-b7c9-dbb210314a78")
 		)
-		(pin "10"
+		(pin "7"
 			(uuid "ccad9da0-6595-43cc-8033-b6181783c3c7")
 		)
-		(pin "12"
+		(pin "5"
 			(uuid "af1791fe-f49a-4551-8f87-f873ff9128f0")
 		)
-		(pin "14"
+		(pin "3"
 			(uuid "7f405c86-d6cb-4543-92fc-3936d71b001a")
 		)
-		(pin "16"
+		(pin "1"
 			(uuid "583ac683-bf66-4386-bb46-702261280b41")
 		)
 		(instances
@@ -7074,7 +7074,7 @@
 		)
 	)
 	(symbol
-		(lib_id "zudo-bus:2541WR-2X08P")
+		(lib_id "dealon:DW254P-2X8-L0")
 		(at 252.73 92.71 180)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7091,7 +7091,7 @@
 				)
 			)
 		)
-		(property "Value" "2541WR-2X08P"
+		(property "Value" "DW254P-2X8-L0"
 			(at 252.73 106.68 0)
 			(effects
 				(font
@@ -7100,7 +7100,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "easyeda2kicad:HDR-TH_16P-P2.54-H-M-R2-C8-S2.54"
+		(property "Footprint" "zudo-bus:DEALON_DW254P-2X8-L0"
 			(at 252.73 76.2 0)
 			(effects
 				(font
@@ -7109,7 +7109,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C4749189.pdf"
 			(at 252.73 92.71 0)
 			(effects
 				(font
@@ -7127,7 +7127,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part" "C5383092"
+		(property "LCSC Part" "C4749189"
 			(at 252.73 73.66 0)
 			(effects
 				(font
@@ -7136,52 +7136,52 @@
 				(hide yes)
 			)
 		)
-		(pin "15"
+		(pin "2"
 			(uuid "8a0de767-ac44-4ad1-981a-d3872087b712")
 		)
-		(pin "13"
+		(pin "4"
 			(uuid "d8f35102-ee00-46ae-87df-4c379f2d5e7a")
 		)
-		(pin "11"
+		(pin "6"
 			(uuid "93ae5471-b629-422e-a17c-118e382302b6")
 		)
-		(pin "9"
+		(pin "8"
 			(uuid "d1b9fee2-b228-4422-ad85-b3b10dec421e")
 		)
-		(pin "7"
+		(pin "10"
 			(uuid "a378e738-5ceb-4889-b490-1ceab9182eac")
 		)
-		(pin "5"
+		(pin "12"
 			(uuid "89dc5df3-2f51-4572-bfb9-8b9b5498b987")
 		)
-		(pin "3"
+		(pin "14"
 			(uuid "5cdc924c-9b00-4ecf-8098-51afb411d7ab")
 		)
-		(pin "1"
+		(pin "16"
 			(uuid "cacd62a7-0b1e-4122-a453-a35b27bd6127")
 		)
-		(pin "2"
+		(pin "15"
 			(uuid "e0946030-3d2a-4b1c-8dcc-5baa6cf56d79")
 		)
-		(pin "4"
+		(pin "13"
 			(uuid "8e40ad0a-d59e-4f26-8179-c3457e0b668f")
 		)
-		(pin "6"
+		(pin "11"
 			(uuid "90e72922-1799-4149-8268-cc678c0f79aa")
 		)
-		(pin "8"
+		(pin "9"
 			(uuid "95b84b5b-b2d6-4f3b-9c01-ece975bd0b7b")
 		)
-		(pin "10"
+		(pin "7"
 			(uuid "a6939d2d-bc02-4be0-b653-7877814c0ac6")
 		)
-		(pin "12"
+		(pin "5"
 			(uuid "2f853a99-3f03-4784-9aa4-31f2703feba3")
 		)
-		(pin "14"
+		(pin "3"
 			(uuid "507f5bf3-45c3-4384-9c1e-f183af561b5d")
 		)
-		(pin "16"
+		(pin "1"
 			(uuid "0ba49ed9-fcce-4686-814c-d5bea41da215")
 		)
 		(instances
@@ -7470,7 +7470,7 @@
 		)
 	)
 	(symbol
-		(lib_id "zudo-bus:2541WR-2X08P")
+		(lib_id "dealon:DW254P-2X8-L0")
 		(at 252.73 43.18 180)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7487,7 +7487,7 @@
 				)
 			)
 		)
-		(property "Value" "2541WR-2X08P"
+		(property "Value" "DW254P-2X8-L0"
 			(at 252.73 57.15 0)
 			(effects
 				(font
@@ -7496,7 +7496,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "easyeda2kicad:HDR-TH_16P-P2.54-H-M-R2-C8-S2.54"
+		(property "Footprint" "zudo-bus:DEALON_DW254P-2X8-L0"
 			(at 252.73 26.67 0)
 			(effects
 				(font
@@ -7505,7 +7505,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C4749189.pdf"
 			(at 252.73 43.18 0)
 			(effects
 				(font
@@ -7523,7 +7523,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part" "C5383092"
+		(property "LCSC Part" "C4749189"
 			(at 252.73 24.13 0)
 			(effects
 				(font
@@ -7532,52 +7532,52 @@
 				(hide yes)
 			)
 		)
-		(pin "15"
+		(pin "2"
 			(uuid "a681c0d7-a554-434e-9e5a-f88102ed6265")
 		)
-		(pin "13"
+		(pin "4"
 			(uuid "627a15ab-2cd0-40b4-96a0-45afb8b47169")
 		)
-		(pin "11"
+		(pin "6"
 			(uuid "dfb65f60-86b4-44b5-b5e5-6c5d347d59cd")
 		)
-		(pin "9"
+		(pin "8"
 			(uuid "9e04ff4a-cacf-47da-9c10-e2d028b9097f")
 		)
-		(pin "7"
+		(pin "10"
 			(uuid "80f920ed-2ca4-442b-8565-f9726e5f2c6d")
 		)
-		(pin "5"
+		(pin "12"
 			(uuid "35a68b4c-dece-41ac-8feb-6d02e29a46e0")
 		)
-		(pin "3"
+		(pin "14"
 			(uuid "33355f2a-103c-419c-92f9-e05fc519c235")
 		)
-		(pin "1"
+		(pin "16"
 			(uuid "e57fc93e-f7a4-4569-84e1-30abfd808c3e")
 		)
-		(pin "2"
+		(pin "15"
 			(uuid "0c7dd64f-ca30-4908-b1b9-bfa3bb665cb0")
 		)
-		(pin "4"
+		(pin "13"
 			(uuid "9a1da19c-874d-4ca5-aa7d-c1625d8a0152")
 		)
-		(pin "6"
+		(pin "11"
 			(uuid "2a317627-47a7-4a18-b72e-16b3df0d0994")
 		)
-		(pin "8"
+		(pin "9"
 			(uuid "b4ac9c3d-bc0b-4803-a8f5-d9737767bad2")
 		)
-		(pin "10"
+		(pin "7"
 			(uuid "84752643-2e27-474f-aedf-3c23239a43ac")
 		)
-		(pin "12"
+		(pin "5"
 			(uuid "0670285e-771b-4cd3-a446-f7c8b8135e95")
 		)
-		(pin "14"
+		(pin "3"
 			(uuid "3aa5cbff-b011-4faa-9a24-f68a15d2d75f")
 		)
-		(pin "16"
+		(pin "1"
 			(uuid "3961e553-2877-40c5-8f5e-6c207c704355")
 		)
 		(instances
@@ -8166,7 +8166,7 @@
 		)
 	)
 	(symbol
-		(lib_id "zudo-bus:2541WR-2X08P")
+		(lib_id "dealon:DW254P-2X8-L0")
 		(at 100.33 140.97 180)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8183,7 +8183,7 @@
 				)
 			)
 		)
-		(property "Value" "2541WR-2X08P"
+		(property "Value" "DW254P-2X8-L0"
 			(at 100.33 154.94 0)
 			(effects
 				(font
@@ -8192,7 +8192,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "easyeda2kicad:HDR-TH_16P-P2.54-H-M-R2-C8-S2.54"
+		(property "Footprint" "zudo-bus:DEALON_DW254P-2X8-L0"
 			(at 100.33 124.46 0)
 			(effects
 				(font
@@ -8201,7 +8201,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C4749189.pdf"
 			(at 100.33 140.97 0)
 			(effects
 				(font
@@ -8219,7 +8219,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part" "C5383092"
+		(property "LCSC Part" "C4749189"
 			(at 100.33 121.92 0)
 			(effects
 				(font
@@ -8228,52 +8228,52 @@
 				(hide yes)
 			)
 		)
-		(pin "15"
+		(pin "2"
 			(uuid "09e689a6-bb3a-4543-92b7-4734497ecf94")
 		)
-		(pin "13"
+		(pin "4"
 			(uuid "2749d17f-2654-41a9-a09e-8b22cc62d0f8")
 		)
-		(pin "11"
+		(pin "6"
 			(uuid "a3edb200-9794-4e3d-b87e-c79b90b42a94")
 		)
-		(pin "9"
+		(pin "8"
 			(uuid "1eb07be3-b083-4ecd-9002-43612562e569")
 		)
-		(pin "7"
+		(pin "10"
 			(uuid "2c3103f9-3bed-4553-8e5e-9845ff28b8e4")
 		)
-		(pin "5"
+		(pin "12"
 			(uuid "a1f3c8a3-3355-4ca8-a0bd-798b2a77afca")
 		)
-		(pin "3"
+		(pin "14"
 			(uuid "9003aad6-ef82-481c-8d69-78fa58cf7a10")
 		)
-		(pin "1"
+		(pin "16"
 			(uuid "c700d1db-af51-4c3e-b6eb-e347f249826e")
 		)
-		(pin "2"
+		(pin "15"
 			(uuid "4cd0de11-b19a-434f-bf14-38fa926c3466")
 		)
-		(pin "4"
+		(pin "13"
 			(uuid "1966c350-b812-45cd-95e2-8c4851a7a150")
 		)
-		(pin "6"
+		(pin "11"
 			(uuid "a903d0dd-3534-493d-99e3-169f80445e89")
 		)
-		(pin "8"
+		(pin "9"
 			(uuid "5237d34d-f964-4184-8c7c-211b3e85472b")
 		)
-		(pin "10"
+		(pin "7"
 			(uuid "a0cffefb-f7d7-4629-936c-e90ae6b24cd9")
 		)
-		(pin "12"
+		(pin "5"
 			(uuid "4591ac3b-9df1-4ba4-a93c-edd421ae8970")
 		)
-		(pin "14"
+		(pin "3"
 			(uuid "30e2be3d-ccec-434e-8913-c282771b6fb6")
 		)
-		(pin "16"
+		(pin "1"
 			(uuid "0b91be03-3d80-413c-868d-c1dea4282fb5")
 		)
 		(instances
@@ -8286,7 +8286,7 @@
 		)
 	)
 	(symbol
-		(lib_id "zudo-bus:2541WR-2X08P")
+		(lib_id "dealon:DW254P-2X8-L0")
 		(at 179.07 43.18 180)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8303,7 +8303,7 @@
 				)
 			)
 		)
-		(property "Value" "2541WR-2X08P"
+		(property "Value" "DW254P-2X8-L0"
 			(at 179.07 57.15 0)
 			(effects
 				(font
@@ -8312,7 +8312,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "easyeda2kicad:HDR-TH_16P-P2.54-H-M-R2-C8-S2.54"
+		(property "Footprint" "zudo-bus:DEALON_DW254P-2X8-L0"
 			(at 179.07 26.67 0)
 			(effects
 				(font
@@ -8321,7 +8321,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C4749189.pdf"
 			(at 179.07 43.18 0)
 			(effects
 				(font
@@ -8339,7 +8339,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part" "C5383092"
+		(property "LCSC Part" "C4749189"
 			(at 179.07 24.13 0)
 			(effects
 				(font
@@ -8348,52 +8348,52 @@
 				(hide yes)
 			)
 		)
-		(pin "15"
+		(pin "2"
 			(uuid "bc8c35e8-5c29-4586-a6cb-e3d783551383")
 		)
-		(pin "13"
+		(pin "4"
 			(uuid "d7e7f155-ca1e-4bd1-a6dc-3126be0d38fb")
 		)
-		(pin "11"
+		(pin "6"
 			(uuid "c172070d-32dd-44e7-a189-2d4f85822485")
 		)
-		(pin "9"
+		(pin "8"
 			(uuid "e0f40d39-35fc-4d27-b200-69ac96966d58")
 		)
-		(pin "7"
+		(pin "10"
 			(uuid "e1f9b44d-dda9-4a98-a45b-994f14d75e72")
 		)
-		(pin "5"
+		(pin "12"
 			(uuid "ee8ec939-c98b-4644-bce7-7ac1e250bf90")
 		)
-		(pin "3"
+		(pin "14"
 			(uuid "62f4ea5e-e153-410d-9aa3-28ed1cd3afe1")
 		)
-		(pin "1"
+		(pin "16"
 			(uuid "01c64e20-e5f1-4027-961a-edbc7ea2a281")
 		)
-		(pin "2"
+		(pin "15"
 			(uuid "83e75cb0-d6ba-4023-bebf-99216bf06d9e")
 		)
-		(pin "4"
+		(pin "13"
 			(uuid "5b5cc9e9-00ab-4801-b3cd-4c58f5806592")
 		)
-		(pin "6"
+		(pin "11"
 			(uuid "b60eaf27-342b-4f7f-8f3a-afa67838390e")
 		)
-		(pin "8"
+		(pin "9"
 			(uuid "e1a83ded-d5e9-4149-b1ea-70aef39c81c4")
 		)
-		(pin "10"
+		(pin "7"
 			(uuid "de1e9ba0-2ddd-419f-9f54-aa69c73f06f0")
 		)
-		(pin "12"
+		(pin "5"
 			(uuid "b405caf8-94ad-4c70-92dd-bba5ef49300b")
 		)
-		(pin "14"
+		(pin "3"
 			(uuid "014ca34a-efeb-4be9-bad0-16653cbf4476")
 		)
-		(pin "16"
+		(pin "1"
 			(uuid "c159eace-8525-4075-be4e-a972a2b52ce4")
 		)
 		(instances

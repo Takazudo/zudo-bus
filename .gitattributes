@@ -1,4 +1,5 @@
 components/sources/*.pdf binary
 manufacturing/**/*.pdf binary
-manufacturing/jlcpcb/** -text
-doc/static/orders/** -text
+# Frozen exports retain vendor whitespace and exact bytes for checksum verification.
+manufacturing/jlcpcb/** -text -whitespace
+doc/static/orders/** -text -whitespace

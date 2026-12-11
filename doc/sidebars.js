@@ -46,7 +46,12 @@ const sidebars = {
     'how-to/create-circuit-svg',
   ],
   miscSidebar: ['misc/index', 'misc/footprint-preview'],
-  inboxSidebar: ['inbox/index', 'inbox/current-status', 'inbox/power-cable-recommendations'],
+  inboxSidebar: [
+    'inbox/index',
+    'inbox/current-status',
+    'inbox/power-cable-recommendations',
+    'inbox/mechanical-review-2026-12',
+  ],
 };
 
 export default sidebars;

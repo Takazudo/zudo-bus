@@ -1223,7 +1223,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "BZT52C15-7-F"
+	(symbol "BZT52C15S-7-F"
 		(pin_numbers
 			(hide yes)
 		)
@@ -1246,7 +1246,7 @@
 				)
 			)
 		)
-		(property "Value" "BZT52C15-7-F"
+		(property "Value" "BZT52C15S-7-F"
 			(at 0 -2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1256,7 +1256,7 @@
 				)
 			)
 		)
-		(property "Footprint" "zudo-bus:D_SOD-123"
+		(property "Footprint" "zudo-bus:D_SOD-323"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1267,7 +1267,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C177014.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C260889.html"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1278,7 +1278,7 @@
 				)
 			)
 		)
-		(property "Description" "Diodes Inc. BZT52C15-7-F, 15 V zener, SOD-123; pin 1 cathode"
+		(property "Description" "Diodes Inc. BZT52C15S-7-F, 15 V zener, SOD-323; pin 1 cathode"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1289,7 +1289,7 @@
 				)
 			)
 		)
-		(property "LCSC Part" "C177014"
+		(property "LCSC Part" "C260889"
 			(at 0 0 0)
 			(effects
 				(font
@@ -1309,7 +1309,7 @@
 				)
 			)
 		)
-		(symbol "BZT52C15-7-F_0_1"
+		(symbol "BZT52C15S-7-F_0_1"
 			(polyline
 				(pts
 					(xy -1.27 -1.27) (xy -1.27 1.27) (xy -0.762 1.27)
@@ -1347,7 +1347,7 @@
 				)
 			)
 		)
-		(symbol "BZT52C15-7-F_1_1"
+		(symbol "BZT52C15S-7-F_1_1"
 			(pin passive line
 				(at -3.81 0 0)
 				(length 2.54)

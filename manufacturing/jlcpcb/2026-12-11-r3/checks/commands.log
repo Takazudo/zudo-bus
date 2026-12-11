@@ -1,0 +1,49 @@
+$ /usr/bin/python3 <project>/scripts/components.py --check
+Verified 57 artifacts; 17 purchasing parts, 49 purchased placements, 14 board features; all fitted pins match the netlist.
+
+$ /usr/bin/kicad-cli pcb drc --refill-zones --save-board --schematic-parity --format json -o <project>/manufacturing/jlcpcb/2026-12-11-r3/checks/drc.json <project>/manufacturing/jlcpcb/2026-12-11-r3/source/zudo-bus.kicad_pcb
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to /home/user/zudo-bus/manufacturing/jlcpcb/2026-12-11-r3/checks/drc.json
+Saved board
+
+$ /usr/bin/kicad-cli sch erc --format json -o <project>/manufacturing/jlcpcb/2026-12-11-r3/checks/erc.json <project>/manufacturing/jlcpcb/2026-12-11-r3/source/zudo-bus.kicad_sch
+Found 0 violations
+Saved ERC Report to /home/user/zudo-bus/manufacturing/jlcpcb/2026-12-11-r3/checks/erc.json
+
+$ /usr/bin/kicad-cli sch export netlist --format kicadxml -o <project>/manufacturing/jlcpcb/2026-12-11-r3/raw/netlist.xml <project>/manufacturing/jlcpcb/2026-12-11-r3/source/zudo-bus.kicad_sch
+
+$ /usr/bin/kicad-cli pcb export pos --format csv --units mm --use-drill-file-origin --exclude-dnp -o <project>/manufacturing/jlcpcb/2026-12-11-r3/raw/positions.csv <project>/manufacturing/jlcpcb/2026-12-11-r3/source/zudo-bus.kicad_pcb
+Wrote position data to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-11-r3/raw/positions.csv'.
+
+$ /usr/bin/kicad-cli pcb export gerbers -l F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts,F.Paste,B.Paste --use-drill-file-origin --subtract-soldermask --disable-aperture-macros -o <project>/manufacturing/jlcpcb/2026-12-11-r3/pcb/gerbers <project>/manufacturing/jlcpcb/2026-12-11-r3/source/zudo-bus.kicad_pcb
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-11-r3/pcb/gerbers/zudo-bus-F_Cu.gtl'.
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-11-r3/pcb/gerbers/zudo-bus-B_Cu.gbl'.
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-11-r3/pcb/gerbers/zudo-bus-F_Paste.gtp'.
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-11-r3/pcb/gerbers/zudo-bus-B_Paste.gbp'.
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-11-r3/pcb/gerbers/zudo-bus-F_Silkscreen.gto'.
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-11-r3/pcb/gerbers/zudo-bus-B_Silkscreen.gbo'.
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-11-r3/pcb/gerbers/zudo-bus-F_Mask.gts'.
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-11-r3/pcb/gerbers/zudo-bus-B_Mask.gbs'.
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-11-r3/pcb/gerbers/zudo-bus-Edge_Cuts.gm1'.
+
+$ /usr/bin/kicad-cli pcb export drill --format excellon --drill-origin plot --excellon-units mm --excellon-separate-th --excellon-oval-format route -o <project>/manufacturing/jlcpcb/2026-12-11-r3/pcb/gerbers <project>/manufacturing/jlcpcb/2026-12-11-r3/source/zudo-bus.kicad_pcb
+Created file '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-11-r3/pcb/gerbers/zudo-bus-PTH.drl'
+Created file '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-11-r3/pcb/gerbers/zudo-bus-NPTH.drl'
+Done.
+
+$ /usr/bin/kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet --sketch-pads-on-fab-layers -l F.Cu,F.Fab,F.Silkscreen,Edge.Cuts -o <project>/manufacturing/jlcpcb/2026-12-11-r3/pcb/assembly-top.svg <project>/manufacturing/jlcpcb/2026-12-11-r3/source/zudo-bus.kicad_pcb
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-11-r3/pcb/assembly-top.svg'.
+Done.
+
+$ /usr/bin/kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet --sketch-pads-on-fab-layers -l B.Cu,B.Fab,B.Silkscreen,Edge.Cuts -o <project>/manufacturing/jlcpcb/2026-12-11-r3/pcb/assembly-bottom.svg --mirror <project>/manufacturing/jlcpcb/2026-12-11-r3/source/zudo-bus.kicad_pcb
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-11-r3/pcb/assembly-bottom.svg'.
+Done.
+
+$ git rev-parse HEAD
+b631bca3e8f4783ef99e16c1e9b33263c257e669
+
+$ /usr/bin/kicad-cli --version
+10.0.8
+

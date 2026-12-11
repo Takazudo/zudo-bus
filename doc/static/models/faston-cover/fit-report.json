@@ -45,7 +45,7 @@
   },
   "source_drawing": "components/sources/C305825.pdf, TE C-1217754 D1, sheet 1",
   "manufacturer_page": "https://www.te.com/en/product-1217754-1.html",
-  "pcb_sha256": "ba674a67e62817e56f46157da9173fd000d873c2a3770816fb45366d62d7acfd",
+  "pcb_sha256": "d3fc35f886de5f3f11c73b83777ec4b4ddca2f5c35198bc8ff1a7ab10e16dfb9",
   "model_registration": {
     "source": "footprints/3dshapes/CONN-TH_1217754-1.step",
     "sha256": "d4171d83880d9745b3f8d23d885e38ef8e64da9b83051720cfd2581ff155537c",

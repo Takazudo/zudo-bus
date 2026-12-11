@@ -13,4 +13,4 @@ Read [record.json](record.json) before changing this part. It contains source ha
 - Preserve terminal-facing polarity labels and verify the assembled viewpoint.
 - The footprint has the correct 5.08 mm pitch despite its P5.00 filename. Existing 1.30 mm drills are larger than the drawing's 1.20 mm recommendation; retain them pending assembly-process approval.
 
-For interacting parts, load their component skills named in related_parts. Run the repository component validator after schematic, footprint or BOM changes. Edit components/review-notes.json for maintained research; scripts/components.py generates this bundle and the human page. Never accept a matching package name or a clean ERC/DRC as proof of physical fit or rated-load performance.
+For interacting parts, load their component skills named in related_parts. Run the repository component validator after schematic, footprint or BOM changes. Edit components/review-notes.json for maintained research; scripts/components.py generates this bundle for the documentation runtime. Never accept a matching package name or a clean ERC/DRC as proof of physical fit or rated-load performance.

@@ -11,4 +11,4 @@ Read [record.json](record.json) before changing this part. It contains source ha
 
 - Replaces the 1 kOhm C25623 on the 12 V rails: at 12.48 V maximum, 1.8 V minimum LED Vf and 2.178 kOhm minimum resistance, LED current is at most 4.9 mA and dissipation at most 53 mW, against about 120 mW with 1 kOhm.
 
-For interacting parts, load their component skills named in related_parts. Run the repository component validator after schematic, footprint or BOM changes. Edit components/review-notes.json for maintained research; scripts/components.py generates this bundle and the human page. Never accept a matching package name or a clean ERC/DRC as proof of physical fit or rated-load performance.
+For interacting parts, load their component skills named in related_parts. Run the repository component validator after schematic, footprint or BOM changes. Edit components/review-notes.json for maintained research; scripts/components.py generates this bundle for the documentation runtime. Never accept a matching package name or a clean ERC/DRC as proof of physical fit or rated-load performance.

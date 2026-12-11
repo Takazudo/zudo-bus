@@ -14,4 +14,4 @@ Read [record.json](record.json) before changing this part. It contains source ha
 - Pins 1-2: -12V; 3-8: GND; 9-10: +12V; 11-12: +5V; 13-14: CV; 15-16: GATE.
 - Retain connector origins and rotations, fill the obsolete long-edge shroud recesses, retain the two right-edge slots.
 
-For interacting parts, load their component skills named in related_parts. Run the repository component validator after schematic, footprint or BOM changes. Edit components/review-notes.json for maintained research; scripts/components.py generates this bundle and the human page. Never accept a matching package name or a clean ERC/DRC as proof of physical fit or rated-load performance.
+For interacting parts, load their component skills named in related_parts. Run the repository component validator after schematic, footprint or BOM changes. Edit components/review-notes.json for maintained research; scripts/components.py generates this bundle for the documentation runtime. Never accept a matching package name or a clean ERC/DRC as proof of physical fit or rated-load performance.

@@ -13,7 +13,7 @@ import trimesh
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OUTPUT = ROOT / 'doc/static/models/faston-cover'
+OUTPUT = ROOT / 'doc/public/models/faston-cover'
 P = json.loads((HERE / 'parameters.json').read_text())
 
 def box(x0,x1,y0,y1,z0,z1):

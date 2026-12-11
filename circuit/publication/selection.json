@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "recordIds": [
+    "rec-c14663",
+    "rec-c15850",
+    "rec-c16072",
+    "rec-c17520",
+    "rec-c19171392",
+    "rec-c2286",
+    "rec-c25623",
+    "rec-c25804",
+    "rec-c260889",
+    "rec-c305825",
+    "rec-c347462",
+    "rec-c353317",
+    "rec-c4749189",
+    "rec-c5382145",
+    "rec-c8465",
+    "rec-c87410",
+    "rec-c908214"
+  ],
+  "sourceIds": [
+    "src-c14663",
+    "src-c15850",
+    "src-c16072",
+    "src-c17520",
+    "src-c19171392",
+    "src-c2286",
+    "src-c25623",
+    "src-c25804",
+    "src-c260889",
+    "src-c305825",
+    "src-c347462",
+    "src-c353317",
+    "src-c4749189",
+    "src-c5382145",
+    "src-c8465",
+    "src-c87410",
+    "src-c908214"
+  ],
+  "linkableSourceIds": [
+    "src-c14663",
+    "src-c15850",
+    "src-c16072",
+    "src-c17520",
+    "src-c19171392",
+    "src-c2286",
+    "src-c25623",
+    "src-c25804",
+    "src-c260889",
+    "src-c305825",
+    "src-c347462",
+    "src-c353317",
+    "src-c4749189",
+    "src-c5382145",
+    "src-c8465",
+    "src-c87410",
+    "src-c908214"
+  ],
+  "documentSelections": [
+    {
+      "recordId": "rec-c14663",
+      "sourceId": "src-c14663",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-c15850",
+      "sourceId": "src-c15850",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-c16072",
+      "sourceId": "src-c16072",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-c17520",
+      "sourceId": "src-c17520",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-c19171392",
+      "sourceId": "src-c19171392",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-c2286",
+      "sourceId": "src-c2286",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-c25623",
+      "sourceId": "src-c25623",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-c25804",
+      "sourceId": "src-c25804",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-c260889",
+      "sourceId": "src-c260889",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-c305825",
+      "sourceId": "src-c305825",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-c347462",
+      "sourceId": "src-c347462",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-c353317",
+      "sourceId": "src-c353317",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-c4749189",
+      "sourceId": "src-c4749189",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-c5382145",
+      "sourceId": "src-c5382145",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-c8465",
+      "sourceId": "src-c8465",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-c87410",
+      "sourceId": "src-c87410",
+      "documentKind": "datasheet"
+    },
+    {
+      "recordId": "rec-c908214",
+      "sourceId": "src-c908214",
+      "documentKind": "datasheet"
+    }
+  ],
+  "expect": {
+    "records": 17,
+    "sources": 17,
+    "integrationRules": 4,
+    "packages": 0
+  }
+}

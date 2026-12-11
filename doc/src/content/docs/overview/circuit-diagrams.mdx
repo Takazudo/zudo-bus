@@ -1,0 +1,69 @@
+---
+title: "Circuit Diagrams"
+---
+
+This describes the actual KiCad netlist after the connector revision. Detailed per-pin connections are in the [component catalog](/docs/components/). The hardware remains untested; see the [integration findings](/docs/overview/integration/).
+
+## Input and protection (r3)
+
+```mermaid
+flowchart LR
+  P12["P2.2 / P5: +12V in"] --> Q1["Q1 AO4407A P-MOSFET"] --> R12["+12V rail"]
+  PN12["P1.2 / P3: -12V in"] --> Q2["Q2 AO4468 N-MOSFET"] --> RN12["-12V rail"]
+  P5V["P2.1 / P6: +5V in"] --> Q3["Q3 AO4409 P-MOSFET"] --> R5["+5V rail"]
+  R12 --- D1["D1 TVS + C1 10 uF"] --- GND["GND"]
+  RN12 --- D3["D3 TVS + C3 10 uF"] --- GND
+  R5 --- D5["D5 TVS + C4 10 uF"] --- GND
+```
+
+Each MOSFET is a reverse-polarity switch. Q1 and Q3 have drain on the raw input, source on the rail and gate to GND through 10 kohm (R4, R6). Q2 has drain on the raw −12 V input, source on the −12 V rail, gate to GND through R5, and D9 (BZT52C15S) clamps its gate to source. With correct polarity the body diode conducts first and the gate voltage then turns the channel fully on. With reversed polarity the gate is off and the body diode is reverse biased.
+
+The channel conducts in both directions once on. A source with active output discharge (zudo-pd PD20) can discharge the bus, and the board does not block current from a second source on a daisy-chained bus. Two sources on one bus are not supported.
+
+**D1, D3 and D5 now sit on the protected rails after the MOSFETs**, so a reversed input cannot forward-bias them. The bus has no fuse: overcurrent and a shorted TVS are cleared by the zudo-pd source (PD15 per-rail PTCs, PD20 latched trip). A bus PTC sized above the 1.2–1.7 A claims (2 A hold, 4 A trip) could never act before those, and its 0.1 Ω maximum resistance used most of the 0.20 V drop allocation, so the r3 draft's F1–F3 were removed. Use only a source with its own per-rail overcurrent protection.
+
+FASTON terminals P3/P4/P5/P6 connect to raw −12 V/GND/+12 V/+5 V respectively. They share the screw-terminal input nets and feed the same protection path; they do not export this board's protected module rails.
+
+## +5 V comes only from the external source
+
+The local AMS1117 +5 V mode, its JP1 selector, F4, U1, C2, D7 and the D6+D8 series diodes were removed by the owner's decision on 2026-12-11. The previous path dropped about 1.3 V at 0.5 A in its two diodes. +5 V now follows the same MOSFET path as the 12 V rails.
+
+## Eight module connectors
+
+J101–J108 use DEALON **DW254P-2X8-L0 / C4749189**, a shrouded right-angle connector.
+
+| Pins  | Net                             |
+| ----- | ------------------------------- |
+| 1–2   | -12V rail; cable red-stripe end |
+| 3–8   | GND                             |
+| 9–10  | +12V rail                       |
+| 11–12 | +5V rail                        |
+| 13–14 | CV rail                         |
+| 15–16 | GATE rail                       |
+
+CV and GATE are separate shared buses with no on-board driver. Confirm connected modules' bus behavior before use. For each connector J1xx, C1xx bypasses -12 V to GND and C2xx bypasses +12 V to GND; all sixteen capacitors are 100 nF.
+
+The former custom footprint numbered the physical positions in reverse. The replacement maps new pin `n` to old pad `17-n` in both schematic and PCB. Physical copper nets and connector placement remain consistent. The circle in the schematic and triangle on the PCB identify the new pin 1.
+
+## Indicators and test points
+
+| Indicator          | Current path                                | Resistor       |
+| ------------------ | ------------------------------------------- | -------------- |
+| LED1, red          | GND → R1 → LED1 anode → cathode → -12V rail | 2.2 kohm, 0805 |
+| LED2, yellow-green | +12V rail → LED2 anode → cathode → R2 → GND | 2.2 kohm, 0805 |
+| LED3, ice-blue     | +5V rail → LED3 anode → cathode → R3 → GND  | 1 kohm, 0805   |
+
+LED suppliers use different pin-number conventions; use the exact component records. At the highest supported rail voltage R1/R2 dissipate at most about 53 mW and R3 about 7 mW, against 125 mW ratings (`scripts/check-power-path.py`).
+
+| Test point | Measurement relative to TP6 |
+| ---------- | --------------------------- |
+| TP1        | +12V rail after Q1          |
+| TP2        | -12V rail after Q2          |
+| TP3        | +5V rail after Q3           |
+| TP6        | GND                         |
+
+Measure delivered voltage at connector pins as well; the [bench acceptance](/docs/overview/bench-acceptance/) page lists the near and far headers.
+
+## Schematic files
+
+`zudo-bus.kicad_sch` contains `in-out.kicad_sch` for input, protection, indicators and test points and `rail.kicad_sch` for the eight connectors and their capacitors. The project-local symbol and footprint tables resolve the reusable libraries.

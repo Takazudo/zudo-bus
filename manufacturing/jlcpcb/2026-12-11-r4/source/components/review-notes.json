@@ -1,0 +1,417 @@
+{
+  "C4749189": {
+    "role": "Eight shrouded right-angle Eurorack module outputs; replaces custom printed shrouds.",
+    "pages": [
+      1
+    ],
+    "facts": [
+      "DEALON drawing DW2.54-2X1-L0, 2015-05-04: the 16P row gives A=27.94 mm, B=17.78 mm, C=25.64 mm.",
+      "Two rows on 2.54 mm pitch; 0.64 mm square pins; recommended PCB holes diameter 1.02 mm; nominal tail length 3.0 mm.",
+      "3 A per contact, contact resistance at most 20 milliohms, PBT with 30% glass fibre; soldering specification is 220 C for 4 seconds maximum.",
+      "Housing depth is 8.85 mm with 9.0 mm outer feature; side dimension to rear pin centre is 13.5 mm. The imported EasyEDA STEP is a visualization aid, not dimensional authority."
+    ],
+    "decisions": [
+      "Use the manufacturer hole size and a project footprint with full pin-and-body courtyard. Circular pads retain routing clearance; the silkscreen triangle identifies pin 1.",
+      "New pin n occupies old pad 17-n. Both schematic pin numbers and board pad assignments were changed, preserving the physical rail locations.",
+      "Pins 1-2: -12V; 3-8: GND; 9-10: +12V; 11-12: +5V; 13-14: CV; 15-16: GATE.",
+      "Retain connector origins and rotations, fill the obsolete long-edge shroud recesses, retain the two right-edge slots."
+    ],
+    "open_checks": [
+      "Check a physical keyed IDC cable: red stripe at -12V, full seating, latch/key orientation, and clearance with the case. Housing polarity cannot validate cable assembly wiring.",
+      "Confirm the assembly vendor can satisfy the drawing's solder-temperature limit; catalog wave-solder availability does not approve an arbitrary solder profile.",
+      "Validate retention, mating cycles and aggregate cable/contact current under actual module load."
+    ],
+    "related": [
+      "C14663"
+    ]
+  },
+  "C353317": {
+    "role": "D1 and D3 shunt transients on the protected +12 V and -12 V rails.",
+    "pages": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "facts": [
+      "Jingdao SMF12CA is bidirectional: 12 V standoff, 13.3-14.7 V breakdown, 19.9 V maximum clamp at 10.1 A.",
+      "Peak power is 200 W for the specified 10/1000 us waveform, derated with temperature; it is not continuous power.",
+      "SOD-123FL, electrically symmetric terminals for the CA variant."
+    ],
+    "decisions": [
+      "Retain the bidirectional CA variant on both rails and short shunt-current return paths.",
+      "A 19.9 V clamp does not prove safety for loads rated only 15-18 V. Account for waveform, lead inductance, source impedance and downstream limits.",
+      "The TVS sits on the protected rail after the MOSFET. A shorted TVS is a rail short: the zudo-pd source overcurrent protection must clear it; the bus has no fuse.",
+      "The 12 V standoff is below the PD15 Board B maximum of 12.48 V; breakdown starts at 13.3 V. Accept with a bench leakage check at the highest supply voltage."
+    ],
+    "open_checks": [
+      "Check maximum normal PSU voltage against the 12 V standoff, including tolerances.",
+      "Validate surge and sustained-overvoltage response with representative source impedance."
+    ],
+    "related": [
+      "C16072",
+      "C87410"
+    ]
+  },
+  "C908214": {
+    "role": "D5 is the protected +5 V rail bidirectional transient suppressor.",
+    "pages": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "facts": [
+      "FUXINSEMI SMF5.0CA: 5 V standoff, 6.40-7.25 V breakdown, 9.2 V clamp at 21.7 A; 200 W on a 10/1000 us waveform.",
+      "Manufacturer package is SOD-123, body 2.7 by 1.8 mm nominal and 3.7 mm terminal span, each with stated tolerances.",
+      "CA is bidirectional; the two terminals are electrically interchangeable."
+    ],
+    "decisions": [
+      "Correct the previous 11.7 A pulse-current claim; use the exact manufacturer's table.",
+      "A 9.2 V clamp cannot by itself protect every nominal 5 V load.",
+      "D5 now uses the SOD-123 land zudo-bus:D_SOD-123 (KiCad D_SOD-123 geometry) instead of the SOD-123FL land.",
+      "D5 is after Q3; the 5.20 V PD15 maximum is above the 5.0 V standoff but below the 6.40 V minimum breakdown, so leakage must be checked on the bench."
+    ],
+    "open_checks": [
+      "Measure D5 leakage at 5.20 V and confirm the solder joint on the SOD-123 land.",
+      "Validate transient residual voltage at the farthest connector."
+    ],
+    "related": [
+      "C347462"
+    ]
+  },
+  "C15850": {
+    "role": "C1, C3 and C4 are 10 uF bulk capacitors on the protected +12 V, -12 V and +5 V rails.",
+    "pages": [
+      5,
+      6,
+      21,
+      63,
+      64,
+      65
+    ],
+    "facts": [
+      "Samsung CL21A106KAYNNNE: 10 uF, 25 V, X5R, 10% tolerance, 0805.",
+      "Samsung's catalog lists the CL21A106KAYNNN family in the X5R table; the final packaging code completes the purchased MPN.",
+      "This is a nonpolar ceramic capacitor. Applied DC voltage, temperature and aging affect available capacitance."
+    ],
+    "decisions": [
+      "Place each capacitor beside its rail TVS after the reverse-polarity MOSFET.",
+      "A generic claim that all 25 V X5R capacitors retain 65% at 12 V is unsupported; use the exact part's bias curve.",
+      "Board bulk capacitance per rail is 10 uF plus eight 100 nF bypass capacitors on +/-12 V; PD20 B20 is sized for 150/150/100 uF total load capacitance, so module capacitance is the deciding term."
+    ],
+    "open_checks": [
+      "Obtain part-specific DC-bias data or measure capacitance at 12 V.",
+      "Scope rail startup with representative modules."
+    ],
+    "related": [
+      "C353317",
+      "C908214"
+    ]
+  },
+  "C14663": {
+    "role": "C101-C108 and C201-C208 bypass each connector's negative and positive 12 V rails.",
+    "pages": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "facts": [
+      "YAGEO CC0603KRX7R9BB104: 100 nF, 50 V, X7R, 10% tolerance, 0603.",
+      "Nonpolar MLCC: mounting on the negative rail does not require an electrolytic-style polarity reversal.",
+      "The series specification covers package dimensions, dielectric behavior and ordering-code interpretation; it does not establish board-level transient performance."
+    ],
+    "decisions": [
+      "Retain all sixteen capacitors and short local rail-to-ground loops.",
+      "100 nF bypass capacitors do not replace bulk capacitance at a module or guarantee the source/cable impedance."
+    ],
+    "open_checks": [
+      "Check rail noise and load-step response at the farthest connector with representative modules.",
+      "Review DC-bias, assembly bending stress and crack risk for the fitted 0603 parts."
+    ],
+    "related": [
+      "C4749189",
+      "C353317"
+    ]
+  },
+  "C25623": {
+    "role": "R3 limits current through the +5 V rail indicator LED.",
+    "pages": [
+      2,
+      4,
+      5
+    ],
+    "facts": [
+      "Uniroyal 0805W8J0102T5E: 1 kilohm, 5%, 0805, 1/8 W rated at 70 C with temperature derating.",
+      "W8 encodes 1/8 W and J encodes 5% tolerance; this is not a YAGEO 0603 resistor."
+    ],
+    "decisions": [
+      "Correct the stale 0603 symbol identity in the human BOM while retaining the fitted 0805 footprint and C25623.",
+      "At 5.20 V maximum and 2.7 V minimum LED Vf the current is about 2.6 mA and dissipation about 7 mW; R1 and R2 moved to 2.2 kOhm C17520."
+    ],
+    "open_checks": [
+      "Check LED3 brightness at the lowest supported +5 V (4.81 V) where current falls to about 1.4 mA."
+    ],
+    "related": [
+      "C5382145"
+    ]
+  },
+  "C2286": {
+    "role": "LED1 indicates the negative 12 V rail.",
+    "pages": [
+      2,
+      3
+    ],
+    "facts": [
+      "KENTO KT-0603R: red 0603 LED, 20 mA maximum forward current, 5 V reverse rating.",
+      "The retrieved manufacturer's electrical table gives Vf 1.9-2.2 V at 20 mA and dominant wavelength 615-630 nm."
+    ],
+    "decisions": [
+      "The cathode faces the negative supply path and the anode faces ground through the circuit's series path; use the exported pin map to check the actual nets.",
+      "Preserve LED1 as the electrical reference; descriptive rail text must not replace the reference with LED1/-12V."
+    ],
+    "open_checks": [
+      "Confirm package cathode marking against reel samples and measure current/brightness at the actual rail voltage."
+    ],
+    "related": [
+      "C17520"
+    ]
+  },
+  "C19171392": {
+    "role": "LED2 indicates the positive 12 V rail.",
+    "pages": [
+      1,
+      2
+    ],
+    "facts": [
+      "YONGYUTAI YLED0603YG: yellow-green, 1.6 by 0.8 by 0.6 mm package, 30 mA maximum forward current, 5 V reverse rating.",
+      "Drawing explicitly labels pin 1 positive and pin 2 negative; Vf range 1.8-2.4 V at 20 mA."
+    ],
+    "decisions": [
+      "This LED's numbering is 1=anode, 2=cathode. Do not apply the red LED's pin-number convention to it.",
+      "Use LED0603-FD and preserve the supplier-specific polarity mapping."
+    ],
+    "open_checks": [
+      "Check reel polarity and actual brightness/current with the 2.2 kOhm resistor."
+    ],
+    "related": [
+      "C17520",
+      "C2286"
+    ]
+  },
+  "C5382145": {
+    "role": "LED3 indicates the selected 5 V distribution rail.",
+    "pages": [
+      2,
+      3,
+      4
+    ],
+    "facts": [
+      "NationStar NCD1608A1 is an ice-blue 0603 LED; the datasheet release is 2022-12-05.",
+      "Maximum forward current is 25 mA and reverse voltage is 5 V; package drawing includes the cathode mark.",
+      "Forward voltage is 2.7-3.3 V, 3.0 V typical, at the datasheet's 10 mA test current."
+    ],
+    "decisions": [
+      "The indicator sees the protected +5 V rail after Q3.",
+      "Use the device drawing's cathode marking rather than a generic blue-LED footprint assumption."
+    ],
+    "open_checks": [
+      "Confirm polarity on reel samples and useful brightness at the lowest delivered 5 V rail voltage."
+    ],
+    "related": [
+      "C25623",
+      "C347462"
+    ]
+  },
+  "C8465": {
+    "role": "P1/P2 are the two-pole screw-terminal power inputs.",
+    "pages": [
+      1
+    ],
+    "facts": [
+      "Kangnex WJ500V-5.08-2P: 5.08 mm pitch. Drawing recommends diameter 1.20 mm PCB holes with 0.05 mm tolerance.",
+      "The drawing distinguishes UL 300 V / 15 A and IEC 250 V / 18 A ratings, with 30-14 AWG wire and 6-7 mm strip length.",
+      "Ratings of the terminal alone do not rate the bus-board traces, fuses or diodes."
+    ],
+    "decisions": [
+      "P1 pin 1 is GND, pin 2 is -12 V input; P2 pin 1 is +5 V input, pin 2 is +12 V input.",
+      "Preserve terminal-facing polarity labels and verify the assembled viewpoint.",
+      "The footprint has the correct 5.08 mm pitch despite its P5.00 filename. Existing 1.30 mm drills are larger than the drawing's 1.20 mm recommendation; retain them pending assembly-process approval."
+    ],
+    "open_checks": [
+      "Verify footprint drills, wire access and enclosure clearance with the purchased part.",
+      "Check wire gauge, torque and strain relief for the actual installation."
+    ],
+    "related": [
+      "C305825"
+    ]
+  },
+  "C305825": {
+    "role": "P3-P6 are FASTON terminals for one protected supply as an alternative to P1/P2.",
+    "pages": [
+      1
+    ],
+    "facts": [
+      "TE 1217754-1 drawing C-1217754 revision D1: 6.35 mm tab, nominal 0.8 mm tab thickness and 5.08 mm PCB-tail pitch.",
+      "Recommended PCB holes are diameter 1.40 mm with 0.05 mm tolerance. The -1 variant uses tin over nickel; -2 has a different finish.",
+      "The dimensional drawing does not establish the previously claimed 7 A system current rating."
+    ],
+    "decisions": [
+      "Retain the custom power-faston-pin footprint and reconcile schematic assignments with the actual board footprint.",
+      "Both physical solder tails belong to the same electrical terminal. Use the pin map to distinguish raw input nets from protected module-output rails.",
+      "Measured PCB geometry matches the drawing's 5.08 mm tail pitch and 1.40 mm drills; both tails are on the same intended raw supply net."
+    ],
+    "open_checks": [
+      "Verify the assembled tab's fit, receptacle retention and insertion-force support; the pin/drill geometry has been checked against the TE drawing.",
+      "Establish mating receptacle, wire, insertion-force and strain-relief requirements; verify the loaded input temperature. Do not chain boards or use both inputs simultaneously."
+    ],
+    "related": [
+      "C8465"
+    ]
+  },
+  "C16072": {
+    "role": "Q1 is the +12 V reverse-polarity P-channel MOSFET between the +12 V input and the protected +12 V rail.",
+    "pages": [
+      1,
+      2
+    ],
+    "facts": [
+      "AOS AO4407A: VDS -30 V, VGS +/-25 V, ID -12 A at TA=25 C, SO-8.",
+      "RDS(ON) at most 13 mOhm at VGS=-10 V, ID=-12 A (10 mOhm typical); at most 38 mOhm at VGS=-5 V.",
+      "VGS(th) -1.7 to -3 V; body-diode VSD at most -1 V at -1 A; RthJA 60/75 C/W steady state (typ/max) on the datasheet test board."
+    ],
+    "decisions": [
+      "Power path (r3, 2026-12): input terminal -> reverse-polarity MOSFET -> protected rail, with the TVS and 10 uF bulk capacitor on the protected rail. The bus has no PTC: the zudo-pd source protects each rail (PD15 PTC 1.5/1.1/1.5 A hold, PD20 latched OC near 2.0/1.9/0.44 A), and a bus PTC (2 A hold, 4 A trip) would never act first while costing up to 0.1 ohm.",
+      "Drain (pins 5-8) on +12V in, source (pins 1-3) on +12V rail, gate pin 4 to GND through R4 (10 kOhm). The body diode conducts input-to-rail at power-up, then VGS of about -12 V enhances the channel.",
+      "With reversed input polarity the gate is at or above the source and the body diode is reverse biased, so the channel stays off.",
+      "The enhanced channel conducts in both directions. A source with active output discharge (PD20) can therefore discharge module capacitance; the board does not block reverse current from a daisy-chained second source.",
+      "At 1.7 A and an assumed hot RDS(ON) of 20 mOhm, conduction loss is about 58 mW."
+    ],
+    "open_checks": [
+      "Measure drop across Q1 at 1.2 A and 1.7 A on the prototype.",
+      "Check hot-plug and reverse-connection behavior with the bench procedure; reverse polarity has not been applied to hardware."
+    ],
+    "related": [
+      "C353317",
+      "C25804"
+    ]
+  },
+  "C87410": {
+    "role": "Q2 is the -12 V reverse-polarity N-channel MOSFET between the -12 V input and the protected -12 V rail.",
+    "pages": [
+      1,
+      2
+    ],
+    "facts": [
+      "AOS AO4468: VDS 30 V, VGS +/-20 V, ID 10.5 A at TA=25 C, SO-8.",
+      "RDS(ON) at most 17 mOhm at VGS=10 V (14 typical) and at most 23 mOhm at VGS=4.5 V; 24 mOhm max at TJ=125 C, VGS=10 V.",
+      "VGS(th) 1.2-2.4 V; IGSS test at +/-16 V."
+    ],
+    "decisions": [
+      "Power path (r3, 2026-12): input terminal -> reverse-polarity MOSFET -> protected rail, with the TVS and 10 uF bulk capacitor on the protected rail. The bus has no PTC: the zudo-pd source protects each rail (PD15 PTC 1.5/1.1/1.5 A hold, PD20 latched OC near 2.0/1.9/0.44 A), and a bus PTC (2 A hold, 4 A trip) would never act first while costing up to 0.1 ohm.",
+      "Drain (pins 5-8) on -12V in, source (pins 1-3) on -12V rail, gate pin 4 to GND through R5. With -12 V applied the gate sits about 12 V above the source, so the channel is on; the body diode conducts rail-to-input, which is the normal -12 V current direction.",
+      "D9 (BZT52C15S, 13.8-15.6 V) clamps gate-source so a transient on the -12 V input stays inside the +/-20 V VGS rating.",
+      "Reversed input (+ on the -12 V terminal) leaves VGS at or below zero and reverse-biases the body diode."
+    ],
+    "open_checks": [
+      "Measure drop across Q2 at 0.8 A and 1.6 A.",
+      "Confirm VGS with the PD15 maximum -12.37 V and with transients up to the D3 clamp."
+    ],
+    "related": [
+      "C353317",
+      "C260889",
+      "C25804"
+    ]
+  },
+  "C347462": {
+    "role": "Q3 is the +5 V reverse-polarity P-channel MOSFET between the +5 V input and the protected +5 V rail.",
+    "pages": [
+      1,
+      2
+    ],
+    "facts": [
+      "UMW AO4409: VDS -30 V, VGS +/-20 V, ID -15 A at TA=25 C, SO-8.",
+      "RDS(ON) at most 7.5 mOhm at VGS=-10 V and at most 12 mOhm at VGS=-4.5 V; VGS(th) -1.4 to -2.7 V.",
+      "This is the UMW second-source AO4409 datasheet, not the AOS original; use its own limits."
+    ],
+    "decisions": [
+      "Power path (r3, 2026-12): input terminal -> reverse-polarity MOSFET -> protected rail, with the TVS and 10 uF bulk capacitor on the protected rail. The bus has no PTC: the zudo-pd source protects each rail (PD15 PTC 1.5/1.1/1.5 A hold, PD20 latched OC near 2.0/1.9/0.44 A), and a bus PTC (2 A hold, 4 A trip) would never act first while costing up to 0.1 ohm.",
+      "Gate to GND through R6. At a 4.81 V minimum input, VGS is about -4.8 V, inside the 12 mOhm (-4.5 V) row with margin above the -2.7 V maximum threshold.",
+      "Replaces the D6+D8 series-diode path; with native external +5 V only (local AMS1117 mode retired by the owner on 2026-12-11) there is no selector."
+    ],
+    "open_checks": [
+      "Measure drop across Q3 at 0.5 A with the lowest supported +5 V input.",
+      "Confirm the UMW part marking and pinout on reel samples."
+    ],
+    "related": [
+      "C908214",
+      "C25804"
+    ]
+  },
+  "C260889": {
+    "role": "D9 clamps the Q2 gate-source voltage.",
+    "pages": [
+      1,
+      2
+    ],
+    "facts": [
+      "Diodes Inc. BZT52C15S-7-F: SOD-323, 200 mW, VZ 13.8-15.6 V at IZT 5 mA, IR 0.1 uA at VR 10.5 V."
+    ],
+    "decisions": [
+      "Cathode (pin 1) on Q2 gate, anode (pin 2) on the -12 V rail (Q2 source). Normal VGS (up to 12.37 V from PD15) stays below the minimum VZ.",
+      "R5 limits zener current during transients; with a 19.9 V TVS clamp the current is below 1 mA."
+    ],
+    "open_checks": [
+      "Check zener leakage at the highest normal -12 V magnitude does not reduce Q2 enhancement."
+    ],
+    "related": [
+      "C87410",
+      "C25804"
+    ]
+  },
+  "C25804": {
+    "role": "R4-R6 pull the reverse-polarity MOSFET gates to GND.",
+    "pages": [
+      1,
+      3,
+      4
+    ],
+    "facts": [
+      "Uniroyal 0603WAF1002T5E: 10 kOhm, 1%, 0603, 1/10 W at 70 C with derating."
+    ],
+    "decisions": [
+      "At 12.48 V, dissipation is about 16 mW. The value sets gate discharge after power removal and limits D9 current."
+    ],
+    "open_checks": [
+      "Observe gate turn-off time during supply removal on the bench."
+    ],
+    "related": [
+      "C16072",
+      "C87410",
+      "C347462"
+    ]
+  },
+  "C17520": {
+    "role": "R1 and R2 limit current through the -12 V and +12 V rail indicator LEDs.",
+    "pages": [
+      1,
+      3,
+      4
+    ],
+    "facts": [
+      "Uniroyal 0805W8F2201T5E: 2.2 kOhm, 1%, 0805, 1/8 W at 70 C with derating."
+    ],
+    "decisions": [
+      "Replaces the 1 kOhm C25623 on the 12 V rails: at 12.48 V maximum, 1.8 V minimum LED Vf and 2.178 kOhm minimum resistance, LED current is at most 4.9 mA and dissipation at most 53 mW, against about 120 mW with 1 kOhm."
+    ],
+    "open_checks": [
+      "Check LED brightness at 4-5 mA in the enclosure."
+    ],
+    "related": [
+      "C2286",
+      "C19171392"
+    ]
+  }
+}

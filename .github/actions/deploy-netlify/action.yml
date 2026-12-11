@@ -23,7 +23,7 @@ inputs:
   build-dir:
     description: 'Directory containing build output'
     required: false
-    default: 'doc/build'
+    default: 'doc/dist'
   init-netlify:
     description: 'Run netlify link to initialize site connection (for first-time setup)'
     required: false

@@ -1,0 +1,4248 @@
+{
+  "sha": "01356b8397dfa374002388df7883791248eb1f6c",
+  "base": "https://pd.takazudomodular.com/",
+  "recorded": "2026-12-11T23:39:08.318Z",
+  "captured": [
+    {
+      "url": "https://pd.takazudomodular.com/",
+      "hash": "e77b9a5da31458e34835656fd9ab7c5f27b9b9cdbde3876ae3384c18d4aed7e9",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "landing-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 10422.796875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 1280,
+          "height": 10243,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 616,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/",
+      "hash": "e77b9a5da31458e34835656fd9ab7c5f27b9b9cdbde3876ae3384c18d4aed7e9",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "landing-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 10422.796875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 1280,
+          "height": 10243,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 616,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/",
+      "hash": "e77b9a5da31458e34835656fd9ab7c5f27b9b9cdbde3876ae3384c18d4aed7e9",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "landing-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 14214.984375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 14067.1875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 171.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/",
+      "hash": "e77b9a5da31458e34835656fd9ab7c5f27b9b9cdbde3876ae3384c18d4aed7e9",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "landing-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 14214.984375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 14067.1875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 171.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/components/catalog/",
+      "hash": "7b3b45f17eb2bb5591085b9af638f6d3e4334bdab154cb97a8062c2d5bd95ebd",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "catalog-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Catalog | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 147593.0625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 147413.265625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/components/catalog/",
+      "hash": "7b3b45f17eb2bb5591085b9af638f6d3e4334bdab154cb97a8062c2d5bd95ebd",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "catalog-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Catalog | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 147593.0625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 147413.265625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/components/catalog/",
+      "hash": "7b3b45f17eb2bb5591085b9af638f6d3e4334bdab154cb97a8062c2d5bd95ebd",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "catalog-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Catalog | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 172623.015625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 172475.21875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/components/catalog/",
+      "hash": "7b3b45f17eb2bb5591085b9af638f6d3e4334bdab154cb97a8062c2d5bd95ebd",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "catalog-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Catalog | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 172623.015625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 172475.21875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/components/records/dealon-dw254p-2x8-l0-c4749189/",
+      "hash": "5c711ab34c974b2c1de4e1b0470d0d7ccc24517c75c49733d4db36337a34c014",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "connector-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "DW254P-2X8-L0 | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 19607.578125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 19427.78125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/components/records/dealon-dw254p-2x8-l0-c4749189/",
+      "hash": "5c711ab34c974b2c1de4e1b0470d0d7ccc24517c75c49733d4db36337a34c014",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "connector-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "DW254P-2X8-L0 | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 19607.578125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 19427.78125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/components/records/dealon-dw254p-2x8-l0-c4749189/",
+      "hash": "5c711ab34c974b2c1de4e1b0470d0d7ccc24517c75c49733d4db36337a34c014",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "connector-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "DW254P-2X8-L0 | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 27924.828125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 27777.03125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 171.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/components/records/dealon-dw254p-2x8-l0-c4749189/",
+      "hash": "5c711ab34c974b2c1de4e1b0470d0d7ccc24517c75c49733d4db36337a34c014",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "connector-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "DW254P-2X8-L0 | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 27924.828125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 27777.03125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 171.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/components/records/umw-ao3401a-c347476/",
+      "hash": "cde44e353616d22825d93cff3189cc9c970d05f73dde25e66163c9a6c3e9928e",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "mosfet-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "AO3401A | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 20852.328125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 20672.53125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/components/records/umw-ao3401a-c347476/",
+      "hash": "cde44e353616d22825d93cff3189cc9c970d05f73dde25e66163c9a6c3e9928e",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "mosfet-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "AO3401A | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 20852.328125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 20672.53125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/components/records/umw-ao3401a-c347476/",
+      "hash": "cde44e353616d22825d93cff3189cc9c970d05f73dde25e66163c9a6c3e9928e",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "mosfet-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "AO3401A | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 31361.25,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 31213.453125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/components/records/umw-ao3401a-c347476/",
+      "hash": "cde44e353616d22825d93cff3189cc9c970d05f73dde25e66163c9a6c3e9928e",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "mosfet-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "AO3401A | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 31361.25,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 31213.453125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/project/jlcpcb-package/",
+      "hash": "c5fdf30a738a10390ceb9e75c6a370e35ba3aaf5b5ee0b87d2fb627b59685361",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "ordering-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "JLCPCB Package Preparation | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 2820.609375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 2640.8125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 171.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/project/jlcpcb-package/",
+      "hash": "c5fdf30a738a10390ceb9e75c6a370e35ba3aaf5b5ee0b87d2fb627b59685361",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "ordering-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "JLCPCB Package Preparation | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 2820.609375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 2640.8125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 171.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/project/jlcpcb-package/",
+      "hash": "c5fdf30a738a10390ceb9e75c6a370e35ba3aaf5b5ee0b87d2fb627b59685361",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "ordering-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "JLCPCB Package Preparation | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 4577.5625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 4429.765625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 249.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/project/jlcpcb-package/",
+      "hash": "c5fdf30a738a10390ceb9e75c6a370e35ba3aaf5b5ee0b87d2fb627b59685361",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "ordering-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "JLCPCB Package Preparation | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 4577.5625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 4429.765625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 249.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/architecture/pd15/",
+      "hash": "c93f29f164a711606341a6d99caa94b23c0b478b9e301f05c877063100570730",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "budget-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 — P15 plus Board B | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 2912.984375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 2733.1875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/architecture/pd15/",
+      "hash": "c93f29f164a711606341a6d99caa94b23c0b478b9e301f05c877063100570730",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "budget-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 — P15 plus Board B | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 2912.984375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 2733.1875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/architecture/pd15/",
+      "hash": "c93f29f164a711606341a6d99caa94b23c0b478b9e301f05c877063100570730",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "budget-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 — P15 plus Board B | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 4185.078125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 4037.28125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 171.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/architecture/pd15/",
+      "hash": "c93f29f164a711606341a6d99caa94b23c0b478b9e301f05c877063100570730",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "budget-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 — P15 plus Board B | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 4212.328125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 4064.53125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 171.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/verification/power-rail-bench-test/",
+      "hash": "7769dde483df9232ecec680b0b74d60593dc437e493c72d53e71e318bb0465d4",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "bench-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Power Rail Bench Test Procedure | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 8265.96875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 8086.171875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 171.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/verification/power-rail-bench-test/",
+      "hash": "7769dde483df9232ecec680b0b74d60593dc437e493c72d53e71e318bb0465d4",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "bench-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Power Rail Bench Test Procedure | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 8265.96875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 8086.171875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 171.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/verification/power-rail-bench-test/",
+      "hash": "7769dde483df9232ecec680b0b74d60593dc437e493c72d53e71e318bb0465d4",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "bench-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Power Rail Bench Test Procedure | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 12461.71875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 12313.921875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 249.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/verification/power-rail-bench-test/",
+      "hash": "7769dde483df9232ecec680b0b74d60593dc437e493c72d53e71e318bb0465d4",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "bench-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Power Rail Bench Test Procedure | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 12461.71875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 12313.921875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 249.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/cooling/",
+      "hash": "ed475dae68576ef062c655cb871085b6ef408885df6eee259c88e48ecff482dc",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "cover-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 Cooling Plate (A1) | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 29474.703125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 29294.90625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/cooling/",
+      "hash": "ed475dae68576ef062c655cb871085b6ef408885df6eee259c88e48ecff482dc",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "cover-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 Cooling Plate (A1) | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 29474.703125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 29294.90625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/cooling/",
+      "hash": "ed475dae68576ef062c655cb871085b6ef408885df6eee259c88e48ecff482dc",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "cover-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 Cooling Plate (A1) | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 44307.734375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 44159.9375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 249.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/cooling/",
+      "hash": "ed475dae68576ef062c655cb871085b6ef408885df6eee259c88e48ecff482dc",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "cover-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 Cooling Plate (A1) | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 44307.734375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 44159.9375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 249.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "viewer-assembled-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 126.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "viewer-exploded-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 126.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "viewer-xray-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 126.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "viewer-assembled-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 126.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "viewer-exploded-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 126.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "viewer-xray-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 126.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/",
+      "hash": "b29a0c36769c5d05be89361b22535e8787732355476bd7dbfe2e5d4f5df085d7",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "project-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 3159.65625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 2979.859375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/",
+      "hash": "b29a0c36769c5d05be89361b22535e8787732355476bd7dbfe2e5d4f5df085d7",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "search-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 3159.65625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 2979.859375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/",
+      "hash": "b29a0c36769c5d05be89361b22535e8787732355476bd7dbfe2e5d4f5df085d7",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "project-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 3159.65625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 2979.859375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/",
+      "hash": "b29a0c36769c5d05be89361b22535e8787732355476bd7dbfe2e5d4f5df085d7",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "search-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 3159.65625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 2979.859375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/",
+      "hash": "b29a0c36769c5d05be89361b22535e8787732355476bd7dbfe2e5d4f5df085d7",
+      "width": 1024,
+      "height": 900,
+      "theme": "light",
+      "file": "project-1024-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1024,
+          "height": 3143.84375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1024,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 800,
+          "height": 2964.046875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 736,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/",
+      "hash": "b29a0c36769c5d05be89361b22535e8787732355476bd7dbfe2e5d4f5df085d7",
+      "width": 1024,
+      "height": 900,
+      "theme": "dark",
+      "file": "project-1024-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1024,
+          "height": 3143.84375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1024,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 800,
+          "height": 2964.046875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 736,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/",
+      "hash": "b29a0c36769c5d05be89361b22535e8787732355476bd7dbfe2e5d4f5df085d7",
+      "width": 1023,
+      "height": 900,
+      "theme": "light",
+      "file": "project-1023-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1023,
+          "height": 3089.84375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1023,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 800,
+          "height": 2942.046875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 752,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/",
+      "hash": "b29a0c36769c5d05be89361b22535e8787732355476bd7dbfe2e5d4f5df085d7",
+      "width": 1023,
+      "height": 900,
+      "theme": "dark",
+      "file": "project-1023-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1023,
+          "height": 3089.84375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1023,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 800,
+          "height": 2942.046875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 752,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/",
+      "hash": "b29a0c36769c5d05be89361b22535e8787732355476bd7dbfe2e5d4f5df085d7",
+      "width": 768,
+      "height": 900,
+      "theme": "light",
+      "file": "project-768-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 768,
+          "height": 3101.046875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 768,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 768,
+          "height": 2953.25,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 720,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/",
+      "hash": "b29a0c36769c5d05be89361b22535e8787732355476bd7dbfe2e5d4f5df085d7",
+      "width": 768,
+      "height": 900,
+      "theme": "dark",
+      "file": "project-768-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 768,
+          "height": 3101.046875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 768,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 768,
+          "height": 2953.25,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 720,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/",
+      "hash": "b29a0c36769c5d05be89361b22535e8787732355476bd7dbfe2e5d4f5df085d7",
+      "width": 767,
+      "height": 900,
+      "theme": "light",
+      "file": "project-767-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 767,
+          "height": 3100.421875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 767,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 767,
+          "height": 2952.625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 719,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/",
+      "hash": "b29a0c36769c5d05be89361b22535e8787732355476bd7dbfe2e5d4f5df085d7",
+      "width": 767,
+      "height": 900,
+      "theme": "dark",
+      "file": "project-767-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 767,
+          "height": 3100.421875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 767,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 767,
+          "height": 2952.625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 719,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/",
+      "hash": "b29a0c36769c5d05be89361b22535e8787732355476bd7dbfe2e5d4f5df085d7",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "project-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 3970.28125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 3822.484375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/",
+      "hash": "b29a0c36769c5d05be89361b22535e8787732355476bd7dbfe2e5d4f5df085d7",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "nav-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 3970.28125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 3822.484375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/",
+      "hash": "b29a0c36769c5d05be89361b22535e8787732355476bd7dbfe2e5d4f5df085d7",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "search-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 | zudo-pd + LED Lamp",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 3970.28125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 3822.484375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/",
+      "hash": "b29a0c36769c5d05be89361b22535e8787732355476bd7dbfe2e5d4f5df085d7",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "project-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 3970.28125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 3822.484375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/",
+      "hash": "b29a0c36769c5d05be89361b22535e8787732355476bd7dbfe2e5d4f5df085d7",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "nav-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 3970.28125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 3822.484375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/docs/pd15/",
+      "hash": "b29a0c36769c5d05be89361b22535e8787732355476bd7dbfe2e5d4f5df085d7",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "search-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "PD15 | zudo-pd + LED Lamp",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 3970.28125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 3822.484375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 1051,
+      "height": 900,
+      "theme": "light",
+      "file": "viewer-assembled-1051-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 1051,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1051,
+          "height": 126.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1051,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 1051,
+      "height": 900,
+      "theme": "dark",
+      "file": "viewer-assembled-1051-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 1051,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1051,
+          "height": 126.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1051,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 1050,
+      "height": 900,
+      "theme": "light",
+      "file": "viewer-assembled-1050-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 1050,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1050,
+          "height": 123.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1050,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 1050,
+      "height": 900,
+      "theme": "dark",
+      "file": "viewer-assembled-1050-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 1050,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1050,
+          "height": 123.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1050,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 761,
+      "height": 900,
+      "theme": "light",
+      "file": "viewer-assembled-761-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 761,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 761,
+          "height": 123.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 761,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 761,
+      "height": 900,
+      "theme": "dark",
+      "file": "viewer-assembled-761-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 761,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 761,
+          "height": 123.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 761,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 760,
+      "height": 900,
+      "theme": "light",
+      "file": "viewer-controls-760-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 760,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 760,
+          "height": 102.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 215.953125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 760,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 760,
+      "height": 900,
+      "theme": "dark",
+      "file": "viewer-controls-760-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 760,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 760,
+          "height": 102.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 215.953125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 760,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 760,
+      "height": 900,
+      "theme": "light",
+      "file": "viewer-assembled-760-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 760,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 760,
+          "height": 102.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 215.953125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 760,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 760,
+      "height": 900,
+      "theme": "dark",
+      "file": "viewer-assembled-760-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 760,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 760,
+          "height": 102.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 215.953125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 760,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "viewer-controls-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 114.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 203.53125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 812,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "viewer-controls-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 114.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 203.53125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 812,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "viewer-assembled-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 114.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 203.53125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 812,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "viewer-assembled-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 114.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 203.53125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 812,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "viewer-exploded-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 114.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 203.53125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 812,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "viewer-exploded-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 114.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 203.53125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 812,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "viewer-xray-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 114.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 203.53125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 812,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "viewer-xray-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 114.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 203.53125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 812,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd20-3d.html",
+      "hash": "30935ac8962e40d0d10d3328b5b79affd471383977cb0ebc3bdeb19b5ac9d102",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "viewer20-assembled-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 20 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 126.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd20-3d.html",
+      "hash": "30935ac8962e40d0d10d3328b5b79affd471383977cb0ebc3bdeb19b5ac9d102",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "viewer20-assembled-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 20 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 126.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd20-3d.html",
+      "hash": "30935ac8962e40d0d10d3328b5b79affd471383977cb0ebc3bdeb19b5ac9d102",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "viewer20-exploded-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 20 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 126.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd20-3d.html",
+      "hash": "30935ac8962e40d0d10d3328b5b79affd471383977cb0ebc3bdeb19b5ac9d102",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "viewer20-exploded-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 20 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 126.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd20-3d.html",
+      "hash": "30935ac8962e40d0d10d3328b5b79affd471383977cb0ebc3bdeb19b5ac9d102",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "viewer20-xray-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 20 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 126.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd20-3d.html",
+      "hash": "30935ac8962e40d0d10d3328b5b79affd471383977cb0ebc3bdeb19b5ac9d102",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "viewer20-xray-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 20 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 126.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1440,
+          "height": 900,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd20-3d.html",
+      "hash": "30935ac8962e40d0d10d3328b5b79affd471383977cb0ebc3bdeb19b5ac9d102",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "viewer20-controls-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 20 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 114.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 203.53125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 812,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd20-3d.html",
+      "hash": "30935ac8962e40d0d10d3328b5b79affd471383977cb0ebc3bdeb19b5ac9d102",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "viewer20-controls-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 20 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 114.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 203.53125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 812,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd20-3d.html",
+      "hash": "30935ac8962e40d0d10d3328b5b79affd471383977cb0ebc3bdeb19b5ac9d102",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "viewer20-assembled-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 20 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 114.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 203.53125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 812,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd20-3d.html",
+      "hash": "30935ac8962e40d0d10d3328b5b79affd471383977cb0ebc3bdeb19b5ac9d102",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "viewer20-assembled-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 20 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 114.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 203.53125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 812,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd20-3d.html",
+      "hash": "30935ac8962e40d0d10d3328b5b79affd471383977cb0ebc3bdeb19b5ac9d102",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "viewer20-exploded-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 20 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 114.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 203.53125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 812,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd20-3d.html",
+      "hash": "30935ac8962e40d0d10d3328b5b79affd471383977cb0ebc3bdeb19b5ac9d102",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "viewer20-exploded-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 20 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 114.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 203.53125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 812,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd20-3d.html",
+      "hash": "30935ac8962e40d0d10d3328b5b79affd471383977cb0ebc3bdeb19b5ac9d102",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "viewer20-xray-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 20 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 114.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 203.53125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 812,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd20-3d.html",
+      "hash": "30935ac8962e40d0d10d3328b5b79affd471383977cb0ebc3bdeb19b5ac9d102",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "viewer20-xray-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 20 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 114.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 203.53125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 812,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 900,
+      "height": 500,
+      "theme": "light",
+      "file": "short-assembled-900x500-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 900,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 900,
+          "height": 123.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 900,
+          "height": 500,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 900,
+      "height": 500,
+      "theme": "dark",
+      "file": "short-assembled-900x500-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 900,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 900,
+          "height": 123.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 900,
+          "height": 500,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 900,
+      "height": 501,
+      "theme": "light",
+      "file": "short-assembled-900x501-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 900,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 900,
+          "height": 123.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 900,
+          "height": 501,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "hash": "b2d5abbd8a30f82fcaaaaf00b690fb3bf69612acab5cb20e4732c8a20b945339",
+      "width": 900,
+      "height": 501,
+      "theme": "dark",
+      "file": "short-assembled-900x501-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-pd 15 · 3D preview",
+        "overflow": 0,
+        "body": {
+          "width": 900,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 900,
+          "height": 123.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 900,
+          "height": 501,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    }
+  ],
+  "errors": []
+}

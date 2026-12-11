@@ -2,9 +2,9 @@
 
 Version 2 covers the four unused TE 1217754-1 terminals P3–P6 with one hollow part. Integral rails engage the PCB's two open-ended 10 × 2 mm slots. No internal dividers, screws, separate retainer, snap action or tight clamping. Slide from the short edge along -X to install; slide along +X to remove.
 
-Print one `doc/static/models/faston-cover/faston-cover-v2.stl`, in millimetres at 100% scale. STEP, previews and `fit-report.json` are in the same directory. The old screw-based v1 has been superseded.
+Print one `doc/public/models/faston-cover/faston-cover-v2.stl`, in millimetres at 100% scale. STEP, previews and `fit-report.json` are in the same directory. The old screw-based v1 has been superseded.
 
-Full dimensions, installation and limitations: `doc/docs/overview/faston-cover.md`.
+Full dimensions, installation and limitations: `doc/src/content/docs/overview/faston-cover.md`.
 
 ## Rebuild
 

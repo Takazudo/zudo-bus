@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "path": ".nojekyll",
+      "reason": "Existing public site metadata, icon or project illustration retained for URL compatibility."
+    },
+    {
+      "path": "_redirects",
+      "reason": "Existing public site metadata, icon or project illustration retained for URL compatibility."
+    },
+    {
+      "path": "assets/bus-preview/assembled.png",
+      "reason": "Offline board preview and reviewed assembly views. Geometry is illustrative."
+    },
+    {
+      "path": "assets/bus-preview/bus-3d.html",
+      "reason": "Offline board preview and reviewed assembly views. Geometry is illustrative."
+    },
+    {
+      "path": "assets/bus-preview/cover.png",
+      "reason": "Offline board preview and reviewed assembly views. Geometry is illustrative."
+    },
+    {
+      "path": "assets/bus-preview/exploded.png",
+      "reason": "Offline board preview and reviewed assembly views. Geometry is illustrative."
+    },
+    {
+      "path": "favicon-16x16.png",
+      "reason": "Existing public site metadata, icon or project illustration retained for URL compatibility."
+    },
+    {
+      "path": "favicon-32x32.png",
+      "reason": "Existing public site metadata, icon or project illustration retained for URL compatibility."
+    },
+    {
+      "path": "favicon.ico",
+      "reason": "Existing public site metadata, icon or project illustration retained for URL compatibility."
+    },
+    {
+      "path": "favicon.svg",
+      "reason": "Existing public site metadata, icon or project illustration retained for URL compatibility."
+    },
+    {
+      "path": "footprints-svg/C0603.svg",
+      "reason": "Archived public footprint illustration, separate from the fitted board pin map."
+    },
+    {
+      "path": "footprints-svg/C0805.svg",
+      "reason": "Archived public footprint illustration, separate from the fitted board pin map."
+    },
+    {
+      "path": "footprints-svg/CONN-TH_1217754-1.svg",
+      "reason": "Archived public footprint illustration, separate from the fitted board pin map."
+    },
+    {
+      "path": "footprints-svg/CONN-TH_2P-P5.00_WJ500V-5.08-2P.svg",
+      "reason": "Archived public footprint illustration, separate from the fitted board pin map."
+    },
+    {
+      "path": "footprints-svg/F1812.svg",
+      "reason": "Archived public footprint illustration, separate from the fitted board pin map."
+    },
+    {
+      "path": "footprints-svg/HDR-TH_16P-P2.54-H-M-R2-C8-S2.54.svg",
+      "reason": "Archived public footprint illustration, separate from the fitted board pin map."
+    },
+    {
+      "path": "footprints-svg/HDR-TH_3P-P2.54-V-M-1.svg",
+      "reason": "Archived public footprint illustration, separate from the fitted board pin map."
+    },
+    {
+      "path": "footprints-svg/LED0603-FD.svg",
+      "reason": "Archived public footprint illustration, separate from the fitted board pin map."
+    },
+    {
+      "path": "footprints-svg/LED0603-RD.svg",
+      "reason": "Archived public footprint illustration, separate from the fitted board pin map."
+    },
+    {
+      "path": "footprints-svg/R0603.svg",
+      "reason": "Archived public footprint illustration, separate from the fitted board pin map."
+    },
+    {
+      "path": "footprints-svg/SOD-123F_L2.8-W1.8-LS3.7-RD.svg",
+      "reason": "Archived public footprint illustration, separate from the fitted board pin map."
+    },
+    {
+      "path": "footprints-svg/SOD-123_L2.8-W1.8-LS3.7-BI.svg",
+      "reason": "Archived public footprint illustration, separate from the fitted board pin map."
+    },
+    {
+      "path": "footprints-svg/SOT-223_L6.5-W3.5-P2.30-LS7.0-BR.svg",
+      "reason": "Archived public footprint illustration, separate from the fitted board pin map."
+    },
+    {
+      "path": "footprints-svg/SOT-89-3_L4.5-W2.5-P1.50-LS4.1-BR-1.svg",
+      "reason": "Archived public footprint illustration, separate from the fitted board pin map."
+    },
+    {
+      "path": "images/connector-revision.png",
+      "reason": "Existing public site metadata, icon or project illustration retained for URL compatibility."
+    },
+    {
+      "path": "img/enlarge.svg",
+      "reason": "Existing public site metadata, icon or project illustration retained for URL compatibility."
+    },
+    {
+      "path": "img/favicon.ico",
+      "reason": "Existing public site metadata, icon or project illustration retained for URL compatibility."
+    },
+    {
+      "path": "img/logo.svg",
+      "reason": "Existing public site metadata, icon or project illustration retained for URL compatibility."
+    },
+    {
+      "path": "kicad/footprint-library-setup.png",
+      "reason": "Existing public site metadata, icon or project illustration retained for URL compatibility."
+    },
+    {
+      "path": "models/faston-cover/exploded.png",
+      "reason": "Project FASTON cover manufacturing model, dimensional report or assembly illustration."
+    },
+    {
+      "path": "models/faston-cover/faston-cover-fit-assembly.step",
+      "reason": "Project FASTON cover manufacturing model, dimensional report or assembly illustration."
+    },
+    {
+      "path": "models/faston-cover/faston-cover-v2.step",
+      "reason": "Project FASTON cover manufacturing model, dimensional report or assembly illustration."
+    },
+    {
+      "path": "models/faston-cover/faston-cover-v2.stl",
+      "reason": "Project FASTON cover manufacturing model, dimensional report or assembly illustration."
+    },
+    {
+      "path": "models/faston-cover/fit-report.json",
+      "reason": "Project FASTON cover manufacturing model, dimensional report or assembly illustration."
+    },
+    {
+      "path": "models/faston-cover/fitted.png",
+      "reason": "Project FASTON cover manufacturing model, dimensional report or assembly illustration."
+    },
+    {
+      "path": "models/faston-cover/rails.png",
+      "reason": "Project FASTON cover manufacturing model, dimensional report or assembly illustration."
+    },
+    {
+      "path": "models/faston-cover/underside.png",
+      "reason": "Project FASTON cover manufacturing model, dimensional report or assembly illustration."
+    },
+    {
+      "path": "netlify.toml",
+      "reason": "Existing public site metadata, icon or project illustration retained for URL compatibility."
+    },
+    {
+      "path": "orders/2026-09-20/ORDER-NOTES.txt",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-09-20/SUPERSEDED.txt",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-09-20/bom.csv",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-09-20/cpl.csv",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-09-20/gerber-bottom.png",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-09-20/gerber-top.png",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-09-20/zudo-bus-gerbers.zip",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-09-20/zudo-bus-order-2026-09-20.zip",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-09-20-r2/ORDER-NOTES.txt",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-09-20-r2/bom.csv",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-09-20-r2/cpl.csv",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-09-20-r2/gerber-bottom.png",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-09-20-r2/gerber-top.png",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-09-20-r2/zudo-bus-gerbers.zip",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-09-20-r2/zudo-bus-order-2026-09-20-r2.zip",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-11-r3/ORDER-NOTES.txt",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-11-r3/bom.csv",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-11-r3/cpl.csv",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-11-r3/gerber-bottom.png",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-11-r3/gerber-top.png",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-11-r3/zudo-bus-gerbers.zip",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-11-r3/zudo-bus-order-2026-12-11-r3.zip",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-11-r4/ORDER-NOTES.txt",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-11-r4/bom.csv",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-11-r4/cpl.csv",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-11-r4/gerber-bottom.png",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-11-r4/gerber-top.png",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-11-r4/zudo-bus-gerbers.zip",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-11-r4/zudo-bus-order-2026-12-11-r4.zip",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    }
+  ]
+}

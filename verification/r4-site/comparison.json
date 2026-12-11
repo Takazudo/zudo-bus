@@ -1,0 +1,488 @@
+{
+  "paired": 78,
+  "errors": [],
+  "summary": [
+    {
+      "file": "landing-1440-light.png",
+      "reference": "https://pd.takazudomodular.com/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/",
+      "differences": []
+    },
+    {
+      "file": "landing-1440-dark.png",
+      "reference": "https://pd.takazudomodular.com/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/",
+      "differences": []
+    },
+    {
+      "file": "landing-375-light.png",
+      "reference": "https://pd.takazudomodular.com/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/",
+      "differences": []
+    },
+    {
+      "file": "landing-375-dark.png",
+      "reference": "https://pd.takazudomodular.com/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/",
+      "differences": []
+    },
+    {
+      "file": "project-1440-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "differences": []
+    },
+    {
+      "file": "search-1440-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "differences": []
+    },
+    {
+      "file": "project-1440-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "differences": []
+    },
+    {
+      "file": "search-1440-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "differences": []
+    },
+    {
+      "file": "project-1024-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "differences": []
+    },
+    {
+      "file": "project-1024-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "differences": []
+    },
+    {
+      "file": "project-1023-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "differences": []
+    },
+    {
+      "file": "project-1023-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "differences": []
+    },
+    {
+      "file": "project-768-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "differences": []
+    },
+    {
+      "file": "project-768-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "differences": []
+    },
+    {
+      "file": "project-767-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "differences": []
+    },
+    {
+      "file": "project-767-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "differences": []
+    },
+    {
+      "file": "project-375-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "differences": []
+    },
+    {
+      "file": "nav-375-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "differences": []
+    },
+    {
+      "file": "search-375-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "differences": []
+    },
+    {
+      "file": "project-375-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "differences": []
+    },
+    {
+      "file": "nav-375-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "differences": []
+    },
+    {
+      "file": "search-375-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "differences": []
+    },
+    {
+      "file": "catalog-1440-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/components/catalog/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/catalog/",
+      "differences": []
+    },
+    {
+      "file": "catalog-1440-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/components/catalog/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/catalog/",
+      "differences": []
+    },
+    {
+      "file": "catalog-375-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/components/catalog/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/catalog/",
+      "differences": []
+    },
+    {
+      "file": "catalog-375-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/components/catalog/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/catalog/",
+      "differences": []
+    },
+    {
+      "file": "connector-1440-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/components/records/dealon-dw254p-2x8-l0-c4749189/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/records/c4749189/",
+      "differences": []
+    },
+    {
+      "file": "connector-1440-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/components/records/dealon-dw254p-2x8-l0-c4749189/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/records/c4749189/",
+      "differences": []
+    },
+    {
+      "file": "connector-375-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/components/records/dealon-dw254p-2x8-l0-c4749189/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/records/c4749189/",
+      "differences": []
+    },
+    {
+      "file": "connector-375-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/components/records/dealon-dw254p-2x8-l0-c4749189/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/records/c4749189/",
+      "differences": []
+    },
+    {
+      "file": "mosfet-1440-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/components/records/umw-ao3401a-c347476/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/records/c347462/",
+      "differences": []
+    },
+    {
+      "file": "mosfet-1440-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/components/records/umw-ao3401a-c347476/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/records/c347462/",
+      "differences": []
+    },
+    {
+      "file": "mosfet-375-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/components/records/umw-ao3401a-c347476/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/records/c347462/",
+      "differences": []
+    },
+    {
+      "file": "mosfet-375-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/components/records/umw-ao3401a-c347476/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/records/c347462/",
+      "differences": []
+    },
+    {
+      "file": "ordering-1440-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/project/jlcpcb-package/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/ordering/",
+      "differences": []
+    },
+    {
+      "file": "ordering-1440-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/project/jlcpcb-package/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/ordering/",
+      "differences": []
+    },
+    {
+      "file": "ordering-375-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/project/jlcpcb-package/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/ordering/",
+      "differences": []
+    },
+    {
+      "file": "ordering-375-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/project/jlcpcb-package/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/ordering/",
+      "differences": []
+    },
+    {
+      "file": "budget-1440-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/architecture/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/power-budget/",
+      "differences": []
+    },
+    {
+      "file": "budget-1440-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/architecture/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/power-budget/",
+      "differences": []
+    },
+    {
+      "file": "budget-375-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/architecture/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/power-budget/",
+      "differences": []
+    },
+    {
+      "file": "budget-375-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/architecture/pd15/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/power-budget/",
+      "differences": []
+    },
+    {
+      "file": "bench-1440-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/verification/power-rail-bench-test/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/bench-acceptance/",
+      "differences": []
+    },
+    {
+      "file": "bench-1440-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/verification/power-rail-bench-test/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/bench-acceptance/",
+      "differences": []
+    },
+    {
+      "file": "bench-375-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/verification/power-rail-bench-test/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/bench-acceptance/",
+      "differences": []
+    },
+    {
+      "file": "bench-375-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/verification/power-rail-bench-test/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/bench-acceptance/",
+      "differences": []
+    },
+    {
+      "file": "cover-1440-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/cooling/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/faston-cover/",
+      "differences": []
+    },
+    {
+      "file": "cover-1440-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/cooling/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/faston-cover/",
+      "differences": []
+    },
+    {
+      "file": "cover-375-light.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/cooling/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/faston-cover/",
+      "differences": []
+    },
+    {
+      "file": "cover-375-dark.png",
+      "reference": "https://pd.takazudomodular.com/docs/pd15/cooling/",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/faston-cover/",
+      "differences": []
+    },
+    {
+      "file": "short-assembled-900x500-light.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": [
+        [
+          "h1",
+          "size",
+          "24px",
+          "16px"
+        ]
+      ]
+    },
+    {
+      "file": "short-assembled-900x500-dark.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": [
+        [
+          "h1",
+          "size",
+          "24px",
+          "16px"
+        ]
+      ]
+    },
+    {
+      "file": "short-assembled-900x501-light.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "short-assembled-900x501-dark.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-assembled-1440-light.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-assembled-1440-dark.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-exploded-1440-light.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-exploded-1440-dark.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-xray-1440-light.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-xray-1440-dark.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-assembled-1051-light.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-assembled-1051-dark.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-assembled-1050-light.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-assembled-1050-dark.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-assembled-761-light.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-assembled-761-dark.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-controls-760-light.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-controls-760-dark.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-assembled-760-light.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-assembled-760-dark.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-controls-375-light.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-controls-375-dark.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-assembled-375-light.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-assembled-375-dark.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-exploded-375-light.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-exploded-375-dark.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-xray-375-light.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    },
+    {
+      "file": "viewer-xray-375-dark.png",
+      "reference": "https://pd.takazudomodular.com/assets/pd-preview/pd15-3d.html",
+      "actual": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "differences": []
+    }
+  ]
+}

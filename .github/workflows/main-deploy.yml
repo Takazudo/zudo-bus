@@ -37,13 +37,10 @@ jobs:
         uses: actions/checkout@v6
         with:
           lfs: false
+          fetch-depth: 0
 
-      - name: Build Docusaurus application
-        uses: ./.github/actions/build-docusaurus
-        with:
-          node-version: '20'
-          pnpm-version: '10'
-          working-directory: 'doc'
+      - name: Build circuit documentation
+        uses: ./.github/actions/build-doc
 
       - name: Monitor Build Performance
         run: |
@@ -51,14 +48,14 @@ jobs:
           echo "================================"
 
           # Calculate sizes (using portable commands)
-          BUILD_SIZE=$(du -sh doc/build 2>/dev/null | cut -f1 || echo "Unknown")
+          BUILD_SIZE=$(du -sh doc/dist 2>/dev/null | cut -f1 || echo "Unknown")
 
           echo "Build directory: $BUILD_SIZE"
           echo "================================"
 
           # Count files for metrics
-          if [ -d "doc/build" ]; then
-            PAGE_COUNT=$(find doc/build -name "*.html" | wc -l)
+          if [ -d "doc/dist" ]; then
+            PAGE_COUNT=$(find doc/dist -name "*.html" | wc -l)
             echo "HTML pages: $PAGE_COUNT"
           fi
 
@@ -67,8 +64,8 @@ jobs:
       - name: Upload build artifacts
         uses: actions/upload-artifact@v5
         with:
-          name: docusaurus-build-production
-          path: doc/build/
+          name: circuit-doc-build-production
+          path: doc/dist/
           include-hidden-files: true
           retention-days: 1
 
@@ -88,8 +85,8 @@ jobs:
       - name: Download build artifacts
         uses: actions/download-artifact@v6
         with:
-          name: docusaurus-build-production
-          path: doc/build
+          name: circuit-doc-build-production
+          path: doc/dist
 
       - name: Deploy to Netlify Production
         id: deploy
@@ -99,7 +96,7 @@ jobs:
           netlify-auth-token: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           deploy-production: 'true'
           deploy-message: 'Production deploy: ${{ github.sha }}'
-          build-dir: 'doc/build'
+          build-dir: 'doc/dist'
           init-netlify: ${{ inputs.init-netlify || 'false' }}
 
       - name: Create deployment record

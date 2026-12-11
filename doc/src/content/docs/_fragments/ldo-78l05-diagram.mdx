@@ -1,0 +1,47 @@
+---
+title: "Historical regulator sketch"
+---
+
+The retired selector connected an on-board regulator or an external supply. The current board requires regulated external +5 V. This sketch is retained only for interpreting earlier designs.
+
+```text
+Regulator IC:
+                  ┌──────────────────┐
++12V IN ──────────┤3 INPUT     OUTPUT├──────────── LDO +5V OUT
+                  │            (TAB)2│
+               ┌──┤1 GND             │
+               │  └──────────────────┘
+              GND     AMS1117-5.0
+                       (SOT-223)
+
+Input Capacitors (C1 closest to IC):
++12V ──┬────────┬─── To IC Pin 3
+       │        │
+      C3       C1
+     10µF    0.1µF
+   ceramic  ceramic
+       │        │
+      GND      GND
+   (farther) (CLOSE!)
+
+Output Capacitors (C2 closest to IC):
+From IC Pin 2 ──┬────────┬─── LDO +5V OUT
+                │        │
+               C2       C4
+             22µF     0.1µF
+            ceramic  ceramic
+                │        │
+               GND      GND
+            (CLOSE!) (CLOSE!)
+
++5V Source Selection (JP1 3-Pin Header):
+LDO +5V ─── Pin 1 ─┐
+                   ├─ Jumper ─┐
+PSU +5V ─── Pin 3 ─┘          │
+                              │
+                           Pin 2 ──→ To +5V Rail
+
+Position 1-2: Use on-board LDO output
+Position 2-3: Use PSU +5V directly
+No jumper: +5V rail disabled
+```

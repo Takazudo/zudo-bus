@@ -1,0 +1,518 @@
+$ /tmp/bus-bin/kpython <project>/scripts/components.py --check
+Verified 39 artifacts; 17 purchasing parts, 49 purchased placements, 14 board features; all fitted pins match the netlist.
+
+$ /tmp/bus-bin/kpython <project>/scripts/power-budget.py --profile revised --json /tmp/bus-final-ties/2026-12-11-r4/checks/power-budget.json
+Profile `revised`: Revised power path: AO4407A / AO4468 / AO4409 reverse-polarity MOSFET per rail, no bus PTC; local +5 V mode retired.
+
+### Copper 2oz (63.0 um modelled after tolerance, 60 C)
+
+Copper-only resistance, input terminal to header (rail path, mOhm), with GND return:
+
+| Input | Rail | Series nets | Nearest header | Farthest header | GND nearest–farthest | Chain-through rail / GND |
+| --- | --- | ---: | --- | --- | --- | --- |
+| screw | +12V | 5.1 | J105 11.1 | J104 62.6 | 1.3–3.2 | 52.8 / 3.5 |
+| screw | -12V | 5.0 | J105 2.1 | J104 60.2 | 1.3–3.2 | 59.8 / 3.5 |
+| screw | +5V | 7.4 | J101 8.2 | J104 72.5 | 1.3–3.2 | 67.3 / 3.5 |
+| faston | +12V | 51.1 | J105 11.1 | J104 62.6 | 0.6–2.5 | 52.8 / 3.5 |
+| faston | -12V | 64.9 | J105 2.1 | J104 60.2 | 0.6–2.5 | 59.8 / 3.5 |
+| faston | +5V | 67.2 | J101 8.2 | J104 72.5 | 0.6–2.5 | 67.3 / 3.5 |
+
+Bus loss (mV) against the 200 mV rail+return allocation, worst header of each case, return as the sum of rail magnitudes (signed-balanced in brackets). Parts use the profile limits and assumed temperature scaling.
+
+| Mode | Input | Rail | Case | Copper | Parts | Return | Total | Result |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| M1 | screw | +12V | J101 (J101) | 23 | 20 | 4 (1) | 46 (44) | pass |
+| M1 | screw | +12V | J102 (J102) | 43 | 20 | 5 (2) | 68 (64) | pass |
+| M1 | screw | +12V | J103 (J103) | 62 | 20 | 7 (2) | 88 (84) | pass |
+| M1 | screw | +12V | J104 (J104) | 81 | 20 | 8 (3) | 109 (104) | pass |
+| M1 | screw | +12V | J105 (J105) | 20 | 20 | 3 (1) | 43 (41) | pass |
+| M1 | screw | +12V | J106 (J106) | 39 | 20 | 5 (2) | 63 (60) | pass |
+| M1 | screw | +12V | J107 (J107) | 58 | 20 | 6 (2) | 83 (80) | pass |
+| M1 | screw | +12V | J108 (J108) | 78 | 20 | 7 (3) | 105 (100) | pass |
+| M1 | screw | +12V | equal (J104) | 45 | 20 | 5 (2) | 70 (66) | pass |
+| M1 | screw | -12V | J101 (J101) | 19 | 18 | 4 (-1) | 41 (36) | pass |
+| M1 | screw | -12V | J102 (J102) | 30 | 18 | 5 (-2) | 53 (46) | pass |
+| M1 | screw | -12V | J103 (J103) | 41 | 18 | 7 (-2) | 66 (57) | pass |
+| M1 | screw | -12V | J104 (J104) | 52 | 18 | 8 (-3) | 78 (67) | pass |
+| M1 | screw | -12V | J105 (J105) | 6 | 18 | 3 (-1) | 27 (22) | pass |
+| M1 | screw | -12V | J106 (J106) | 22 | 18 | 5 (-2) | 45 (39) | pass |
+| M1 | screw | -12V | J107 (J107) | 33 | 18 | 6 (-2) | 56 (48) | pass |
+| M1 | screw | -12V | J108 (J108) | 44 | 18 | 7 (-3) | 69 (59) | pass |
+| M1 | screw | -12V | equal (J104) | 28 | 18 | 5 (-2) | 51 (44) | pass |
+| M1 | screw | +5V | J101 (J101) | 8 | 8 | 4 (1) | 20 (18) | pass |
+| M1 | screw | +5V | J102 (J102) | 22 | 8 | 5 (2) | 35 (32) | pass |
+| M1 | screw | +5V | J103 (J103) | 31 | 8 | 7 (2) | 46 (42) | pass |
+| M1 | screw | +5V | J104 (J104) | 40 | 8 | 8 (3) | 56 (51) | pass |
+| M1 | screw | +5V | J105 (J105) | 12 | 8 | 3 (1) | 23 (21) | pass |
+| M1 | screw | +5V | J106 (J106) | 21 | 8 | 5 (2) | 34 (31) | pass |
+| M1 | screw | +5V | J107 (J107) | 30 | 8 | 6 (2) | 44 (41) | pass |
+| M1 | screw | +5V | J108 (J108) | 39 | 8 | 7 (3) | 55 (50) | pass |
+| M1 | screw | +5V | equal (J104) | 24 | 8 | 5 (2) | 38 (34) | pass |
+| M1 | faston | +12V | J101 (J101) | 78 | 20 | 6 (2) | 103 (100) | pass |
+| M1 | faston | +12V | J102 (J102) | 98 | 20 | 4 (2) | 122 (119) | pass |
+| M1 | faston | +12V | J103 (J103) | 117 | 20 | 3 (1) | 140 (138) | pass |
+| M1 | faston | +12V | J104 (J104) | 136 | 20 | 1 (1) | 158 (157) | pass |
+| M1 | faston | +12V | J105 (J105) | 75 | 20 | 6 (2) | 101 (97) | pass |
+| M1 | faston | +12V | J106 (J106) | 94 | 20 | 5 (2) | 119 (116) | pass |
+| M1 | faston | +12V | J107 (J107) | 113 | 20 | 4 (1) | 136 (134) | pass |
+| M1 | faston | +12V | J108 (J108) | 133 | 20 | 2 (1) | 155 (154) | pass |
+| M1 | faston | +12V | equal (J108) | 99 | 20 | 2 (0) | 121 (120) | pass |
+| M1 | faston | -12V | J101 (J101) | 67 | 18 | 6 (-2) | 91 (83) | pass |
+| M1 | faston | -12V | J102 (J102) | 78 | 18 | 4 (-2) | 100 (94) | pass |
+| M1 | faston | -12V | J103 (J103) | 89 | 18 | 3 (-1) | 110 (106) | pass |
+| M1 | faston | -12V | J104 (J104) | 100 | 18 | 1 (-1) | 119 (117) | pass |
+| M1 | faston | -12V | J105 (J105) | 54 | 18 | 6 (-2) | 78 (69) | pass |
+| M1 | faston | -12V | J106 (J106) | 70 | 18 | 5 (-2) | 93 (86) | pass |
+| M1 | faston | -12V | J107 (J107) | 81 | 18 | 4 (-1) | 102 (97) | pass |
+| M1 | faston | -12V | J108 (J108) | 91 | 18 | 2 (-1) | 112 (108) | pass |
+| M1 | faston | -12V | equal (J104) | 76 | 18 | 1 (-0) | 95 (93) | pass |
+| M1 | faston | +5V | J101 (J101) | 38 | 8 | 6 (2) | 52 (48) | pass |
+| M1 | faston | +5V | J102 (J102) | 52 | 8 | 4 (2) | 65 (62) | pass |
+| M1 | faston | +5V | J103 (J103) | 61 | 8 | 3 (1) | 72 (70) | pass |
+| M1 | faston | +5V | J104 (J104) | 70 | 8 | 1 (1) | 80 (79) | pass |
+| M1 | faston | +5V | J105 (J105) | 42 | 8 | 6 (2) | 56 (52) | pass |
+| M1 | faston | +5V | J106 (J106) | 51 | 8 | 5 (2) | 64 (61) | pass |
+| M1 | faston | +5V | J107 (J107) | 60 | 8 | 4 (1) | 72 (70) | pass |
+| M1 | faston | +5V | J108 (J108) | 69 | 8 | 2 (1) | 80 (78) | pass |
+| M1 | faston | +5V | equal (J108) | 54 | 8 | 2 (1) | 64 (63) | pass |
+| M2 | screw | +12V | J101 (J101) | 32 | 28 | 5 (1) | 66 (61) | pass |
+| M2 | screw | +12V | J102 (J102) | 60 | 28 | 8 (1) | 96 (89) | pass |
+| M2 | screw | +12V | J103 (J103) | 88 | 28 | 10 (1) | 125 (117) | pass |
+| M2 | screw | +12V | J104 (J104) | 115 | 28 | 12 (1) | 155 (145) | pass |
+| M2 | screw | +12V | J105 (J105) | 28 | 28 | 5 (1) | 60 (56) | pass |
+| M2 | screw | +12V | J106 (J106) | 55 | 28 | 6 (1) | 90 (84) | pass |
+| M2 | screw | +12V | J107 (J107) | 82 | 28 | 9 (1) | 118 (111) | pass |
+| M2 | screw | +12V | J108 (J108) | 110 | 28 | 11 (1) | 149 (139) | pass |
+| M2 | screw | +12V | equal (J104) | 63 | 28 | 7 (1) | 99 (92) | pass |
+| M2 | screw | -12V | J101 (J101) | 39 | 36 | 5 (-1) | 80 (74) | pass |
+| M2 | screw | -12V | J102 (J102) | 61 | 36 | 8 (-1) | 104 (95) | pass |
+| M2 | screw | -12V | J103 (J103) | 83 | 36 | 10 (-1) | 128 (117) | pass |
+| M2 | screw | -12V | J104 (J104) | 104 | 36 | 12 (-1) | 152 (139) | pass |
+| M2 | screw | -12V | J105 (J105) | 12 | 36 | 5 (-1) | 52 (47) | pass |
+| M2 | screw | -12V | J106 (J106) | 45 | 36 | 6 (-1) | 87 (80) | pass |
+| M2 | screw | -12V | J107 (J107) | 65 | 36 | 9 (-1) | 110 (100) | pass |
+| M2 | screw | -12V | J108 (J108) | 87 | 36 | 11 (-1) | 133 (122) | pass |
+| M2 | screw | -12V | equal (J104) | 56 | 36 | 7 (-1) | 99 (91) | pass |
+| M2 | screw | +5V | J101 (J101) | 5 | 5 | 5 (1) | 15 (10) | pass |
+| M2 | screw | +5V | J102 (J102) | 13 | 5 | 8 (1) | 26 (19) | pass |
+| M2 | screw | +5V | J103 (J103) | 19 | 5 | 10 (1) | 33 (25) | pass |
+| M2 | screw | +5V | J104 (J104) | 24 | 5 | 12 (1) | 41 (30) | pass |
+| M2 | screw | +5V | J105 (J105) | 7 | 5 | 5 (1) | 17 (13) | pass |
+| M2 | screw | +5V | J106 (J106) | 13 | 5 | 6 (1) | 24 (18) | pass |
+| M2 | screw | +5V | J107 (J107) | 18 | 5 | 9 (1) | 32 (24) | pass |
+| M2 | screw | +5V | J108 (J108) | 23 | 5 | 11 (1) | 39 (30) | pass |
+| M2 | screw | +5V | equal (J104) | 15 | 5 | 7 (1) | 27 (20) | pass |
+| M2 | faston | +12V | J101 (J101) | 110 | 28 | 8 (1) | 147 (139) | pass |
+| M2 | faston | +12V | J102 (J102) | 138 | 28 | 6 (1) | 173 (167) | pass |
+| M2 | faston | +12V | J103 (J103) | 166 | 28 | 4 (0) | 198 (194) | pass |
+| M2 | faston | +12V | J104 (J104) | 193 | 28 | 2 (0) | 223 (222) | FAIL |
+| M2 | faston | +12V | J105 (J105) | 106 | 28 | 9 (1) | 143 (135) | pass |
+| M2 | faston | +12V | J106 (J106) | 133 | 28 | 7 (1) | 169 (162) | pass |
+| M2 | faston | +12V | J107 (J107) | 160 | 28 | 5 (1) | 193 (188) | pass |
+| M2 | faston | +12V | J108 (J108) | 188 | 28 | 3 (0) | 220 (217) | FAIL |
+| M2 | faston | +12V | equal (J108) | 141 | 28 | 3 (0) | 172 (170) | pass |
+| M2 | faston | -12V | J101 (J101) | 134 | 36 | 8 (-1) | 178 (169) | pass |
+| M2 | faston | -12V | J102 (J102) | 156 | 36 | 6 (-1) | 198 (191) | pass |
+| M2 | faston | -12V | J103 (J103) | 178 | 36 | 4 (-0) | 218 (213) | FAIL |
+| M2 | faston | -12V | J104 (J104) | 200 | 36 | 2 (-0) | 238 (236) | FAIL |
+| M2 | faston | -12V | J105 (J105) | 107 | 36 | 9 (-1) | 152 (142) | pass |
+| M2 | faston | -12V | J106 (J106) | 141 | 36 | 7 (-1) | 184 (175) | pass |
+| M2 | faston | -12V | J107 (J107) | 161 | 36 | 5 (-1) | 202 (196) | FAIL |
+| M2 | faston | -12V | J108 (J108) | 183 | 36 | 3 (-0) | 222 (218) | FAIL |
+| M2 | faston | -12V | equal (J104) | 152 | 36 | 1 (-0) | 189 (187) | pass |
+| M2 | faston | +5V | J101 (J101) | 23 | 5 | 8 (1) | 36 (29) | pass |
+| M2 | faston | +5V | J102 (J102) | 31 | 5 | 6 (1) | 42 (37) | pass |
+| M2 | faston | +5V | J103 (J103) | 36 | 5 | 4 (0) | 46 (42) | pass |
+| M2 | faston | +5V | J104 (J104) | 42 | 5 | 2 (0) | 49 (47) | pass |
+| M2 | faston | +5V | J105 (J105) | 25 | 5 | 9 (1) | 39 (31) | pass |
+| M2 | faston | +5V | J106 (J106) | 31 | 5 | 7 (1) | 43 (36) | pass |
+| M2 | faston | +5V | J107 (J107) | 36 | 5 | 5 (1) | 46 (42) | pass |
+| M2 | faston | +5V | J108 (J108) | 41 | 5 | 3 (0) | 50 (47) | pass |
+| M2 | faston | +5V | equal (J107) | 31 | 5 | 4 (0) | 40 (38) | pass |
+| M2-T | screw | +12V | J101 (J101) | 38 | 33 | 6 (1) | 77 (72) | pass |
+| M2-T | screw | +12V | J102 (J102) | 71 | 33 | 9 (1) | 113 (105) | pass |
+| M2-T | screw | +12V | J103 (J103) | 103 | 33 | 11 (1) | 148 (138) | pass |
+| M2-T | screw | +12V | J104 (J104) | 135 | 33 | 14 (2) | 182 (170) | pass |
+| M2-T | screw | +12V | J105 (J105) | 33 | 33 | 5 (1) | 71 (66) | pass |
+| M2-T | screw | +12V | J106 (J106) | 65 | 33 | 8 (1) | 106 (99) | pass |
+| M2-T | screw | +12V | J107 (J107) | 96 | 33 | 10 (1) | 139 (130) | pass |
+| M2-T | screw | +12V | J108 (J108) | 129 | 33 | 13 (1) | 175 (164) | pass |
+| M2-T | screw | +12V | equal (J104) | 75 | 33 | 9 (1) | 117 (109) | pass |
+| M2-T | screw | -12V | J101 (J101) | 46 | 42 | 6 (-1) | 95 (88) | pass |
+| M2-T | screw | -12V | J102 (J102) | 72 | 42 | 9 (-1) | 123 (113) | pass |
+| M2-T | screw | -12V | J103 (J103) | 98 | 42 | 11 (-1) | 152 (139) | pass |
+| M2-T | screw | -12V | J104 (J104) | 124 | 42 | 14 (-2) | 180 (165) | pass |
+| M2-T | screw | -12V | J105 (J105) | 14 | 42 | 5 (-1) | 61 (55) | pass |
+| M2-T | screw | -12V | J106 (J106) | 53 | 42 | 8 (-1) | 103 (95) | pass |
+| M2-T | screw | -12V | J107 (J107) | 78 | 42 | 10 (-1) | 130 (119) | pass |
+| M2-T | screw | -12V | J108 (J108) | 104 | 42 | 13 (-1) | 158 (144) | pass |
+| M2-T | screw | -12V | equal (J104) | 66 | 42 | 9 (-1) | 118 (108) | pass |
+| M2-T | screw | +5V | J101 (J101) | 6 | 7 | 6 (1) | 19 (14) | pass |
+| M2-T | screw | +5V | J102 (J102) | 18 | 7 | 9 (1) | 33 (25) | pass |
+| M2-T | screw | +5V | J103 (J103) | 25 | 7 | 11 (1) | 43 (33) | pass |
+| M2-T | screw | +5V | J104 (J104) | 32 | 7 | 14 (2) | 53 (40) | pass |
+| M2-T | screw | +5V | J105 (J105) | 9 | 7 | 5 (1) | 21 (17) | pass |
+| M2-T | screw | +5V | J106 (J106) | 17 | 7 | 8 (1) | 31 (24) | pass |
+| M2-T | screw | +5V | J107 (J107) | 24 | 7 | 10 (1) | 41 (32) | pass |
+| M2-T | screw | +5V | J108 (J108) | 31 | 7 | 13 (1) | 51 (39) | pass |
+| M2-T | screw | +5V | equal (J104) | 19 | 7 | 9 (1) | 35 (27) | pass |
+| M2-T | faston | +12V | J101 (J101) | 130 | 33 | 10 (1) | 173 (164) | pass |
+| M2-T | faston | +12V | J102 (J102) | 163 | 33 | 7 (1) | 203 (197) | FAIL |
+| M2-T | faston | +12V | J103 (J103) | 195 | 33 | 5 (1) | 233 (229) | FAIL |
+| M2-T | faston | +12V | J104 (J104) | 227 | 33 | 2 (0) | 263 (261) | FAIL |
+| M2-T | faston | +12V | J105 (J105) | 124 | 33 | 11 (1) | 168 (159) | pass |
+| M2-T | faston | +12V | J106 (J106) | 157 | 33 | 9 (1) | 199 (191) | pass |
+| M2-T | faston | +12V | J107 (J107) | 188 | 33 | 6 (1) | 227 (222) | FAIL |
+| M2-T | faston | +12V | J108 (J108) | 221 | 33 | 4 (0) | 258 (255) | FAIL |
+| M2-T | faston | +12V | equal (J108) | 166 | 33 | 3 (0) | 202 (200) | FAIL |
+| M2-T | faston | -12V | J101 (J101) | 160 | 42 | 10 (-1) | 212 (201) | FAIL |
+| M2-T | faston | -12V | J102 (J102) | 186 | 42 | 7 (-1) | 236 (227) | FAIL |
+| M2-T | faston | -12V | J103 (J103) | 212 | 42 | 5 (-1) | 259 (253) | FAIL |
+| M2-T | faston | -12V | J104 (J104) | 238 | 42 | 2 (-0) | 282 (280) | FAIL |
+| M2-T | faston | -12V | J105 (J105) | 127 | 42 | 11 (-1) | 180 (168) | pass |
+| M2-T | faston | -12V | J106 (J106) | 167 | 42 | 9 (-1) | 218 (208) | FAIL |
+| M2-T | faston | -12V | J107 (J107) | 191 | 42 | 6 (-1) | 240 (233) | FAIL |
+| M2-T | faston | -12V | J108 (J108) | 217 | 42 | 4 (-0) | 263 (259) | FAIL |
+| M2-T | faston | -12V | equal (J104) | 180 | 42 | 2 (-0) | 224 (222) | FAIL |
+| M2-T | faston | +5V | J101 (J101) | 30 | 7 | 10 (1) | 47 (38) | pass |
+| M2-T | faston | +5V | J102 (J102) | 41 | 7 | 7 (1) | 56 (49) | pass |
+| M2-T | faston | +5V | J103 (J103) | 49 | 7 | 5 (1) | 60 (56) | pass |
+| M2-T | faston | +5V | J104 (J104) | 56 | 7 | 2 (0) | 65 (63) | pass |
+| M2-T | faston | +5V | J105 (J105) | 33 | 7 | 11 (1) | 51 (41) | pass |
+| M2-T | faston | +5V | J106 (J106) | 41 | 7 | 9 (1) | 56 (49) | pass |
+| M2-T | faston | +5V | J107 (J107) | 48 | 7 | 6 (1) | 61 (55) | pass |
+| M2-T | faston | +5V | J108 (J108) | 55 | 7 | 4 (0) | 66 (62) | pass |
+| M2-T | faston | +5V | equal (J108) | 43 | 7 | 3 (0) | 53 (50) | pass |
+
+Worst copper rise per net in K from the IPC-2221 external screen. We evaluate each header individually and equal shares, both inputs. Faults use one rail at a time with its return. These steady-state screens do not predict pulse temperatures or source clearing times.
+
+| Net | M1 (1.2/0.8/0.5 A) | M2 (1.7/1.6/0.3 A) | M2-T (2/1.9/0.4 A) | 3 A fault | 2.1 A fault | 4 A fault |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| +12V in | 0.9 (0.95 mm, 1.20 A) | 1.9 (0.95 mm, 1.70 A) | 2.8 (0.95 mm, 2.00 A) | 6.9 (0.95 mm, 3.00 A) | 3.1 (0.95 mm, 2.10 A) | 13.3 (0.95 mm, 4.00 A) |
+| +12V rail | 1.6 (0.65 mm, 1.20 A) | 3.6 (0.65 mm, 1.70 A) | 5.1 (0.65 mm, 2.00 A) | 12.9 (0.65 mm, 3.00 A) | 5.7 (0.65 mm, 2.10 A) | 24.8 (0.65 mm, 4.00 A) |
+| +5V in | 0.2 (0.68 mm, 0.50 A) | 0.1 (0.68 mm, 0.30 A) | 0.1 (0.68 mm, 0.40 A) | 12.0 (0.68 mm, 3.00 A) | 5.3 (0.68 mm, 2.10 A) | 23.1 (0.68 mm, 4.00 A) |
+| +5V rail | 0.2 (0.65 mm, 0.50 A) | 0.1 (0.65 mm, 0.30 A) | 0.1 (0.65 mm, 0.40 A) | 12.9 (0.65 mm, 3.00 A) | 5.7 (0.65 mm, 2.10 A) | 24.8 (0.65 mm, 4.00 A) |
+| -12V in | 0.3 (0.96 mm, 0.80 A) | 1.6 (0.96 mm, 1.60 A) | 2.4 (0.96 mm, 1.90 A) | 6.8 (0.96 mm, 3.00 A) | 3.0 (0.96 mm, 2.10 A) | 13.1 (0.96 mm, 4.00 A) |
+| -12V rail | 0.6 (0.68 mm, 0.80 A) | 2.9 (0.68 mm, 1.60 A) | 4.2 (0.68 mm, 1.90 A) | 12.0 (0.68 mm, 3.00 A) | 5.3 (0.68 mm, 2.10 A) | 23.1 (0.68 mm, 4.00 A) |
+| GND | 0.7 (0.25 mm, 0.42 A) | 1.7 (0.25 mm, 0.61 A) | 2.5 (0.25 mm, 0.73 A) | 1.1 (0.25 mm, 0.51 A) | 0.5 (0.25 mm, 0.36 A) | 2.1 (0.25 mm, 0.68 A) |
+
+Hottest via per net, assuming 18 µm plating. Cells show current in A, rise in K, coordinates in mm, input and distribution.
+
+| Net | M1 (1.2/0.8/0.5 A) | M2 (1.7/1.6/0.3 A) | M2-T (2/1.9/0.4 A) | 3 A fault | 2.1 A fault | 4 A fault |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| +12V in | – | – | – | – | – | – |
+| +12V rail | 0.71 / 2.1 at (79.75, 23.7) screw J102 | 1.01 / 4.6 at (79.75, 23.7) screw J102 | 1.18 / 6.7 at (79.75, 23.7) screw J102 | 1.77 / 16.7 at (79.75, 23.7) screw J102 | 1.24 / 7.4 at (79.75, 23.7) screw J102 | 2.37 / 32.2 at (79.75, 23.7) screw J102 |
+| +5V in | – | – | – | – | – | – |
+| +5V rail | 0.30 / 0.3 at (41.782675, 16.20302) screw J102 | 0.18 / 0.1 at (41.782675, 16.20302) screw J102 | 0.24 / 0.2 at (41.782675, 16.20302) screw J102 | 1.77 / 16.7 at (41.782675, 16.20302) screw J102 | 1.24 / 7.4 at (41.782675, 16.20302) screw J102 | 2.37 / 32.2 at (41.782675, 16.20302) screw J102 |
+| -12V in | 0.42 / 0.3 at (33.6, 22.35) faston J101 | 0.83 / 1.3 at (33.6, 22.35) faston J101 | 0.99 / 1.9 at (33.6, 22.35) faston J101 | 1.56 / 5.4 at (33.6, 22.35) faston J101 | 1.09 / 2.4 at (33.6, 22.35) faston J101 | 2.08 / 10.4 at (33.6, 22.35) faston J101 |
+| -12V rail | 0.41 / 0.6 at (56.4, 18.55) screw J101 | 0.83 / 2.9 at (56.4, 18.55) screw J101 | 0.98 / 4.3 at (56.4, 18.55) screw J101 | 1.55 / 12.3 at (56.4, 18.55) screw J101 | 1.08 / 5.4 at (56.4, 18.55) screw J101 | 2.06 / 23.6 at (56.4, 18.55) screw J101 |
+| GND | 0.04 / 0.0 at (160.5, 23.7) faston J104 | 0.06 / 0.0 at (160.5, 23.7) faston J104 | 0.07 / 0.0 at (160.5, 23.7) faston J104 | 0.05 / 0.0 at (160.5, 23.7) faston J104 | 0.03 / 0.0 at (160.5, 23.7) faston J104 | 0.07 / 0.0 at (160.5, 23.7) faston J104 |
+
+External +5 V delivered at 5.00 V input, 0.5 A, datasheet typical diode curves at 25 C, any PTC at R1max, copper, return as above:
+
+| Input | Nearest | Farthest | Equal shares |
+| --- | ---: | ---: | ---: |
+| screw | 4.98 V | 4.94 V | 4.96 V |
+| faston | 4.95 V | 4.92 V | 4.94 V |
+
+### Copper 1oz (31.5 um modelled after tolerance, 60 C)
+
+Copper-only resistance, input terminal to header (rail path, mOhm), with GND return:
+
+| Input | Rail | Series nets | Nearest header | Farthest header | GND nearest–farthest | Chain-through rail / GND |
+| --- | --- | ---: | --- | --- | --- | --- |
+| screw | +12V | 10.2 | J105 20.7 | J104 116.0 | 2.5–6.5 | 105.7 / 6.9 |
+| screw | -12V | 10.1 | J105 4.3 | J104 118.5 | 2.5–6.5 | 119.1 / 6.9 |
+| screw | +5V | 14.8 | J101 16.4 | J104 130.9 | 2.5–6.5 | 134.7 / 6.9 |
+| faston | +12V | 102.1 | J105 20.7 | J104 116.0 | 1.1–5.0 | 105.7 / 6.9 |
+| faston | -12V | 129.2 | J105 4.3 | J104 118.5 | 1.1–5.0 | 119.1 / 6.9 |
+| faston | +5V | 134.5 | J101 16.4 | J104 130.9 | 1.1–5.0 | 134.7 / 6.9 |
+
+Bus loss (mV) against the 200 mV rail+return allocation, worst header of each case, return as the sum of rail magnitudes (signed-balanced in brackets). Parts use the profile limits and assumed temperature scaling.
+
+| Mode | Input | Rail | Case | Copper | Parts | Return | Total | Result |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| M1 | screw | +12V | J101 (J101) | 41 | 20 | 7 (3) | 69 (64) | pass |
+| M1 | screw | +12V | J102 (J102) | 79 | 20 | 10 (4) | 109 (102) | pass |
+| M1 | screw | +12V | J103 (J103) | 115 | 20 | 13 (5) | 148 (140) | pass |
+| M1 | screw | +12V | J104 (J104) | 151 | 20 | 16 (6) | 187 (177) | pass |
+| M1 | screw | +12V | J105 (J105) | 37 | 20 | 6 (2) | 63 (59) | pass |
+| M1 | screw | +12V | J106 (J106) | 74 | 20 | 9 (3) | 103 (97) | pass |
+| M1 | screw | +12V | J107 (J107) | 109 | 20 | 12 (4) | 140 (133) | pass |
+| M1 | screw | +12V | J108 (J108) | 147 | 20 | 15 (5) | 181 (172) | pass |
+| M1 | screw | +12V | equal (J104) | 84 | 20 | 10 (4) | 114 (108) | pass |
+| M1 | screw | -12V | J101 (J101) | 37 | 18 | 7 (-3) | 62 (52) | pass |
+| M1 | screw | -12V | J102 (J102) | 59 | 18 | 10 (-4) | 87 (73) | pass |
+| M1 | screw | -12V | J103 (J103) | 81 | 18 | 13 (-5) | 112 (94) | pass |
+| M1 | screw | -12V | J104 (J104) | 103 | 18 | 16 (-6) | 137 (115) | pass |
+| M1 | screw | -12V | J105 (J105) | 12 | 18 | 6 (-2) | 36 (27) | pass |
+| M1 | screw | -12V | J106 (J106) | 45 | 18 | 9 (-3) | 72 (59) | pass |
+| M1 | screw | -12V | J107 (J107) | 65 | 18 | 12 (-4) | 95 (79) | pass |
+| M1 | screw | -12V | J108 (J108) | 87 | 18 | 15 (-5) | 120 (100) | pass |
+| M1 | screw | -12V | equal (J104) | 56 | 18 | 10 (-4) | 84 (70) | pass |
+| M1 | screw | +5V | J101 (J101) | 16 | 8 | 7 (3) | 31 (27) | pass |
+| M1 | screw | +5V | J102 (J102) | 40 | 8 | 10 (4) | 59 (53) | pass |
+| M1 | screw | +5V | J103 (J103) | 57 | 8 | 13 (5) | 78 (70) | pass |
+| M1 | screw | +5V | J104 (J104) | 73 | 8 | 16 (6) | 97 (87) | pass |
+| M1 | screw | +5V | J105 (J105) | 22 | 8 | 6 (2) | 37 (32) | pass |
+| M1 | screw | +5V | J106 (J106) | 39 | 8 | 9 (3) | 56 (50) | pass |
+| M1 | screw | +5V | J107 (J107) | 55 | 8 | 12 (4) | 75 (68) | pass |
+| M1 | screw | +5V | J108 (J108) | 71 | 8 | 15 (5) | 94 (85) | pass |
+| M1 | screw | +5V | equal (J104) | 44 | 8 | 10 (4) | 63 (56) | pass |
+| M1 | faston | +12V | J101 (J101) | 152 | 20 | 12 (4) | 183 (176) | pass |
+| M1 | faston | +12V | J102 (J102) | 189 | 20 | 9 (3) | 217 (212) | FAIL |
+| M1 | faston | +12V | J103 (J103) | 225 | 20 | 6 (2) | 251 (247) | FAIL |
+| M1 | faston | +12V | J104 (J104) | 262 | 20 | 3 (1) | 284 (283) | FAIL |
+| M1 | faston | +12V | J105 (J105) | 147 | 20 | 13 (5) | 180 (172) | pass |
+| M1 | faston | +12V | J106 (J106) | 184 | 20 | 10 (4) | 214 (208) | FAIL |
+| M1 | faston | +12V | J107 (J107) | 219 | 20 | 7 (3) | 246 (242) | FAIL |
+| M1 | faston | +12V | J108 (J108) | 257 | 20 | 5 (2) | 281 (278) | FAIL |
+| M1 | faston | +12V | equal (J108) | 194 | 20 | 4 (1) | 217 (215) | FAIL |
+| M1 | faston | -12V | J101 (J101) | 133 | 18 | 12 (-4) | 162 (146) | pass |
+| M1 | faston | -12V | J102 (J102) | 154 | 18 | 9 (-3) | 181 (169) | pass |
+| M1 | faston | -12V | J103 (J103) | 176 | 18 | 6 (-2) | 200 (192) | pass |
+| M1 | faston | -12V | J104 (J104) | 198 | 18 | 3 (-1) | 219 (215) | FAIL |
+| M1 | faston | -12V | J105 (J105) | 107 | 18 | 13 (-5) | 137 (120) | pass |
+| M1 | faston | -12V | J106 (J106) | 140 | 18 | 10 (-4) | 168 (154) | pass |
+| M1 | faston | -12V | J107 (J107) | 161 | 18 | 7 (-3) | 186 (176) | pass |
+| M1 | faston | -12V | J108 (J108) | 182 | 18 | 5 (-2) | 205 (199) | FAIL |
+| M1 | faston | -12V | equal (J104) | 151 | 18 | 2 (-1) | 171 (168) | pass |
+| M1 | faston | +5V | J101 (J101) | 75 | 8 | 12 (4) | 95 (88) | pass |
+| M1 | faston | +5V | J102 (J102) | 100 | 8 | 9 (3) | 117 (112) | pass |
+| M1 | faston | +5V | J103 (J103) | 116 | 8 | 6 (2) | 131 (127) | pass |
+| M1 | faston | +5V | J104 (J104) | 133 | 8 | 3 (1) | 144 (142) | pass |
+| M1 | faston | +5V | J105 (J105) | 82 | 8 | 13 (5) | 103 (95) | pass |
+| M1 | faston | +5V | J106 (J106) | 99 | 8 | 10 (4) | 117 (111) | pass |
+| M1 | faston | +5V | J107 (J107) | 115 | 8 | 7 (3) | 131 (126) | pass |
+| M1 | faston | +5V | J108 (J108) | 131 | 8 | 5 (2) | 144 (141) | pass |
+| M1 | faston | +5V | equal (J108) | 104 | 8 | 4 (1) | 116 (114) | pass |
+| M2 | screw | +12V | J101 (J101) | 59 | 28 | 11 (1) | 97 (88) | pass |
+| M2 | screw | +12V | J102 (J102) | 111 | 28 | 15 (2) | 154 (141) | pass |
+| M2 | screw | +12V | J103 (J103) | 163 | 28 | 19 (2) | 210 (193) | FAIL |
+| M2 | screw | +12V | J104 (J104) | 215 | 28 | 23 (3) | 266 (245) | FAIL |
+| M2 | screw | +12V | J105 (J105) | 53 | 28 | 9 (1) | 90 (82) | pass |
+| M2 | screw | +12V | J106 (J106) | 104 | 28 | 13 (1) | 146 (134) | pass |
+| M2 | screw | +12V | J107 (J107) | 154 | 28 | 17 (2) | 199 (184) | pass |
+| M2 | screw | +12V | J108 (J108) | 208 | 28 | 21 (2) | 257 (238) | FAIL |
+| M2 | screw | +12V | equal (J104) | 119 | 28 | 15 (2) | 162 (149) | pass |
+| M2 | screw | -12V | J101 (J101) | 75 | 36 | 11 (-1) | 121 (109) | pass |
+| M2 | screw | -12V | J102 (J102) | 118 | 36 | 15 (-2) | 169 (152) | pass |
+| M2 | screw | -12V | J103 (J103) | 162 | 36 | 19 (-2) | 217 (195) | FAIL |
+| M2 | screw | -12V | J104 (J104) | 206 | 36 | 23 (-3) | 265 (239) | FAIL |
+| M2 | screw | -12V | J105 (J105) | 23 | 36 | 9 (-1) | 68 (58) | pass |
+| M2 | screw | -12V | J106 (J106) | 90 | 36 | 13 (-1) | 138 (124) | pass |
+| M2 | screw | -12V | J107 (J107) | 131 | 36 | 17 (-2) | 183 (164) | pass |
+| M2 | screw | -12V | J108 (J108) | 174 | 36 | 21 (-2) | 231 (208) | FAIL |
+| M2 | screw | -12V | equal (J104) | 111 | 36 | 15 (-2) | 162 (145) | pass |
+| M2 | screw | +5V | J101 (J101) | 9 | 5 | 11 (1) | 25 (16) | pass |
+| M2 | screw | +5V | J102 (J102) | 24 | 5 | 15 (2) | 44 (31) | pass |
+| M2 | screw | +5V | J103 (J103) | 34 | 5 | 19 (2) | 58 (41) | pass |
+| M2 | screw | +5V | J104 (J104) | 44 | 5 | 23 (3) | 72 (51) | pass |
+| M2 | screw | +5V | J105 (J105) | 13 | 5 | 9 (1) | 27 (19) | pass |
+| M2 | screw | +5V | J106 (J106) | 23 | 5 | 13 (1) | 41 (30) | pass |
+| M2 | screw | +5V | J107 (J107) | 33 | 5 | 17 (2) | 55 (40) | pass |
+| M2 | screw | +5V | J108 (J108) | 43 | 5 | 21 (2) | 69 (50) | pass |
+| M2 | screw | +5V | equal (J104) | 27 | 5 | 15 (2) | 46 (33) | pass |
+| M2 | faston | +12V | J101 (J101) | 215 | 28 | 17 (2) | 260 (245) | FAIL |
+| M2 | faston | +12V | J102 (J102) | 268 | 28 | 13 (1) | 308 (297) | FAIL |
+| M2 | faston | +12V | J103 (J103) | 319 | 28 | 8 (1) | 356 (348) | FAIL |
+| M2 | faston | +12V | J104 (J104) | 371 | 28 | 4 (0) | 403 (399) | FAIL |
+| M2 | faston | +12V | J105 (J105) | 209 | 28 | 18 (2) | 255 (239) | FAIL |
+| M2 | faston | +12V | J106 (J106) | 261 | 28 | 15 (2) | 304 (290) | FAIL |
+| M2 | faston | +12V | J107 (J107) | 310 | 28 | 11 (1) | 349 (340) | FAIL |
+| M2 | faston | +12V | J108 (J108) | 364 | 28 | 7 (1) | 399 (393) | FAIL |
+| M2 | faston | +12V | equal (J108) | 274 | 28 | 5 (0) | 307 (304) | FAIL |
+| M2 | faston | -12V | J101 (J101) | 265 | 36 | 17 (-2) | 317 (299) | FAIL |
+| M2 | faston | -12V | J102 (J102) | 309 | 36 | 13 (-1) | 357 (343) | FAIL |
+| M2 | faston | -12V | J103 (J103) | 352 | 36 | 8 (-1) | 396 (387) | FAIL |
+| M2 | faston | -12V | J104 (J104) | 396 | 36 | 4 (-0) | 436 (431) | FAIL |
+| M2 | faston | -12V | J105 (J105) | 214 | 36 | 18 (-2) | 267 (247) | FAIL |
+| M2 | faston | -12V | J106 (J106) | 280 | 36 | 15 (-2) | 331 (314) | FAIL |
+| M2 | faston | -12V | J107 (J107) | 321 | 36 | 11 (-1) | 368 (356) | FAIL |
+| M2 | faston | -12V | J108 (J108) | 365 | 36 | 7 (-1) | 407 (400) | FAIL |
+| M2 | faston | -12V | equal (J104) | 302 | 36 | 3 (-0) | 341 (337) | FAIL |
+| M2 | faston | +5V | J101 (J101) | 45 | 5 | 17 (2) | 67 (52) | pass |
+| M2 | faston | +5V | J102 (J102) | 60 | 5 | 13 (1) | 78 (67) | pass |
+| M2 | faston | +5V | J103 (J103) | 70 | 5 | 8 (1) | 83 (76) | pass |
+| M2 | faston | +5V | J104 (J104) | 80 | 5 | 4 (0) | 89 (85) | pass |
+| M2 | faston | +5V | J105 (J105) | 49 | 5 | 18 (2) | 72 (56) | pass |
+| M2 | faston | +5V | J106 (J106) | 59 | 5 | 15 (2) | 79 (66) | pass |
+| M2 | faston | +5V | J107 (J107) | 69 | 5 | 11 (1) | 85 (75) | pass |
+| M2 | faston | +5V | J108 (J108) | 79 | 5 | 7 (1) | 90 (84) | pass |
+| M2 | faston | +5V | equal (J107) | 60 | 5 | 8 (1) | 73 (68) | pass |
+| M2-T | screw | +12V | J101 (J101) | 69 | 33 | 13 (1) | 115 (104) | pass |
+| M2-T | screw | +12V | J102 (J102) | 131 | 33 | 18 (2) | 182 (166) | pass |
+| M2-T | screw | +12V | J103 (J103) | 192 | 33 | 23 (3) | 248 (228) | FAIL |
+| M2-T | screw | +12V | J104 (J104) | 252 | 33 | 28 (3) | 313 (289) | FAIL |
+| M2-T | screw | +12V | J105 (J105) | 62 | 33 | 11 (1) | 106 (96) | pass |
+| M2-T | screw | +12V | J106 (J106) | 123 | 33 | 16 (2) | 172 (158) | pass |
+| M2-T | screw | +12V | J107 (J107) | 181 | 33 | 20 (2) | 235 (217) | FAIL |
+| M2-T | screw | +12V | J108 (J108) | 244 | 33 | 25 (3) | 303 (280) | FAIL |
+| M2-T | screw | +12V | equal (J104) | 140 | 33 | 18 (2) | 191 (175) | pass |
+| M2-T | screw | -12V | J101 (J101) | 88 | 42 | 13 (-1) | 143 (129) | pass |
+| M2-T | screw | -12V | J102 (J102) | 141 | 42 | 18 (-2) | 201 (181) | FAIL |
+| M2-T | screw | -12V | J103 (J103) | 192 | 42 | 23 (-3) | 257 (232) | FAIL |
+| M2-T | screw | -12V | J104 (J104) | 244 | 42 | 28 (-3) | 314 (283) | FAIL |
+| M2-T | screw | -12V | J105 (J105) | 27 | 42 | 11 (-1) | 81 (68) | pass |
+| M2-T | screw | -12V | J106 (J106) | 106 | 42 | 16 (-2) | 164 (147) | pass |
+| M2-T | screw | -12V | J107 (J107) | 155 | 42 | 20 (-2) | 218 (195) | FAIL |
+| M2-T | screw | -12V | J108 (J108) | 207 | 42 | 25 (-3) | 274 (246) | FAIL |
+| M2-T | screw | -12V | equal (J104) | 132 | 42 | 18 (-2) | 192 (173) | pass |
+| M2-T | screw | +5V | J101 (J101) | 12 | 7 | 13 (1) | 32 (21) | pass |
+| M2-T | screw | +5V | J102 (J102) | 32 | 7 | 18 (2) | 57 (41) | pass |
+| M2-T | screw | +5V | J103 (J103) | 45 | 7 | 23 (3) | 75 (55) | pass |
+| M2-T | screw | +5V | J104 (J104) | 58 | 7 | 28 (3) | 93 (68) | pass |
+| M2-T | screw | +5V | J105 (J105) | 17 | 7 | 11 (1) | 35 (25) | pass |
+| M2-T | screw | +5V | J106 (J106) | 31 | 7 | 16 (2) | 53 (39) | pass |
+| M2-T | screw | +5V | J107 (J107) | 44 | 7 | 20 (2) | 71 (53) | pass |
+| M2-T | screw | +5V | J108 (J108) | 57 | 7 | 25 (3) | 89 (67) | pass |
+| M2-T | screw | +5V | equal (J104) | 35 | 7 | 18 (2) | 60 (44) | pass |
+| M2-T | faston | +12V | J101 (J101) | 253 | 33 | 20 (2) | 306 (288) | FAIL |
+| M2-T | faston | +12V | J102 (J102) | 315 | 33 | 15 (2) | 363 (350) | FAIL |
+| M2-T | faston | +12V | J103 (J103) | 376 | 33 | 10 (1) | 419 (410) | FAIL |
+| M2-T | faston | +12V | J104 (J104) | 436 | 33 | 5 (1) | 474 (470) | FAIL |
+| M2-T | faston | +12V | J105 (J105) | 246 | 33 | 22 (3) | 300 (281) | FAIL |
+| M2-T | faston | +12V | J106 (J106) | 307 | 33 | 18 (2) | 357 (342) | FAIL |
+| M2-T | faston | +12V | J107 (J107) | 365 | 33 | 13 (1) | 411 (400) | FAIL |
+| M2-T | faston | +12V | J108 (J108) | 428 | 33 | 8 (1) | 469 (462) | FAIL |
+| M2-T | faston | +12V | equal (J108) | 323 | 33 | 6 (0) | 362 (357) | FAIL |
+| M2-T | faston | -12V | J101 (J101) | 315 | 42 | 20 (-2) | 377 (355) | FAIL |
+| M2-T | faston | -12V | J102 (J102) | 367 | 42 | 15 (-2) | 424 (407) | FAIL |
+| M2-T | faston | -12V | J103 (J103) | 419 | 42 | 10 (-1) | 471 (460) | FAIL |
+| M2-T | faston | -12V | J104 (J104) | 471 | 42 | 5 (-1) | 518 (512) | FAIL |
+| M2-T | faston | -12V | J105 (J105) | 254 | 42 | 22 (-3) | 317 (293) | FAIL |
+| M2-T | faston | -12V | J106 (J106) | 333 | 42 | 18 (-2) | 393 (373) | FAIL |
+| M2-T | faston | -12V | J107 (J107) | 382 | 42 | 13 (-1) | 437 (422) | FAIL |
+| M2-T | faston | -12V | J108 (J108) | 433 | 42 | 8 (-1) | 483 (475) | FAIL |
+| M2-T | faston | -12V | equal (J104) | 359 | 42 | 4 (-0) | 404 (400) | FAIL |
+| M2-T | faston | +5V | J101 (J101) | 60 | 7 | 20 (2) | 87 (69) | pass |
+| M2-T | faston | +5V | J102 (J102) | 80 | 7 | 15 (2) | 102 (89) | pass |
+| M2-T | faston | +5V | J103 (J103) | 93 | 7 | 10 (1) | 110 (101) | pass |
+| M2-T | faston | +5V | J104 (J104) | 106 | 7 | 5 (1) | 118 (113) | pass |
+| M2-T | faston | +5V | J105 (J105) | 65 | 7 | 22 (3) | 94 (75) | pass |
+| M2-T | faston | +5V | J106 (J106) | 79 | 7 | 18 (2) | 103 (88) | pass |
+| M2-T | faston | +5V | J107 (J107) | 92 | 7 | 13 (1) | 111 (100) | pass |
+| M2-T | faston | +5V | J108 (J108) | 105 | 7 | 8 (1) | 120 (112) | pass |
+| M2-T | faston | +5V | equal (J107) | 80 | 7 | 9 (1) | 96 (91) | pass |
+
+Worst copper rise per net in K from the IPC-2221 external screen. We evaluate each header individually and equal shares, both inputs. Faults use one rail at a time with its return. These steady-state screens do not predict pulse temperatures or source clearing times.
+
+| Net | M1 (1.2/0.8/0.5 A) | M2 (1.7/1.6/0.3 A) | M2-T (2/1.9/0.4 A) | 3 A fault | 2.1 A fault | 4 A fault |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| +12V in | 2.7 (0.95 mm, 1.20 A) | 6.0 (0.95 mm, 1.70 A) | 8.6 (0.95 mm, 2.00 A) | 21.7 (0.95 mm, 3.00 A) | 9.6 (0.95 mm, 2.10 A) | 41.7 (0.95 mm, 4.00 A) |
+| +12V rail | 5.0 (0.65 mm, 1.20 A) | 11.1 (0.65 mm, 1.70 A) | 16.1 (0.65 mm, 2.00 A) | 40.5 (0.65 mm, 3.00 A) | 18.0 (0.65 mm, 2.10 A) | 77.9 (0.65 mm, 4.00 A) |
+| +5V in | 0.6 (0.68 mm, 0.50 A) | 0.2 (0.68 mm, 0.30 A) | 0.4 (0.68 mm, 0.40 A) | 37.6 (0.68 mm, 3.00 A) | 16.7 (0.68 mm, 2.10 A) | 72.3 (0.68 mm, 4.00 A) |
+| +5V rail | 0.7 (0.65 mm, 0.50 A) | 0.2 (0.65 mm, 0.30 A) | 0.4 (0.65 mm, 0.40 A) | 40.5 (0.65 mm, 3.00 A) | 18.0 (0.65 mm, 2.10 A) | 77.9 (0.65 mm, 4.00 A) |
+| -12V in | 1.1 (0.96 mm, 0.80 A) | 5.1 (0.96 mm, 1.60 A) | 7.5 (0.96 mm, 1.90 A) | 21.3 (0.96 mm, 3.00 A) | 9.5 (0.96 mm, 2.10 A) | 41.0 (0.96 mm, 4.00 A) |
+| -12V rail | 1.9 (0.68 mm, 0.80 A) | 9.0 (0.68 mm, 1.60 A) | 13.3 (0.68 mm, 1.90 A) | 37.6 (0.68 mm, 3.00 A) | 16.7 (0.68 mm, 2.10 A) | 72.3 (0.68 mm, 4.00 A) |
+| GND | 2.3 (0.25 mm, 0.42 A) | 5.2 (0.25 mm, 0.61 A) | 7.8 (0.25 mm, 0.73 A) | 3.4 (0.25 mm, 0.51 A) | 1.5 (0.25 mm, 0.36 A) | 6.6 (0.25 mm, 0.68 A) |
+
+Hottest via per net, assuming 18 µm plating. Cells show current in A, rise in K, coordinates in mm, input and distribution.
+
+| Net | M1 (1.2/0.8/0.5 A) | M2 (1.7/1.6/0.3 A) | M2-T (2/1.9/0.4 A) | 3 A fault | 2.1 A fault | 4 A fault |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| +12V in | – | – | – | – | – | – |
+| +12V rail | 0.79 / 2.6 at (79.75, 23.7) screw J102 | 1.11 / 5.8 at (79.75, 23.7) screw J102 | 1.31 / 8.4 at (79.75, 23.7) screw J102 | 1.96 / 21.1 at (79.75, 23.7) screw J102 | 1.38 / 9.4 at (79.75, 23.7) screw J102 | 2.62 / 40.6 at (79.75, 23.7) screw J102 |
+| +5V in | – | – | – | – | – | – |
+| +5V rail | 0.33 / 0.4 at (41.782675, 16.20302) screw J102 | 0.20 / 0.1 at (41.782675, 16.20302) screw J102 | 0.26 / 0.2 at (41.782675, 16.20302) screw J102 | 1.96 / 21.1 at (41.782675, 16.20302) screw J102 | 1.38 / 9.4 at (41.782675, 16.20302) screw J102 | 2.62 / 40.6 at (41.782675, 16.20302) screw J102 |
+| -12V in | 0.43 / 0.3 at (33.6, 22.35) faston J101 | 0.85 / 1.4 at (33.6, 22.35) faston J101 | 1.01 / 2.0 at (33.6, 22.35) faston J101 | 1.60 / 5.7 at (33.6, 22.35) faston J101 | 1.12 / 2.5 at (33.6, 22.35) faston J101 | 2.13 / 10.9 at (33.6, 22.35) faston J101 |
+| -12V rail | 0.42 / 0.6 at (56.4, 18.55) screw J101 | 0.84 / 3.1 at (56.4, 18.55) screw J101 | 1.00 / 4.6 at (56.4, 18.55) screw J101 | 1.58 / 12.9 at (56.4, 18.55) screw J101 | 1.11 / 5.7 at (56.4, 18.55) screw J101 | 2.11 / 24.8 at (56.4, 18.55) screw J101 |
+| GND | 0.06 / 0.0 at (160.5, 23.7) faston J104 | 0.08 / 0.0 at (160.5, 23.7) faston J104 | 0.10 / 0.0 at (160.5, 23.7) faston J104 | 0.07 / 0.0 at (160.5, 23.7) faston J104 | 0.05 / 0.0 at (160.5, 23.7) faston J104 | 0.09 / 0.0 at (160.5, 23.7) faston J104 |
+
+External +5 V delivered at 5.00 V input, 0.5 A, datasheet typical diode curves at 25 C, any PTC at R1max, copper, return as above:
+
+| Input | Nearest | Farthest | Equal shares |
+| --- | ---: | ---: | ---: |
+| screw | 4.97 V | 4.90 V | 4.94 V |
+| faston | 4.90 V | 4.86 V | 4.88 V |
+
+### Series semiconductor screen
+
+| Rail | Ref | Part | Mode | Ambient | Current | R or rating | Power | Tj / result |
+| --- | --- | --- | --- | ---: | ---: | --- | ---: | --- |
+| +12V | Q1 | AO4407A | M1 | 40 C | 1.20 | 16.5 mOhm | 24 mW | 43 C pass |
+| +12V | Q1 | AO4407A | M1 | 50 C | 1.20 | 16.5 mOhm | 24 mW | 53 C pass |
+| +12V | Q1 | AO4407A | M2 | 40 C | 1.70 | 16.5 mOhm | 48 mW | 46 C pass |
+| +12V | Q1 | AO4407A | M2 | 50 C | 1.70 | 16.5 mOhm | 48 mW | 56 C pass |
+| +12V | Q1 | AO4407A | M2-T | 40 C | 2.00 | 16.5 mOhm | 66 mW | 48 C pass |
+| +12V | Q1 | AO4407A | M2-T | 50 C | 2.00 | 16.5 mOhm | 66 mW | 58 C pass |
+| +12V | Q1 | AO4407A | fault: PD15 per-rail PTC (3 A trip) | 40 C | 3.00 | 16.5 mOhm | 149 mW | 59 C pass |
+| +12V | Q1 | AO4407A | fault: PD20 latched trip (~2.1 A) | 40 C | 2.10 | 16.5 mOhm | 73 mW | 49 C pass |
+| +12V | Q1 | AO4407A | fault: 4 A screen (sources outside M1/M2, or a bus PTC trip at 25 C) | 40 C | 4.00 | 16.5 mOhm | 265 mW | 73 C pass |
+| -12V | Q2 | AO4468 | M1 | 40 C | 0.80 | 22.3 mOhm | 14 mW | 42 C pass |
+| -12V | Q2 | AO4468 | M1 | 50 C | 0.80 | 22.3 mOhm | 14 mW | 52 C pass |
+| -12V | Q2 | AO4468 | M2 | 40 C | 1.60 | 22.3 mOhm | 57 mW | 47 C pass |
+| -12V | Q2 | AO4468 | M2 | 50 C | 1.60 | 22.3 mOhm | 57 mW | 57 C pass |
+| -12V | Q2 | AO4468 | M2-T | 40 C | 1.90 | 22.3 mOhm | 80 mW | 50 C pass |
+| -12V | Q2 | AO4468 | M2-T | 50 C | 1.90 | 22.3 mOhm | 80 mW | 60 C pass |
+| -12V | Q2 | AO4468 | fault: PD15 per-rail PTC (3 A trip) | 40 C | 3.00 | 22.3 mOhm | 200 mW | 65 C pass |
+| -12V | Q2 | AO4468 | fault: PD20 latched trip (~2.1 A) | 40 C | 2.10 | 22.3 mOhm | 98 mW | 52 C pass |
+| -12V | Q2 | AO4468 | fault: 4 A screen (sources outside M1/M2, or a bus PTC trip at 25 C) | 40 C | 4.00 | 22.3 mOhm | 356 mW | 84 C pass |
+| +5V | Q3 | AO4409 | M1 | 40 C | 0.50 | 16.8 mOhm | 4 mW | 41 C pass |
+| +5V | Q3 | AO4409 | M1 | 50 C | 0.50 | 16.8 mOhm | 4 mW | 51 C pass |
+| +5V | Q3 | AO4409 | M2 | 40 C | 0.30 | 16.8 mOhm | 2 mW | 40 C pass |
+| +5V | Q3 | AO4409 | M2 | 50 C | 0.30 | 16.8 mOhm | 2 mW | 50 C pass |
+| +5V | Q3 | AO4409 | M2-T | 40 C | 0.40 | 16.8 mOhm | 3 mW | 40 C pass |
+| +5V | Q3 | AO4409 | M2-T | 50 C | 0.40 | 16.8 mOhm | 3 mW | 50 C pass |
+| +5V | Q3 | AO4409 | fault: PD15 per-rail PTC (3 A trip) | 40 C | 3.00 | 16.8 mOhm | 151 mW | 59 C pass |
+| +5V | Q3 | AO4409 | fault: PD20 latched trip (~2.1 A) | 40 C | 2.10 | 16.8 mOhm | 74 mW | 49 C pass |
+| +5V | Q3 | AO4409 | fault: 4 A screen (sources outside M1/M2, or a bus PTC trip at 25 C) | 40 C | 4.00 | 16.8 mOhm | 269 mW | 74 C pass |
+
+### End-to-end screen, information only (2 oz, screw input, M1)
+
+| Rail | Source min | Harness | Bus | Ribbon (equal shares) | Load end | Module min (assumed) | Margin |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| +12V | 11.53 | 44 mV | 109 mV | 11 mV | 11.37 | 11.40 | -34 mV |
+| -12V | 11.74 | 39 mV | 78 mV | 9 mV | 11.61 | 11.40 | +214 mV |
+| +5V | 4.81 | 35 mV | 56 mV | 7 mV | 4.71 | 4.75 | -39 mV |
+
+
+$ /tmp/bus-bin/kicad-cli pcb drc --refill-zones --save-board --schematic-parity --format json -o /tmp/bus-final-ties/2026-12-11-r4/checks/drc.json /tmp/bus-final-ties/2026-12-11-r4/source/zudo-bus.kicad_pcb
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to /tmp/bus-final-ties/2026-12-11-r4/checks/drc.json
+Saved board
+
+$ /tmp/bus-bin/kicad-cli sch erc --format json -o /tmp/bus-final-ties/2026-12-11-r4/checks/erc.json /tmp/bus-final-ties/2026-12-11-r4/source/zudo-bus.kicad_sch
+Found 0 violations
+Saved ERC Report to /tmp/bus-final-ties/2026-12-11-r4/checks/erc.json
+
+$ /tmp/bus-bin/kicad-cli sch export netlist --format kicadxml -o /tmp/bus-final-ties/2026-12-11-r4/raw/netlist.xml /tmp/bus-final-ties/2026-12-11-r4/source/zudo-bus.kicad_sch
+
+$ /tmp/bus-bin/kicad-cli pcb export pos --format csv --units mm --use-drill-file-origin --exclude-dnp -o /tmp/bus-final-ties/2026-12-11-r4/raw/positions.csv /tmp/bus-final-ties/2026-12-11-r4/source/zudo-bus.kicad_pcb
+Wrote position data to '/tmp/bus-final-ties/2026-12-11-r4/raw/positions.csv'.
+
+$ /tmp/bus-bin/kpython <project>/scripts/check-alternate-population.py /tmp/bus-final-ties/2026-12-11-r4
+Alternate split verified: 35 SMD / 14 lines + 14 THT / 3 lines
+
+$ /tmp/bus-bin/kicad-cli pcb export gerbers -l F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts,F.Paste,B.Paste --use-drill-file-origin --subtract-soldermask --disable-aperture-macros -o /tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers /tmp/bus-final-ties/2026-12-11-r4/source/zudo-bus.kicad_pcb
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-F_Cu.gtl'.
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-B_Cu.gbl'.
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-F_Paste.gtp'.
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-B_Paste.gbp'.
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-F_Silkscreen.gto'.
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-B_Silkscreen.gbo'.
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-F_Mask.gts'.
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-B_Mask.gbs'.
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-Edge_Cuts.gm1'.
+
+$ /tmp/bus-bin/kicad-cli pcb export drill --format excellon --drill-origin plot --excellon-units mm --excellon-separate-th --excellon-oval-format route -o /tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers /tmp/bus-final-ties/2026-12-11-r4/source/zudo-bus.kicad_pcb
+Created file '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-PTH.drl'
+Created file '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-NPTH.drl'
+Done.
+
+$ /tmp/bus-bin/kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet --sketch-pads-on-fab-layers -l F.Cu,F.Fab,F.Silkscreen,Edge.Cuts -o /tmp/bus-final-ties/2026-12-11-r4/pcb/assembly-top.svg /tmp/bus-final-ties/2026-12-11-r4/source/zudo-bus.kicad_pcb
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/assembly-top.svg'.
+Done.
+
+$ /tmp/bus-bin/kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet --sketch-pads-on-fab-layers -l B.Cu,B.Fab,B.Silkscreen,Edge.Cuts -o /tmp/bus-final-ties/2026-12-11-r4/pcb/assembly-bottom.svg --mirror /tmp/bus-final-ties/2026-12-11-r4/source/zudo-bus.kicad_pcb
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/assembly-bottom.svg'.
+Done.
+
+$ git rev-parse HEAD
+39983aeec106901be9042a7367180f90f0c8d716
+
+$ /tmp/bus-bin/kicad-cli --version
+10.0.8
+

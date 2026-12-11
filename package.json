@@ -1,0 +1,33 @@
+{
+  "name": "zudo-bus",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.5.2",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "python3 circuit/scripts/evidence.py && pnpm --dir doc dev",
+    "build": "python3 circuit/scripts/evidence.py && zudo-circuit-doc models && zudo-circuit-doc generate && pnpm --dir doc build",
+    "check": "python3 circuit/scripts/evidence.py && zudo-circuit-doc check && pnpm --dir doc check",
+    "circuit:check": "python3 circuit/scripts/evidence.py && zudo-circuit-doc validate",
+    "circuit:generate": "python3 circuit/scripts/evidence.py && zudo-circuit-doc generate",
+    "circuit:doctor": "python3 circuit/scripts/evidence.py && zudo-circuit-doc doctor",
+    "check:site": "python3 circuit/scripts/evidence.py && zudo-circuit-doc check-built && zudo-circuit-doc scan && pnpm --dir doc check:links -- --strict-anchors --strict-broken && pnpm --dir doc check:html && python3 circuit/scripts/check-site.py",
+    "previews:3d:generate": "node project/bus-preview/build.mjs",
+    "previews:3d:check": "node project/bus-preview/build.mjs --check && python3 project/bus-preview/test_extract.py",
+    "test:bus-preview:browser": "node project/bus-preview/test_browser.mjs",
+    "test:site:browser": "node scripts/test-site-browser.mjs"
+  },
+  "devDependencies": {
+    "@takazudo/zudo-circuit-doc": "^0.5.0",
+    "@takazudo/zfb": "8.3.1",
+    "@takazudo/zudo-doc": "15.0.3",
+    "three": "0.185.1",
+    "esbuild": "^0.28.0",
+    "playwright": "^1.58.0",
+    "prettier": "^3.7.4",
+    "typescript": "^7.0.2"
+  }
+}

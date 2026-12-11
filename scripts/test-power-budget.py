@@ -21,6 +21,19 @@ def mm(v):
     return pcb.FromMM(v)
 
 
+class PeakSelectionTests(unittest.TestCase):
+    def test_roundoff_cannot_move_a_tied_hotspot(self):
+        mask = np.array([False, True, True])
+        for delta in [-1e-12, 1e-12, 1e-5]:
+            rises = np.array([100., 12., 12. + delta])
+            selected = pb.hottest_index(rises, mask)
+            self.assertEqual(selected, 2 if delta > 1e-9 else 1)
+            summary = {}
+            pb._merge(summary, [dict(net='n', kind='via', rise_k=rises[k], case=k)
+                                for k in (1, 2)])
+            self.assertEqual(summary['n']['via']['case'], selected)
+
+
 class Synthetic:
     def __init__(self):
         self.board = pcb.BOARD()
@@ -194,6 +207,73 @@ class PartModelTests(unittest.TestCase):
     def test_ipc_rise_increases_with_current(self):
         self.assertLess(pb.ipc_rise(1.0, 0.7, T), pb.ipc_rise(2.0, 0.7, T))
         self.assertAlmostEqual(pb.ipc_rise(0.0, 0.7, T), 0.0)
+
+
+class R3RegressionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        archive = pb.ROOT / 'manufacturing/jlcpcb/2026-12-11-r3/source/zudo-bus.kicad_pcb'
+        cls.copper = pb.run('revised', archive)['copper']
+
+    def test_farthest_voltage_losses(self):
+        for label, mode, kind, rail, mv in (
+            ('2oz', 'M1', 'screw', '+12V', 116.2),
+            ('2oz', 'M1', 'faston', '+12V', 167.0),
+            ('1oz', 'M1', 'screw', '+12V', 200.6),
+            ('1oz', 'M1', 'faston', '+12V', 302.1),
+            ('2oz', 'M2-T', 'screw', '+12V', 194.1),
+            ('2oz', 'M2-T', 'screw', '-12V', 198.7),
+        ):
+            with self.subTest(label=label, mode=mode, kind=kind, rail=rail):
+                rows = self.copper[label]['modes'][mode][kind]['magnitude']
+                self.assertAlmostEqual(rows['farthest'][rail]['total_v'] * 1000, mv, delta=0.2)
+
+    def test_all_headers_and_distributed_loads(self):
+        cases = {*pb.HEADERS, 'equal'}
+        for data in self.copper.values():
+            for kind in ('screw', 'faston'):
+                for name in (*pb.MODES, *pb.FAULTS):
+                    screens = data['screens'][name][kind]
+                    self.assertEqual(set(screens), cases)
+                    for case, screen in screens.items():
+                        self.assertIn('GND', {r['net'] for r in screen['elements']})
+                        if name in pb.FAULTS:
+                            self.assertEqual(screen['return_a'], pb.FAULTS[name])
+                            losses = [screen['single_rail_losses']]
+                        else:
+                            mode = data['modes'][name][kind]
+                            losses = [mode[ret][case] for ret in ('magnitude', 'signed')]
+                        for rows in losses:
+                            self.assertEqual(set(rows), set(pb.RAILS))
+                            for row in rows.values():
+                                if case != 'equal':
+                                    self.assertEqual(row['header'], case)
+                                self.assertAlmostEqual(row['total_v'], row['copper_v'] + row['parts_v'] + row['return_v'])
+
+    def test_intermediate_negative_rail_branches(self):
+        data = self.copper['2oz']
+        fault = next(name for name, amps in pb.FAULTS.items() if amps == 3.0)
+        worst = data['faults'][fault]['-12V rail']['via']
+        self.assertAlmostEqual(worst['rise_k'], 55.2, delta=0.1)
+        for kind in ('screw', 'faston'):
+            screens = data['screens'][fault][kind]
+            for header, rise in [('J101', 55.2), ('J102', 55.2), ('J103', 55.2), ('J104', 11.4)]:
+                via = next(r for r in screens[header]['elements'] if r['kind'] == 'via' and r['net'] == '-12V rail')
+                self.assertAlmostEqual(via['rise_k'], rise, delta=0.1)
+
+    def test_full_current_vias(self):
+        expected = {
+            '+12V rail': {(43.8, 17.4), (79.75, 23.7), (115.61, 17.33), (115.6, 23.8), (151.35, 23.9)},
+            '-12V rail': {(56.4, 18.3), (92.9, 18.3), (128.9, 18.3)},
+            '+5V rail': {(41.782675, 16.20302), (44.93, 15.05), (50.32, 16.37), (82.87, 16.4), (146.43, 16.4)},
+        }
+        for net, coords in expected.items():
+            current = pb.MODES['M1']['current'][net.split()[0]]
+            screens = self.copper['2oz']['screens']['M1']['screw']
+            full = {tuple(v['at']) for header in pb.HEADERS for row in screens[header]['elements']
+                    if row['kind'] == 'via' and row['net'] == net for v in row['branches']
+                    if math.isclose(v['current_a'], current, abs_tol=1e-6)}
+            self.assertFalse(coords - full, (net, coords - full))
 
 
 if __name__ == '__main__':

@@ -1,7 +1,7 @@
 {
   "description": "Reviewed assembly population for JLCPCB exports. Update 'current' together with components/bom.csv when a reviewed revision changes the fitted parts or board-only features. Archived packages keep the population they were released with. 'reference_package' names the archived package that a clean export of the current design must reproduce (scripts/compare-export.py); set it to null while the design differs from every archived package.",
   "current": {
-    "reference_package": "2026-12-11-r3",
+    "reference_package": "2026-12-11-r4",
     "fitted_parts": 49,
     "bom_lines": 17,
     "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "TP1", "TP2", "TP3", "TP6"]
@@ -10,12 +10,23 @@
     "2026-09-20": {
       "fitted_parts": 52,
       "bom_lines": 19,
-      "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "TP1", "TP2", "TP3", "TP4", "TP5", "TP6"]
+      "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "TP1", "TP2", "TP3", "TP4", "TP5", "TP6"],
+      "handoff_sha256": "5fc3dd9536fc9a06ba09391e534d94e63c6e8bcc413bf636af359b1c1aa7c5d3",
+      "board_sha256": "b3445bca7d01f1c2f7f252a6923941639253bea113fc0bad2e0eb387c73be19e"
     },
     "2026-09-20-r2": {
       "fitted_parts": 52,
       "bom_lines": 19,
-      "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "TP1", "TP2", "TP3", "TP4", "TP5", "TP6"]
+      "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "TP1", "TP2", "TP3", "TP4", "TP5", "TP6"],
+      "handoff_sha256": "6e5d484f33520299b1ea5676243cef9b2fb3718ff416a767a5eb79308343dcde",
+      "board_sha256": "b3445bca7d01f1c2f7f252a6923941639253bea113fc0bad2e0eb387c73be19e"
+    },
+    "2026-12-11-r3": {
+      "fitted_parts": 49,
+      "bom_lines": 17,
+      "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "TP1", "TP2", "TP3", "TP6"],
+      "handoff_sha256": "17bf2cfa29492be06b319b29f5c402878c62b1bb4b64caac4a2bd47f755ca0bb",
+      "board_sha256": "d3fc35f886de5f3f11c73b83777ec4b4ddca2f5c35198bc8ff1a7ab10e16dfb9"
     }
   }
 }

@@ -1,108 +1,40 @@
-# CLAUDE.md - Documentation Guidelines
+# Editing the zudo-bus site
 
-This file provides guidance to Claude Code when working with documentation in this directory.
+Write English Markdown or MDX in `doc/src/content/docs/`. Give every document
+a frontmatter title and, when needed, a numeric `sidebar_position`. Use
+`index.mdx` for category landings. The Sumi host in `doc/zfb.config.ts`
+owns header navigation. Add new top-level categories there. Use
+`/docs/overview/` for site routes and `/orders/...` for public downloads.
+ZFB applies `/pj/zudo-bus/` once. Explicit JSX bindings must include the
+prefix themselves. Netlify serves the flat `doc/dist` tree via `_redirects`.
 
-## MDX Syntax Rules
+## Keep records reproducible
 
-**CRITICAL**: This documentation uses MDX (Markdown + JSX), which requires special handling of certain characters.
+Run commands at the repository root with Node 24, pnpm 11.5.2, Python 3.12+
+and KiCad 10. Start with `pnpm install --frozen-lockfile --strict-peer-dependencies`.
+Use KiCad's Python for `scripts/components.py --write` after reviewing parts,
+then run `pnpm circuit:generate`. Commit generated pages under
+`doc/src/content/docs/components/` and `circuit/generated/preflight.json`.
+Never hand-edit them. The KiCad audit still owns the BOM and checks the actual
+design. Manual inventory validation alone cannot bind a schematic or PCB.
 
-### Common MDX Syntax Errors to Avoid
+`circuit/scripts/evidence.py` projects reviewed records into the runtime's
+manual provider in the ignored `.circuit-cache/`. The publication selection,
+field matrix and assets in `circuit/publication/` are explicit allowlists.
+Keep raw skills, internal notes and PDF copies out of public assets. Review
+`circuit/circuit-spec-integration/references/rules.json` for cross-part rules.
+Manufacturer mirrors retain their SHA-256 and reviewed page locators. Their
+claims do not acquire a primary-source PASS from the migration. The pad
+diagrams in `src/chrome-bindings.tsx` show actual fitted pad centers. Use the
+assembly viewer to inspect placement. Neither view validates physical fit.
 
-#### 1. Less-than/Greater-than Characters (`<` and `>`)
+## Verify before pushing
 
-**WRONG** - Direct use of `<` or `>` in text:
-
-```markdown
-Float or pull low (<0.8V) = Enable
-Input voltage range: 4V - 40V (>5V recommended)
-```
-
-**CORRECT** - Use HTML entities:
-
-```markdown
-Float or pull low (&lt;0.8V) = Enable
-Input voltage range: 4V - 40V (&gt;5V recommended)
-```
-
-**Why**: MDX interprets `<` as the start of a JSX tag.
-
-**Alternative solutions**:
-
-- Use HTML entities: `&lt;` for `<`, `&gt;` for `>`
-- Use code blocks: `` `<0.8V` ``
-- Rephrase: "below 0.8V" instead of "<0.8V"
-
-#### 2. Curly Braces (`{` and `}`)
-
-**WRONG** - Direct use in text:
-
-```markdown
-Use the formula {VIN - VOUT} to calculate dropout
-```
-
-**CORRECT** - Escape or use code:
-
-```markdown
-Use the formula `{VIN - VOUT}` to calculate dropout
-```
-
-**Why**: MDX interprets `{...}` as JavaScript expressions.
-
-### Quick Checklist Before Saving MDX Files
-
-- [ ] Search for `<` in regular text (not in code blocks) -> Replace with `&lt;`
-- [ ] Search for `>` in regular text (not in code blocks) -> Replace with `&gt;`
-- [ ] Search for `{` `}` in regular text -> Wrap in backticks or use entities
-- [ ] Test compilation by checking Docusaurus dev server for errors
-
-## Sidebar Management
-
-**CRITICAL**: When adding new documentation pages or reorganizing content, you MUST update the sidebar configuration in `sidebars.js`.
-
-### Sidebar Configuration Location
-
-**File:** `/doc/sidebars.js`
-
-### Adding a New Page
-
-**Step 1:** Create the markdown file in the appropriate directory:
-
-```bash
-# Example: Adding a new page to inbox
-touch docs/inbox/my-new-page.md
-```
-
-**Step 2:** Update `sidebars.js` to include the new page:
-
-```javascript
-inboxSidebar: [
-  'inbox/index',
-  'inbox/current-status',
-  'inbox/my-new-page',  // <- Add new page here
-],
-```
-
-### Sidebar Best Practices
-
-1. **Path Format**: Use relative paths without file extensions
-
-   ```javascript
-   'inbox/my-page'; // Correct
-   'inbox/my-page.md'; // Wrong - no extension
-   '/inbox/my-page'; // Wrong - no leading slash
-   ```
-
-2. **Consistent Naming**: Match the file path exactly
-
-   ```
-   docs/inbox/my-page.md  ->  'inbox/my-page'
-   ```
-
-## Integration with Main Documentation
-
-This documentation is part of a Docusaurus site. When creating content:
-
-- Place files in the appropriate section (overview/, components/, learning/, inbox/)
-- Cross-reference from other documents using relative links
-- Keep technical accuracy paramount
-- Use English for all text and labels
+Run `pnpm circuit:doctor`, `pnpm circuit:check`, `pnpm check` before generation
+to detect drift, then `pnpm previews:3d:check`, `GEN_DOC_HISTORY=1 pnpm build`
+and `pnpm check:site`. Use a full-history checkout for history builds. Run
+`pnpm test:site:browser` and `pnpm test:bus-preview:browser` with Playwright
+Chromium installed. The site test serves the actual Netlify mount. The stock
+ZFB preview server does not reproduce this rewrite. Use `pnpm dev` for editing.
+If a board or model changes, regenerate with `pnpm previews:3d:generate`,
+review registration and update the screenshots before accepting the change.

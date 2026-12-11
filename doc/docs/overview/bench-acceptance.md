@@ -53,4 +53,4 @@ Run each row at the nearest and the farthest header unless the row says otherwis
 - 2 oz outer copper and P1/P2 drill acceptance.
 - JLC3DP resin grade for the cover.
 
-Record results in the physical-acceptance tracking issue on GitHub.
+Record results in [issue 11](https://github.com/Takazudo/zudo-bus/issues/11), the physical-acceptance tracker.

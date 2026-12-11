@@ -2,12 +2,12 @@
 """Export a dated prototype order from the working tree without editing the board.
 
 Run with KiCad's Python (pcbnew), then run verify-jlcpcb.py with Gerbonara.
+Expected population comes from manufacturing/population.json ('current').
 """
 import argparse
 import collections
 import csv
 import hashlib
-import importlib.util
 import json
 from pathlib import Path
 import shutil
@@ -21,6 +21,7 @@ from components import natural, footprint_id
 
 ROOT = Path(__file__).resolve().parents[1]
 LAYERS = 'F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts,F.Paste,B.Paste'
+ZIP_TIMESTAMP = (1980, 1, 1, 0, 0, 0)
 
 
 def require(ok, message):
@@ -39,14 +40,22 @@ def write_csv(path, fields, rows, **kwargs):
         writer.writerows(rows)
 
 
+def write_zip(path, members):
+    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as archive:
+        for name, source in members:
+            info = zipfile.ZipInfo(name, ZIP_TIMESTAMP)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            archive.writestr(info, source.read_bytes())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--converter', type=Path, default=Path.home() / '.claude/skills/jlcpcb-bom-generate-from-kicad/scripts/convert_to_jlcpcb.py')
     args = parser.parse_args()
     dest = args.output.resolve()
     require(not dest.exists(), 'Refusing to overwrite an existing order snapshot')
-    require(args.converter.is_file(), 'Missing BOM converter; supply --converter')
+    population = json.loads((ROOT / 'manufacturing/population.json').read_text())['current']
     cli = shutil.which('kicad-cli')
     require(cli, 'kicad-cli must be on PATH')
     for sub in ['source', 'raw', 'checks', 'pcb/gerbers', 'jlc3dp']:
@@ -77,7 +86,8 @@ def main():
                  'mechanical/faston-cover/build.py', 'mechanical/faston-cover/parameters.json',
                  'mechanical/faston-cover/requirements.txt', 'scripts/export-jlcpcb.py', 'scripts/verify-jlcpcb.py',
                  'scripts/test-jlcpcb.py', 'manufacturing/requirements.txt', 'manufacturing/README.md',
-                 'manufacturing/jlcpcb-rotation-corrections.json']:
+                 'manufacturing/jlcpcb-rotation-corrections.json', 'manufacturing/population.json',
+                 'scripts/compare-export.py', 'scripts/test-archived-packages.py']:
         snapshot(Path(name))
     for folder, pattern in [('symbols', '*.kicad_sym'), ('footprints/kicad', '*.kicad_mod'), ('components/sources', '*.pdf')]:
         for path in sorted((ROOT / folder).rglob(pattern)):
@@ -107,7 +117,8 @@ def main():
             require(ref not in wanted, 'Duplicate purchasing reference')
             wanted[ref] = row
         raw_bom.append({'Designator': ','.join(refs), 'Designation': row['MPN'], 'Footprint': row['Footprint'], 'Quantity': len(refs)})
-    require(len(wanted) == 52 and len(groups) == 19, 'Unexpected purchasing population')
+    require(len(wanted) == population['fitted_parts'] and len(groups) == population['bom_lines'],
+            'Purchasing population differs from manufacturing/population.json')
     fps = {f.GetReference(): f for f in board.GetFootprints()}
     require(len(fps) == len(list(board.GetFootprints())), 'Duplicate board reference')
     require(set(wanted) <= set(fps), 'Missing assembly footprint')
@@ -126,14 +137,11 @@ def main():
                          'side': 'Bottom' if fp.IsFlipped() else 'Top',
                          'technology': 'THT' if any(p.GetDrillSize().x for p in fp.Pads()) else 'SMD',
                          'lcsc': wanted[ref]['LCSC Part']}
-    require(len(excluded) == 16, 'Unexpected board-only population')
+    require([e['Designator'] for e in excluded] == population['excluded_pcb_features'],
+            'Board-only population differs from manufacturing/population.json')
     write_csv(dest / 'raw/bom.csv', ['Designator', 'Designation', 'Footprint', 'Quantity'], raw_bom, delimiter=';')
-    module_spec = importlib.util.spec_from_file_location('bom_converter', args.converter)
-    converter = importlib.util.module_from_spec(module_spec)
-    module_spec.loader.exec_module(converter)
-    bom = converter.convert_bom(dest / 'raw/bom.csv', dest / 'pcb/bom.csv')
-    for row in bom:
-        row['JLCPCB Part #'] = wanted[row['Designator'].split(',')[0]]['LCSC Part']
+    bom = [{'Comment': row['Designation'], 'Designator': row['Designator'], 'Footprint': row['Footprint'],
+            'JLCPCB Part #': wanted[row['Designator'].split(',')[0]]['LCSC Part']} for row in raw_bom]
     write_csv(dest / 'pcb/bom.csv', ['Comment', 'Designator', 'Footprint', 'JLCPCB Part #'], bom)
     run([cli, 'pcb', 'export', 'pos', '--format', 'csv', '--units', 'mm', '--use-drill-file-origin', '--exclude-dnp',
          '-o', dest / 'raw/positions.csv', board_path])
@@ -171,9 +179,7 @@ def main():
     run([cli, 'pcb', 'export', 'drill', '--format', 'excellon', '--drill-origin', 'plot', '--excellon-units', 'mm',
          '--excellon-separate-th', '--excellon-oval-format', 'route', '-o', gerbers, board_path])
     require({'.gtl', '.gbl', '.gts', '.gbs', '.gto', '.gbo', '.gm1', '.gtp', '.gbp', '.drl'} <= {p.suffix for p in gerbers.iterdir()}, 'Missing Gerber layer')
-    with zipfile.ZipFile(dest / 'pcb/zudo-bus-gerbers.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
-        for path in sorted(gerbers.iterdir()):
-            archive.write(path, path.name)
+    write_zip(dest / 'pcb/zudo-bus-gerbers.zip', [(path.name, path) for path in sorted(gerbers.iterdir())])
     for side, layer in [('top', 'F'), ('bottom', 'B')]:
         run([cli, 'pcb', 'export', 'svg', '--mode-single', '--fit-page-to-board', '--exclude-drawing-sheet',
              '--sketch-pads-on-fab-layers', '-l', f'{layer}.Cu,{layer}.Fab,{layer}.Silkscreen,Edge.Cuts',

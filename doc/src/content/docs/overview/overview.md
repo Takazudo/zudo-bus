@@ -2,8 +2,6 @@
 title: "Technical Overview"
 ---
 
-# Technical Overview
-
 Technical specifications and design rationale for the zudo-bus board.
 
 For the fitted topology and parts, use the [circuit diagrams](/docs/overview/circuit-diagrams/), [component catalog](/docs/components/) and [integration findings](/docs/overview/integration/). The design is untested and has no validated continuous-current rating.

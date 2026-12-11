@@ -2,8 +2,6 @@
 title: "Prototype order files"
 ---
 
-# Prototype order files
-
 **Hold checkout.** The r4 design specifies 70 µm finished copper on both faces. The archived [r3 package](/orders/2026-12-11-r3/zudo-bus-order-2026-12-11-r3.zip) specified 35 µm in the job file despite the 2 oz order notes. Do not use that archive for a new order.
 
 [Open the interactive assembly](/assets/bus-preview/bus-3d.html)

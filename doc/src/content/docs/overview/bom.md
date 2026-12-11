@@ -2,8 +2,6 @@
 title: Bill of Materials
 ---
 
-# Bill of Materials
-
 Generated from the fitted schematic and PCB. Component research, exact pin maps and open checks are in the [component catalog](/docs/components/).
 
 **17 purchasing parts / 49 purchased placements**, plus four fabricated test pads and ten mounting holes. Hardware remains untested. Historical order snapshots are not manufacturing outputs for this revision.

@@ -2,8 +2,6 @@
 title: "Mechanical Design"
 ---
 
-# Mechanical Design
-
 The board outline spans **203 × 39 mm**, from x=-3 to 200 mm and y=0 to 39 mm. The shroud-related recesses along both long edges have been filled. The two existing 10 × 2 mm slots at the right end are retained for the separate terminal/mechanical arrangement. Ten existing M3 mounting holes retain their positions and now have unique H1–H10 references.
 
 ## Shrouded connector layout

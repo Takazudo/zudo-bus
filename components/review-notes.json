@@ -249,7 +249,7 @@
     ]
   },
   "C305825": {
-    "role": "P3-P6 are FASTON terminals for the chained supply connections.",
+    "role": "P3-P6 are FASTON terminals for one protected supply as an alternative to P1/P2.",
     "pages": [
       1
     ],
@@ -260,12 +260,12 @@
     ],
     "decisions": [
       "Retain the custom power-faston-pin footprint and reconcile schematic assignments with the actual board footprint.",
-      "Both physical solder tails belong to the same electrical terminal. Use the pin map to distinguish raw chained supply nets from protected module-output rails.",
+      "Both physical solder tails belong to the same electrical terminal. Use the pin map to distinguish raw input nets from protected module-output rails.",
       "Measured PCB geometry matches the drawing's 5.08 mm tail pitch and 1.40 mm drills; both tails are on the same intended raw supply net."
     ],
     "open_checks": [
       "Verify the assembled tab's fit, receptacle retention and insertion-force support; the pin/drill geometry has been checked against the TE drawing.",
-      "Establish mating receptacle, wire, insertion-force and strain-relief requirements; test chain current separately from protected module current."
+      "Establish mating receptacle, wire, insertion-force and strain-relief requirements; verify the loaded input temperature. Do not chain boards or use both inputs simultaneously."
     ],
     "related": [
       "C8465"

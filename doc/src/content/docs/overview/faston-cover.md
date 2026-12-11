@@ -2,8 +2,6 @@
 title: "Cover for the four unused FASTON terminals"
 ---
 
-# Cover for the four unused FASTON terminals
-
 Version 2 is a **single-piece slide-on cover for JLC3DP resin printing**. Its hollow interior has no dividing walls. Two integral rails engage the existing PCB edge slots: no screws, separate retaining plate, snap clips or tight clamping.
 
 ![Cover aligned with the short edge for horizontal insertion](/models/faston-cover/exploded.png)

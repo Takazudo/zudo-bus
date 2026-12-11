@@ -2,8 +2,6 @@
 title: "Integration findings — hardware remains untested"
 ---
 
-# Integration findings — hardware remains untested
-
 The component review separates manufacturer ratings, fitted topology and board-level evidence. ERC/DRC success is not a load rating or a fault-protection qualification.
 
 These findings describe r4 (2026-12-11). The r2 findings (1 A series rectifiers, TVS on the raw inputs, AMS1117 stability, JP1 shunt) remain true for the r2 boards ordered in September and are covered by the r2 column of the [bench acceptance matrix](bench-acceptance.md).

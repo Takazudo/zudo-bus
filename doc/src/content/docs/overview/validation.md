@@ -2,8 +2,6 @@
 title: "Validation of the connector and component revision"
 ---
 
-# Validation of the connector and component revision
-
 Use the r4 package reports to check the current board. The following table records the historical r3 baseline under KiCad 10.0.8. These checks cover design-file consistency and geometry; they do not replace bench or physical cable testing.
 
 The documentation production build and all 20 skill-format checks pass. Three isolated validator tests confirm rejection of a wrong header net, a corrupted source hash and missing part coverage. Run `scripts/test-components.py` with the same KiCad Python to repeat them.

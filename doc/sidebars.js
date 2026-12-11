@@ -23,6 +23,7 @@ const sidebars = {
     'overview/mechanical-design',
     'overview/faston-cover',
     'overview/ordering',
+    'overview/power-budget',
     'overview/bench-acceptance',
   ],
   componentsSidebar: [

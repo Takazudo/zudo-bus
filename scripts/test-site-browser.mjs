@@ -208,6 +208,40 @@ try {
     await page.waitForURL(/\/records\/c4749189/);
     await page.goto(url);
   }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(url + routes.ordering[0]);
+  const history = page.waitForResponse((r) =>
+    r.url().includes("/doc-history/"),
+  );
+  await page.locator("[data-doc-history-trigger]").click();
+  const revisions = await history;
+  assert(revisions.ok(), revisions.url());
+  assert(Array.isArray((await revisions.json()).entries));
+  await page.getByRole("button", { name: "Close history panel" }).click();
+  await page.goto(url + routes.q3[0]);
+  const part = page.locator('a[href$="bus-3d.html?ref=Q3"]').first();
+  assert.equal(
+    await page.locator('svg[aria-label^="Q3 pad centers"] circle').count(),
+    8,
+  );
+  await part.click();
+  await page.waitForFunction(
+    () => document.querySelector("#part-ref")?.textContent === "Q3",
+    null,
+    { timeout: 30000 },
+  );
+  for (const height of [501, 500]) {
+    await page.setViewportSize({ width: 900, height });
+    const bounds = await page.locator("#viewport").boundingBox();
+    assert(bounds?.height > 100 && bounds?.width > 100);
+    assert.equal(
+      await page.locator(".subtitle").first().isVisible(),
+      height > 500,
+    );
+    await page.screenshot({ path: out + "/viewer-900-" + height + ".png" });
+  }
+  await page.goBack();
+  await page.waitForURL(/records\/c347462/);
   const orders = readdirSync("doc/public/orders", {
     recursive: true,
     withFileTypes: true,

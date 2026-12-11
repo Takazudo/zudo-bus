@@ -16,6 +16,11 @@
     #viewport{left:300px;top:100px;bottom:112px}
     @media(max-width:760px){#viewport{left:0;top:142px;bottom:134px}#reset{font-size:11px;white-space:nowrap}.preset-row{top:95px}}
     @media(max-height:500px){#viewport{top:65px;bottom:50px}#scene-caption,.subtitle{display:none}#controls{top:68px;max-height:calc(100dvh - 128px)}.preset-row{top:18px;left:auto;right:135px}.brand h1{font-size:16px}.eyebrow{display:none}}
+    .detail-actions{margin:0 0 15px}
+    body:has(#details:not([hidden])) #scene-caption{display:none}
+    @media(min-width:761px){body:has(#details:not([hidden])) #viewport{right:330px}}
+    @media(min-width:761px) and (max-width:1050px){body:has(#details:not([hidden])) #viewport{left:280px;right:290px}}
+    @media(max-width:760px){body:has(#details:not([hidden])) #viewport{bottom:calc(45dvh + 66px)}}
   </style>
 </head>
 <body data-variant="bus">
@@ -57,8 +62,8 @@
   <aside id="details" class="panel" aria-label="Selected component" hidden>
     <button type="button" class="close-button" id="close-details" aria-label="Close component details">×</button>
     <div class="eyebrow" id="part-board"></div><h2 id="part-ref"></h2><p id="part-value"></p>
-    <dl class="detail-list" id="part-facts"></dl>
     <div class="detail-actions"><button type="button" id="focus-part">Focus part</button><a id="part-source" href="https://github.com/Takazudo/zudo-bus" target="_blank" rel="noopener noreferrer">Component record ↗</a></div>
+    <dl class="detail-list" id="part-facts"></dl>
     <p class="detail-note" id="part-note"></p>
   </aside>
   <div id="scene-caption"><p class="caption-title" id="assembly-title"></p><p class="caption-subtitle" id="assembly-caption">Current PCB source · retained component models</p><p class="view-note" id="view-note" aria-live="polite"></p><div class="stats"><div class="stat"><strong id="stat-parts">49</strong>Fitted parts</div><div class="stat"><strong id="stat-layers">2</strong>Cu layers</div><div class="stat"><strong>1.6<span style="font-size:10px"> mm</span></strong>Nominal PCB</div></div></div>

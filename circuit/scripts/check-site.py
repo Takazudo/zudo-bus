@@ -14,11 +14,19 @@ class Page(HTMLParser):
         super().__init__()
         self.path = path
         self.refs = set()
+        self.ids = []
         self.feed(path.read_text())
         self.close()
 
+    def require_fragments(self, *fragments):
+        for fragment in fragments:
+            if self.ids.count(fragment) != 1:
+                raise ValueError(f"{self.path}: expected exactly one #{fragment}")
+
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
+        if "id" in attributes:
+            self.ids.append(attributes["id"])
         for field in ("src", "href", "poster", "data-model-url"):
             value = attributes.get(field)
             if not value or not value.startswith("/") or value.startswith("//"):
@@ -42,7 +50,13 @@ def main():
     for path in DIST.rglob("index.html"):
         page = Page(path)
         code = path.parent.name.upper()
+        if path.parent == DIST / "docs/components/integration":
+            rules = json.loads(Path("circuit/circuit-spec-integration/references/rules.json").read_text())
+            page.require_fragments("bench-acceptance-sequence", "reusable-records",
+                                   *(rule["rule_id"] for rule in rules["rules"]))
         if code in placements:
+            page.require_fragments("verified-component-facts", "decisions-for-this-board",
+                                   "open-checks--hardware-untested", "fitted-pin-map")
             expected = {item["reference"] for item in placements[code]}
             if page.refs != expected:
                 raise ValueError(f"{path}: expected viewer references {expected}, got {page.refs}")

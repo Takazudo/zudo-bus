@@ -3,8 +3,6 @@ title: Power budget
 sidebar_position: 8
 ---
 
-# Power budget
-
 **r4 meets the PD15 bus allocation in the model on both input types.** The source and harness can still leave too little voltage at a module. PD20 remains a screen. No board measurements, supplier approvals or fault qualifications have been recorded.
 
 ## Claimed modes and acceptance criteria

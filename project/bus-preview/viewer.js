@@ -238,6 +238,7 @@ async function init() {
     highlight.visible = !!selected && bodies.visible;
     if (selected) highlight.box.setFromObject(selected).expandByScalar(0.35);
     frame();
+    if (highlight.visible) focus();
   }
   function setMode(name, amount = name === "exploded" ? 30 : 0) {
     mode = name;
@@ -281,6 +282,11 @@ async function init() {
     setMode("assembled");
   };
   function focus() {
+    if (!bodies.visible) {
+      $("#components-toggle").checked = true;
+      refresh();
+      return;
+    }
     const target = highlight.box.getCenter(vec());
     camera.position.add(target.clone().sub(controls.target));
     controls.target.copy(target);
@@ -389,9 +395,9 @@ async function init() {
   let firstFrame = true;
   new ResizeObserver(() => {
     frame();
+    if (highlight.visible) focus();
     if (firstFrame && models.has(requested)) {
       select(models.get(requested));
-      focus();
     }
     firstFrame = false;
   }).observe(viewport);

@@ -1,7 +1,7 @@
 $ /tmp/bus-bin/kpython <project>/scripts/components.py --check
 Verified 39 artifacts; 17 purchasing parts, 49 purchased placements, 14 board features; all fitted pins match the netlist.
 
-$ /tmp/bus-bin/kpython <project>/scripts/power-budget.py --profile revised --json /tmp/r4-reference/2026-12-11-r4/checks/power-budget.json
+$ /tmp/bus-bin/kpython <project>/scripts/power-budget.py --profile revised --json /tmp/bus-final-ref/2026-12-11-r4/checks/power-budget.json
 Profile `revised`: Revised power path: AO4407A / AO4468 / AO4409 reverse-polarity MOSFET per rail, no bus PTC; local +5 V mode retired.
 
 ### Copper 2oz (63.0 um modelled after tolerance, 60 C)
@@ -467,51 +467,51 @@ External +5 V delivered at 5.00 V input, 0.5 A, datasheet typical diode curves a
 | +5V | 4.81 | 35 mV | 56 mV | 7 mV | 4.71 | 4.75 | -39 mV |
 
 
-$ /tmp/bus-bin/kicad-cli pcb drc --refill-zones --save-board --schematic-parity --format json -o /tmp/r4-reference/2026-12-11-r4/checks/drc.json /tmp/r4-reference/2026-12-11-r4/source/zudo-bus.kicad_pcb
+$ /tmp/bus-bin/kicad-cli pcb drc --refill-zones --save-board --schematic-parity --format json -o /tmp/bus-final-ref/2026-12-11-r4/checks/drc.json /tmp/bus-final-ref/2026-12-11-r4/source/zudo-bus.kicad_pcb
 Found 0 violations
 Found 0 unconnected items
 Found 0 schematic parity issues
-Saved DRC Report to /tmp/r4-reference/2026-12-11-r4/checks/drc.json
+Saved DRC Report to /tmp/bus-final-ref/2026-12-11-r4/checks/drc.json
 Saved board
 
-$ /tmp/bus-bin/kicad-cli sch erc --format json -o /tmp/r4-reference/2026-12-11-r4/checks/erc.json /tmp/r4-reference/2026-12-11-r4/source/zudo-bus.kicad_sch
+$ /tmp/bus-bin/kicad-cli sch erc --format json -o /tmp/bus-final-ref/2026-12-11-r4/checks/erc.json /tmp/bus-final-ref/2026-12-11-r4/source/zudo-bus.kicad_sch
 Found 0 violations
-Saved ERC Report to /tmp/r4-reference/2026-12-11-r4/checks/erc.json
+Saved ERC Report to /tmp/bus-final-ref/2026-12-11-r4/checks/erc.json
 
-$ /tmp/bus-bin/kicad-cli sch export netlist --format kicadxml -o /tmp/r4-reference/2026-12-11-r4/raw/netlist.xml /tmp/r4-reference/2026-12-11-r4/source/zudo-bus.kicad_sch
+$ /tmp/bus-bin/kicad-cli sch export netlist --format kicadxml -o /tmp/bus-final-ref/2026-12-11-r4/raw/netlist.xml /tmp/bus-final-ref/2026-12-11-r4/source/zudo-bus.kicad_sch
 
-$ /tmp/bus-bin/kicad-cli pcb export pos --format csv --units mm --use-drill-file-origin --exclude-dnp -o /tmp/r4-reference/2026-12-11-r4/raw/positions.csv /tmp/r4-reference/2026-12-11-r4/source/zudo-bus.kicad_pcb
-Wrote position data to '/tmp/r4-reference/2026-12-11-r4/raw/positions.csv'.
+$ /tmp/bus-bin/kicad-cli pcb export pos --format csv --units mm --use-drill-file-origin --exclude-dnp -o /tmp/bus-final-ref/2026-12-11-r4/raw/positions.csv /tmp/bus-final-ref/2026-12-11-r4/source/zudo-bus.kicad_pcb
+Wrote position data to '/tmp/bus-final-ref/2026-12-11-r4/raw/positions.csv'.
 
-$ /tmp/bus-bin/kpython <project>/scripts/check-alternate-population.py /tmp/r4-reference/2026-12-11-r4
+$ /tmp/bus-bin/kpython <project>/scripts/check-alternate-population.py /tmp/bus-final-ref/2026-12-11-r4
 Alternate split verified: 35 SMD / 14 lines + 14 THT / 3 lines
 
-$ /tmp/bus-bin/kicad-cli pcb export gerbers -l F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts,F.Paste,B.Paste --use-drill-file-origin --subtract-soldermask --disable-aperture-macros -o /tmp/r4-reference/2026-12-11-r4/pcb/gerbers /tmp/r4-reference/2026-12-11-r4/source/zudo-bus.kicad_pcb
-Plotted to '/tmp/r4-reference/2026-12-11-r4/pcb/gerbers/zudo-bus-F_Cu.gtl'.
-Plotted to '/tmp/r4-reference/2026-12-11-r4/pcb/gerbers/zudo-bus-B_Cu.gbl'.
-Plotted to '/tmp/r4-reference/2026-12-11-r4/pcb/gerbers/zudo-bus-F_Paste.gtp'.
-Plotted to '/tmp/r4-reference/2026-12-11-r4/pcb/gerbers/zudo-bus-B_Paste.gbp'.
-Plotted to '/tmp/r4-reference/2026-12-11-r4/pcb/gerbers/zudo-bus-F_Silkscreen.gto'.
-Plotted to '/tmp/r4-reference/2026-12-11-r4/pcb/gerbers/zudo-bus-B_Silkscreen.gbo'.
-Plotted to '/tmp/r4-reference/2026-12-11-r4/pcb/gerbers/zudo-bus-F_Mask.gts'.
-Plotted to '/tmp/r4-reference/2026-12-11-r4/pcb/gerbers/zudo-bus-B_Mask.gbs'.
-Plotted to '/tmp/r4-reference/2026-12-11-r4/pcb/gerbers/zudo-bus-Edge_Cuts.gm1'.
+$ /tmp/bus-bin/kicad-cli pcb export gerbers -l F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts,F.Paste,B.Paste --use-drill-file-origin --subtract-soldermask --disable-aperture-macros -o /tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers /tmp/bus-final-ref/2026-12-11-r4/source/zudo-bus.kicad_pcb
+Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-F_Cu.gtl'.
+Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-B_Cu.gbl'.
+Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-F_Paste.gtp'.
+Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-B_Paste.gbp'.
+Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-F_Silkscreen.gto'.
+Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-B_Silkscreen.gbo'.
+Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-F_Mask.gts'.
+Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-B_Mask.gbs'.
+Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-Edge_Cuts.gm1'.
 
-$ /tmp/bus-bin/kicad-cli pcb export drill --format excellon --drill-origin plot --excellon-units mm --excellon-separate-th --excellon-oval-format route -o /tmp/r4-reference/2026-12-11-r4/pcb/gerbers /tmp/r4-reference/2026-12-11-r4/source/zudo-bus.kicad_pcb
-Created file '/tmp/r4-reference/2026-12-11-r4/pcb/gerbers/zudo-bus-PTH.drl'
-Created file '/tmp/r4-reference/2026-12-11-r4/pcb/gerbers/zudo-bus-NPTH.drl'
+$ /tmp/bus-bin/kicad-cli pcb export drill --format excellon --drill-origin plot --excellon-units mm --excellon-separate-th --excellon-oval-format route -o /tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers /tmp/bus-final-ref/2026-12-11-r4/source/zudo-bus.kicad_pcb
+Created file '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-PTH.drl'
+Created file '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-NPTH.drl'
 Done.
 
-$ /tmp/bus-bin/kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet --sketch-pads-on-fab-layers -l F.Cu,F.Fab,F.Silkscreen,Edge.Cuts -o /tmp/r4-reference/2026-12-11-r4/pcb/assembly-top.svg /tmp/r4-reference/2026-12-11-r4/source/zudo-bus.kicad_pcb
-Plotted to '/tmp/r4-reference/2026-12-11-r4/pcb/assembly-top.svg'.
+$ /tmp/bus-bin/kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet --sketch-pads-on-fab-layers -l F.Cu,F.Fab,F.Silkscreen,Edge.Cuts -o /tmp/bus-final-ref/2026-12-11-r4/pcb/assembly-top.svg /tmp/bus-final-ref/2026-12-11-r4/source/zudo-bus.kicad_pcb
+Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/assembly-top.svg'.
 Done.
 
-$ /tmp/bus-bin/kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet --sketch-pads-on-fab-layers -l B.Cu,B.Fab,B.Silkscreen,Edge.Cuts -o /tmp/r4-reference/2026-12-11-r4/pcb/assembly-bottom.svg --mirror /tmp/r4-reference/2026-12-11-r4/source/zudo-bus.kicad_pcb
-Plotted to '/tmp/r4-reference/2026-12-11-r4/pcb/assembly-bottom.svg'.
+$ /tmp/bus-bin/kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet --sketch-pads-on-fab-layers -l B.Cu,B.Fab,B.Silkscreen,Edge.Cuts -o /tmp/bus-final-ref/2026-12-11-r4/pcb/assembly-bottom.svg --mirror /tmp/bus-final-ref/2026-12-11-r4/source/zudo-bus.kicad_pcb
+Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/assembly-bottom.svg'.
 Done.
 
 $ git rev-parse HEAD
-4523ef71abaa386ce258a19052ff3d540c949794
+d27aec9524bfb96812c03eb3e723d0b6aac0fd11
 
 $ /tmp/bus-bin/kicad-cli --version
 10.0.8

@@ -125,6 +125,24 @@ try {
   assert(
     (await page.getAttribute("#part-source", "href")).endsWith("/c4749189/"),
   );
+  for (const height of [500, 501]) {
+    await page.setViewportSize({ width: 900, height });
+    await page.waitForFunction(
+      () =>
+        document.querySelector("canvas").clientWidth === 330 &&
+        window.__preview.camera.zoom > 1,
+    );
+    assert(
+      await page.evaluate(() => {
+        const bounds = (id) =>
+          document.getElementById(id).getBoundingClientRect();
+        return (
+          bounds("viewport").right < bounds("details").left &&
+          bounds("focus-part").bottom < bounds("details").bottom
+        );
+      }),
+    );
+  }
   const damaged = await browser.newPage({ offline: true });
   await damaged.setContent(
     readFileSync(url, "utf8").replace(

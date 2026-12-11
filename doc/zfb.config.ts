@@ -1,44 +1,51 @@
-import { defineConfig } from "zfb/config";
-import { zudoDoc } from "@takazudo/zudo-doc/config";
+import { defineConfig } from 'zfb/config';
+import { zudoDoc } from '@takazudo/zudo-doc/config';
 
 const site = zudoDoc({
-  siteName: "zudo-bus",
-  siteUrl: "https://takazudomodular.com",
-  githubUrl: "https://github.com/Takazudo/zudo-bus",
-  base: "/pj/zudo-bus/",
-  defaultLocale: "en",
-  themePack: "sumi",
-  themePacks: ["sumi"],
+  siteName: 'zudo-bus',
+  siteDescription:
+    'Eight Eurorack outputs for one regulated supply. Review the circuit, assembly and prototype checks.',
+  logo: '/img/logo.svg',
+  siteUrl: 'https://takazudomodular.com',
+  githubUrl: 'https://github.com/Takazudo/zudo-bus',
+  base: '/pj/zudo-bus/',
+  defaultLocale: 'en',
+  themePack: 'sumi',
+  themePacks: ['sumi'],
   llmsTxt: true,
   dynamicPageTransition: true,
   docHistory: true,
-  docHistoryExclude: ["components", "components/**"],
+  docHistoryExclude: ['components', 'components/**'],
   bodyFootUtilArea: { docHistory: true, viewSourceLink: false },
   sidebarResizer: true,
   sidebarToggle: true,
   imageEnlarge: true,
   tocToggle: true,
   assetViewer: true,
-  assetViewerExclude: ["component-previews/**", "bus-preview/**"],
+  assetViewerExclude: ['component-previews/**', 'bus-preview/**'],
   assetViewerIndex: false,
   assetViewerIndexing: false,
   strictContentBridge: true,
   docSources: [],
-  chromeBindingsModule: "./src/chrome-bindings.tsx",
+  chromeBindingsModule: './src/chrome-bindings.tsx',
   headerNav: [
-    { label: "Project", path: "/docs/overview", categoryMatch: "overview" },
-    { label: "Components", path: "/docs/components", categoryMatch: "components" },
-    { label: "Guides", path: "/docs/how-to", categoryMatch: "how-to" },
-    { label: "Archive", path: "/docs/inbox", children: [
-      { label: "Design notes", path: "/docs/inbox", categoryMatch: "inbox" },
-      { label: "Learning", path: "/docs/learning", categoryMatch: "learning" },
-      { label: "Footprints", path: "/docs/misc", categoryMatch: "misc" },
-    ] },
+    { label: 'Project', path: '/docs/overview', categoryMatch: 'overview' },
+    { label: 'Components', path: '/docs/components', categoryMatch: 'components' },
+    { label: 'Guides', path: '/docs/how-to', categoryMatch: 'how-to' },
+    {
+      label: 'Archive',
+      path: '/docs/inbox',
+      children: [
+        { label: 'Design notes', path: '/docs/inbox', categoryMatch: 'inbox' },
+        { label: 'Learning', path: '/docs/learning', categoryMatch: 'learning' },
+        { label: 'Footprints', path: '/docs/misc', categoryMatch: 'misc' },
+      ],
+    },
   ],
   headerRightItems: [
-    { type: "component", component: "github-link" },
-    { type: "component", component: "theme-toggle" },
-    { type: "component", component: "search" },
+    { type: 'component', component: 'github-link' },
+    { type: 'component', component: 'theme-toggle' },
+    { type: 'component', component: 'search' },
   ],
 });
 

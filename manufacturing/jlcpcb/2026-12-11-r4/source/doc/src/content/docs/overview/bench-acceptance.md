@@ -3,9 +3,7 @@ title: Bench acceptance
 sidebar_position: 8
 ---
 
-# Bench acceptance — every physical check is pending
-
-Keep independent results for the r2 prototypes ordered on 2026-09-20, the December r3 design and the r4 candidate in [issue 11](https://github.com/Takazudo/zudo-bus/issues/11). No measurements are recorded here. Record each result with the instrument, supply settings, load, ambient temperature, cable and board serial. Update a component's open checks only when evidence exists.
+**All physical checks remain pending.** Keep independent results for the r2 prototypes ordered on 2026-09-20, the December r3 design and the r4 candidate in [issue 11](https://github.com/Takazudo/zudo-bus/issues/11). No measurements are recorded here. Record each result with the instrument, supply settings, load, ambient temperature, cable and board serial. Update a component's open checks only when evidence exists.
 
 Passing these checks makes a board fit for further prototype use. It does not qualify the design for production: that needs several boards, the intended enclosure and supply, and the supplier's DFM and placement review.
 

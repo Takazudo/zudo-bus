@@ -75,7 +75,7 @@ def outputs(groups):
     sources = json.loads((ROOT / 'components/sources.json').read_text())
     assert set(notes) == set(groups)-{'board-features'} == set(sources)
     output = {}
-    bom = ['---', 'title: Bill of Materials', '---', '', '# Bill of Materials', '', 'Generated from the fitted schematic and PCB. Component research, exact pin maps and open checks are in the [component catalog](/docs/components/).', '', '**17 purchasing parts / 49 purchased placements**, plus four fabricated test pads and ten mounting holes. Hardware remains untested. Historical order snapshots are not manufacturing outputs for this revision.', '', '| LCSC | Manufacturer part | Quantity | References |', '| --- | --- | ---: | --- |']
+    bom = ['---', 'title: Bill of Materials', '---', '', 'Generated from the fitted schematic and PCB. Component research, exact pin maps and open checks are in the [component catalog](/docs/components/).', '', '**17 purchasing parts / 49 purchased placements**, plus four fabricated test pads and ten mounting holes. Hardware remains untested. Historical order snapshots are not manufacturing outputs for this revision.', '', '| LCSC | Manufacturer part | Quantity | References |', '| --- | --- | ---: | --- |']
     csv_stream = io.StringIO()
     writer = csv.writer(csv_stream, lineterminator='\n')
     writer.writerow(['LCSC Part','Manufacturer','MPN','Quantity','Designators','Footprint'])

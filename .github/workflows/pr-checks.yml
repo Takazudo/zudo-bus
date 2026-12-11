@@ -73,6 +73,12 @@ jobs:
       - name: Component audit tests
         run: /usr/bin/python3 scripts/test-components.py
 
+      - name: Power-path regression checks
+        run: python3 scripts/check-power-path.py
+
+      - name: M3 fixing-envelope check
+        run: /usr/bin/python3 scripts/check-mechanical.py zudo-bus.kicad_pcb
+
       - name: Native ERC
         run: |
           mkdir -p "$RUNNER_TEMP/checks"

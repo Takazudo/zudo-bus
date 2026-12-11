@@ -66,11 +66,16 @@ def main():
         ('wrong-part', 'pcb/bom.csv', lambda d: csv_change(d, 'JLCPCB Part #', 'C999999'), 'BOM purchasing IDs differ'),
         ('reflected-y', 'pcb/cpl.csv', lambda d: csv_change(d, 'Mid Y', '14.0000mm'), 'Wrong Y'),
         ('wrong-rotation', 'pcb/cpl.csv', lambda d: csv_change(d, 'Rotation', '37'), 'Wrong rotation'),
-        ('u1-missing-or-double-correction', 'pcb/cpl.csv', lambda d: csv_change(d, 'Rotation', '270', 'U1'), 'Wrong rotation: U1'),
         ('missing-gerber', 'pcb/gerbers/zudo-bus-F_Cu.gtl', lambda d: None, 'Archive member mismatch'),
         ('changed-cover', 'jlc3dp/faston-cover-v2.stl', lambda d: d + b'corrupted', 'Cover hash differs'),
         ('extra-exclusion', 'pcb/excluded.csv', lambda d: d + b'U1,Fabricated PCB feature\r\n', 'Exclusion list differs'),
     ]
+    # Each recorded vendor rotation correction must be rejected when its CPL row reverts to the native angle.
+    manifest = json.loads((args.release / 'manifest.json').read_text())
+    for ref, c in sorted(manifest.get('rotation_corrections', {}).items()):
+        native = f"{c['expected_native_degrees']:g}"
+        content_cases.append((ref.lower() + '-missing-or-double-correction', 'pcb/cpl.csv',
+                              lambda d, ref=ref, native=native: csv_change(d, 'Rotation', native, ref), 'Wrong rotation: ' + ref))
     checksum_cases = [
         ('unlisted-edit', 'ORDER-NOTES.md', lambda d: d + b'\nedited', 'Archived package checksum mismatch'),
         ('extra-file', 'pcb/extra.csv', lambda d: b'x', 'Archived package files differ from SHA256SUMS'),

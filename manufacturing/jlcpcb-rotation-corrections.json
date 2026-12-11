@@ -1,13 +1,1 @@
-{
-  "U1": {
-    "lcsc": "C6187",
-    "footprint": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
-    "side": "Top",
-    "expected_native_degrees": 270,
-    "offset_degrees": 180,
-    "confirmed_on": "2026-09-20",
-    "evidence": "User confirmed a 180-degree rotation was needed in the JLCPCB placement preview after review.",
-    "expected_orientation": "Three small leads toward C1/C2, wide tab toward D7, pin 1 upper-right in the top view.",
-    "scope": "JLCPCB CPL only. Keep the PCB footprint unchanged; apply once to native KiCad rotation, yielding 90 degrees."
-  }
-}
+{}

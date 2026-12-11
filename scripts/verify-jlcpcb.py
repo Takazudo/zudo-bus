@@ -312,8 +312,8 @@ Upload separately to JLC3DP:
 - One-piece resin cover: jlc3dp/faston-cover-v2.stl (millimetres, 100% scale)
 
 The outer ZIP is a handoff bundle, not a Gerber upload. Assembly includes all
-{counts['parts']} fitted parts ({counts['bom_lines']} purchasing lines). Review connector soldering, existing
-land-pattern caveats, all vendor placements and the missing JP1 mating shunt.
+{counts['parts']} fitted parts ({counts['bom_lines']} purchasing lines). Review connector soldering, land-pattern
+caveats and every vendor placement preview.
 Stock, order quantities, final material choices and checkout remain unconfirmed.
 
 {corrections}Checks and previews are included. No electrical/thermal qualification or

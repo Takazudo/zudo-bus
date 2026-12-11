@@ -206,7 +206,7 @@ def main():
                 'board': {'layers': board.GetCopperLayerCount(), 'thickness_mm': pcb.ToMM(board.GetDesignSettings().GetBoardThickness()),
                           'outline_mm': [pcb.ToMM(bounds.GetWidth()), pcb.ToMM(bounds.GetHeight())], 'origin_mm': [ox, oy]},
                 'placements': metadata, 'coordinate_convention': 'KiCad CSV X-right/Y-up, same plot origin for Gerbers/drills/CPL; no second reflection',
-                'rotation_corrections': corrections, 'rotation_review': 'Native KiCad rotations plus recorded vendor corrections; U1 +180 degrees confirmed by user. Review new uploads; do not apply the correction twice.',
+                'rotation_corrections': corrections, 'rotation_review': 'Native KiCad rotations plus the vendor corrections recorded in manufacturing/jlcpcb-rotation-corrections.json. Review every placement in the vendor preview; never apply a recorded correction twice.',
                 'erc_findings': 0, 'drc_findings': 0, 'unconnected': 0, 'schematic_parity': 0,
                 'stock_checked': False, 'physical_hardware_tested': False, 'order_submitted': False}
     (dest / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')

@@ -1,0 +1,2114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/tmp/r4-reference/2026-12-11-r4/source/zudo-bus.kicad_sch</source>
+    <date>2026-12-11T23:28:23</date>
+    <tool>Eeschema 10.0.8+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title/>
+        <company/>
+        <rev/>
+        <date/>
+        <source>zudo-bus.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="2" name="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/">
+      <title_block>
+        <title/>
+        <company/>
+        <rev/>
+        <date/>
+        <source>in-out.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+    <sheet number="3" name="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/">
+      <title_block>
+        <title/>
+        <company/>
+        <rev/>
+        <date/>
+        <source>rail.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>10uF</value>
+      <footprint>samsung-caps:C0805</footprint>
+      <datasheet>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL21A106KAYNNNE_10uF-106-10-25V_C15850.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C15850</field>
+        <field name="Footprint">samsung-caps:C0805</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL21A106KAYNNNE_10uF-106-10-25V_C15850.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="samsung-caps" part="CL21A106KAYNNNE" description=""/>
+      <property name="LCSC Part" value="C15850"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>4c69a0ce-258c-47ee-b7c6-9815c331f6e7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>10uF</value>
+      <footprint>samsung-caps:C0805</footprint>
+      <datasheet>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL21A106KAYNNNE_10uF-106-10-25V_C15850.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C15850</field>
+        <field name="Footprint">samsung-caps:C0805</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL21A106KAYNNNE_10uF-106-10-25V_C15850.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="samsung-caps" part="CL21A106KAYNNNE" description=""/>
+      <property name="LCSC Part" value="C15850"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>bcd22018-9fa4-4563-bcf4-c53727c9f456</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>10uF</value>
+      <footprint>samsung-caps:C0805</footprint>
+      <datasheet>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL21A106KAYNNNE_10uF-106-10-25V_C15850.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C15850</field>
+        <field name="Footprint">samsung-caps:C0805</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL21A106KAYNNNE_10uF-106-10-25V_C15850.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="samsung-caps" part="CL21A106KAYNNNE" description=""/>
+      <property name="LCSC Part" value="C15850"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>7d6f027c-f071-4b10-bebe-07c32150acae</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>SMF12CA_C353317</value>
+      <footprint>zudo-bus:SOD-123FL_L2.8-W1.8-LS3.7-BI</footprint>
+      <datasheet>https://lcsc.com/product-detail/Others_Shandong-Jingdao-Microelectronics-SMF12CA_C353317.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C353317</field>
+        <field name="Footprint">zudo-bus:SOD-123FL_L2.8-W1.8-LS3.7-BI</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Others_Shandong-Jingdao-Microelectronics-SMF12CA_C353317.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus-new-protection" part="SMF12CA_C353317" description=""/>
+      <property name="LCSC Part" value="C353317"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>4549f7ce-b20f-4e6b-adb5-f395698d7eed</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D3">
+      <value>SMF12CA_C353317</value>
+      <footprint>zudo-bus:SOD-123FL_L2.8-W1.8-LS3.7-BI</footprint>
+      <datasheet>https://lcsc.com/product-detail/Others_Shandong-Jingdao-Microelectronics-SMF12CA_C353317.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C353317</field>
+        <field name="Footprint">zudo-bus:SOD-123FL_L2.8-W1.8-LS3.7-BI</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Others_Shandong-Jingdao-Microelectronics-SMF12CA_C353317.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus-new-protection" part="SMF12CA_C353317" description=""/>
+      <property name="LCSC Part" value="C353317"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>aff69098-1c48-443b-94a2-19a68f8146a6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D5">
+      <value>SMF5.0CA_C908214</value>
+      <footprint>zudo-bus:D_SOD-123</footprint>
+      <datasheet>https://lcsc.com/product-detail/TVS_FUXINSEMI-SMF5-0CA_C908214.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C908214</field>
+        <field name="Footprint">zudo-bus:D_SOD-123</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/TVS_FUXINSEMI-SMF5-0CA_C908214.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus-protection" part="SMF5.0CA_C908214" description=""/>
+      <property name="LCSC Part" value="C908214"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>ae5bdb7a-5845-4697-96cb-e628cc3b2db6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D9">
+      <value>BZT52C15S-7-F</value>
+      <footprint>zudo-bus:D_SOD-323</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C260889.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C260889</field>
+        <field name="Footprint">zudo-bus:D_SOD-323</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C260889.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus-power-path" part="BZT52C15S-7-F" description="Diodes Inc. BZT52C15S-7-F, 15 V zener, SOD-323; pin 1 cathode"/>
+      <property name="LCSC Part" value="C260889"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>68ca2f00-3696-481f-acf2-1634cc350ca9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LED1">
+      <value>Red</value>
+      <footprint>easyeda2kicad:LED0603-RD</footprint>
+      <datasheet>https://lcsc.com/product-detail/Light-Emitting-Diodes-LED_Red-LED-0603_C2286.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C2286</field>
+        <field name="Footprint">easyeda2kicad:LED0603-RD</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Light-Emitting-Diodes-LED_Red-LED-0603_C2286.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="KT-0603R" description=""/>
+      <property name="LCSC Part" value="C2286"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>7cb570f2-83a0-451d-ab65-a8b3d05102c2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LED2">
+      <value>Green</value>
+      <footprint>easyeda2kicad:LED0603-FD</footprint>
+      <fields>
+        <field name="LCSC Part">C19171392</field>
+        <field name="Footprint">easyeda2kicad:LED0603-FD</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="YLED0603YG" description=""/>
+      <property name="LCSC Part" value="C19171392"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>f3b38702-1bf1-4f5e-9049-e26b4d7e7134</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="LED3">
+      <value>Blue</value>
+      <footprint>easyeda2kicad:LED0603-RD</footprint>
+      <fields>
+        <field name="LCSC Part">C5382145</field>
+        <field name="Footprint">easyeda2kicad:LED0603-RD</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="NCD1608A1" description=""/>
+      <property name="LCSC Part" value="C5382145"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>22c1c0f7-c82e-4a3c-b735-f41b01a6d273</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="P1">
+      <value>WJ500V-5.08-2P-14-00A</value>
+      <footprint>easyeda2kicad:CONN-TH_2P-P5.00_WJ500V-5.08-2P</footprint>
+      <datasheet>https://lcsc.com/product-detail/Terminal-Blocks_WJ500V-5-08-2P_C8465.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C8465</field>
+        <field name="Footprint">easyeda2kicad:CONN-TH_2P-P5.00_WJ500V-5.08-2P</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Terminal-Blocks_WJ500V-5-08-2P_C8465.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="WJ500V-5.08-2P-14-00A" description=""/>
+      <property name="LCSC Part" value="C8465"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>608ac779-8589-4f38-bf84-24c0ecd1606f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="P2">
+      <value>WJ500V-5.08-2P-14-00A</value>
+      <footprint>easyeda2kicad:CONN-TH_2P-P5.00_WJ500V-5.08-2P</footprint>
+      <datasheet>https://lcsc.com/product-detail/Terminal-Blocks_WJ500V-5-08-2P_C8465.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C8465</field>
+        <field name="Footprint">easyeda2kicad:CONN-TH_2P-P5.00_WJ500V-5.08-2P</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Terminal-Blocks_WJ500V-5-08-2P_C8465.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="WJ500V-5.08-2P-14-00A" description=""/>
+      <property name="LCSC Part" value="C8465"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>087eb82b-1539-4475-8f80-caa061d0ee69</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="P3">
+      <value>Faston -12V</value>
+      <footprint>zudo-bus:power-faston-pin</footprint>
+      <fields>
+        <field name="LCSC Part">C305825</field>
+        <field name="Footprint">zudo-bus:power-faston-pin</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="1217754-1" description=""/>
+      <property name="LCSC Part" value="C305825"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>66b23870-ea55-4f82-9909-81e14a19e2f1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="P4">
+      <value>Faston GND</value>
+      <footprint>zudo-bus:power-faston-pin</footprint>
+      <fields>
+        <field name="LCSC Part">C305825</field>
+        <field name="Footprint">zudo-bus:power-faston-pin</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="1217754-1" description=""/>
+      <property name="LCSC Part" value="C305825"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>3604b1c7-2617-42fc-8e1a-69b11d634268</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="P5">
+      <value>Faston +12V</value>
+      <footprint>zudo-bus:power-faston-pin</footprint>
+      <fields>
+        <field name="LCSC Part">C305825</field>
+        <field name="Footprint">zudo-bus:power-faston-pin</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="1217754-1" description=""/>
+      <property name="LCSC Part" value="C305825"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>b24a5dd2-276e-4aa9-8e9c-f841c010dedd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="P6">
+      <value>Faston +5V</value>
+      <footprint>zudo-bus:power-faston-pin</footprint>
+      <fields>
+        <field name="LCSC Part">C305825</field>
+        <field name="Footprint">zudo-bus:power-faston-pin</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="1217754-1" description=""/>
+      <property name="LCSC Part" value="C305825"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>36ff6704-3676-4609-9731-120d85c06656</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q1">
+      <value>AO4407A</value>
+      <footprint>zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C16072.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C16072</field>
+        <field name="Footprint">zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C16072.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus-power-path" part="AO4407A" description="AOS AO4407A, -30 V P-channel MOSFET, SOIC-8: pins 1-3 S, 4 G, 5-8 D"/>
+      <property name="LCSC Part" value="C16072"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <property name="ki_keywords" value="P-Channel MOSFET"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>635b91a0-e2c0-472b-bf17-f1dd86f5e39e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q2">
+      <value>AO4468</value>
+      <footprint>zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C87410.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C87410</field>
+        <field name="Footprint">zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C87410.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus-power-path" part="AO4468" description="AOS AO4468, 30 V N-channel MOSFET, SOIC-8: pins 1-3 S, 4 G, 5-8 D"/>
+      <property name="LCSC Part" value="C87410"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <property name="ki_keywords" value="HEXFET N-Channel MOSFET"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>ad159859-6688-4ccc-b2e4-e7d3d8458e26</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Q3">
+      <value>AO4409</value>
+      <footprint>zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C347462.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C347462</field>
+        <field name="Footprint">zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C347462.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus-power-path" part="AO4409" description="UMW AO4409, -30 V P-channel MOSFET, SOP-8: pins 1-3 S, 4 G, 5-8 D"/>
+      <property name="LCSC Part" value="C347462"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <property name="ki_keywords" value="P-Channel MOSFET"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>b88d2ad9-a494-483e-b41f-45ea120b413f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>2.2k</value>
+      <footprint>easyeda2kicad:R0805</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C17520.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C17520</field>
+        <field name="Footprint">easyeda2kicad:R0805</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C17520.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus-power-path" part="0805W8F2201T5E" description="UNI-ROYAL 2.2 kohm 1% 0805 1/8 W resistor"/>
+      <property name="LCSC Part" value="C17520"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>dd771312-0554-4d3b-804e-8f56f442e279</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>2.2k</value>
+      <footprint>easyeda2kicad:R0805</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C17520.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C17520</field>
+        <field name="Footprint">easyeda2kicad:R0805</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C17520.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus-power-path" part="0805W8F2201T5E" description="UNI-ROYAL 2.2 kohm 1% 0805 1/8 W resistor"/>
+      <property name="LCSC Part" value="C17520"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>03c83796-60c9-4149-9493-d07e5cdd714b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R3">
+      <value>1k</value>
+      <footprint>easyeda2kicad:R0805</footprint>
+      <datasheet>https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1KR-102-5_C25623.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C25623</field>
+        <field name="Footprint">easyeda2kicad:R0805</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1KR-102-5_C25623.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="" part="0805W8J0102T5E_1" description=""/>
+      <property name="LCSC Part" value="C25623"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>926ee070-d7f8-4697-981a-02bb615fb971</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>10k</value>
+      <footprint>easyeda2kicad:R0603</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C25804.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C25804</field>
+        <field name="Footprint">easyeda2kicad:R0603</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C25804.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus-power-path" part="0603WAF1002T5E" description="UNI-ROYAL 10 kohm 1% 0603 resistor"/>
+      <property name="LCSC Part" value="C25804"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>917ff78c-dbf2-4690-b5af-7c72336b36c8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>10k</value>
+      <footprint>easyeda2kicad:R0603</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C25804.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C25804</field>
+        <field name="Footprint">easyeda2kicad:R0603</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C25804.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus-power-path" part="0603WAF1002T5E" description="UNI-ROYAL 10 kohm 1% 0603 resistor"/>
+      <property name="LCSC Part" value="C25804"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>901740df-1b39-41a7-96ed-68f544ac1a4d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>10k</value>
+      <footprint>easyeda2kicad:R0603</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C25804.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C25804</field>
+        <field name="Footprint">easyeda2kicad:R0603</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C25804.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus-power-path" part="0603WAF1002T5E" description="UNI-ROYAL 10 kohm 1% 0603 resistor"/>
+      <property name="LCSC Part" value="C25804"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>eb216932-dbb8-413f-b7f4-67428fbfddb1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP1">
+      <value>TestPoint +12V Rail</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <description>test point</description>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">test point</field>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>7270afa8-6741-4015-bd60-0f36522879fe</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP2">
+      <value>TestPoint -12V Rail</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <description>test point</description>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">test point</field>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>6fc1f66a-ba7b-45e7-add8-d18a22dfd765</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP3">
+      <value>TestPoint +5V Rail</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <description>test point</description>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">test point</field>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>9a6fa736-76ef-44af-ae5d-8470fab8e30a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP6">
+      <value>TestPoint GND</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.5mm</footprint>
+      <description>test point</description>
+      <fields>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">test point</field>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Sheetname" value="in-out"/>
+      <property name="Sheetfile" value="in-out.kicad_sch"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
+      <tstamps>57e7737f-0dd8-4daf-bdd2-743393c4b189</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C101">
+      <value>0.1uF</value>
+      <footprint>easyeda2kicad:C0603</footprint>
+      <datasheet>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C14663</field>
+        <field name="Footprint">easyeda2kicad:C0603</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="CC0603KRX7R9BB104" description=""/>
+      <property name="LCSC Part" value="C14663"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>78c0d3df-db1a-4dfc-9ada-1b83f6a3ac38</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C102">
+      <value>0.1uF</value>
+      <footprint>easyeda2kicad:C0603</footprint>
+      <datasheet>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C14663</field>
+        <field name="Footprint">easyeda2kicad:C0603</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="CC0603KRX7R9BB104" description=""/>
+      <property name="LCSC Part" value="C14663"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>ceb147a2-e8b0-4813-bd1f-82ffc5245c00</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C103">
+      <value>0.1uF</value>
+      <footprint>easyeda2kicad:C0603</footprint>
+      <datasheet>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C14663</field>
+        <field name="Footprint">easyeda2kicad:C0603</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="CC0603KRX7R9BB104" description=""/>
+      <property name="LCSC Part" value="C14663"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>26753f0a-d367-41be-ba2e-ad21234ad25c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C104">
+      <value>0.1uF</value>
+      <footprint>easyeda2kicad:C0603</footprint>
+      <datasheet>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C14663</field>
+        <field name="Footprint">easyeda2kicad:C0603</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="CC0603KRX7R9BB104" description=""/>
+      <property name="LCSC Part" value="C14663"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>976bf0c6-4c05-4cc8-964e-01760530b0ad</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C105">
+      <value>0.1uF</value>
+      <footprint>easyeda2kicad:C0603</footprint>
+      <datasheet>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C14663</field>
+        <field name="Footprint">easyeda2kicad:C0603</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="CC0603KRX7R9BB104" description=""/>
+      <property name="LCSC Part" value="C14663"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>94ad247a-7bdf-4392-8c32-41eb83755288</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C106">
+      <value>0.1uF</value>
+      <footprint>easyeda2kicad:C0603</footprint>
+      <datasheet>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C14663</field>
+        <field name="Footprint">easyeda2kicad:C0603</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="CC0603KRX7R9BB104" description=""/>
+      <property name="LCSC Part" value="C14663"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>0989dae9-36b9-485b-898f-e57313362c24</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C107">
+      <value>0.1uF</value>
+      <footprint>easyeda2kicad:C0603</footprint>
+      <datasheet>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C14663</field>
+        <field name="Footprint">easyeda2kicad:C0603</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="CC0603KRX7R9BB104" description=""/>
+      <property name="LCSC Part" value="C14663"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>9e0bbc38-c7f4-45b4-af8f-3f75ff26390f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C108">
+      <value>0.1uF</value>
+      <footprint>easyeda2kicad:C0603</footprint>
+      <datasheet>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C14663</field>
+        <field name="Footprint">easyeda2kicad:C0603</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="CC0603KRX7R9BB104" description=""/>
+      <property name="LCSC Part" value="C14663"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>d4069c15-ecfe-467a-a956-d8238f74e9ce</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C201">
+      <value>0.1uF</value>
+      <footprint>easyeda2kicad:C0603</footprint>
+      <datasheet>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C14663</field>
+        <field name="Footprint">easyeda2kicad:C0603</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="CC0603KRX7R9BB104" description=""/>
+      <property name="LCSC Part" value="C14663"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>32af6e52-a835-4d5d-b50e-915e1e390373</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C202">
+      <value>0.1uF</value>
+      <footprint>easyeda2kicad:C0603</footprint>
+      <datasheet>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C14663</field>
+        <field name="Footprint">easyeda2kicad:C0603</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="CC0603KRX7R9BB104" description=""/>
+      <property name="LCSC Part" value="C14663"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>b09e5d76-6f08-4b5b-a642-0c6c0829d6e5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C203">
+      <value>0.1uF</value>
+      <footprint>easyeda2kicad:C0603</footprint>
+      <datasheet>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C14663</field>
+        <field name="Footprint">easyeda2kicad:C0603</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="CC0603KRX7R9BB104" description=""/>
+      <property name="LCSC Part" value="C14663"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>cec208f1-6c6a-4ee5-98ff-198109a58722</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C204">
+      <value>0.1uF</value>
+      <footprint>easyeda2kicad:C0603</footprint>
+      <datasheet>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C14663</field>
+        <field name="Footprint">easyeda2kicad:C0603</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="CC0603KRX7R9BB104" description=""/>
+      <property name="LCSC Part" value="C14663"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>97be0a6b-38c3-4705-841e-2f414114a610</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C205">
+      <value>0.1uF</value>
+      <footprint>easyeda2kicad:C0603</footprint>
+      <datasheet>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C14663</field>
+        <field name="Footprint">easyeda2kicad:C0603</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="CC0603KRX7R9BB104" description=""/>
+      <property name="LCSC Part" value="C14663"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>7b0444ec-9ac6-4416-a7b6-e82151ddbbaa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C206">
+      <value>0.1uF</value>
+      <footprint>easyeda2kicad:C0603</footprint>
+      <datasheet>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C14663</field>
+        <field name="Footprint">easyeda2kicad:C0603</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="CC0603KRX7R9BB104" description=""/>
+      <property name="LCSC Part" value="C14663"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>942de206-dd3a-43e8-9bf5-0517b64c2877</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C207">
+      <value>0.1uF</value>
+      <footprint>easyeda2kicad:C0603</footprint>
+      <datasheet>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C14663</field>
+        <field name="Footprint">easyeda2kicad:C0603</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="CC0603KRX7R9BB104" description=""/>
+      <property name="LCSC Part" value="C14663"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>66ab0d29-5e0c-4d83-9d1e-f819f9fe3e25</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C208">
+      <value>0.1uF</value>
+      <footprint>easyeda2kicad:C0603</footprint>
+      <datasheet>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</datasheet>
+      <fields>
+        <field name="LCSC Part">C14663</field>
+        <field name="Footprint">easyeda2kicad:C0603</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="zudo-bus" part="CC0603KRX7R9BB104" description=""/>
+      <property name="LCSC Part" value="C14663"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>ed70018a-67b8-40ff-81f2-c3a14d5a5c55</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J101">
+      <value>DW254P-2X8-L0</value>
+      <footprint>zudo-bus:DEALON_DW254P-2X8-L0</footprint>
+      <datasheet>https://www.lcsc.com/datasheet/C4749189.pdf</datasheet>
+      <fields>
+        <field name="LCSC Part">C4749189</field>
+        <field name="Footprint">zudo-bus:DEALON_DW254P-2X8-L0</field>
+        <field name="Datasheet">https://www.lcsc.com/datasheet/C4749189.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="dealon" part="DW254P-2X8-L0" description=""/>
+      <property name="LCSC Part" value="C4749189"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>5c5ae658-7348-4c2b-93ef-f47c258bfa2e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="16"/>
+            <pin num="14"/>
+            <pin num="12"/>
+            <pin num="10"/>
+            <pin num="8"/>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="15"/>
+            <pin num="13"/>
+            <pin num="11"/>
+            <pin num="9"/>
+            <pin num="7"/>
+            <pin num="5"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J102">
+      <value>DW254P-2X8-L0</value>
+      <footprint>zudo-bus:DEALON_DW254P-2X8-L0</footprint>
+      <datasheet>https://www.lcsc.com/datasheet/C4749189.pdf</datasheet>
+      <fields>
+        <field name="LCSC Part">C4749189</field>
+        <field name="Footprint">zudo-bus:DEALON_DW254P-2X8-L0</field>
+        <field name="Datasheet">https://www.lcsc.com/datasheet/C4749189.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="dealon" part="DW254P-2X8-L0" description=""/>
+      <property name="LCSC Part" value="C4749189"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>eb4fceee-7c28-472f-ad30-51f6d762af25</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="16"/>
+            <pin num="14"/>
+            <pin num="12"/>
+            <pin num="10"/>
+            <pin num="8"/>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="15"/>
+            <pin num="13"/>
+            <pin num="11"/>
+            <pin num="9"/>
+            <pin num="7"/>
+            <pin num="5"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J103">
+      <value>DW254P-2X8-L0</value>
+      <footprint>zudo-bus:DEALON_DW254P-2X8-L0</footprint>
+      <datasheet>https://www.lcsc.com/datasheet/C4749189.pdf</datasheet>
+      <fields>
+        <field name="LCSC Part">C4749189</field>
+        <field name="Footprint">zudo-bus:DEALON_DW254P-2X8-L0</field>
+        <field name="Datasheet">https://www.lcsc.com/datasheet/C4749189.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="dealon" part="DW254P-2X8-L0" description=""/>
+      <property name="LCSC Part" value="C4749189"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>a98a35d8-3bc9-4f49-868d-81c92abd9575</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="16"/>
+            <pin num="14"/>
+            <pin num="12"/>
+            <pin num="10"/>
+            <pin num="8"/>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="15"/>
+            <pin num="13"/>
+            <pin num="11"/>
+            <pin num="9"/>
+            <pin num="7"/>
+            <pin num="5"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J104">
+      <value>DW254P-2X8-L0</value>
+      <footprint>zudo-bus:DEALON_DW254P-2X8-L0</footprint>
+      <datasheet>https://www.lcsc.com/datasheet/C4749189.pdf</datasheet>
+      <fields>
+        <field name="LCSC Part">C4749189</field>
+        <field name="Footprint">zudo-bus:DEALON_DW254P-2X8-L0</field>
+        <field name="Datasheet">https://www.lcsc.com/datasheet/C4749189.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="dealon" part="DW254P-2X8-L0" description=""/>
+      <property name="LCSC Part" value="C4749189"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>75418d7b-0976-46f1-bba8-67370910d264</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="16"/>
+            <pin num="14"/>
+            <pin num="12"/>
+            <pin num="10"/>
+            <pin num="8"/>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="15"/>
+            <pin num="13"/>
+            <pin num="11"/>
+            <pin num="9"/>
+            <pin num="7"/>
+            <pin num="5"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J105">
+      <value>DW254P-2X8-L0</value>
+      <footprint>zudo-bus:DEALON_DW254P-2X8-L0</footprint>
+      <datasheet>https://www.lcsc.com/datasheet/C4749189.pdf</datasheet>
+      <fields>
+        <field name="LCSC Part">C4749189</field>
+        <field name="Footprint">zudo-bus:DEALON_DW254P-2X8-L0</field>
+        <field name="Datasheet">https://www.lcsc.com/datasheet/C4749189.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="dealon" part="DW254P-2X8-L0" description=""/>
+      <property name="LCSC Part" value="C4749189"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>279c8da3-a580-49af-89b5-5094cc95fde0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="16"/>
+            <pin num="14"/>
+            <pin num="12"/>
+            <pin num="10"/>
+            <pin num="8"/>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="15"/>
+            <pin num="13"/>
+            <pin num="11"/>
+            <pin num="9"/>
+            <pin num="7"/>
+            <pin num="5"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J106">
+      <value>DW254P-2X8-L0</value>
+      <footprint>zudo-bus:DEALON_DW254P-2X8-L0</footprint>
+      <datasheet>https://www.lcsc.com/datasheet/C4749189.pdf</datasheet>
+      <fields>
+        <field name="LCSC Part">C4749189</field>
+        <field name="Footprint">zudo-bus:DEALON_DW254P-2X8-L0</field>
+        <field name="Datasheet">https://www.lcsc.com/datasheet/C4749189.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="dealon" part="DW254P-2X8-L0" description=""/>
+      <property name="LCSC Part" value="C4749189"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>9b4ecda0-8b0d-4772-bcab-3895b1ff17e6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="16"/>
+            <pin num="14"/>
+            <pin num="12"/>
+            <pin num="10"/>
+            <pin num="8"/>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="15"/>
+            <pin num="13"/>
+            <pin num="11"/>
+            <pin num="9"/>
+            <pin num="7"/>
+            <pin num="5"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J107">
+      <value>DW254P-2X8-L0</value>
+      <footprint>zudo-bus:DEALON_DW254P-2X8-L0</footprint>
+      <datasheet>https://www.lcsc.com/datasheet/C4749189.pdf</datasheet>
+      <fields>
+        <field name="LCSC Part">C4749189</field>
+        <field name="Footprint">zudo-bus:DEALON_DW254P-2X8-L0</field>
+        <field name="Datasheet">https://www.lcsc.com/datasheet/C4749189.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="dealon" part="DW254P-2X8-L0" description=""/>
+      <property name="LCSC Part" value="C4749189"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>e5797992-afe4-4671-bd1a-e22c5e8fb453</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="16"/>
+            <pin num="14"/>
+            <pin num="12"/>
+            <pin num="10"/>
+            <pin num="8"/>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="15"/>
+            <pin num="13"/>
+            <pin num="11"/>
+            <pin num="9"/>
+            <pin num="7"/>
+            <pin num="5"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J108">
+      <value>DW254P-2X8-L0</value>
+      <footprint>zudo-bus:DEALON_DW254P-2X8-L0</footprint>
+      <datasheet>https://www.lcsc.com/datasheet/C4749189.pdf</datasheet>
+      <fields>
+        <field name="LCSC Part">C4749189</field>
+        <field name="Footprint">zudo-bus:DEALON_DW254P-2X8-L0</field>
+        <field name="Datasheet">https://www.lcsc.com/datasheet/C4749189.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="dealon" part="DW254P-2X8-L0" description=""/>
+      <property name="LCSC Part" value="C4749189"/>
+      <property name="Sheetname" value="rail"/>
+      <property name="Sheetfile" value="rail.kicad_sch"/>
+      <sheetpath names="/rail/" tstamps="/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5/"/>
+      <tstamps>914088bf-6c07-4d70-9ba0-e49f425e68b5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="16"/>
+            <pin num="14"/>
+            <pin num="12"/>
+            <pin num="10"/>
+            <pin num="8"/>
+            <pin num="6"/>
+            <pin num="4"/>
+            <pin num="2"/>
+            <pin num="15"/>
+            <pin num="13"/>
+            <pin num="11"/>
+            <pin num="9"/>
+            <pin num="7"/>
+            <pin num="5"/>
+            <pin num="3"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="" part="0805W8J0102T5E_1">
+      <docs>https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1KR-102-5_C25623.html</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">0805W8J0102T5E</field>
+        <field name="Footprint">easyeda2kicad:R0805</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1KR-102-5_C25623.html</field>
+        <field name="Description"/>
+        <field name="LCSC Part">C25623</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector" part="TestPoint">
+      <description>test point</description>
+      <footprints>
+        <fp>Pin*</fp>
+        <fp>Test*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">TestPoint</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">test point</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="dealon" part="DW254P-2X8-L0">
+      <docs>https://www.lcsc.com/datasheet/C4749189.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">DW254P-2X8-L0</field>
+        <field name="Footprint">zudo-bus:DEALON_DW254P-2X8-L0</field>
+        <field name="Datasheet">https://www.lcsc.com/datasheet/C4749189.pdf</field>
+        <field name="Description"/>
+        <field name="LCSC Part">C4749189</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="8" type="passive"/>
+        <pin num="9" name="9" type="passive"/>
+        <pin num="10" name="10" type="passive"/>
+        <pin num="11" name="11" type="passive"/>
+        <pin num="12" name="12" type="passive"/>
+        <pin num="13" name="13" type="passive"/>
+        <pin num="14" name="14" type="passive"/>
+        <pin num="15" name="15" type="passive"/>
+        <pin num="16" name="16" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="samsung-caps" part="CL21A106KAYNNNE">
+      <docs>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL21A106KAYNNNE_10uF-106-10-25V_C15850.html</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">CL21A106KAYNNNE</field>
+        <field name="Footprint">samsung-caps:C0805</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL21A106KAYNNNE_10uF-106-10-25V_C15850.html</field>
+        <field name="Description"/>
+        <field name="LCSC Part">C15850</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="zudo-bus" part="1217754-1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">1217754-1</field>
+        <field name="Footprint">easyeda2kicad:CONN-TH_1217754-1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="LCSC Part">C305825</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="zudo-bus" part="CC0603KRX7R9BB104">
+      <docs>https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</docs>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">CC0603KRX7R9BB104</field>
+        <field name="Footprint">easyeda2kicad:C0603</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html</field>
+        <field name="Description"/>
+        <field name="LCSC Part">C14663</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="zudo-bus" part="KT-0603R">
+      <docs>https://lcsc.com/product-detail/Light-Emitting-Diodes-LED_Red-LED-0603_C2286.html</docs>
+      <fields>
+        <field name="Reference">LED</field>
+        <field name="Value">KT-0603R</field>
+        <field name="Footprint">easyeda2kicad:LED0603-RD</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Light-Emitting-Diodes-LED_Red-LED-0603_C2286.html</field>
+        <field name="Description"/>
+        <field name="LCSC Part">C2286</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="zudo-bus" part="NCD1608A1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">NCD1608A1</field>
+        <field name="Footprint">easyeda2kicad:LED0603-RD</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="LCSC Part">C5382145</field>
+      </fields>
+      <pins>
+        <pin num="1" name="-" type="passive"/>
+        <pin num="2" name="+" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="zudo-bus" part="WJ500V-5.08-2P-14-00A">
+      <docs>https://lcsc.com/product-detail/Terminal-Blocks_WJ500V-5-08-2P_C8465.html</docs>
+      <fields>
+        <field name="Reference">P</field>
+        <field name="Value">WJ500V-5.08-2P-14-00A</field>
+        <field name="Footprint">easyeda2kicad:CONN-TH_2P-P5.00_WJ500V-5.08-2P</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Terminal-Blocks_WJ500V-5-08-2P_C8465.html</field>
+        <field name="Description"/>
+        <field name="LCSC Part">C8465</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="zudo-bus" part="YLED0603YG">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">YLED0603YG</field>
+        <field name="Footprint">easyeda2kicad:LED0603-FD</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+        <field name="LCSC Part">C19171392</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A" type="passive"/>
+        <pin num="2" name="K" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="zudo-bus-new-protection" part="SMF12CA_C353317">
+      <docs>https://lcsc.com/product-detail/Others_Shandong-Jingdao-Microelectronics-SMF12CA_C353317.html</docs>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">SMF12CA_C353317</field>
+        <field name="Footprint">zudo-bus:SOD-123FL_L2.8-W1.8-LS3.7-BI</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/Others_Shandong-Jingdao-Microelectronics-SMF12CA_C353317.html</field>
+        <field name="Description"/>
+        <field name="LCSC Part">C353317</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A2" type="passive"/>
+        <pin num="2" name="A1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="zudo-bus-power-path" part="0603WAF1002T5E">
+      <description>UNI-ROYAL 10 kohm 1% 0603 resistor</description>
+      <docs>https://www.lcsc.com/product-detail/C25804.html</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">0603WAF1002T5E</field>
+        <field name="Footprint">easyeda2kicad:R0603</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C25804.html</field>
+        <field name="Description">UNI-ROYAL 10 kohm 1% 0603 resistor</field>
+        <field name="LCSC Part">C25804</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="zudo-bus-power-path" part="0805W8F2201T5E">
+      <description>UNI-ROYAL 2.2 kohm 1% 0805 1/8 W resistor</description>
+      <docs>https://www.lcsc.com/product-detail/C17520.html</docs>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">0805W8F2201T5E</field>
+        <field name="Footprint">easyeda2kicad:R0805</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C17520.html</field>
+        <field name="Description">UNI-ROYAL 2.2 kohm 1% 0805 1/8 W resistor</field>
+        <field name="LCSC Part">C17520</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="zudo-bus-power-path" part="AO4407A">
+      <description>AOS AO4407A, -30 V P-channel MOSFET, SOIC-8: pins 1-3 S, 4 G, 5-8 D</description>
+      <docs>https://www.lcsc.com/product-detail/C16072.html</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">AO4407A</field>
+        <field name="Footprint">zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C16072.html</field>
+        <field name="Description">AOS AO4407A, -30 V P-channel MOSFET, SOIC-8: pins 1-3 S, 4 G, 5-8 D</field>
+        <field name="LCSC Part">C16072</field>
+      </fields>
+      <pins>
+        <pin num="1" name="S" type="passive"/>
+        <pin num="2" name="S" type="passive"/>
+        <pin num="3" name="S" type="passive"/>
+        <pin num="4" name="G" type="passive"/>
+        <pin num="5" name="D" type="passive"/>
+        <pin num="6" name="D" type="passive"/>
+        <pin num="7" name="D" type="passive"/>
+        <pin num="8" name="D" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="zudo-bus-power-path" part="AO4409">
+      <description>UMW AO4409, -30 V P-channel MOSFET, SOP-8: pins 1-3 S, 4 G, 5-8 D</description>
+      <docs>https://www.lcsc.com/product-detail/C347462.html</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">AO4409</field>
+        <field name="Footprint">zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C347462.html</field>
+        <field name="Description">UMW AO4409, -30 V P-channel MOSFET, SOP-8: pins 1-3 S, 4 G, 5-8 D</field>
+        <field name="LCSC Part">C347462</field>
+      </fields>
+      <pins>
+        <pin num="1" name="S" type="passive"/>
+        <pin num="2" name="S" type="passive"/>
+        <pin num="3" name="S" type="passive"/>
+        <pin num="4" name="G" type="passive"/>
+        <pin num="5" name="D" type="passive"/>
+        <pin num="6" name="D" type="passive"/>
+        <pin num="7" name="D" type="passive"/>
+        <pin num="8" name="D" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="zudo-bus-power-path" part="AO4468">
+      <description>AOS AO4468, 30 V N-channel MOSFET, SOIC-8: pins 1-3 S, 4 G, 5-8 D</description>
+      <docs>https://www.lcsc.com/product-detail/C87410.html</docs>
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">AO4468</field>
+        <field name="Footprint">zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C87410.html</field>
+        <field name="Description">AOS AO4468, 30 V N-channel MOSFET, SOIC-8: pins 1-3 S, 4 G, 5-8 D</field>
+        <field name="LCSC Part">C87410</field>
+      </fields>
+      <pins>
+        <pin num="1" name="S" type="passive"/>
+        <pin num="2" name="S" type="passive"/>
+        <pin num="3" name="S" type="passive"/>
+        <pin num="4" name="G" type="input"/>
+        <pin num="5" name="D" type="passive"/>
+        <pin num="6" name="D" type="passive"/>
+        <pin num="7" name="D" type="passive"/>
+        <pin num="8" name="D" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="zudo-bus-power-path" part="BZT52C15S-7-F">
+      <description>Diodes Inc. BZT52C15S-7-F, 15 V zener, SOD-323; pin 1 cathode</description>
+      <docs>https://www.lcsc.com/product-detail/C260889.html</docs>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">BZT52C15S-7-F</field>
+        <field name="Footprint">zudo-bus:D_SOD-323</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C260889.html</field>
+        <field name="Description">Diodes Inc. BZT52C15S-7-F, 15 V zener, SOD-323; pin 1 cathode</field>
+        <field name="LCSC Part">C260889</field>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="zudo-bus-protection" part="SMF5.0CA_C908214">
+      <docs>https://lcsc.com/product-detail/TVS_FUXINSEMI-SMF5-0CA_C908214.html</docs>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">SMF5.0CA_C908214</field>
+        <field name="Footprint">zudo-bus:SOD-123FL_L2.8-W1.8-LS3.7-BI</field>
+        <field name="Datasheet">https://lcsc.com/product-detail/TVS_FUXINSEMI-SMF5-0CA_C908214.html</field>
+        <field name="Description"/>
+        <field name="LCSC Part">C908214</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Connector">
+      <uri>${KICAD10_SYMBOL_DIR}/Connector.kicad_sym</uri>
+    </library>
+    <library logical="dealon">
+      <uri>${KIPRJMOD}/symbols/dealon.kicad_sym</uri>
+    </library>
+    <library logical="samsung-caps">
+      <uri>${KIPRJMOD}/symbols/samsung-caps.kicad_sym</uri>
+    </library>
+    <library logical="zudo-bus">
+      <uri>${KIPRJMOD}/symbols/zudo-bus.kicad_sym</uri>
+    </library>
+    <library logical="zudo-bus-new-protection">
+      <uri>${KIPRJMOD}/symbols/zudo-bus-new-protection.kicad_sym</uri>
+    </library>
+    <library logical="zudo-bus-power-path">
+      <uri>${KIPRJMOD}/symbols/zudo-bus-power-path.kicad_sym</uri>
+    </library>
+    <library logical="zudo-bus-protection">
+      <uri>${KIPRJMOD}/symbols/zudo-bus-protection.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="+5V in" class="Default">
+      <node ref="P2" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="P6" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="P6" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="Q3" pin="5" pinfunction="D_5" pintype="passive"/>
+      <node ref="Q3" pin="6" pinfunction="D_6" pintype="passive"/>
+      <node ref="Q3" pin="7" pinfunction="D_7" pintype="passive"/>
+      <node ref="Q3" pin="8" pinfunction="D_8" pintype="passive"/>
+    </net>
+    <net code="2" name="+5V rail" class="Default">
+      <node ref="C4" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="D5" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J101" pin="11" pinfunction="11_11" pintype="passive"/>
+      <node ref="J101" pin="12" pinfunction="12_12" pintype="passive"/>
+      <node ref="J102" pin="11" pinfunction="11_11" pintype="passive"/>
+      <node ref="J102" pin="12" pinfunction="12_12" pintype="passive"/>
+      <node ref="J103" pin="11" pinfunction="11_11" pintype="passive"/>
+      <node ref="J103" pin="12" pinfunction="12_12" pintype="passive"/>
+      <node ref="J104" pin="11" pinfunction="11_11" pintype="passive"/>
+      <node ref="J104" pin="12" pinfunction="12_12" pintype="passive"/>
+      <node ref="J105" pin="11" pinfunction="11_11" pintype="passive"/>
+      <node ref="J105" pin="12" pinfunction="12_12" pintype="passive"/>
+      <node ref="J106" pin="11" pinfunction="11_11" pintype="passive"/>
+      <node ref="J106" pin="12" pinfunction="12_12" pintype="passive"/>
+      <node ref="J107" pin="11" pinfunction="11_11" pintype="passive"/>
+      <node ref="J107" pin="12" pinfunction="12_12" pintype="passive"/>
+      <node ref="J108" pin="11" pinfunction="11_11" pintype="passive"/>
+      <node ref="J108" pin="12" pinfunction="12_12" pintype="passive"/>
+      <node ref="LED3" pin="2" pinfunction="+_2" pintype="passive"/>
+      <node ref="Q3" pin="1" pinfunction="S_1" pintype="passive"/>
+      <node ref="Q3" pin="2" pinfunction="S_2" pintype="passive"/>
+      <node ref="Q3" pin="3" pinfunction="S_3" pintype="passive"/>
+      <node ref="TP3" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="3" name="+12V in" class="Default">
+      <node ref="P2" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="P5" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="P5" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="Q1" pin="5" pinfunction="D_5" pintype="passive"/>
+      <node ref="Q1" pin="6" pinfunction="D_6" pintype="passive"/>
+      <node ref="Q1" pin="7" pinfunction="D_7" pintype="passive"/>
+      <node ref="Q1" pin="8" pinfunction="D_8" pintype="passive"/>
+    </net>
+    <net code="4" name="+12V rail" class="Default">
+      <node ref="C1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C201" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C202" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C203" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C204" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C205" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C206" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C207" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C208" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="D1" pin="1" pinfunction="A2_1" pintype="passive"/>
+      <node ref="J101" pin="10" pinfunction="10_10" pintype="passive"/>
+      <node ref="J101" pin="9" pinfunction="9_9" pintype="passive"/>
+      <node ref="J102" pin="10" pinfunction="10_10" pintype="passive"/>
+      <node ref="J102" pin="9" pinfunction="9_9" pintype="passive"/>
+      <node ref="J103" pin="10" pinfunction="10_10" pintype="passive"/>
+      <node ref="J103" pin="9" pinfunction="9_9" pintype="passive"/>
+      <node ref="J104" pin="10" pinfunction="10_10" pintype="passive"/>
+      <node ref="J104" pin="9" pinfunction="9_9" pintype="passive"/>
+      <node ref="J105" pin="10" pinfunction="10_10" pintype="passive"/>
+      <node ref="J105" pin="9" pinfunction="9_9" pintype="passive"/>
+      <node ref="J106" pin="10" pinfunction="10_10" pintype="passive"/>
+      <node ref="J106" pin="9" pinfunction="9_9" pintype="passive"/>
+      <node ref="J107" pin="10" pinfunction="10_10" pintype="passive"/>
+      <node ref="J107" pin="9" pinfunction="9_9" pintype="passive"/>
+      <node ref="J108" pin="10" pinfunction="10_10" pintype="passive"/>
+      <node ref="J108" pin="9" pinfunction="9_9" pintype="passive"/>
+      <node ref="LED2" pin="1" pinfunction="A_1" pintype="passive"/>
+      <node ref="Q1" pin="1" pinfunction="S_1" pintype="passive"/>
+      <node ref="Q1" pin="2" pinfunction="S_2" pintype="passive"/>
+      <node ref="Q1" pin="3" pinfunction="S_3" pintype="passive"/>
+      <node ref="TP1" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="5" name="-12V in" class="Default">
+      <node ref="P1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="P3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="P3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="Q2" pin="5" pinfunction="D_5" pintype="passive"/>
+      <node ref="Q2" pin="6" pinfunction="D_6" pintype="passive"/>
+      <node ref="Q2" pin="7" pinfunction="D_7" pintype="passive"/>
+      <node ref="Q2" pin="8" pinfunction="D_8" pintype="passive"/>
+    </net>
+    <net code="6" name="-12V rail" class="Default">
+      <node ref="C101" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C102" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C103" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C104" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C105" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C106" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C107" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C108" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C3" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="D3" pin="1" pinfunction="A2_1" pintype="passive"/>
+      <node ref="D9" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="J101" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J101" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J102" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J102" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J103" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J103" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J104" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J104" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J105" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J105" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J106" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J106" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J107" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J107" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J108" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J108" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="LED1" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="Q2" pin="1" pinfunction="S_1" pintype="passive"/>
+      <node ref="Q2" pin="2" pinfunction="S_2" pintype="passive"/>
+      <node ref="Q2" pin="3" pinfunction="S_3" pintype="passive"/>
+      <node ref="TP2" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="7" name="/in-out/Q1_G" class="Default">
+      <node ref="Q1" pin="4" pinfunction="G_4" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+    </net>
+    <net code="8" name="/in-out/Q2_G" class="Default">
+      <node ref="D9" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="Q2" pin="4" pinfunction="G_4" pintype="input"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+    </net>
+    <net code="9" name="/in-out/Q3_G" class="Default">
+      <node ref="Q3" pin="4" pinfunction="G_4" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+    </net>
+    <net code="10" name="CV rail" class="Default">
+      <node ref="J101" pin="13" pinfunction="13_13" pintype="passive"/>
+      <node ref="J101" pin="14" pinfunction="14_14" pintype="passive"/>
+      <node ref="J102" pin="13" pinfunction="13_13" pintype="passive"/>
+      <node ref="J102" pin="14" pinfunction="14_14" pintype="passive"/>
+      <node ref="J103" pin="13" pinfunction="13_13" pintype="passive"/>
+      <node ref="J103" pin="14" pinfunction="14_14" pintype="passive"/>
+      <node ref="J104" pin="13" pinfunction="13_13" pintype="passive"/>
+      <node ref="J104" pin="14" pinfunction="14_14" pintype="passive"/>
+      <node ref="J105" pin="13" pinfunction="13_13" pintype="passive"/>
+      <node ref="J105" pin="14" pinfunction="14_14" pintype="passive"/>
+      <node ref="J106" pin="13" pinfunction="13_13" pintype="passive"/>
+      <node ref="J106" pin="14" pinfunction="14_14" pintype="passive"/>
+      <node ref="J107" pin="13" pinfunction="13_13" pintype="passive"/>
+      <node ref="J107" pin="14" pinfunction="14_14" pintype="passive"/>
+      <node ref="J108" pin="13" pinfunction="13_13" pintype="passive"/>
+      <node ref="J108" pin="14" pinfunction="14_14" pintype="passive"/>
+    </net>
+    <net code="11" name="GATE rail" class="Default">
+      <node ref="J101" pin="15" pinfunction="15_15" pintype="passive"/>
+      <node ref="J101" pin="16" pinfunction="16_16" pintype="passive"/>
+      <node ref="J102" pin="15" pinfunction="15_15" pintype="passive"/>
+      <node ref="J102" pin="16" pinfunction="16_16" pintype="passive"/>
+      <node ref="J103" pin="15" pinfunction="15_15" pintype="passive"/>
+      <node ref="J103" pin="16" pinfunction="16_16" pintype="passive"/>
+      <node ref="J104" pin="15" pinfunction="15_15" pintype="passive"/>
+      <node ref="J104" pin="16" pinfunction="16_16" pintype="passive"/>
+      <node ref="J105" pin="15" pinfunction="15_15" pintype="passive"/>
+      <node ref="J105" pin="16" pinfunction="16_16" pintype="passive"/>
+      <node ref="J106" pin="15" pinfunction="15_15" pintype="passive"/>
+      <node ref="J106" pin="16" pinfunction="16_16" pintype="passive"/>
+      <node ref="J107" pin="15" pinfunction="15_15" pintype="passive"/>
+      <node ref="J107" pin="16" pinfunction="16_16" pintype="passive"/>
+      <node ref="J108" pin="15" pinfunction="15_15" pintype="passive"/>
+      <node ref="J108" pin="16" pinfunction="16_16" pintype="passive"/>
+    </net>
+    <net code="12" name="GND" class="Default">
+      <node ref="C1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C101" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C102" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C103" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C104" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C105" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C106" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C107" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C108" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C201" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C202" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C203" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C204" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C205" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C206" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C207" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C208" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C4" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="D1" pin="2" pinfunction="A1_2" pintype="passive"/>
+      <node ref="D3" pin="2" pinfunction="A1_2" pintype="passive"/>
+      <node ref="D5" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="J101" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="J101" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="J101" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="J101" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="J101" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="J101" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="J102" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="J102" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="J102" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="J102" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="J102" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="J102" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="J103" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="J103" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="J103" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="J103" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="J103" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="J103" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="J104" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="J104" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="J104" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="J104" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="J104" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="J104" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="J105" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="J105" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="J105" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="J105" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="J105" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="J105" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="J106" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="J106" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="J106" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="J106" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="J106" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="J106" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="J107" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="J107" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="J107" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="J107" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="J107" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="J107" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="J108" pin="3" pinfunction="3_3" pintype="passive"/>
+      <node ref="J108" pin="4" pinfunction="4_4" pintype="passive"/>
+      <node ref="J108" pin="5" pinfunction="5_5" pintype="passive"/>
+      <node ref="J108" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="J108" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="J108" pin="8" pinfunction="8_8" pintype="passive"/>
+      <node ref="P1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="P4" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="P4" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R3" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="TP6" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="13" name="Net-(LED1-A)" class="Default">
+      <node ref="LED1" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+    </net>
+    <net code="14" name="Net-(LED2-K)" class="Default">
+      <node ref="LED2" pin="2" pinfunction="K_2" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+    </net>
+    <net code="15" name="Net-(LED3--)" class="Default">
+      <node ref="LED3" pin="1" pinfunction="-_1" pintype="passive"/>
+      <node ref="R3" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+  </nets>
+</export>

@@ -13,14 +13,14 @@ For the fitted topology and parts, use the [circuit diagrams](circuit-diagrams.m
 
 ```
 From PSU (FASTON or screw terminal)
-   +12V in ──► F1 PTC ──► Q1 reverse-polarity MOSFET ──► +12V rail ──┐
-   -12V in ──► F2 PTC ──► Q2 reverse-polarity MOSFET ──► -12V rail ──┼──► 8 × 16-pin IDC headers
-   +5V  in ──► F3 PTC ──► Q3 reverse-polarity MOSFET ──► +5V rail ───┤
-   GND ──────────────────────────────────────────────────────────────┘
+   +12V in ──► Q1 reverse-polarity MOSFET ──► +12V rail ──┐
+   -12V in ──► Q2 reverse-polarity MOSFET ──► -12V rail ──┼──► 8 × 16-pin IDC headers
+   +5V  in ──► Q3 reverse-polarity MOSFET ──► +5V rail ───┤
+   GND ───────────────────────────────────────────────────┘
    (TVS, 10 uF, LED and test point on each protected rail)
 ```
 
-The +5 V rail comes only from the supply. The optional on-board AMS1117 +5 V mode and its selector were retired in r3 (2026-12-11).
+Overcurrent protection is the zudo-pd source's per-rail protection; the bus has no fuse. The +5 V rail comes only from the supply. The optional on-board AMS1117 +5 V mode and its selector were retired in r3 (2026-12-11).
 
 ## Design Rationale
 

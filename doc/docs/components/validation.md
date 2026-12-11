@@ -10,7 +10,7 @@ The documentation production build and all 20 skill-format checks pass. Three is
 | PCB DRC with freshly refilled zones | Zero violations                                                                       |
 | Unconnected PCB items               | Zero                                                                                  |
 | Schematic/PCB parity                | Zero findings                                                                         |
-| Component inventory                 | 18 purchasing parts, 52 placements, four test pads, ten mounting holes                |
+| Component inventory                 | 17 purchasing parts, 49 placements, four test pads, ten mounting holes                |
 | Power-path regression               | `scripts/check-power-path.py`: 33 netlist checks pass; the r2 schematic fails 24      |
 | M3 fixing envelopes                 | `scripts/check-mechanical.py`: no violations; covered-track warnings at H2, H3, H5–H9 |
 | Header pin map                      | All eight headers: 1–2 -12 V, 3–8 GND, 9–10 +12 V, 11–12 +5 V, 13–14 CV, 15–16 GATE   |

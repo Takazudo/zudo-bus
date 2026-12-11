@@ -4,7 +4,7 @@ sidebar_position: 8
 
 # Power budget
 
-**The revised power path meets the 0.20 V bus allocation only for PD15 (M1) on the screw input at −12 V and +5 V, and for +12 V with distributed load. +12 V at the farthest header, every FASTON-input +12 V case and every PD20 ±12 V case fail.** The September board fails every mode by more than 1 V because of its series diodes. Nothing on this page is measured; it is a calculation from the board copper and datasheet limits.
+**The r3 board meets the 0.20 V bus allocation for PD15 (M1) on both input types at every header, and for the PD20 screen (M2, M2-T) on the screw input. PD20 on the FASTON input fails on ±12 V at the far headers.** The September board fails every mode by more than 1 V because of its series diodes. Nothing on this page is measured; it is a calculation from the board copper and datasheet limits.
 
 The figures come from `scripts/power-budget.py`, which extracts each power net's copper from the KiCad board as a resistor network and adds the series parts from a parameter table. The full generated reports are at the end of this page.
 
@@ -22,72 +22,65 @@ These are the manager decisions recorded on [issue #4](https://github.com/Takazu
 Currents are whole-supply targets shared with any daisy-chained bus and other loads. Input wiring uses the regulated zudo-pd terminals: J6.1 GND → P1.1, J6.2 −12 V → P1.2, J7.1 +5 V → P2.1, J7.2 +12 V → P2.2. OSC-specific limits and sequencing are not claimed here.
 
 - **Bus allocation:** rail loss plus return loss, from the bus input pins to the IDC pins, at most 0.20 V per rail at the claimed current. Loads: all current at the nearest header, all at the farthest header, and equal shares across the eight headers. The return carries the sum of rail magnitudes; the signed-balanced case is also reported.
-- **Parts at their limits:** PTC at R1max; MOSFET RDS(on) maximum scaled linearly to Tj = 100 °C using the datasheet 125 °C/25 °C ratio; diodes at their maximum forward voltage.
-- **Copper:** resistance at 60 °C. Outer copper 2 oz nominal minus 10 % (63 µm); 1 oz (31.5 µm) reported for comparison. The board file and order notes do not yet state a copper weight.
-- **Thermal, 40 °C ambient (50 °C reported):** copper rise at most 20 K at the claimed current (IPC-2221 external formula, screen only); MOSFET Tj at most 100 °C; claimed current at most 0.8 × PTC Ihold at the ambient from the BHFUSE derating table.
-- **Faults:** copper, vias and MOSFETs must carry the source let-through until the source acts: PD15's per-rail PTCs (3 A trip) and PD20's latched trip (about 2.1 A). The bus PTC trip current (4 A at 25 °C) is reported as a backstop for sources outside M1/M2.
+- **Parts at their limits:** any PTC at R1max (r2 only; r3 has none); MOSFET RDS(on) maximum scaled linearly to Tj = 100 °C using the datasheet 125 °C/25 °C ratio; diodes at their maximum forward voltage.
+- **Copper:** resistance at 60 °C. Outer copper 2 oz nominal minus 10 % (63 µm), as stated in the r3 order notes; 1 oz (31.5 µm) reported for comparison.
+- **Thermal, 40 °C ambient (50 °C reported):** copper rise at most 20 K at the claimed current (IPC-2221 external formula, screen only); MOSFET Tj at most 100 °C; where a PTC is fitted (r2), claimed current at most 0.8 × Ihold at the ambient from the BHFUSE derating table.
+- **Faults:** copper, vias and MOSFETs must carry the source let-through until the source acts: PD15's per-rail PTCs (3 A trip) and PD20's latched trip (about 2.1 A). A 4 A case is reported as a screen for sources outside M1/M2. r3 has no bus fuse, so the source protection is the only overcurrent protection.
 
-## Revised board (branch `claude/project-thread-x9fx9j`, c8c47d6)
+## r3 board (branch `claude/project-thread-x9fx9j`)
 
-Power path per rail: input → BSMD1812-200-30V (F1–F3) → AO4407A / AO4468 / AO4409 (Q1–Q3) → protected rail on the existing 0.70 mm trunks. The local +5 V mode is retired on this board.
+Power path per rail: input → AO4407A / AO4468 / AO4409 (Q1–Q3) → protected rail on the 0.70 mm trunks. The local +5 V mode is retired. The r3 draft had BSMD1812-200-30V PTCs (F1–F3) before the MOSFETs; this budget removed them (see below). Rail trunks change layer through two vias at 26 of 39 layer changes.
 
-### PD15 screw input passes on −12 V and +5 V; +12 V fails at the farthest header
+### PD15 passes on both inputs; PD20 passes on the screw input only
 
 Total bus loss in mV (2 oz copper), nearest / farthest / equal shares, against 200 mV:
 
-| Mode | Input  | +12 V               | −12 V               | +5 V            |
-| ---- | ------ | ------------------- | ------------------- | --------------- |
-| M1   | screw  | 165 / **247** / 199 | 106 / 167 / 134     | 71 / 119 / 95   |
-| M1-F | FASTON | **225 / 298 / 252** | 159 / **211** / 180 | 101 / 141 / 120 |
-| M2   | screw  | **233 / 350 / 282** | **210 / 330 / 266** | 45 / 78 / 61    |
-| M2   | FASTON | **319 / 422 / 357** | **315 / 420 / 360** | 66 / 85 / 74    |
-| M2-T | screw  | **274 / 412 / 332** | **250 / 391 / 316** | 60 / 102 / 81   |
-| M2-T | FASTON | **375 / 496 / 420** | **374 / 499 / 428** | 86 / 114 / 98   |
+| Mode | Input  | +12 V               | −12 V               | +5 V         |
+| ---- | ------ | ------------------- | ------------------- | ------------ |
+| M1   | screw  | 43 / 116 / 73       | 27 / 86 / 55        | 21 / 63 / 43 |
+| M1-F | FASTON | 104 / 167 / 127     | 80 / 129 / 101      | 52 / 85 / 68 |
+| M2   | screw  | 61 / 165 / 104      | 52 / 167 / 107      | 16 / 45 / 30 |
+| M2   | FASTON | 147 / **237** / 180 | 156 / **258 / 201** | 36 / 52 / 42 |
+| M2-T | screw  | 72 / 194 / 123      | 61 / 199 / 127      | 20 / 58 / 39 |
+| M2-T | FASTON | 173 / **278 / 212** | 186 / **307 / 239** | 47 / 70 / 56 |
 
-Bold entries fail. With 1 oz copper, M1 screw −12 V at the farthest header (233 mV) and M1-F +5 V at the farthest header (209 mV) also fail.
+Bold entries fail. M2-T on the screw input passes with 1–6 mV to spare at the farthest header, which is inside the uncertainty of this calculation. With 1 oz copper, M1 screw +12 V at the farthest header (201 mV), M1-F +12 V far and equal and −12 V far, and every PD20 far case also fail, so 1 oz is unsupported.
 
-### The PTC and MOSFET alone use 70 % of the +12 V allowance at PD15 and all of it at PD20
+### The bus PTCs were removed because they could not protect and broke the budget
 
-At M1, F1 at R1max contributes 120 mV and Q1 20 mV on +12 V, leaving 60 mV for copper and return. At M2, F1 alone is 170 mV and F1 + Q1 is 198 mV, so **M2 +12 V at 1.7 A fails on the PTC R1max term plus the MOSFET before any copper is counted.** The PTC R1max term alone (170 mV) stays just inside 200 mV. M2 −12 V is similar: F2 160 mV plus Q2 36 mV is 196 mV.
+In the r3 draft, F1 at R1max (0.100 Ω) contributed 120 mV of the 200 mV +12 V allowance at M1 and 170 mV at M2, and the budget failed M1 +12 V at the farthest header (247 mV) and every PD20 ±12 V case. A 2 A hold / 4 A trip PTC also cannot act before the source: PD15 Board B has 1.5/1.1/1.5 A hold PTCs per rail and PD20 B20 latches at about 2.0/1.9/0.4 A. The manager removed F1–F3 on 2026-12-11 and replaced their lands with 2 mm copper. Overcurrent protection is now the zudo-pd source only, and a source without per-rail protection is unsupported.
 
-R1max is the maximum resistance one hour after a trip or reflow. At the table's Rmin (0.020 Ω) the M1 +12 V farthest case would be about 150 mV. A measured PTC resistance on fitted boards is needed before the R1max assumption can be relaxed.
-
-### +12 V copper must roughly halve to pass M1 at the farthest header
+### Far-header copper dominates what is left
 
 Copper-only resistance from the input pins to the header (2 oz, 60 °C, mΩ):
 
 | Path                             |       +12 V |       −12 V |        +5 V | GND return |
 | -------------------------------- | ----------: | ----------: | ----------: | ---------: |
-| Screw input to protected rail    |         4.3 |         4.2 |         6.6 |          – |
-| FASTON raw run to protected rail |        52.0 |        67.0 |        63.7 |          – |
-| Protected rail, nearest header   | 13.7 (J105) |  2.1 (J105) | 10.7 (J101) |    1.2–3.2 |
-| Protected rail, farthest header  | 78.4 (J104) | 72.3 (J104) | 97.8 (J104) |    0.6–3.2 |
-| Chain-through, screw ↔ FASTON    |        54.9 |        62.7 |        64.6 |        3.4 |
+| Screw input to protected rail    |         5.1 |         5.0 |         7.4 |          – |
+| FASTON raw run to protected rail |        52.9 |        67.8 |        64.5 |          – |
+| Protected rail, nearest header   | 11.8 (J105) |  2.1 (J105) | 10.7 (J101) |    1.2–3.2 |
+| Protected rail, farthest header  | 68.5 (J104) | 70.0 (J104) | 86.4 (J104) |    0.6–3.2 |
+| Chain-through, screw ↔ FASTON    |        54.7 |        62.7 |        64.6 |        3.4 |
 
-For M1 +12 V at J104 the copper allowance is (200 − 140 − 8) mV / 1.2 A ≈ 43 mΩ against 83 mΩ fitted. The FASTON raw run alone (52 mΩ) exceeds that allowance, so the FASTON input cannot meet the M1 +12 V claim without widening both the raw run and the trunk. The GND return is a plane and contributes less than 10 mV in every claimed case.
+The MOSFETs add 20 mV (+12 V), 18 mV (−12 V) and 8 mV (+5 V) at M1. The GND return is a plane and contributes at most 14 mV in any claimed case.
 
-### Copper rise passes; single trunk vias are the weak element
+### Copper and MOSFET temperatures pass; one J104 via stays single
 
-- Worst trace rise at the claimed current is 1.4 K (M1) and 4.6 K (M2-T) on the 0.70 mm +12 V trunk with 2 oz copper, and 14.3 K at M2-T with 1 oz. All pass the 20 K screen.
-- At the PD15 3 A fault the 0.70 mm trunk reaches 11.4 K (2 oz) or 35.8 K (1 oz); at the bus PTC's 4 A trip, 22 K (2 oz).
-- Each trunk layer change uses one 0.3 mm via, which carries the whole rail current when the load is at one header. Screened as an 18 µm barrel of equal cross-section, it rises about 7 K at M1 +12 V, 22 K at M2-T, 55 K at a 3 A fault and over 100 K at 4 A. This is a crude screen, but it supports at least two or three vias at every trunk layer change.
+- Worst trace rise at the claimed current is 1.4 K (M1) and 4.6 K (M2-T) on the 0.70 mm +12 V trunk with 2 oz copper. At the PD15 3 A fault it is 11.4 K. All pass the 20 K screen.
+- The +12 V via that feeds J104 alone, at (151.3, 23.9), could not be doubled without breaking clearance. Screened as an 18 µm barrel it rises about 7 K at M1, 22 K at M2-T and 55 K if a 3 A fault is held at J104 until PD15's PTC trips. This is a crude screen; check it in the controlled-short bench row.
+- With RθJA = 125 °C/W assumed, MOSFET Tj stays at or below 60 °C in every claimed mode at 50 °C ambient, and at or below 84 °C at a 4 A fault.
 
-### PTC hold fails at PD20; MOSFET temperatures pass
-
-- BSMD1812-200-30V holds 1.80 A at 40 °C and 1.66 A at 50 °C. The 0.8 × Ihold limit is 1.44 A and 1.33 A. M1 passes on all rails; **M2 +12 V (1.7 A) and −12 V (1.6 A) fail.**
-- With RθJA = 125 °C/W assumed (the 75 °C/W datasheet value is for 1 in² of 2 oz copper), MOSFET Tj stays at or below 60 °C in every claimed mode at 50 °C ambient, and at or below 84 °C at a 4 A fault.
-
-### End-to-end, PD15 +12 V and +5 V fall below an assumed ±5 % module minimum
+### End-to-end, PD15 +12 V and +5 V sit just below an assumed ±5 % module minimum
 
 Information only, M1 screw input, 2 oz, from the low end of the zudo-pd regulator band, with 0.3 m of 18 AWG, screw contacts, and 0.2 m of 28 AWG ribbon with DEALON contacts at both ends:
 
 | Rail  | Source min | Harness | Bus (worst) | Ribbon | Load end | Assumed module min |  Margin |
 | ----- | ---------: | ------: | ----------: | -----: | -------: | -----------------: | ------: |
-| +12 V |    11.53 V |   44 mV |      247 mV |  11 mV |  11.23 V |            11.40 V | −172 mV |
-| −12 V |    11.74 V |   39 mV |      167 mV |   9 mV |  11.53 V |            11.40 V | +125 mV |
-| +5 V  |     4.81 V |   35 mV |      119 mV |   7 mV |   4.65 V |             4.75 V | −101 mV |
+| +12 V |    11.53 V |   44 mV |      116 mV |  11 mV |  11.36 V |            11.40 V |  −41 mV |
+| −12 V |    11.74 V |   39 mV |       86 mV |   9 mV |  11.61 V |            11.40 V | +206 mV |
+| +5 V  |     4.81 V |   35 mV |       63 mV |   7 mV |   4.70 V |             4.75 V |  −46 mV |
 
-The +5 V result is dominated by the source: from 4.81 V, harness and ribbon alone leave 20 mV above 4.75 V. The ±5 % module tolerance is an assumption; there is no binding Eurorack supply standard.
+Both shortfalls are set by the source's low limit: from 11.53 V and 4.81 V, the harness and ribbon alone use most of the margin. The ±5 % module tolerance is an assumption; there is no binding Eurorack supply standard.
 
 ## September board (r2 package, base 9107a8a)
 
@@ -100,14 +93,15 @@ The +5 V result is dominated by the source: from 4.81 V, harness and ribbon alon
 
 ## Unsupported configurations
 
-| Configuration                                                   | Reason                                                                                                                                                                            |
-| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PD20 (M2, M2-T) on ±12 V                                        | Fails the 0.20 V allocation on both inputs; PTC hold fails at 40 °C. Record M2 +12 V at 1.7 A as limited.                                                                         |
-| FASTON input at the M1 +12 V claim                              | Fails at every header; the raw run alone exceeds the copper allowance.                                                                                                            |
-| M1 +12 V with load concentrated at the far headers (J104, J108) | Fails on the screw input; passes only with load spread across headers.                                                                                                            |
-| Daisy-chained buses                                             | The downstream bus adds the chain-through drop (55–65 mΩ rail, 3.4 mΩ GND) on top of its own loss, and the whole-supply limits are shared. No chain is supported at the M1 claim. |
-| 1 oz copper                                                     | Adds M1 −12 V far and M1-F +5 V far failures.                                                                                                                                     |
-| September board in any mode                                     | Series diodes exceed the allocation; D2 is over its rating at M1.                                                                                                                 |
+| Configuration                                               | Reason                                                                                                                                                                                    |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PD20 (M2, M2-T) on the FASTON input                         | ±12 V exceeds the 0.20 V allocation at the far headers; the raw FASTON runs add 53–68 mΩ.                                                                                                 |
+| Sources without per-rail overcurrent protection             | r3 has no bus fuse; PD15's PTCs or PD20's latch are the only overcurrent protection.                                                                                                      |
+| 1 oz copper                                                 | M1 +12 V at the farthest header fails on the screw input, and several FASTON cases fail.                                                                                                  |
+| Daisy-chained buses                                         | The downstream bus adds the chain-through drop (55–65 mΩ rail, 3.4 mΩ GND) on top of its own loss, and the whole-supply limits are shared. No chain is supported at the claimed currents. |
+| Two sources on one bus, hot-plugging, an open GND conductor | The MOSFETs conduct in both directions once on; none of these is screened.                                                                                                                |
+| PD20 with more than 180 µF of module capacitance per rail   | PD20 B20 is sized for 150/150/100 µF of load capacitance.                                                                                                                                 |
+| September board in any mode                                 | Series diodes exceed the allocation; D2 is over its rating at M1.                                                                                                                         |
 
 ## Method
 
@@ -117,7 +111,7 @@ The script reads the board with KiCad's `pcbnew` and solves each net with numpy:
 - **Pads** are equipotential nodes; THT pads join both layers. A port joins all the pads it lists, for example both FASTON tails or a header's two rail pins (the ribbon parallels them).
 - **Vias** join the layers through the plated barrel (18 µm plating assumed).
 - **Zones** are rasterised from the filled polygons at 0.25 mm after a zone refill; cells within one cell of a pad or via join it. A track's own conduction over a zone is ignored.
-- **Series parts** come from the profile table in the script. The `revised` profile is the c8c47d6 board; `base` is the September r2 package; `base-copper-revised-parts` is a preview of the planned parts on the old copper.
+- **Series parts** come from the profile table in the script. The `revised` profile is the r3 board at the repository root; `base` is the September r2 package; `base-copper-revised-parts` is a preview of the planned parts on the old copper.
 - Each net is solved once per port with a unit current, so every load case is a linear combination. Small nets use a dense solve; the GND plane uses Jacobi-preconditioned conjugate gradients.
 
 Run it with KiCad 10's Python (the same interpreter as `scripts/components.py`):
@@ -133,9 +127,9 @@ A full run takes about four minutes, mostly in the GND plane solve. The test fil
 
 ## Assumptions and remaining risks
 
-- **Copper weight is not yet chosen** for the order; the M1 verdicts above assume 2 oz finished copper at nominal minus 10 %.
+- **Copper weight** is 2 oz in the order notes; the verdicts above assume 2 oz finished copper at nominal minus 10 %.
 - **IPC-2221 is a screen**, not a thermal model of this board, enclosure or cover. Via rise uses the barrel cross-section in the same formula.
-- **PTC R1max** dominates the ±12 V budgets. Measured resistance of fitted parts at load is not available.
+- **MOSFET RDS(on)** is the datasheet maximum scaled to 100 °C; measured drop on fitted parts is not available.
 - **MOSFET RθJA of 125 °C/W** is an assumption for the fitted pad area.
 - **Harness:** 18 AWG and 28 AWG resistance at 40 °C, 5 mΩ per screw clamp (assumed), 20 mΩ per DEALON contact (datasheet maximum). Module tolerance ±5 % is an assumption.
 - **Typical diode curves** were read from the datasheet plots to about ±0.02 V.
@@ -143,12 +137,12 @@ A full run takes about four minutes, mostly in the GND plane solve. The test fil
 
 ## Generated reports
 
-Output of `scripts/power-budget.py` at the commit that added this page. Regenerate after any copper or part change.
+Output of `scripts/power-budget.py` for the r3 board in this commit and for the September r2 board. Regenerate after any copper or part change.
 
 <details>
-<summary>Revised board, profile revised, board c8c47d6</summary>
+<summary>r3 board, profile revised</summary>
 
-Profile `revised`: Revised board: BSMD1812-200-30V then AO4407A / AO4468 / AO4409 per rail; local +5 V mode retired.
+Profile `revised`: Revised board r3: AO4407A / AO4468 / AO4409 reverse-polarity MOSFET per rail, no bus PTC; local +5 V mode retired.
 
 #### Copper 2oz (63.0 um finished, 60 C)
 
@@ -156,108 +150,102 @@ Copper-only resistance, input terminal to header (rail path, mOhm), with GND ret
 
 | Input  | Rail | Series nets | Nearest header | Farthest header | GND nearest–farthest | Chain-through rail / GND |
 | ------ | ---- | ----------: | -------------- | --------------- | -------------------- | ------------------------ |
-| screw  | +12V |         4.3 | J105 13.7      | J104 78.4       | 1.2–3.2              | 54.9 / 3.4               |
-| screw  | -12V |         4.2 | J105 2.1       | J104 72.3       | 1.2–3.2              | 62.7 / 3.4               |
-| screw  | +5V  |         6.6 | J101 10.7      | J104 97.8       | 1.2–3.2              | 64.6 / 3.4               |
-| faston | +12V |        52.0 | J105 13.7      | J104 78.4       | 0.6–2.4              | 54.9 / 3.4               |
-| faston | -12V |        67.0 | J105 2.1       | J104 72.3       | 0.6–2.4              | 62.7 / 3.4               |
-| faston | +5V  |        63.7 | J101 10.7      | J104 97.8       | 0.6–2.4              | 64.6 / 3.4               |
+| screw  | +12V |         5.1 | J105 11.8      | J104 68.5       | 1.2–3.2              | 54.7 / 3.4               |
+| screw  | -12V |         5.0 | J105 2.1       | J104 70.0       | 1.2–3.2              | 62.7 / 3.4               |
+| screw  | +5V  |         7.4 | J101 10.7      | J104 86.4       | 1.2–3.2              | 64.6 / 3.4               |
+| faston | +12V |        52.9 | J105 11.8      | J104 68.5       | 0.6–2.5              | 54.7 / 3.4               |
+| faston | -12V |        67.8 | J105 2.1       | J104 70.0       | 0.6–2.5              | 62.7 / 3.4               |
+| faston | +5V  |        64.5 | J101 10.7      | J104 86.4       | 0.6–2.5              | 64.6 / 3.4               |
 
 Bus loss (mV) against the 200 mV rail+return allocation, worst header of each case, return as the sum of rail magnitudes (signed-balanced in brackets). Parts use datasheet maxima.
 
 | Mode | Input  | Rail | Case            | Copper | Parts |  Return |     Total | Result |
 | ---- | ------ | ---- | --------------- | -----: | ----: | ------: | --------: | ------ |
-| M1   | screw  | +12V | nearest (J105)  |     22 |   140 |   3 (1) | 165 (163) | pass   |
-| M1   | screw  | +12V | farthest (J104) |     99 |   140 |   8 (3) | 247 (242) | FAIL   |
-| M1   | screw  | +12V | equal (J104)    |     54 |   140 |   5 (2) | 199 (196) | pass   |
-| M1   | screw  | -12V | nearest (J105)  |      5 |    98 |  3 (-1) | 106 (102) | pass   |
-| M1   | screw  | -12V | farthest (J104) |     61 |    98 |  8 (-3) | 167 (156) | pass   |
-| M1   | screw  | -12V | equal (J104)    |     31 |    98 |  5 (-2) | 134 (127) | pass   |
-| M1   | screw  | +5V  | nearest (J101)  |      9 |    58 |   4 (1) |   71 (68) | pass   |
-| M1   | screw  | +5V  | farthest (J104) |     52 |    58 |   8 (3) | 119 (113) | pass   |
-| M1   | screw  | +5V  | equal (J104)    |     32 |    58 |   5 (2) |   95 (92) | pass   |
-| M1   | faston | +12V | nearest (J105)  |     79 |   140 |   6 (2) | 225 (221) | FAIL   |
-| M1   | faston | +12V | farthest (J104) |    156 |   140 |   1 (0) | 298 (297) | FAIL   |
-| M1   | faston | +12V | equal (J108)    |    111 |   140 |   2 (0) | 252 (251) | FAIL   |
-| M1   | faston | -12V | nearest (J105)  |     55 |    98 |  6 (-2) | 159 (151) | pass   |
-| M1   | faston | -12V | farthest (J104) |    111 |    98 |  1 (-0) | 211 (209) | FAIL   |
-| M1   | faston | -12V | equal (J104)    |     82 |    98 |  1 (-0) | 180 (179) | pass   |
-| M1   | faston | +5V  | nearest (J101)  |     37 |    58 |   6 (2) |  101 (98) | pass   |
-| M1   | faston | +5V  | farthest (J104) |     81 |    58 |   1 (0) | 141 (140) | pass   |
-| M1   | faston | +5V  | equal (J108)    |     60 |    58 |   2 (1) | 120 (119) | pass   |
-| M2   | screw  | +12V | nearest (J105)  |     31 |   198 |   4 (0) | 233 (229) | FAIL   |
-| M2   | screw  | +12V | farthest (J104) |    141 |   198 |  12 (1) | 350 (340) | FAIL   |
-| M2   | screw  | +12V | equal (J104)    |     77 |   198 |   7 (1) | 282 (276) | FAIL   |
-| M2   | screw  | -12V | nearest (J105)  |     10 |   196 |  4 (-0) | 210 (205) | FAIL   |
-| M2   | screw  | -12V | farthest (J104) |    122 |   196 | 12 (-1) | 330 (317) | FAIL   |
-| M2   | screw  | -12V | equal (J104)    |     63 |   196 |  7 (-1) | 266 (258) | FAIL   |
-| M2   | screw  | +5V  | nearest (J101)  |      5 |    35 |   5 (1) |   45 (41) | pass   |
-| M2   | screw  | +5V  | farthest (J104) |     31 |    35 |  12 (1) |   78 (68) | pass   |
-| M2   | screw  | +5V  | equal (J104)    |     19 |    35 |   7 (1) |   61 (55) | pass   |
-| M2   | faston | +12V | nearest (J105)  |    112 |   198 |   9 (1) | 319 (311) | FAIL   |
-| M2   | faston | +12V | farthest (J104) |    222 |   198 |   2 (0) | 422 (420) | FAIL   |
-| M2   | faston | +12V | equal (J108)    |    157 |   198 |   3 (0) | 357 (356) | FAIL   |
-| M2   | faston | -12V | nearest (J105)  |    111 |   196 |  9 (-1) | 315 (305) | FAIL   |
-| M2   | faston | -12V | farthest (J104) |    223 |   196 |  2 (-0) | 420 (418) | FAIL   |
-| M2   | faston | -12V | equal (J104)    |    163 |   196 |  1 (-0) | 360 (359) | FAIL   |
-| M2   | faston | +5V  | nearest (J101)  |     22 |    35 |   8 (1) |   66 (58) | pass   |
-| M2   | faston | +5V  | farthest (J104) |     48 |    35 |   2 (0) |   85 (84) | pass   |
-| M2   | faston | +5V  | equal (J108)    |     36 |    35 |   3 (0) |   74 (71) | pass   |
-| M2-T | screw  | +12V | nearest (J105)  |     36 |   233 |   5 (1) | 274 (270) | FAIL   |
-| M2-T | screw  | +12V | farthest (J104) |    165 |   233 |  14 (2) | 412 (400) | FAIL   |
-| M2-T | screw  | +12V | equal (J104)    |     90 |   233 |   9 (1) | 332 (324) | FAIL   |
-| M2-T | screw  | -12V | nearest (J105)  |     12 |   232 |  5 (-1) | 250 (244) | FAIL   |
-| M2-T | screw  | -12V | farthest (J104) |    145 |   232 | 14 (-2) | 391 (376) | FAIL   |
-| M2-T | screw  | -12V | equal (J104)    |     75 |   232 |  9 (-1) | 316 (306) | FAIL   |
-| M2-T | screw  | +5V  | nearest (J101)  |      7 |    47 |   6 (1) |   60 (54) | pass   |
-| M2-T | screw  | +5V  | farthest (J104) |     42 |    47 |  14 (2) |  102 (90) | pass   |
-| M2-T | screw  | +5V  | equal (J104)    |     25 |    47 |   9 (1) |   81 (73) | pass   |
-| M2-T | faston | +12V | nearest (J105)  |    131 |   233 |  11 (1) | 375 (366) | FAIL   |
-| M2-T | faston | +12V | farthest (J104) |    261 |   233 |   2 (0) | 496 (494) | FAIL   |
-| M2-T | faston | +12V | equal (J108)    |    184 |   233 |   3 (0) | 420 (419) | FAIL   |
-| M2-T | faston | -12V | nearest (J105)  |    131 |   232 | 11 (-1) | 374 (362) | FAIL   |
-| M2-T | faston | -12V | farthest (J104) |    265 |   232 |  2 (-0) | 499 (497) | FAIL   |
-| M2-T | faston | -12V | equal (J104)    |    194 |   232 |  2 (-0) | 428 (426) | FAIL   |
-| M2-T | faston | +5V  | nearest (J101)  |     30 |    47 |  10 (1) |   86 (78) | pass   |
-| M2-T | faston | +5V  | farthest (J104) |     65 |    47 |   2 (0) | 114 (112) | pass   |
-| M2-T | faston | +5V  | equal (J108)    |     48 |    47 |   3 (0) |   98 (95) | pass   |
+| M1   | screw  | +12V | nearest (J105)  |     20 |    20 |   3 (1) |   43 (41) | pass   |
+| M1   | screw  | +12V | farthest (J104) |     88 |    20 |   8 (3) | 116 (111) | pass   |
+| M1   | screw  | +12V | equal (J104)    |     48 |    20 |   5 (2) |   73 (70) | pass   |
+| M1   | screw  | -12V | nearest (J105)  |      6 |    18 |  3 (-1) |   27 (22) | pass   |
+| M1   | screw  | -12V | farthest (J104) |     60 |    18 |  8 (-3) |   86 (75) | pass   |
+| M1   | screw  | -12V | equal (J104)    |     32 |    18 |  5 (-2) |   55 (48) | pass   |
+| M1   | screw  | +5V  | nearest (J101)  |      9 |     8 |   4 (1) |   21 (19) | pass   |
+| M1   | screw  | +5V  | farthest (J104) |     47 |     8 |   8 (3) |   63 (58) | pass   |
+| M1   | screw  | +5V  | equal (J104)    |     29 |     8 |   5 (2) |   43 (39) | pass   |
+| M1   | faston | +12V | nearest (J105)  |     78 |    20 |   6 (2) | 104 (100) | pass   |
+| M1   | faston | +12V | farthest (J104) |    146 |    20 |   1 (1) | 167 (166) | pass   |
+| M1   | faston | +12V | equal (J108)    |    105 |    20 |   2 (0) | 127 (126) | pass   |
+| M1   | faston | -12V | nearest (J105)  |     56 |    18 |  6 (-2) |   80 (72) | pass   |
+| M1   | faston | -12V | farthest (J104) |    110 |    18 |  1 (-1) | 129 (128) | pass   |
+| M1   | faston | -12V | equal (J104)    |     82 |    18 |  1 (-0) |  101 (99) | pass   |
+| M1   | faston | +5V  | nearest (J101)  |     38 |     8 |   6 (2) |   52 (48) | pass   |
+| M1   | faston | +5V  | farthest (J104) |     75 |     8 |   1 (1) |   85 (84) | pass   |
+| M1   | faston | +5V  | equal (J108)    |     58 |     8 |   2 (1) |   68 (67) | pass   |
+| M2   | screw  | +12V | nearest (J105)  |     29 |    28 |   4 (0) |   61 (57) | pass   |
+| M2   | screw  | +12V | farthest (J104) |    125 |    28 |  12 (1) | 165 (155) | pass   |
+| M2   | screw  | +12V | equal (J104)    |     69 |    28 |   7 (1) |  104 (97) | pass   |
+| M2   | screw  | -12V | nearest (J105)  |     12 |    36 |  4 (-0) |   52 (47) | pass   |
+| M2   | screw  | -12V | farthest (J104) |    120 |    36 | 12 (-1) | 167 (154) | pass   |
+| M2   | screw  | -12V | equal (J104)    |     64 |    36 |  7 (-1) |  107 (98) | pass   |
+| M2   | screw  | +5V  | nearest (J101)  |      5 |     5 |   5 (1) |   16 (11) | pass   |
+| M2   | screw  | +5V  | farthest (J104) |     28 |     5 |  12 (1) |   45 (34) | pass   |
+| M2   | screw  | +5V  | equal (J104)    |     17 |     5 |   7 (1) |   30 (23) | pass   |
+| M2   | faston | +12V | nearest (J105)  |    110 |    28 |   9 (1) | 147 (139) | pass   |
+| M2   | faston | +12V | farthest (J104) |    206 |    28 |   2 (0) | 237 (235) | FAIL   |
+| M2   | faston | +12V | equal (J108)    |    149 |    28 |   3 (0) | 180 (178) | pass   |
+| M2   | faston | -12V | nearest (J105)  |    112 |    36 |  9 (-1) | 156 (147) | pass   |
+| M2   | faston | -12V | farthest (J104) |    220 |    36 |  2 (-0) | 258 (256) | FAIL   |
+| M2   | faston | -12V | equal (J104)    |    164 |    36 |  1 (-0) | 201 (200) | FAIL   |
+| M2   | faston | +5V  | nearest (J101)  |     23 |     5 |   8 (1) |   36 (29) | pass   |
+| M2   | faston | +5V  | farthest (J104) |     45 |     5 |   2 (0) |   52 (51) | pass   |
+| M2   | faston | +5V  | equal (J108)    |     35 |     5 |   3 (0) |   42 (40) | pass   |
+| M2-T | screw  | +12V | nearest (J105)  |     34 |    33 |   5 (1) |   72 (68) | pass   |
+| M2-T | screw  | +12V | farthest (J104) |    147 |    33 |  14 (2) | 194 (182) | pass   |
+| M2-T | screw  | +12V | equal (J104)    |     81 |    33 |   9 (1) | 123 (115) | pass   |
+| M2-T | screw  | -12V | nearest (J105)  |     14 |    42 |  5 (-1) |   61 (55) | pass   |
+| M2-T | screw  | -12V | farthest (J104) |    143 |    42 | 14 (-2) | 199 (183) | pass   |
+| M2-T | screw  | -12V | equal (J104)    |     76 |    42 |  9 (-1) | 127 (117) | pass   |
+| M2-T | screw  | +5V  | nearest (J101)  |      7 |     7 |   6 (1) |   20 (15) | pass   |
+| M2-T | screw  | +5V  | farthest (J104) |     38 |     7 |  14 (2) |   58 (46) | pass   |
+| M2-T | screw  | +5V  | equal (J104)    |     23 |     7 |   9 (1) |   39 (31) | pass   |
+| M2-T | faston | +12V | nearest (J105)  |    130 |    33 |  11 (1) | 173 (164) | pass   |
+| M2-T | faston | +12V | farthest (J104) |    243 |    33 |   2 (0) | 278 (276) | FAIL   |
+| M2-T | faston | +12V | equal (J108)    |    175 |    33 |   3 (0) | 212 (210) | FAIL   |
+| M2-T | faston | -12V | nearest (J105)  |    133 |    42 | 11 (-1) | 186 (174) | pass   |
+| M2-T | faston | -12V | farthest (J104) |    262 |    42 |  2 (-0) | 307 (304) | FAIL   |
+| M2-T | faston | -12V | equal (J104)    |    195 |    42 |  2 (-0) | 239 (237) | FAIL   |
+| M2-T | faston | +5V  | nearest (J101)  |     30 |     7 |  10 (1) |   47 (38) | pass   |
+| M2-T | faston | +5V  | farthest (J104) |     60 |     7 |   2 (0) |   70 (67) | pass   |
+| M2-T | faston | +5V  | equal (J108)    |     46 |     7 |   3 (0) |   56 (53) | pass   |
 
 Worst copper element per net (IPC-2221 external screen, rise in K at the element with the highest rise; all claimed current at the nearest or farthest header, both input types; faults are one rail at a time with its return):
 
-| Net                |    M1 (1.2/0.8/0.5 A) |    M2 (1.7/1.6/0.3 A) |    M2-T (2/1.9/0.4 A) |              3 A fault |           2.1 A fault |              4 A fault |
-| ------------------ | --------------------: | --------------------: | --------------------: | ---------------------: | --------------------: | ---------------------: |
-| +12V in            | 0.8 (1.00 mm, 1.20 A) | 1.7 (1.00 mm, 1.70 A) | 2.5 (1.00 mm, 2.00 A) |  6.4 (1.00 mm, 3.00 A) | 2.8 (1.00 mm, 2.10 A) | 12.2 (1.00 mm, 4.00 A) |
-| +12V rail          | 1.4 (0.70 mm, 1.20 A) | 3.1 (0.70 mm, 1.70 A) | 4.6 (0.70 mm, 2.00 A) | 11.4 (0.70 mm, 3.00 A) | 5.1 (0.70 mm, 2.10 A) | 22.0 (0.70 mm, 4.00 A) |
-| +5V in             | 0.1 (1.00 mm, 0.50 A) | 0.0 (1.00 mm, 0.30 A) | 0.1 (1.00 mm, 0.40 A) |  6.4 (1.00 mm, 3.00 A) | 2.8 (1.00 mm, 2.10 A) | 12.2 (1.00 mm, 4.00 A) |
-| +5V rail           | 0.2 (0.70 mm, 0.50 A) | 0.1 (0.70 mm, 0.30 A) | 0.1 (0.70 mm, 0.40 A) | 11.4 (0.70 mm, 3.00 A) | 5.1 (0.70 mm, 2.10 A) | 22.0 (0.70 mm, 4.00 A) |
-| -12V in            | 0.3 (1.00 mm, 0.80 A) | 1.5 (1.00 mm, 1.60 A) | 2.3 (1.00 mm, 1.90 A) |  6.4 (1.00 mm, 3.00 A) | 2.8 (1.00 mm, 2.10 A) | 12.2 (1.00 mm, 4.00 A) |
-| -12V rail          | 0.6 (0.70 mm, 0.80 A) | 2.7 (0.70 mm, 1.60 A) | 4.1 (0.70 mm, 1.90 A) | 11.4 (0.70 mm, 3.00 A) | 5.1 (0.70 mm, 2.10 A) | 22.0 (0.70 mm, 4.00 A) |
-| /in-out/+12V_FUSED | 0.4 (1.50 mm, 1.20 A) | 0.9 (1.50 mm, 1.70 A) | 1.3 (1.50 mm, 2.00 A) |  3.3 (1.50 mm, 3.00 A) | 1.4 (1.50 mm, 2.10 A) |  6.3 (1.50 mm, 4.00 A) |
-| /in-out/+5V_FUSED  | 0.1 (1.50 mm, 0.50 A) | 0.0 (1.50 mm, 0.30 A) | 0.0 (1.50 mm, 0.40 A) |  3.3 (1.50 mm, 3.00 A) | 1.4 (1.50 mm, 2.10 A) |  6.3 (1.50 mm, 4.00 A) |
-| /in-out/-12V_FUSED | 0.2 (1.50 mm, 0.80 A) | 0.8 (1.50 mm, 1.60 A) | 1.2 (1.50 mm, 1.90 A) |  3.3 (1.50 mm, 3.00 A) | 1.4 (1.50 mm, 2.10 A) |  6.3 (1.50 mm, 4.00 A) |
-| GND                | 0.7 (0.25 mm, 0.42 A) | 1.7 (0.25 mm, 0.61 A) | 2.5 (0.25 mm, 0.73 A) |  1.1 (0.25 mm, 0.51 A) | 0.5 (0.25 mm, 0.36 A) |  2.1 (0.25 mm, 0.68 A) |
+| Net       |    M1 (1.2/0.8/0.5 A) |    M2 (1.7/1.6/0.3 A) |    M2-T (2/1.9/0.4 A) |              3 A fault |           2.1 A fault |              4 A fault |
+| --------- | --------------------: | --------------------: | --------------------: | ---------------------: | --------------------: | ---------------------: |
+| +12V in   | 0.8 (1.00 mm, 1.20 A) | 1.7 (1.00 mm, 1.70 A) | 2.5 (1.00 mm, 2.00 A) |  6.4 (1.00 mm, 3.00 A) | 2.8 (1.00 mm, 2.10 A) | 12.2 (1.00 mm, 4.00 A) |
+| +12V rail | 1.4 (0.70 mm, 1.20 A) | 3.1 (0.70 mm, 1.70 A) | 4.6 (0.70 mm, 2.00 A) | 11.4 (0.70 mm, 3.00 A) | 5.1 (0.70 mm, 2.10 A) | 22.0 (0.70 mm, 4.00 A) |
+| +5V in    | 0.1 (1.00 mm, 0.50 A) | 0.0 (1.00 mm, 0.30 A) | 0.1 (1.00 mm, 0.40 A) |  6.4 (1.00 mm, 3.00 A) | 2.8 (1.00 mm, 2.10 A) | 12.2 (1.00 mm, 4.00 A) |
+| +5V rail  | 0.2 (0.70 mm, 0.50 A) | 0.1 (0.70 mm, 0.30 A) | 0.1 (0.70 mm, 0.40 A) | 11.4 (0.70 mm, 3.00 A) | 5.1 (0.70 mm, 2.10 A) | 22.0 (0.70 mm, 4.00 A) |
+| -12V in   | 0.3 (1.00 mm, 0.80 A) | 1.5 (1.00 mm, 1.60 A) | 2.3 (1.00 mm, 1.90 A) |  6.4 (1.00 mm, 3.00 A) | 2.8 (1.00 mm, 2.10 A) | 12.2 (1.00 mm, 4.00 A) |
+| -12V rail | 0.6 (0.70 mm, 0.80 A) | 2.7 (0.70 mm, 1.60 A) | 4.1 (0.70 mm, 1.90 A) | 11.4 (0.70 mm, 3.00 A) | 5.1 (0.70 mm, 2.10 A) | 22.0 (0.70 mm, 4.00 A) |
+| GND       | 0.7 (0.25 mm, 0.42 A) | 1.7 (0.25 mm, 0.61 A) | 2.5 (0.25 mm, 0.73 A) |  1.1 (0.25 mm, 0.51 A) | 0.5 (0.25 mm, 0.36 A) |  2.1 (0.25 mm, 0.68 A) |
 
 Hottest via per net (single via, barrel screened as a 18 um conductor of equal area; current A / rise K):
 
-| Net                |        M1 (1.2/0.8/0.5 A) |         M2 (1.7/1.6/0.3 A) |         M2-T (2/1.9/0.4 A) |                  3 A fault |                2.1 A fault |                   4 A fault |
-| ------------------ | ------------------------: | -------------------------: | -------------------------: | -------------------------: | -------------------------: | --------------------------: |
-| +12V in            |                         – |                          – |                          – |                          – |                          – |                           – |
-| +12V rail          | 1.20 / 7 at (151.3, 23.9) | 1.70 / 15 at (151.3, 23.9) | 2.00 / 22 at (151.3, 23.9) | 3.00 / 55 at (151.3, 23.9) | 2.10 / 25 at (151.3, 23.9) | 4.00 / 106 at (151.3, 23.9) |
-| +5V in             |                         – |                          – |                          – |                          – |                          – |                           – |
-| +5V rail           | 0.50 / 1 at (144.5, 16.4) |  0.30 / 0 at (144.5, 16.4) |  0.40 / 1 at (144.5, 16.4) | 3.00 / 55 at (144.5, 16.4) | 2.10 / 25 at (144.5, 16.4) | 4.00 / 106 at (144.5, 16.4) |
-| -12V in            |  0.80 / 1 at (32.5, 22.4) |   1.60 / 6 at (32.5, 22.4) |   1.90 / 8 at (32.5, 22.4) |  3.00 / 24 at (32.5, 22.4) |  2.10 / 11 at (32.5, 22.4) |   4.00 / 46 at (32.5, 22.4) |
-| -12V rail          | 0.80 / 3 at (165.2, 18.3) | 1.60 / 13 at (165.2, 18.3) | 1.90 / 20 at (165.2, 18.3) | 3.00 / 55 at (165.2, 18.3) | 2.10 / 25 at (165.2, 18.3) | 4.00 / 106 at (165.2, 18.3) |
-| /in-out/+12V_FUSED |                         – |                          – |                          – |                          – |                          – |                           – |
-| /in-out/+5V_FUSED  |                         – |                          – |                          – |                          – |                          – |                           – |
-| /in-out/-12V_FUSED |                         – |                          – |                          – |                          – |                          – |                           – |
-| GND                |  0.05 / 0 at (40.6, 15.4) |   0.06 / 0 at (40.6, 15.4) |   0.08 / 0 at (40.6, 15.4) |   0.05 / 0 at (40.6, 15.4) |   0.04 / 0 at (40.6, 15.4) |    0.07 / 0 at (40.6, 15.4) |
+| Net       |        M1 (1.2/0.8/0.5 A) |         M2 (1.7/1.6/0.3 A) |         M2-T (2/1.9/0.4 A) |                  3 A fault |                2.1 A fault |                   4 A fault |
+| --------- | ------------------------: | -------------------------: | -------------------------: | -------------------------: | -------------------------: | --------------------------: |
+| +12V in   |                         – |                          – |                          – |                          – |                          – |                           – |
+| +12V rail | 1.20 / 7 at (151.3, 23.9) | 1.70 / 15 at (151.3, 23.9) | 2.00 / 22 at (151.3, 23.9) | 3.00 / 55 at (151.3, 23.9) | 2.10 / 25 at (151.3, 23.9) | 4.00 / 106 at (151.3, 23.9) |
+| +5V in    |                         – |                          – |                          – |                          – |                          – |                           – |
+| +5V rail  | 0.50 / 1 at (146.4, 16.4) |  0.30 / 0 at (146.4, 16.4) |  0.40 / 1 at (146.4, 16.4) | 3.00 / 55 at (146.4, 16.4) | 2.10 / 25 at (146.4, 16.4) | 4.00 / 106 at (146.4, 16.4) |
+| -12V in   |  0.80 / 1 at (32.5, 22.4) |   1.60 / 6 at (32.5, 22.4) |   1.90 / 8 at (32.5, 22.4) |  3.00 / 24 at (32.5, 22.4) |  2.10 / 11 at (32.5, 22.4) |   4.00 / 46 at (32.5, 22.4) |
+| -12V rail | 0.40 / 1 at (164.2, 23.8) |  0.80 / 3 at (164.2, 23.8) |  0.95 / 4 at (165.2, 23.8) | 1.50 / 11 at (164.2, 23.8) |  1.05 / 5 at (164.2, 23.8) |  2.00 / 22 at (164.2, 23.8) |
+| GND       |  0.04 / 0 at (40.6, 15.4) |   0.06 / 0 at (40.6, 15.4) |   0.07 / 0 at (40.6, 15.4) |   0.05 / 0 at (40.6, 15.4) |   0.04 / 0 at (40.6, 15.4) |    0.07 / 0 at (40.6, 15.4) |
 
-External +5 V delivered at 5.00 V input, 0.5 A, datasheet typical diode curves at 25 C, PTC R1max, copper, return as above:
+External +5 V delivered at 5.00 V input, 0.5 A, datasheet typical diode curves at 25 C, any PTC at R1max, copper, return as above:
 
 | Input  | Nearest | Farthest | Equal shares |
 | ------ | ------: | -------: | -----------: |
-| screw  |  4.93 V |   4.88 V |       4.90 V |
-| faston |  4.90 V |   4.86 V |       4.88 V |
+| screw  |  4.98 V |   4.94 V |       4.96 V |
+| faston |  4.95 V |   4.91 V |       4.93 V |
 
 #### Copper 1oz (31.5 um finished, 60 C)
 
@@ -265,159 +253,142 @@ Copper-only resistance, input terminal to header (rail path, mOhm), with GND ret
 
 | Input  | Rail | Series nets | Nearest header | Farthest header | GND nearest–farthest | Chain-through rail / GND |
 | ------ | ---- | ----------: | -------------- | --------------- | -------------------- | ------------------------ |
-| screw  | +12V |         8.7 | J105 24.4      | J104 138.7      | 2.5–6.4              | 109.8 / 6.8              |
-| screw  | -12V |         8.4 | J105 4.3       | J104 140.8      | 2.5–6.4              | 124.4 / 6.8              |
-| screw  | +5V  |        13.1 | J101 21.4      | J104 167.4      | 2.5–6.4              | 129.2 / 6.8              |
-| faston | +12V |       104.0 | J105 24.4      | J104 138.7      | 1.1–4.9              | 109.8 / 6.8              |
-| faston | -12V |       132.8 | J105 4.3       | J104 140.8      | 1.1–4.9              | 124.4 / 6.8              |
-| faston | +5V  |       127.3 | J101 21.4      | J104 167.4      | 1.1–4.9              | 129.2 / 6.8              |
+| screw  | +12V |        10.2 | J105 22.2      | J104 127.0      | 2.5–6.4              | 109.4 / 6.9              |
+| screw  | -12V |        10.1 | J105 4.3       | J104 138.2      | 2.5–6.4              | 124.4 / 6.9              |
+| screw  | +5V  |        14.8 | J101 21.3      | J104 154.0      | 2.5–6.4              | 129.2 / 6.9              |
+| faston | +12V |       105.9 | J105 22.2      | J104 127.0      | 1.1–4.9              | 109.4 / 6.9              |
+| faston | -12V |       134.4 | J105 4.3       | J104 138.2      | 1.1–4.9              | 124.4 / 6.9              |
+| faston | +5V  |       129.0 | J101 21.3      | J104 154.0      | 1.1–4.9              | 129.2 / 6.9              |
 
 Bus loss (mV) against the 200 mV rail+return allocation, worst header of each case, return as the sum of rail magnitudes (signed-balanced in brackets). Parts use datasheet maxima.
 
 | Mode | Input  | Rail | Case            | Copper | Parts |  Return |     Total | Result |
 | ---- | ------ | ---- | --------------- | -----: | ----: | ------: | --------: | ------ |
-| M1   | screw  | +12V | nearest (J105)  |     40 |   140 |   6 (2) | 186 (182) | pass   |
-| M1   | screw  | +12V | farthest (J104) |    177 |   140 |  16 (6) | 333 (322) | FAIL   |
-| M1   | screw  | +12V | equal (J104)    |     97 |   140 |  10 (4) | 247 (241) | FAIL   |
-| M1   | screw  | -12V | nearest (J105)  |     10 |    98 |  6 (-2) | 114 (106) | pass   |
-| M1   | screw  | -12V | farthest (J104) |    119 |    98 | 16 (-6) | 233 (211) | FAIL   |
-| M1   | screw  | -12V | equal (J104)    |     62 |    98 | 10 (-4) | 170 (157) | pass   |
-| M1   | screw  | +5V  | nearest (J101)  |     17 |    58 |   7 (3) |   83 (78) | pass   |
-| M1   | screw  | +5V  | farthest (J104) |     90 |    58 |  16 (6) | 165 (154) | pass   |
-| M1   | screw  | +5V  | equal (J104)    |     55 |    58 |  10 (4) | 124 (117) | pass   |
-| M1   | faston | +12V | nearest (J105)  |    154 |   140 |  12 (4) | 306 (298) | FAIL   |
-| M1   | faston | +12V | farthest (J104) |    291 |   140 |   3 (1) | 434 (432) | FAIL   |
-| M1   | faston | +12V | equal (J108)    |    211 |   140 |   3 (1) | 354 (352) | FAIL   |
-| M1   | faston | -12V | nearest (J105)  |    110 |    98 | 12 (-4) | 220 (203) | FAIL   |
-| M1   | faston | -12V | farthest (J104) |    219 |    98 |  3 (-1) | 319 (316) | FAIL   |
-| M1   | faston | -12V | equal (J104)    |    162 |    98 |  2 (-1) | 262 (259) | FAIL   |
-| M1   | faston | +5V  | nearest (J101)  |     74 |    58 |  11 (4) | 144 (137) | pass   |
-| M1   | faston | +5V  | farthest (J104) |    147 |    58 |   3 (1) | 209 (207) | FAIL   |
-| M1   | faston | +5V  | equal (J108)    |    112 |    58 |   3 (1) | 174 (172) | pass   |
-| M2   | screw  | +12V | nearest (J105)  |     56 |   198 |   9 (1) | 263 (255) | FAIL   |
-| M2   | screw  | +12V | farthest (J104) |    251 |   198 |  23 (3) | 472 (451) | FAIL   |
-| M2   | screw  | +12V | equal (J104)    |    138 |   198 |  15 (2) | 350 (337) | FAIL   |
-| M2   | screw  | -12V | nearest (J105)  |     20 |   196 |  9 (-1) | 225 (215) | FAIL   |
-| M2   | screw  | -12V | farthest (J104) |    239 |   196 | 23 (-3) | 458 (432) | FAIL   |
-| M2   | screw  | -12V | equal (J104)    |    125 |   196 | 15 (-2) | 335 (319) | FAIL   |
-| M2   | screw  | +5V  | nearest (J101)  |     10 |    35 |  10 (1) |   56 (47) | pass   |
-| M2   | screw  | +5V  | farthest (J104) |     54 |    35 |  23 (3) |  112 (92) | pass   |
-| M2   | screw  | +5V  | equal (J104)    |     33 |    35 |  15 (2) |   83 (70) | pass   |
-| M2   | faston | +12V | nearest (J105)  |    218 |   198 |  18 (2) | 434 (418) | FAIL   |
-| M2   | faston | +12V | farthest (J104) |    413 |   198 |   4 (0) | 615 (611) | FAIL   |
-| M2   | faston | +12V | equal (J108)    |    298 |   198 |   5 (0) | 502 (498) | FAIL   |
-| M2   | faston | -12V | nearest (J105)  |    219 |   196 | 18 (-2) | 433 (413) | FAIL   |
-| M2   | faston | -12V | farthest (J104) |    438 |   196 |  4 (-0) | 637 (633) | FAIL   |
-| M2   | faston | -12V | equal (J104)    |    324 |   196 |  3 (-0) | 522 (519) | FAIL   |
-| M2   | faston | +5V  | nearest (J101)  |     45 |    35 |  16 (2) |   96 (81) | pass   |
-| M2   | faston | +5V  | farthest (J104) |     88 |    35 |   4 (0) | 127 (124) | pass   |
-| M2   | faston | +5V  | equal (J108)    |     67 |    35 |   5 (1) | 107 (103) | pass   |
-| M2-T | screw  | +12V | nearest (J105)  |     66 |   233 |  11 (1) | 310 (300) | FAIL   |
-| M2-T | screw  | +12V | farthest (J104) |    295 |   233 |  28 (3) | 555 (531) | FAIL   |
-| M2-T | screw  | +12V | equal (J104)    |    162 |   233 |  18 (2) | 413 (397) | FAIL   |
-| M2-T | screw  | -12V | nearest (J105)  |     24 |   232 | 11 (-1) | 267 (255) | FAIL   |
-| M2-T | screw  | -12V | farthest (J104) |    284 |   232 | 28 (-3) | 543 (513) | FAIL   |
-| M2-T | screw  | -12V | equal (J104)    |    148 |   232 | 18 (-2) | 398 (379) | FAIL   |
-| M2-T | screw  | +5V  | nearest (J101)  |     14 |    47 |  12 (1) |   73 (62) | pass   |
-| M2-T | screw  | +5V  | farthest (J104) |     72 |    47 |  28 (3) | 146 (122) | pass   |
-| M2-T | screw  | +5V  | equal (J104)    |     44 |    47 |  18 (2) |  108 (93) | pass   |
-| M2-T | faston | +12V | nearest (J105)  |    257 |   233 |  21 (2) | 511 (492) | FAIL   |
-| M2-T | faston | +12V | farthest (J104) |    485 |   233 |   5 (1) | 723 (719) | FAIL   |
-| M2-T | faston | +12V | equal (J108)    |    351 |   233 |   6 (0) | 590 (586) | FAIL   |
-| M2-T | faston | -12V | nearest (J105)  |    260 |   232 | 21 (-2) | 514 (490) | FAIL   |
-| M2-T | faston | -12V | farthest (J104) |    520 |   232 |  5 (-1) | 757 (752) | FAIL   |
-| M2-T | faston | -12V | equal (J104)    |    385 |   232 |  3 (-0) | 620 (617) | FAIL   |
-| M2-T | faston | +5V  | nearest (J101)  |     60 |    47 |  20 (2) | 126 (109) | pass   |
-| M2-T | faston | +5V  | farthest (J104) |    118 |    47 |   5 (1) | 169 (165) | pass   |
-| M2-T | faston | +5V  | equal (J108)    |     90 |    47 |   6 (1) | 142 (137) | pass   |
+| M1   | screw  | +12V | nearest (J105)  |     39 |    20 |   6 (2) |   65 (61) | pass   |
+| M1   | screw  | +12V | farthest (J104) |    165 |    20 |  16 (6) | 201 (190) | FAIL   |
+| M1   | screw  | +12V | equal (J104)    |     91 |    20 |  10 (4) | 121 (115) | pass   |
+| M1   | screw  | -12V | nearest (J105)  |     12 |    18 |  6 (-2) |   36 (27) | pass   |
+| M1   | screw  | -12V | farthest (J104) |    119 |    18 | 16 (-6) | 152 (131) | pass   |
+| M1   | screw  | -12V | equal (J104)    |     64 |    18 | 10 (-4) |   92 (78) | pass   |
+| M1   | screw  | +5V  | nearest (J101)  |     18 |     8 |   7 (3) |   34 (29) | pass   |
+| M1   | screw  | +5V  | farthest (J104) |     84 |     8 |  16 (6) |  109 (99) | pass   |
+| M1   | screw  | +5V  | equal (J104)    |     52 |     8 |  10 (4) |   71 (64) | pass   |
+| M1   | faston | +12V | nearest (J105)  |    154 |    20 |  12 (4) | 186 (178) | pass   |
+| M1   | faston | +12V | farthest (J104) |    279 |    20 |   3 (1) | 302 (300) | FAIL   |
+| M1   | faston | +12V | equal (J108)    |    205 |    20 |   4 (1) | 229 (226) | FAIL   |
+| M1   | faston | -12V | nearest (J105)  |    111 |    18 | 12 (-4) | 141 (124) | pass   |
+| M1   | faston | -12V | farthest (J104) |    218 |    18 |  3 (-1) | 239 (235) | FAIL   |
+| M1   | faston | -12V | equal (J104)    |    163 |    18 |  2 (-1) | 183 (180) | pass   |
+| M1   | faston | +5V  | nearest (J101)  |     75 |     8 |  11 (4) |   95 (88) | pass   |
+| M1   | faston | +5V  | farthest (J104) |    141 |     8 |   3 (1) | 153 (151) | pass   |
+| M1   | faston | +5V  | equal (J108)    |    109 |     8 |   4 (1) | 121 (119) | pass   |
+| M2   | screw  | +12V | nearest (J105)  |     55 |    28 |   9 (1) |   92 (84) | pass   |
+| M2   | screw  | +12V | farthest (J104) |    233 |    28 |  23 (3) | 285 (264) | FAIL   |
+| M2   | screw  | +12V | equal (J104)    |    129 |    28 |  15 (2) | 172 (159) | pass   |
+| M2   | screw  | -12V | nearest (J105)  |     23 |    36 |  9 (-1) |   68 (58) | pass   |
+| M2   | screw  | -12V | farthest (J104) |    237 |    36 | 23 (-3) | 296 (270) | FAIL   |
+| M2   | screw  | -12V | equal (J104)    |    127 |    36 | 15 (-2) | 177 (161) | pass   |
+| M2   | screw  | +5V  | nearest (J101)  |     11 |     5 |  10 (1) |   26 (17) | pass   |
+| M2   | screw  | +5V  | farthest (J104) |     51 |     5 |  23 (3) |   79 (58) | pass   |
+| M2   | screw  | +5V  | equal (J104)    |     31 |     5 |  15 (2) |   51 (38) | pass   |
+| M2   | faston | +12V | nearest (J105)  |    218 |    28 |  18 (2) | 264 (248) | FAIL   |
+| M2   | faston | +12V | farthest (J104) |    396 |    28 |   4 (0) | 428 (424) | FAIL   |
+| M2   | faston | +12V | equal (J108)    |    291 |    28 |   5 (0) | 324 (320) | FAIL   |
+| M2   | faston | -12V | nearest (J105)  |    222 |    36 | 18 (-2) | 275 (256) | FAIL   |
+| M2   | faston | -12V | farthest (J104) |    436 |    36 |  4 (-0) | 476 (471) | FAIL   |
+| M2   | faston | -12V | equal (J104)    |    326 |    36 |  3 (-0) | 365 (361) | FAIL   |
+| M2   | faston | +5V  | nearest (J101)  |     45 |     5 |  17 (2) |   67 (52) | pass   |
+| M2   | faston | +5V  | farthest (J104) |     85 |     5 |   4 (0) |   94 (90) | pass   |
+| M2   | faston | +5V  | equal (J107)    |     63 |     5 |   8 (1) |   76 (71) | pass   |
+| M2-T | screw  | +12V | nearest (J105)  |     65 |    33 |  11 (1) |  109 (99) | pass   |
+| M2-T | screw  | +12V | farthest (J104) |    274 |    33 |  28 (3) | 335 (311) | FAIL   |
+| M2-T | screw  | +12V | equal (J104)    |    152 |    33 |  18 (2) | 203 (187) | FAIL   |
+| M2-T | screw  | -12V | nearest (J105)  |     27 |    42 | 11 (-1) |   80 (68) | pass   |
+| M2-T | screw  | -12V | farthest (J104) |    282 |    42 | 28 (-3) | 352 (321) | FAIL   |
+| M2-T | screw  | -12V | equal (J104)    |    151 |    42 | 18 (-2) | 211 (191) | FAIL   |
+| M2-T | screw  | +5V  | nearest (J101)  |     14 |     7 |  12 (1) |   34 (23) | pass   |
+| M2-T | screw  | +5V  | farthest (J104) |     67 |     7 |  28 (3) |  102 (77) | pass   |
+| M2-T | screw  | +5V  | equal (J104)    |     42 |     7 |  18 (2) |   66 (51) | pass   |
+| M2-T | faston | +12V | nearest (J105)  |    256 |    33 |  21 (2) | 310 (292) | FAIL   |
+| M2-T | faston | +12V | farthest (J104) |    466 |    33 |   5 (1) | 504 (499) | FAIL   |
+| M2-T | faston | +12V | equal (J108)    |    342 |    33 |   6 (0) | 381 (377) | FAIL   |
+| M2-T | faston | -12V | nearest (J105)  |    264 |    42 | 21 (-2) | 327 (303) | FAIL   |
+| M2-T | faston | -12V | farthest (J104) |    518 |    42 |  5 (-1) | 565 (560) | FAIL   |
+| M2-T | faston | -12V | equal (J104)    |    387 |    42 |  4 (-0) | 433 (429) | FAIL   |
+| M2-T | faston | +5V  | nearest (J101)  |     60 |     7 |  20 (2) |   87 (69) | pass   |
+| M2-T | faston | +5V  | farthest (J104) |    113 |     7 |   5 (1) | 125 (120) | pass   |
+| M2-T | faston | +5V  | equal (J108)    |     87 |     7 |   6 (1) |  100 (95) | pass   |
 
 Worst copper element per net (IPC-2221 external screen, rise in K at the element with the highest rise; all claimed current at the nearest or farthest header, both input types; faults are one rail at a time with its return):
 
-| Net                |    M1 (1.2/0.8/0.5 A) |    M2 (1.7/1.6/0.3 A) |     M2-T (2/1.9/0.4 A) |              3 A fault |            2.1 A fault |              4 A fault |
-| ------------------ | --------------------: | --------------------: | ---------------------: | ---------------------: | ---------------------: | ---------------------: |
-| +12V in            | 2.5 (1.00 mm, 1.20 A) | 5.5 (1.00 mm, 1.70 A) |  7.9 (1.00 mm, 2.00 A) | 19.9 (1.00 mm, 3.00 A) |  8.9 (1.00 mm, 2.10 A) | 38.3 (1.00 mm, 4.00 A) |
-| +12V rail          | 4.5 (0.70 mm, 1.20 A) | 9.9 (0.70 mm, 1.70 A) | 14.3 (0.70 mm, 2.00 A) | 35.8 (0.70 mm, 3.00 A) | 15.9 (0.70 mm, 2.10 A) | 68.9 (0.70 mm, 4.00 A) |
-| +5V in             | 0.3 (1.00 mm, 0.50 A) | 0.1 (1.00 mm, 0.30 A) |  0.2 (1.00 mm, 0.40 A) | 19.9 (1.00 mm, 3.00 A) |  8.9 (1.00 mm, 2.10 A) | 38.3 (1.00 mm, 4.00 A) |
-| +5V rail           | 0.6 (0.70 mm, 0.50 A) | 0.2 (0.70 mm, 0.30 A) |  0.4 (0.70 mm, 0.40 A) | 35.8 (0.70 mm, 3.00 A) | 15.9 (0.70 mm, 2.10 A) | 68.9 (0.70 mm, 4.00 A) |
-| -12V in            | 1.0 (1.00 mm, 0.80 A) | 4.8 (1.00 mm, 1.60 A) |  7.1 (1.00 mm, 1.90 A) | 19.9 (1.00 mm, 3.00 A) |  8.9 (1.00 mm, 2.10 A) | 38.3 (1.00 mm, 4.00 A) |
-| -12V rail          | 1.8 (0.70 mm, 0.80 A) | 8.6 (0.70 mm, 1.60 A) | 12.7 (0.70 mm, 1.90 A) | 35.8 (0.70 mm, 3.00 A) | 15.9 (0.70 mm, 2.10 A) | 68.9 (0.70 mm, 4.00 A) |
-| /in-out/+12V_FUSED | 1.3 (1.50 mm, 1.20 A) | 2.8 (1.50 mm, 1.70 A) |  4.1 (1.50 mm, 2.00 A) | 10.2 (1.50 mm, 3.00 A) |  4.5 (1.50 mm, 2.10 A) | 19.6 (1.50 mm, 4.00 A) |
-| /in-out/+5V_FUSED  | 0.2 (1.50 mm, 0.50 A) | 0.1 (1.50 mm, 0.30 A) |  0.1 (1.50 mm, 0.40 A) | 10.2 (1.50 mm, 3.00 A) |  4.5 (1.50 mm, 2.10 A) | 19.6 (1.50 mm, 4.00 A) |
-| /in-out/-12V_FUSED | 0.5 (1.50 mm, 0.80 A) | 2.4 (1.50 mm, 1.60 A) |  3.6 (1.50 mm, 1.90 A) | 10.2 (1.50 mm, 3.00 A) |  4.5 (1.50 mm, 2.10 A) | 19.6 (1.50 mm, 4.00 A) |
-| GND                | 2.3 (0.25 mm, 0.42 A) | 5.2 (0.25 mm, 0.61 A) |  7.8 (0.25 mm, 0.73 A) |  3.4 (0.25 mm, 0.51 A) |  1.5 (0.25 mm, 0.36 A) |  6.6 (0.25 mm, 0.68 A) |
+| Net       |    M1 (1.2/0.8/0.5 A) |    M2 (1.7/1.6/0.3 A) |     M2-T (2/1.9/0.4 A) |              3 A fault |            2.1 A fault |              4 A fault |
+| --------- | --------------------: | --------------------: | ---------------------: | ---------------------: | ---------------------: | ---------------------: |
+| +12V in   | 2.5 (1.00 mm, 1.20 A) | 5.5 (1.00 mm, 1.70 A) |  7.9 (1.00 mm, 2.00 A) | 19.9 (1.00 mm, 3.00 A) |  8.9 (1.00 mm, 2.10 A) | 38.3 (1.00 mm, 4.00 A) |
+| +12V rail | 4.5 (0.70 mm, 1.20 A) | 9.9 (0.70 mm, 1.70 A) | 14.3 (0.70 mm, 2.00 A) | 35.8 (0.70 mm, 3.00 A) | 15.9 (0.70 mm, 2.10 A) | 68.9 (0.70 mm, 4.00 A) |
+| +5V in    | 0.3 (1.00 mm, 0.50 A) | 0.1 (1.00 mm, 0.30 A) |  0.2 (1.00 mm, 0.40 A) | 19.9 (1.00 mm, 3.00 A) |  8.9 (1.00 mm, 2.10 A) | 38.3 (1.00 mm, 4.00 A) |
+| +5V rail  | 0.6 (0.70 mm, 0.50 A) | 0.2 (0.70 mm, 0.30 A) |  0.4 (0.70 mm, 0.40 A) | 35.8 (0.70 mm, 3.00 A) | 15.9 (0.70 mm, 2.10 A) | 68.9 (0.70 mm, 4.00 A) |
+| -12V in   | 1.0 (1.00 mm, 0.80 A) | 4.8 (1.00 mm, 1.60 A) |  7.1 (1.00 mm, 1.90 A) | 19.9 (1.00 mm, 3.00 A) |  8.9 (1.00 mm, 2.10 A) | 38.3 (1.00 mm, 4.00 A) |
+| -12V rail | 1.8 (0.70 mm, 0.80 A) | 8.6 (0.70 mm, 1.60 A) | 12.7 (0.70 mm, 1.90 A) | 35.8 (0.70 mm, 3.00 A) | 15.9 (0.70 mm, 2.10 A) | 68.9 (0.70 mm, 4.00 A) |
+| GND       | 2.3 (0.25 mm, 0.42 A) | 5.2 (0.25 mm, 0.61 A) |  7.8 (0.25 mm, 0.73 A) |  3.4 (0.25 mm, 0.51 A) |  1.5 (0.25 mm, 0.36 A) |  6.6 (0.25 mm, 0.68 A) |
 
 Hottest via per net (single via, barrel screened as a 18 um conductor of equal area; current A / rise K):
 
-| Net                |        M1 (1.2/0.8/0.5 A) |         M2 (1.7/1.6/0.3 A) |         M2-T (2/1.9/0.4 A) |                  3 A fault |                2.1 A fault |                   4 A fault |
-| ------------------ | ------------------------: | -------------------------: | -------------------------: | -------------------------: | -------------------------: | --------------------------: |
-| +12V in            |                         – |                          – |                          – |                          – |                          – |                           – |
-| +12V rail          |  1.20 / 7 at (38.5, 17.4) | 1.70 / 15 at (146.5, 17.4) | 2.00 / 22 at (146.5, 17.4) |  3.00 / 55 at (38.5, 17.4) | 2.10 / 25 at (146.5, 17.4) | 4.00 / 106 at (146.5, 17.4) |
-| +5V in             |                         – |                          – |                          – |                          – |                          – |                           – |
-| +5V rail           | 0.50 / 1 at (144.5, 16.4) |  0.30 / 0 at (122.3, 16.4) |  0.40 / 1 at (144.5, 16.4) | 3.00 / 55 at (144.5, 16.4) | 2.10 / 25 at (144.5, 16.4) | 4.00 / 106 at (144.5, 16.4) |
-| -12V in            |  0.80 / 1 at (32.5, 22.4) |   1.60 / 6 at (32.5, 22.4) |   1.90 / 8 at (32.5, 22.4) |  3.00 / 24 at (32.5, 22.4) |  2.10 / 11 at (32.5, 22.4) |   4.00 / 46 at (32.5, 22.4) |
-| -12V rail          | 0.80 / 3 at (165.2, 18.3) | 1.60 / 13 at (165.2, 18.3) | 1.90 / 20 at (165.2, 23.8) | 3.00 / 55 at (165.2, 18.3) | 2.10 / 25 at (165.2, 18.3) | 4.00 / 106 at (165.2, 18.3) |
-| /in-out/+12V_FUSED |                         – |                          – |                          – |                          – |                          – |                           – |
-| /in-out/+5V_FUSED  |                         – |                          – |                          – |                          – |                          – |                           – |
-| /in-out/-12V_FUSED |                         – |                          – |                          – |                          – |                          – |                           – |
-| GND                | 0.06 / 0 at (160.5, 23.7) |  0.09 / 0 at (160.5, 23.7) |  0.10 / 0 at (160.5, 23.7) |  0.07 / 0 at (160.5, 23.7) |  0.05 / 0 at (160.5, 23.7) |   0.10 / 0 at (160.5, 23.7) |
+| Net       |        M1 (1.2/0.8/0.5 A) |         M2 (1.7/1.6/0.3 A) |         M2-T (2/1.9/0.4 A) |                  3 A fault |                2.1 A fault |                   4 A fault |
+| --------- | ------------------------: | -------------------------: | -------------------------: | -------------------------: | -------------------------: | --------------------------: |
+| +12V in   |                         – |                          – |                          – |                          – |                          – |                           – |
+| +12V rail | 1.20 / 7 at (151.3, 23.9) | 1.70 / 15 at (151.3, 23.9) | 2.00 / 22 at (151.3, 23.9) | 3.00 / 55 at (151.3, 23.9) | 2.10 / 25 at (151.3, 23.9) | 4.00 / 106 at (151.3, 23.9) |
+| +5V in    |                         – |                          – |                          – |                          – |                          – |                           – |
+| +5V rail  |  0.50 / 1 at (41.8, 16.2) |   0.30 / 0 at (41.8, 16.2) |   0.40 / 1 at (50.3, 16.4) |  3.00 / 55 at (41.8, 16.2) |  2.10 / 25 at (41.8, 16.2) |  4.00 / 106 at (41.8, 16.2) |
+| -12V in   |  0.80 / 1 at (32.5, 22.4) |   1.60 / 6 at (32.5, 22.4) |   1.90 / 8 at (32.5, 22.4) |  3.00 / 24 at (32.5, 22.4) |  2.10 / 11 at (32.5, 22.4) |   4.00 / 46 at (32.5, 22.4) |
+| -12V rail | 0.40 / 1 at (164.2, 18.3) |  0.80 / 3 at (164.2, 18.3) |  0.95 / 4 at (164.2, 18.3) | 1.50 / 11 at (164.2, 18.3) |  1.05 / 5 at (164.2, 18.3) |  2.00 / 22 at (164.2, 18.3) |
+| GND       |  0.06 / 0 at (40.6, 15.4) |   0.08 / 0 at (40.6, 15.4) |   0.10 / 0 at (40.6, 15.4) |   0.07 / 0 at (40.6, 15.4) |   0.05 / 0 at (40.6, 15.4) |    0.09 / 0 at (40.6, 15.4) |
 
-External +5 V delivered at 5.00 V input, 0.5 A, datasheet typical diode curves at 25 C, PTC R1max, copper, return as above:
+External +5 V delivered at 5.00 V input, 0.5 A, datasheet typical diode curves at 25 C, any PTC at R1max, copper, return as above:
 
 | Input  | Nearest | Farthest | Equal shares |
 | ------ | ------: | -------: | -----------: |
-| screw  |  4.92 V |   4.84 V |       4.88 V |
-| faston |  4.86 V |   4.79 V |       4.83 V |
-
-#### PTC hold screen (claimed current ≤ 0.8 × Ihold)
-
-| Rail | Ref | Part             | Mode | Current | Limit 40 C | Limit 50 C | Result |
-| ---- | --- | ---------------- | ---- | ------: | ---------: | ---------: | ------ |
-| +12V | F1  | BSMD1812-200-30V | M1   |    1.20 |       1.44 |       1.33 | pass   |
-| +12V | F1  | BSMD1812-200-30V | M2   |    1.70 |       1.44 |       1.33 | FAIL   |
-| -12V | F2  | BSMD1812-200-30V | M1   |    0.80 |       1.44 |       1.33 | pass   |
-| -12V | F2  | BSMD1812-200-30V | M2   |    1.60 |       1.44 |       1.33 | FAIL   |
-| +5V  | F3  | BSMD1812-200-30V | M1   |    0.50 |       1.44 |       1.33 | pass   |
-| +5V  | F3  | BSMD1812-200-30V | M2   |    0.30 |       1.44 |       1.33 | pass   |
+| screw  |  4.97 V |   4.89 V |       4.93 V |
+| faston |  4.90 V |   4.85 V |       4.88 V |
 
 #### Series semiconductor screen
 
-| Rail | Ref | Part    | Mode                                                | Ambient | Current | R or rating |  Power | Tj / result |
-| ---- | --- | ------- | --------------------------------------------------- | ------: | ------: | ----------- | -----: | ----------- |
-| +12V | Q1  | AO4407A | M1                                                  |    40 C |    1.20 | 16.5 mOhm   |  24 mW | 43 C pass   |
-| +12V | Q1  | AO4407A | M1                                                  |    50 C |    1.20 | 16.5 mOhm   |  24 mW | 53 C pass   |
-| +12V | Q1  | AO4407A | M2                                                  |    40 C |    1.70 | 16.5 mOhm   |  48 mW | 46 C pass   |
-| +12V | Q1  | AO4407A | M2                                                  |    50 C |    1.70 | 16.5 mOhm   |  48 mW | 56 C pass   |
-| +12V | Q1  | AO4407A | M2-T                                                |    40 C |    2.00 | 16.5 mOhm   |  66 mW | 48 C pass   |
-| +12V | Q1  | AO4407A | M2-T                                                |    50 C |    2.00 | 16.5 mOhm   |  66 mW | 58 C pass   |
-| +12V | Q1  | AO4407A | fault: PD15 per-rail PTC (3 A trip)                 |    40 C |    3.00 | 16.5 mOhm   | 149 mW | 59 C pass   |
-| +12V | Q1  | AO4407A | fault: PD20 latched trip (~2.1 A)                   |    40 C |    2.10 | 16.5 mOhm   |  73 mW | 49 C pass   |
-| +12V | Q1  | AO4407A | fault: Bus PTC BSMD1812-200 trip at 25 C (backstop) |    40 C |    4.00 | 16.5 mOhm   | 265 mW | 73 C pass   |
-| -12V | Q2  | AO4468  | M1                                                  |    40 C |    0.80 | 22.3 mOhm   |  14 mW | 42 C pass   |
-| -12V | Q2  | AO4468  | M1                                                  |    50 C |    0.80 | 22.3 mOhm   |  14 mW | 52 C pass   |
-| -12V | Q2  | AO4468  | M2                                                  |    40 C |    1.60 | 22.3 mOhm   |  57 mW | 47 C pass   |
-| -12V | Q2  | AO4468  | M2                                                  |    50 C |    1.60 | 22.3 mOhm   |  57 mW | 57 C pass   |
-| -12V | Q2  | AO4468  | M2-T                                                |    40 C |    1.90 | 22.3 mOhm   |  80 mW | 50 C pass   |
-| -12V | Q2  | AO4468  | M2-T                                                |    50 C |    1.90 | 22.3 mOhm   |  80 mW | 60 C pass   |
-| -12V | Q2  | AO4468  | fault: PD15 per-rail PTC (3 A trip)                 |    40 C |    3.00 | 22.3 mOhm   | 200 mW | 65 C pass   |
-| -12V | Q2  | AO4468  | fault: PD20 latched trip (~2.1 A)                   |    40 C |    2.10 | 22.3 mOhm   |  98 mW | 52 C pass   |
-| -12V | Q2  | AO4468  | fault: Bus PTC BSMD1812-200 trip at 25 C (backstop) |    40 C |    4.00 | 22.3 mOhm   | 356 mW | 84 C pass   |
-| +5V  | Q3  | AO4409  | M1                                                  |    40 C |    0.50 | 16.8 mOhm   |   4 mW | 41 C pass   |
-| +5V  | Q3  | AO4409  | M1                                                  |    50 C |    0.50 | 16.8 mOhm   |   4 mW | 51 C pass   |
-| +5V  | Q3  | AO4409  | M2                                                  |    40 C |    0.30 | 16.8 mOhm   |   2 mW | 40 C pass   |
-| +5V  | Q3  | AO4409  | M2                                                  |    50 C |    0.30 | 16.8 mOhm   |   2 mW | 50 C pass   |
-| +5V  | Q3  | AO4409  | M2-T                                                |    40 C |    0.40 | 16.8 mOhm   |   3 mW | 40 C pass   |
-| +5V  | Q3  | AO4409  | M2-T                                                |    50 C |    0.40 | 16.8 mOhm   |   3 mW | 50 C pass   |
-| +5V  | Q3  | AO4409  | fault: PD15 per-rail PTC (3 A trip)                 |    40 C |    3.00 | 16.8 mOhm   | 151 mW | 59 C pass   |
-| +5V  | Q3  | AO4409  | fault: PD20 latched trip (~2.1 A)                   |    40 C |    2.10 | 16.8 mOhm   |  74 mW | 49 C pass   |
-| +5V  | Q3  | AO4409  | fault: Bus PTC BSMD1812-200 trip at 25 C (backstop) |    40 C |    4.00 | 16.8 mOhm   | 269 mW | 74 C pass   |
+| Rail | Ref | Part    | Mode                                                                 | Ambient | Current | R or rating |  Power | Tj / result |
+| ---- | --- | ------- | -------------------------------------------------------------------- | ------: | ------: | ----------- | -----: | ----------- |
+| +12V | Q1  | AO4407A | M1                                                                   |    40 C |    1.20 | 16.5 mOhm   |  24 mW | 43 C pass   |
+| +12V | Q1  | AO4407A | M1                                                                   |    50 C |    1.20 | 16.5 mOhm   |  24 mW | 53 C pass   |
+| +12V | Q1  | AO4407A | M2                                                                   |    40 C |    1.70 | 16.5 mOhm   |  48 mW | 46 C pass   |
+| +12V | Q1  | AO4407A | M2                                                                   |    50 C |    1.70 | 16.5 mOhm   |  48 mW | 56 C pass   |
+| +12V | Q1  | AO4407A | M2-T                                                                 |    40 C |    2.00 | 16.5 mOhm   |  66 mW | 48 C pass   |
+| +12V | Q1  | AO4407A | M2-T                                                                 |    50 C |    2.00 | 16.5 mOhm   |  66 mW | 58 C pass   |
+| +12V | Q1  | AO4407A | fault: PD15 per-rail PTC (3 A trip)                                  |    40 C |    3.00 | 16.5 mOhm   | 149 mW | 59 C pass   |
+| +12V | Q1  | AO4407A | fault: PD20 latched trip (~2.1 A)                                    |    40 C |    2.10 | 16.5 mOhm   |  73 mW | 49 C pass   |
+| +12V | Q1  | AO4407A | fault: 4 A screen (sources outside M1/M2, or a bus PTC trip at 25 C) |    40 C |    4.00 | 16.5 mOhm   | 265 mW | 73 C pass   |
+| -12V | Q2  | AO4468  | M1                                                                   |    40 C |    0.80 | 22.3 mOhm   |  14 mW | 42 C pass   |
+| -12V | Q2  | AO4468  | M1                                                                   |    50 C |    0.80 | 22.3 mOhm   |  14 mW | 52 C pass   |
+| -12V | Q2  | AO4468  | M2                                                                   |    40 C |    1.60 | 22.3 mOhm   |  57 mW | 47 C pass   |
+| -12V | Q2  | AO4468  | M2                                                                   |    50 C |    1.60 | 22.3 mOhm   |  57 mW | 57 C pass   |
+| -12V | Q2  | AO4468  | M2-T                                                                 |    40 C |    1.90 | 22.3 mOhm   |  80 mW | 50 C pass   |
+| -12V | Q2  | AO4468  | M2-T                                                                 |    50 C |    1.90 | 22.3 mOhm   |  80 mW | 60 C pass   |
+| -12V | Q2  | AO4468  | fault: PD15 per-rail PTC (3 A trip)                                  |    40 C |    3.00 | 22.3 mOhm   | 200 mW | 65 C pass   |
+| -12V | Q2  | AO4468  | fault: PD20 latched trip (~2.1 A)                                    |    40 C |    2.10 | 22.3 mOhm   |  98 mW | 52 C pass   |
+| -12V | Q2  | AO4468  | fault: 4 A screen (sources outside M1/M2, or a bus PTC trip at 25 C) |    40 C |    4.00 | 22.3 mOhm   | 356 mW | 84 C pass   |
+| +5V  | Q3  | AO4409  | M1                                                                   |    40 C |    0.50 | 16.8 mOhm   |   4 mW | 41 C pass   |
+| +5V  | Q3  | AO4409  | M1                                                                   |    50 C |    0.50 | 16.8 mOhm   |   4 mW | 51 C pass   |
+| +5V  | Q3  | AO4409  | M2                                                                   |    40 C |    0.30 | 16.8 mOhm   |   2 mW | 40 C pass   |
+| +5V  | Q3  | AO4409  | M2                                                                   |    50 C |    0.30 | 16.8 mOhm   |   2 mW | 50 C pass   |
+| +5V  | Q3  | AO4409  | M2-T                                                                 |    40 C |    0.40 | 16.8 mOhm   |   3 mW | 40 C pass   |
+| +5V  | Q3  | AO4409  | M2-T                                                                 |    50 C |    0.40 | 16.8 mOhm   |   3 mW | 50 C pass   |
+| +5V  | Q3  | AO4409  | fault: PD15 per-rail PTC (3 A trip)                                  |    40 C |    3.00 | 16.8 mOhm   | 151 mW | 59 C pass   |
+| +5V  | Q3  | AO4409  | fault: PD20 latched trip (~2.1 A)                                    |    40 C |    2.10 | 16.8 mOhm   |  74 mW | 49 C pass   |
+| +5V  | Q3  | AO4409  | fault: 4 A screen (sources outside M1/M2, or a bus PTC trip at 25 C) |    40 C |    4.00 | 16.8 mOhm   | 269 mW | 74 C pass   |
 
 #### End-to-end screen, information only (2 oz, screw input, M1)
 
 | Rail | Source min | Harness |    Bus | Ribbon (equal shares) | Load end | Module min (assumed) |  Margin |
 | ---- | ---------: | ------: | -----: | --------------------: | -------: | -------------------: | ------: |
-| +12V |      11.53 |   44 mV | 247 mV |                 11 mV |    11.23 |                11.40 | -172 mV |
-| -12V |      11.74 |   39 mV | 167 mV |                  9 mV |    11.53 |                11.40 | +125 mV |
-| +5V  |       4.81 |   35 mV | 119 mV |                  7 mV |     4.65 |                 4.75 | -101 mV |
+| +12V |      11.53 |   44 mV | 116 mV |                 11 mV |    11.36 |                11.40 |  -41 mV |
+| -12V |      11.74 |   39 mV |  86 mV |                  9 mV |    11.61 |                11.40 | +206 mV |
+| +5V  |       4.81 |   35 mV |  63 mV |                  7 mV |     4.70 |                 4.75 |  -46 mV |
 
 </details>
 
@@ -534,7 +505,7 @@ Hottest via per net (single via, barrel screened as a 18 um conductor of equal a
 | Net-(D8-K)    |                         – |                          – |                          – |                          – |                          – |                           – |
 | Net-(F4-Pad1) |                         – |                          – |                          – |                          – |                          – |                           – |
 
-External +5 V delivered at 5.00 V input, 0.5 A, datasheet typical diode curves at 25 C, PTC R1max, copper, return as above:
+External +5 V delivered at 5.00 V input, 0.5 A, datasheet typical diode curves at 25 C, any PTC at R1max, copper, return as above:
 
 | Input  | Nearest | Farthest | Equal shares |
 | ------ | ------: | -------: | -----------: |
@@ -649,7 +620,7 @@ Hottest via per net (single via, barrel screened as a 18 um conductor of equal a
 | Net-(D8-K)    |                         – |                         – |                          – |                          – |                          – |                           – |
 | Net-(F4-Pad1) |                         – |                         – |                          – |                          – |                          – |                           – |
 
-External +5 V delivered at 5.00 V input, 0.5 A, datasheet typical diode curves at 25 C, PTC R1max, copper, return as above:
+External +5 V delivered at 5.00 V input, 0.5 A, datasheet typical diode curves at 25 C, any PTC at R1max, copper, return as above:
 
 | Input  | Nearest | Farthest | Equal shares |
 | ------ | ------: | -------: | -----------: |

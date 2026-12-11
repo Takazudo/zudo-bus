@@ -10,7 +10,8 @@ sidebar_position: 7
 
 ## What changed in r3
 
-- Each rail runs input → PTC (F1–F3, BSMD1812-200-30V on the 2025 drawing land) → reverse-polarity MOSFET (Q1 AO4407A, Q2 AO4468, Q3 AO4409) → protected rail with TVS and 10 µF. The 1 A SM4007PL rectifiers and the D6+D8 external +5 V diodes are gone.
+- Each rail runs input → reverse-polarity MOSFET (Q1 AO4407A, Q2 AO4468, Q3 AO4409) → protected rail with TVS and 10 µF. The 1 A SM4007PL rectifiers and the D6+D8 external +5 V diodes are gone. Overcurrent protection is the zudo-pd source; the bus carries no PTC because one sized above the claimed currents could never act first and its resistance broke the [drop budget](./power-budget.md).
+- Rail trunks change layer through two vias wherever the layout allows (26 of 39).
 - The local AMS1117 +5 V mode, JP1, F4, U1 and C2 are removed by the owner's decision of 2026-12-11. +5 V comes only from the external source.
 - TP1–TP3 measure the protected rails; TP4/TP5 and the "USE +5V IN DIRECT" legends are removed.
 - Parts moved out of the M3 washer envelopes at H1 and H4, and the copper pour is pulled back 4.25 mm from every hole.
@@ -24,7 +25,7 @@ sidebar_position: 7
 | Assembly parts     | [BOM CSV](/orders/2026-12-11-r3/bom.csv)                           |
 | Assembly positions | [CPL CSV](/orders/2026-12-11-r3/cpl.csv)                           |
 
-Upload these three files separately, not the complete handoff bundle. The board is **203 × 39 mm, two layers, 1.6 mm thick, 2 oz outer copper**, with all 52 fitted parts requested for top-side assembly: 38 SMD and 14 through-hole components across 18 purchasing lines. Four test pads and ten mounting holes are excluded from purchasing.
+Upload these three files separately, not the complete handoff bundle. The board is **203 × 39 mm, two layers, 1.6 mm thick, 2 oz outer copper**, with all 49 fitted parts requested for top-side assembly: 35 SMD and 14 through-hole components across 17 purchasing lines. Four test pads and ten mounting holes are excluded from purchasing.
 
 Read the [full order notes](/orders/2026-12-11-r3/ORDER-NOTES.txt) before checkout. In particular:
 

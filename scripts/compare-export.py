@@ -11,6 +11,7 @@ Run with the verifier environment (manufacturing/requirements.txt).
 import argparse
 import io
 import json
+import math
 from pathlib import Path
 import re
 import sys
@@ -98,6 +99,24 @@ def grow(mask, steps):
     return result
 
 
+def matches_gerber_folder(path):
+    files = sorted((path.parent / 'gerbers').iterdir())
+    with zipfile.ZipFile(path) as archive:
+        return (sorted(archive.namelist()) == [p.name for p in files]
+                and all(archive.read(p.name) == p.read_bytes() for p in files))
+
+
+def same_budget(a, b):
+    # Solvers and BLAS builds differ at the last digits, especially for near-zero branch currents.
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(same_budget(v, b[k]) for k, v in a.items())
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(same_budget(x, y) for x, y in zip(a, b))
+    if isinstance(a, float) and isinstance(b, float):
+        return math.isclose(a, b, rel_tol=1e-7, abs_tol=1e-9)
+    return type(a) is type(b) and a == b
+
+
 def compare(reference, candidate):
     names = {str(p.relative_to(root)) for root in (reference, candidate) for p in root.rglob('*') if p.is_file()}
     raster = Raster(reference / 'pcb/gerbers/zudo-bus-Edge_Cuts.gm1')
@@ -115,7 +134,10 @@ def compare(reference, candidate):
             results[name] = 'MISMATCH: present in only one package'
             continue
         a, b = left.read_bytes(), right.read_bytes()
-        if a == b:
+        if name == 'pcb/zudo-bus-gerbers.zip':
+            same = all(matches_gerber_folder(p) for p in (left, right))
+            results[name] = 'verified against loose members in each export' if same else 'MISMATCH: stale Gerber ZIP'
+        elif a == b:
             results[name] = 'identical'
         elif name == 'manifest.json':
             same = manifest_view(a) == manifest_view(b)
@@ -140,10 +162,8 @@ def compare(reference, candidate):
             outside = int((changed & ~band).sum())
             detail = f'{int(changed.sum())} px differ at {1000 / PX_PER_MM:g} um/px, {outside} beyond {EDGE_BAND_PX} px of reference edges'
             results[name] = ('geometric match: ' if outside == 0 else 'MISMATCH: ') + detail
-        elif name == 'pcb/zudo-bus-gerbers.zip':
-            with zipfile.ZipFile(left) as x, zipfile.ZipFile(right) as y:
-                same = sorted(x.namelist()) == sorted(y.namelist())
-            results[name] = 'normalized: same members; member content compared as pcb/gerbers/' if same else 'MISMATCH: members differ'
+        elif name == 'checks/power-budget.json':
+            results[name] = 'matched within solver tolerance' if same_budget(json.loads(a), json.loads(b)) else 'MISMATCH'
         else:
             results[name] = 'MISMATCH'
     return results

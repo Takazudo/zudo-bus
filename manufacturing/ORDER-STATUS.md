@@ -1,4 +1,6 @@
-# r3 prepared, not ordered — r2 order awaiting fabrication
+# r4 checkout on hold
+
+The r4 stack specifies 70 µm on both faces. The r3 job instead encoded 35 µm. Use only r4 for a new review. Read [the supplier review](r4-review.md) and [order notes](ORDER-NOTES.md). Physical evidence is tracked separately in [issue 11](https://github.com/Takazudo/zudo-bus/issues/11).
 
 ## r3 (2026-12-11): prepared and verified, not ordered
 

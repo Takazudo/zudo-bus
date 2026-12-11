@@ -44,15 +44,16 @@ def tree(root):
 
 def main():
     names = json.loads((ROOT / 'manufacturing/population.json').read_text())['archived']
-    for name in names:
+    for name, record in names.items():
         archived = ARCHIVE / name
         bundle = ARCHIVE / f'zudo-bus-order-{name}.zip'
+        require(hashlib.sha256(bundle.read_bytes()).hexdigest() == record['handoff_sha256'], name + ': archived ZIP changed')
         files = tree(archived)
         sums = dict(reversed(line.split('  ', 1)) for line in files['SHA256SUMS'].decode().splitlines())
         require(set(sums) == set(files) - {'SHA256SUMS'}, name + ': SHA256SUMS does not list exactly the archived files')
         require(all(hashlib.sha256(files[n]).hexdigest() == s for n, s in sums.items()), name + ': archived checksum mismatch')
         with zipfile.ZipFile(bundle) as archive:
-            require({n: archive.read(n) for n in archive.namelist()} == files, name + ': handoff ZIP differs from folder')
+            require(len(archive.namelist()) == len(files) and {n: archive.read(n) for n in archive.namelist()} == files, name + ': handoff ZIP differs from folder')
         with tempfile.TemporaryDirectory(prefix='zudo-bus-archived-') as temporary:
             copy = Path(temporary) / name
             shutil.copytree(archived, copy)

@@ -13,4 +13,4 @@ Read [record.json](record.json) before changing this part. It contains source ha
 - Both physical solder tails belong to the same electrical terminal. Use the pin map to distinguish raw chained supply nets from protected module-output rails.
 - Measured PCB geometry matches the drawing's 5.08 mm tail pitch and 1.40 mm drills; both tails are on the same intended raw supply net.
 
-For interacting parts, load their component skills named in related_parts. Run the repository component validator after schematic, footprint or BOM changes. Edit components/review-notes.json for maintained research; scripts/components.py generates this bundle and the human page. Never accept a matching package name or a clean ERC/DRC as proof of physical fit or rated-load performance.
+For interacting parts, load their component skills named in related_parts. Run the repository component validator after schematic, footprint or BOM changes. Edit components/review-notes.json for maintained research; scripts/components.py generates this bundle for the documentation runtime. Never accept a matching package name or a clean ERC/DRC as proof of physical fit or rated-load performance.

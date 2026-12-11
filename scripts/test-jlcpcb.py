@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 VERIFY = ROOT / 'scripts/verify-jlcpcb.py'
@@ -48,6 +49,34 @@ def population_change(key, value):
     return build
 
 
+def corrupt_job(release, change, zip_only=False):
+    path = release / 'pcb/gerbers/zudo-bus-job.gbrjob'
+    job = json.loads(path.read_bytes())
+    copper = [item for item in job['MaterialStackup'] if item['Type'] == 'Copper']
+    if change == 'missing':
+        del copper[0]['Thickness']
+    elif change == 'asymmetric':
+        copper[1]['Thickness'] = .035
+    else:
+        for item in copper:
+            item['Thickness'] = .035
+    data = json.dumps(job).encode()
+    if not zip_only:
+        path.write_bytes(data)
+    with zipfile.ZipFile(release / 'pcb/zudo-bus-gerbers.zip', 'w') as archive:
+        for member in path.parent.iterdir():
+            archive.writestr(member.name, data if member == path else member.read_bytes())
+
+
+def corrupt_pcb(release):
+    pcb = release / 'source/zudo-bus.kicad_pcb'
+    pcb.write_text(pcb.read_text().replace('(thickness 0.07)', '(thickness 0.035)', 1))
+    manifest = release / 'manifest.json'
+    data = json.loads(manifest.read_bytes())
+    data['export_board_sha256'] = hashlib.sha256(pcb.read_bytes()).hexdigest()
+    manifest.write_text(json.dumps(data))
+
+
 def run_verify(release, archived, config=None):
     command = [sys.executable, str(VERIFY), str(release)]
     if archived:
@@ -76,6 +105,16 @@ def main():
         native = f"{c['expected_native_degrees']:g}"
         content_cases.append((ref.lower() + '-missing-or-double-correction', 'pcb/cpl.csv',
                               lambda d, ref=ref, native=native: csv_change(d, 'Rotation', native, ref), 'Wrong rotation: ' + ref))
+    legacy = args.archived and args.release.name in json.loads((ROOT / 'manufacturing/population.json').read_text())['archived']
+    if not legacy:
+        content_cases += [
+            ('order-copper', 'ORDER-NOTES.md', lambda d: d.replace(b'2 oz', b'1 oz'), 'Missing or inconsistent copper order'),
+            ('order-path', 'ORDER-NOTES.md', lambda d: d + b'\n[missing](missing.md)', 'Broken bundle reference'),
+            ('missing-budget', 'source/doc/src/content/docs/overview/power-budget.md', lambda d: None, 'Missing handoff document'),
+            ('missing-bench', 'source/doc/src/content/docs/overview/bench-acceptance.md', lambda d: None, 'Missing handoff document'),
+            ('manifest-copper', 'manifest.json', lambda d: d.replace(b'finished_copper_mm', b'missing'), 'Missing or inconsistent manifest copper'),
+            ('tht-identity', 'pcb/through-hole-review.csv', lambda d: csv_change(d, 'LCSC Part', 'C99999'), 'Through-hole review differs'),
+        ]
     checksum_cases = [
         ('unlisted-edit', 'ORDER-NOTES.md', lambda d: d + b'\nedited', 'Archived package checksum mismatch'),
         ('extra-file', 'pcb/extra.csv', lambda d: b'x', 'Archived package files differ from SHA256SUMS'),
@@ -120,6 +159,19 @@ def main():
                 rewrite_sums(work)
             expect(name, run_verify(work, args.archived), expected)
             shutil.rmtree(work.parent)
+        if not legacy:
+            for name in ('35um', 'asymmetric', 'missing', 'zip-only', 'pcb'):
+                work = fresh(name)
+                if name == 'pcb':
+                    corrupt_pcb(work)
+                    expected = 'Missing or inconsistent PCB copper'
+                else:
+                    corrupt_job(work, name, zip_only=name == 'zip-only')
+                    expected = 'Stale archived layer' if name == 'zip-only' else 'Missing or inconsistent Gerber job copper'
+                if args.archived:
+                    rewrite_sums(work)
+                expect(name, run_verify(work, args.archived), expected)
+                shutil.rmtree(work.parent)
         for name, build, expected in config_cases:
             config = Path(temporary) / (name + '.json')
             build(config, copy.name)

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Ensure compare-export.py rejects design changes in a regenerated package."""
 import argparse
+import io
+import zipfile
 from pathlib import Path
 import re
 import shutil
@@ -19,6 +21,14 @@ def shift_first_flash(data):
     return (text[:match.start()] + moved + text[match.end():]).encode()
 
 
+def stale_job(data):
+    output = io.BytesIO()
+    with zipfile.ZipFile(io.BytesIO(data)) as source, zipfile.ZipFile(output, 'w') as target:
+        for name in source.namelist():
+            target.writestr(name, source.read(name) + (b' ' if name.endswith('.gbrjob') else b''))
+    return output.getvalue()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('reference', type=Path)
@@ -26,6 +36,7 @@ def main():
     args = parser.parse_args()
     cases = [
         ('cpl-row', 'pcb/cpl.csv', lambda d: d.replace(b',90\r\n', b',270\r\n', 1)),
+        ('stale-zipped-job', 'pcb/zudo-bus-gerbers.zip', stale_job),
         ('moved-copper', 'pcb/gerbers/zudo-bus-F_Cu.gtl', shift_first_flash),
         ('missing-layer', 'pcb/gerbers/zudo-bus-B_Mask.gbs', lambda d: None),
         ('bom-line', 'pcb/bom.csv', lambda d: d + b'X,Y,Z,C1\r\n'),

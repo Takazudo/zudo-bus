@@ -1,8 +1,8 @@
 # Manufacturing exports
 
-Use `jlcpcb/2026-12-11-r3/` for the current design (protected MOSFET power path, no local +5 V mode). It is prepared and verified but not ordered. The September packages stay immutable: `2026-09-20-r2` is the corrected reference for the order placed on 2026-09-20, and the original `2026-09-20` package is superseded because U1 required a 180° vendor placement correction. Historical files under `jlcpcb-order-snapshots/` are not current. Read the package's `ORDER-NOTES.md` before checkout.
+Use `jlcpcb/2026-12-11-r4/` for the current design (protected MOSFET power path, no local +5 V mode). Hold checkout pending supplier review. The archived December r3 job specified only 35 µm on both faces, inconsistent with the order notes. The September packages stay immutable: `2026-09-20-r2` is the corrected reference for the order placed on 2026-09-20, and the original `2026-09-20` package is superseded because U1 required a 180° vendor placement correction. Historical files under `jlcpcb-order-snapshots/` are not current. Read the package's `ORDER-NOTES.md` before checkout.
 
-`jlcpcb-rotation-corrections.json` records confirmed vendor rotation corrections, guarded by part number, footprint, side and native angle. It is empty for r3: U1, the only corrected part, was removed. The r2 package keeps its own copy (U1 native 270° → CPL 90°). Never apply an offset to an already-corrected CPL.
+`jlcpcb-rotation-corrections.json` records confirmed vendor rotation corrections, guarded by part number, footprint, side and native angle. It is empty for r4: U1, the only corrected part, was removed. The r2 package keeps its own copy (U1 native 270° → CPL 90°). Never apply an offset to an already-corrected CPL.
 
 The reference workflow informed the dated snapshot, independent verification, preview and checksum structure. All data is generated from this repository's working tree. Uncommitted PCB changes are included and identified by hashes; the working design is not rewritten.
 
@@ -12,11 +12,11 @@ Everything needed is declared in this repository; no workstation-local helper is
 
 ```sh
 sudo add-apt-repository -y ppa:kicad/kicad-10.0-releases
-sudo apt-get install -y --no-install-recommends kicad kicad-footprints kicad-symbols
+sudo apt-get install -y --no-install-recommends kicad kicad-footprints kicad-symbols python3-numpy python3-scipy
 scripts/setup-kicad-libraries.sh
 ```
 
-The exporter first runs `scripts/components.py --check`, which formats generated pages with the documentation's locked Prettier, so also run `pnpm install --frozen-lockfile` in `doc/` (Node 20, pnpm 10).
+The exporter first runs `scripts/components.py --check`, which formats generated pages with the documentation's locked Prettier, so also run `pnpm install --frozen-lockfile` at the root (Node 24, pnpm 11.5.2).
 
 On macOS use the KiCad app's Python (`/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3`) instead of `/usr/bin/python3`. Export with a Python that can import `pcbnew`:
 

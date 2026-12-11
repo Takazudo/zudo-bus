@@ -12,4 +12,4 @@ Read [record.json](record.json) before changing this part. It contains source ha
 - Correct the stale 0603 symbol identity in the human BOM while retaining the fitted 0805 footprint and C25623.
 - At 5.20 V maximum and 2.7 V minimum LED Vf the current is about 2.6 mA and dissipation about 7 mW; R1 and R2 moved to 2.2 kOhm C17520.
 
-For interacting parts, load their component skills named in related_parts. Run the repository component validator after schematic, footprint or BOM changes. Edit components/review-notes.json for maintained research; scripts/components.py generates this bundle and the human page. Never accept a matching package name or a clean ERC/DRC as proof of physical fit or rated-load performance.
+For interacting parts, load their component skills named in related_parts. Run the repository component validator after schematic, footprint or BOM changes. Edit components/review-notes.json for maintained research; scripts/components.py generates this bundle for the documentation runtime. Never accept a matching package name or a clean ERC/DRC as proof of physical fit or rated-load performance.

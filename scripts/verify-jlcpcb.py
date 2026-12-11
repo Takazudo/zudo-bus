@@ -22,6 +22,8 @@ from gerbonara import LayerStack
 import resvg_py
 import trimesh
 
+from jlcpcb_sexpr import nodes, only, sexpr
+
 ROOT = Path(__file__).resolve().parents[1]
 POPULATION = ROOT / 'manufacturing/population.json'
 ZIP_TIMESTAMP = (1980, 1, 1, 0, 0, 0)
@@ -34,32 +36,6 @@ def require(ok, message):
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def sexpr(path):
-    tokens = iter(re.findall(r'\(|\)|"(?:\\.|[^"\\])*"|[^\s()]+', path.read_text()))
-
-    def parse(token):
-        if token != '(':
-            return json.loads(token) if token.startswith('"') else token
-        result = []
-        for child in tokens:
-            if child == ')':
-                return result
-            result.append(parse(child))
-        raise ValueError('Unclosed S-expression')
-
-    return parse(next(tokens))
-
-
-def nodes(node, key):
-    return [n for n in node if isinstance(n, list) and n and n[0] == key]
-
-
-def only(node, key):
-    found = nodes(node, key)
-    require(len(found) == 1, 'Expected one ' + key)
-    return found[0]
 
 
 def rows(path):
@@ -115,11 +91,69 @@ def normalized(value):
     return value
 
 
+def check_order(release, manifest):
+    notes = (release / 'ORDER-NOTES.md').read_text()
+    require(re.findall(r'[\d.]+ oz \([\d.]+ µm\) finished outer copper', notes) ==
+            ['2 oz (70 µm) finished outer copper'], 'Missing or inconsistent copper order')
+    overview = 'doc/src/content/docs/overview/'
+    for name in ['integration.md', 'power-budget.md', 'bench-acceptance.md']:
+        path = overview + name
+        require(path in manifest['source_hashes'] and (release / 'source' / path).is_file(),
+                'Missing handoff document: ' + name)
+    require('manufacturing/ORDER-NOTES.md' in manifest['source_hashes'], 'Untracked order specification')
+    for path in release.rglob('*.md'):
+        if path == release / 'source/manufacturing/ORDER-NOTES.md':
+            continue  # Verbatim snapshot of the top-level instructions.
+        content = path.read_text()
+        targets = re.findall(r'\]\(([^)\s]+)\)', content)
+        if path == release / 'ORDER-NOTES.md':
+            targets += re.findall(r'`([^`\s]+/[^`\s]+\.[A-Za-z0-9_-]+)`', content)
+        for target in targets:
+            if target.startswith(('https://', 'http://', '#')):
+                continue
+            file = (path.parent / target.split('#')[0]).resolve()
+            require(file.is_relative_to(release) and file.is_file(), 'Broken bundle reference: ' + target)
+    require(notes == (release / 'source/manufacturing/ORDER-NOTES.md').read_text(), 'Order notes differ from source')
+    data = json.loads((release / 'checks/power-budget.json').read_text())
+    require(data['profile'] == 'revised' and '2oz' in data['copper'], 'Wrong power budget')
+
+
+def check_stackup(manifest, before, board, archive):
+    expected = {'F.Cu': .07, 'B.Cu': .07}
+    spec = manifest['board']
+    require(spec.get('finished_copper_mm') == expected, 'Missing or inconsistent manifest copper')
+    require(spec['layers'] == 2 and spec['thickness_mm'] == 1.6, 'Manifest board dimensions differ')
+    for source in (before, board):
+        layers = nodes(only(only(source, 'setup'), 'stackup'), 'layer')
+        copper = [item for item in layers if only(item, 'type')[1] == 'copper']
+        require(len(copper) == 2 and {item[1]: float(only(item, 'thickness')[1]) for item in copper} == expected,
+                'Missing or inconsistent PCB copper')
+        total = sum(float(t[1]) for item in layers for t in nodes(item, 'thickness'))
+        require(float(only(only(source, 'general'), 'thickness')[1]) == 1.6 and math.isclose(total, 1.6),
+                'PCB thickness differs')
+    jobs = [name for name in archive.namelist() if name.endswith('.gbrjob')]
+    require(jobs == ['zudo-bus-job.gbrjob'], 'Expected one Gerber job')
+    job = json.loads(archive.read(jobs[0]))
+    stack = job['MaterialStackup']
+    copper = [item for item in stack if item['Type'] == 'Copper']
+    require(len(copper) == 2 and {item['Name']: item.get('Thickness') for item in copper} == expected,
+            'Missing or inconsistent Gerber job copper')
+    specs = job['GeneralSpecs']
+    require(specs['LayerNumber'] == 2 and specs['BoardThickness'] == 1.6
+            and math.isclose(sum(item.get('Thickness', 0) for item in stack), 1.6),
+            'Gerber job board dimensions differ')
+
+
 def verify(release, archived=False, config_path=POPULATION):
     population = expected_population(release, config_path)
     if archived:
         check_checksums(release)
     manifest = json.loads((release / 'manifest.json').read_text())
+    legacy = archived and release.name in json.loads(POPULATION.read_text())['archived']
+    if legacy:
+        require(manifest['source_hashes']['zudo-bus.kicad_pcb'] == population['board_sha256'], 'Unknown historical PCB')
+    else:
+        check_order(release, manifest)
     for path, sha in manifest['source_hashes'].items():
         if not archived:
             require(digest(ROOT / path) == sha, 'Working source changed since export: ' + path)
@@ -177,6 +211,9 @@ def verify(release, archived=False, config_path=POPULATION):
         for node in net.findall('node'):
             expected_nets[node.get('ref')][node.get('pin')] = net.get('name')
     net_names = {n[1]: n[2] for n in nodes(board, 'net')}
+    if not legacy:
+        require(not corrections, 'Native rotations required')
+    tht = {}
     technology = collections.Counter()
     for ref, row in cpl.items():
         fp = footprints[ref]
@@ -201,12 +238,19 @@ def verify(release, archived=False, config_path=POPULATION):
             rotation = (rotation + correction['offset_degrees']) % 360
         require(math.isclose(float(row['Rotation']), rotation, abs_tol=.0001), 'Wrong rotation: ' + ref)
         require(row['Layer'] == side, 'Wrong side: ' + ref)
-        technology['THT' if any(nodes(p, 'drill') for p in nodes(fp, 'pad')) else 'SMD'] += 1
+        mounting = 'THT' if any(nodes(p, 'drill') for p in nodes(fp, 'pad')) else 'SMD'
+        technology[mounting] += 1
+        if mounting == 'THT':
+            tht[ref] = bom[ref]
         for pad in nodes(fp, 'pad'):
             net = nodes(pad, 'net')
             if net:
                 name = net[0][2] if len(net[0]) > 2 else net_names.get(net[0][1], net[0][1])
                 require(name == expected_nets[ref].get(pad[1]), 'Snapshot pad net mismatch: ' + ref)
+    if not legacy:
+        review = rows(release / 'pcb/through-hole-review.csv')
+        require(len(review) == len(tht) and {r['Designator']: r['LCSC Part'] for r in review} == tht,
+                'Through-hole review differs from BOM')
     require(dict(technology) == manifest['population']['technology'], 'Technology count differs')
     excluded = [r['Designator'] for r in rows(release / 'pcb/excluded.csv')]
     require(set(excluded) == set(footprints) - set(bom), 'Exclusion list differs')
@@ -220,11 +264,13 @@ def verify(release, archived=False, config_path=POPULATION):
     files = list((release / 'pcb/gerbers').iterdir())
     with zipfile.ZipFile(gerber_zip) as archive:
         require(archive.testzip() is None, 'Corrupt Gerber archive')
-        require(set(archive.namelist()) == {p.name for p in files}, 'Archive member mismatch')
+        require(sorted(archive.namelist()) == sorted(p.name for p in files), 'Archive member mismatch')
         for path in files:
             require(archive.read(path.name) == path.read_bytes(), 'Stale archived layer')
             if path.suffix != '.gbrjob':
                 require(('M30' if path.suffix == '.drl' else 'M02*') in path.read_text(), 'Incomplete fabrication file')
+        if not legacy:
+            check_stackup(manifest, before, board, archive)
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter('always')
         stack = LayerStack.open(gerber_zip)
@@ -287,6 +333,8 @@ def verify(release, archived=False, config_path=POPULATION):
               'parser_warnings': parser_warnings, 'vendor_placement_preview_reviewed': False,
               'user_confirmed_rotation_corrections': corrections,
               'physical_hardware_tested': False}
+    if not legacy:
+        result.update(finished_copper_mm=manifest['board']['finished_copper_mm'], bundle_references='PASS')
     (release / 'checks/independent-validation.json').write_text(json.dumps(result, indent=2) + '\n')
     return result
 

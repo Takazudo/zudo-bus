@@ -1,7 +1,7 @@
 {
   "status": "prototype quotation and placement review; not production-qualified",
   "created_from": "current working tree, including uncommitted changes",
-  "git_commit": "b631bca3e8f4783ef99e16c1e9b33263c257e669",
+  "git_commit": "6aa9d71c16091bae57cfdc865658c3d0625f8b54",
   "kicad_version": "10.0.8",
   "source_hashes": {
     "zudo-bus.kicad_pcb": "d3fc35f886de5f3f11c73b83777ec4b4ddca2f5c35198bc8ff1a7ab10e16dfb9",
@@ -16,7 +16,7 @@
     "components/sources.json": "fa4942a45ba5b7198eda56f7df6891c3b45f9a6e2d49662730c1d30c6a068fac",
     "components/review-notes.json": "3836707b94fa2deb9fb99876d677a3bb2a82b87d74b9107a14540a59ba1d276b",
     "doc/docs/components/integration.md": "34f515bf56757ffc5c986d741cb883df8e460c0fe0aa767375236423ecb91afd",
-    "manufacturing/ORDER-NOTES.md": "882c2dda07ac8c0b0f9a45e12109ff435aafb8486ebd5a92bbdfb321c87ca392",
+    "manufacturing/ORDER-NOTES.md": "8e3cf95831217a9ca577f95045de336ba05e4fb4935481eae6f21defabf3b096",
     "mechanical/faston-cover/build.py": "fc80ead9dda8466c4ef2c4d3f5678c44e46f937fc983c511bf08e268ad9ba51d",
     "mechanical/faston-cover/parameters.json": "328fca1df8e4a21741e187357c2fbb1761f095f84513b5541f0991b7e46e5098",
     "mechanical/faston-cover/requirements.txt": "8bae02ed9123fb2d4180d22cd870a9d302afbffa691ae7ab6f003c90f886c3a0",
@@ -26,7 +26,7 @@
     "manufacturing/requirements.txt": "3026aa3eda0cd530ba069611a9c313873cbe8328732a9b0e1793135f00e921b8",
     "manufacturing/README.md": "30c0e92399dd08030d68543fa55f04bdbdb456a6b227d78b06adb4addca11ac8",
     "manufacturing/jlcpcb-rotation-corrections.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
-    "manufacturing/population.json": "4335ea4bbde1b4051d55c3ac8a84aafca356470828a684e9a6bb1aab69c73faa",
+    "manufacturing/population.json": "8794abc0a1bfcf7a83ecbd057387602c8b7efbe48fdf2c7d5c86f44a7f38405c",
     "scripts/compare-export.py": "2998939c166fa4c6b002cf90f24fdb18b88fbffb16ab5afe838571ccde3bac57",
     "scripts/test-archived-packages.py": "4e7c7998ea4961f57d42703f2a48e6b3cd11b81af9f80e1442f05d28c8e5a8ab",
     "symbols/dealon.kicad_sym": "d3a4f9b735b38454b9e1161bf7bde6b748d5006c121834d9de5340a8dc19d89c",

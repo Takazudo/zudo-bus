@@ -99,6 +99,11 @@ jobs:
             -o "$RUNNER_TEMP/checks/drc.json" "$board/zudo-bus.kicad_pcb"
           git diff --exit-code
 
+      - name: Verify committed handoff, published downloads and via evidence
+        run: |
+          python3 scripts/check-current-package.py
+          python3 scripts/test-current-package.py
+
       - name: Archived packages are intact and re-verify from copies
         run: |
           "$VERIFY_PY" scripts/test-archived-packages.py
@@ -158,3 +163,12 @@ jobs:
           pnpm exec playwright install --with-deps chromium
           pnpm test:site:browser
           pnpm test:bus-preview:browser
+
+      - name: Archive rendered route evidence
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: bus-ui-${{ github.event.pull_request.head.sha || github.sha }}
+          path: /tmp/bus-ui/
+          retention-days: 14
+          if-no-files-found: warn

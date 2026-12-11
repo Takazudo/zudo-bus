@@ -5,7 +5,7 @@ import pins from "../../.circuit-cache/pads.json";
 const viewer = "/pj/zudo-bus/assets/bus-preview/bus-3d.html";
 type Placement = { ref: string; points: [string, number, number][] };
 
-function PinDiagram({ ref: designator, points }: Placement) {
+function PinDiagram({ designator, points }: {designator: string; points: Placement["points"]}) {
   const xs = points.map(([, x]) => x);
   const ys = points.map(([, , y]) => y);
   const width = Math.max(...xs) - Math.min(...xs) + 2;
@@ -18,7 +18,7 @@ function PinDiagram({ ref: designator, points }: Placement) {
         {points.map(([pin, x, y]) => (
           <g key={pin}>
             <circle cx={x} cy={y} r="0.53" fill={pin === "1" ? "var(--color-accent)" : "currentColor"} />
-            <text x={x} y={y + 0.19} font-size="0.56" text-anchor="middle" fill="var(--color-bg)">{pin}</text>
+            <text x={x} y={y + 0.19} style={{"font-size":"0.56px"}} text-anchor="middle" fill="var(--color-bg)">{pin}</text>
           </g>
         ))}
       </svg>
@@ -34,7 +34,7 @@ function EvidenceAnchor({ id }: { id: string }) {
   const anchor = circuitDocMdxExtras.EvidenceAnchor({ id });
   if (!Object.hasOwn(pins, id)) return anchor;
   const placement = pins[id as keyof typeof pins] as Placement;
-  return <>{anchor}<PinDiagram {...placement} /></>;
+  return <>{anchor}<PinDiagram designator={placement.ref} points={placement.points} /></>;
 }
 
 export const chromeBindings = defineChromeBindings({

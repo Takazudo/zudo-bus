@@ -299,6 +299,10 @@ def package(release):
 CPL {(c['expected_native_degrees'] + c['offset_degrees']) % 360:g} degrees). Do not rotate {ref} another {c['offset_degrees']:g} degrees after uploading this CPL.
 
 ''' for ref, c in sorted(manifest.get('rotation_corrections', {}).items()))
+    # September packages carry JP1 and keep their released README wording byte-for-byte.
+    caveats = ('Review connector soldering, existing\nland-pattern caveats, all vendor placements and the missing JP1 mating shunt.'
+               if 'JP1' in manifest.get('placements', {}) else
+               'Review connector soldering, land-pattern\ncaveats and every vendor placement preview.')
     (release / 'README.md').write_text(f'''# zudo-bus prototype order files
 
 Read ORDER-NOTES.md before checkout. This is an untested prototype package.
@@ -312,8 +316,7 @@ Upload separately to JLC3DP:
 - One-piece resin cover: jlc3dp/faston-cover-v2.stl (millimetres, 100% scale)
 
 The outer ZIP is a handoff bundle, not a Gerber upload. Assembly includes all
-{counts['parts']} fitted parts ({counts['bom_lines']} purchasing lines). Review connector soldering, land-pattern
-caveats and every vendor placement preview.
+{counts['parts']} fitted parts ({counts['bom_lines']} purchasing lines). {caveats}
 Stock, order quantities, final material choices and checkout remain unconfirmed.
 
 {corrections}Checks and previews are included. No electrical/thermal qualification or

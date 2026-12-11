@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "rule_id": "rule-idc-supply-polarity",
+      "domain": "IDC supply polarity",
+      "record_ids": [
+        "rec-c4749189",
+        "rec-c14663"
+      ],
+      "fact_ids": [
+        "fact-c4749189-check-1",
+        "fact-c14663-check-1"
+      ],
+      "conditions": "Check pins 1 and 2 against the negative rail and the cable stripe on all eight headers.",
+      "verdict": "NEEDS BENCH",
+      "refusal": "A matching housing cannot establish harness continuity or keyed orientation."
+    },
+    {
+      "rule_id": "rule-input-selection",
+      "domain": "Input selection",
+      "record_ids": [
+        "rec-c305825",
+        "rec-c8465"
+      ],
+      "fact_ids": [
+        "fact-c305825-check-1",
+        "fact-c8465-check-1"
+      ],
+      "conditions": "Use one regulated source with individual rail overcurrent protection via one input type.",
+      "verdict": "NEEDS BENCH",
+      "refusal": "Do not connect simultaneous sources or daisy-chain a second board."
+    },
+    {
+      "rule_id": "rule-five-volt-protection",
+      "domain": "Five volt protection",
+      "record_ids": [
+        "rec-c347462",
+        "rec-c908214"
+      ],
+      "fact_ids": [
+        "fact-c347462-check-1",
+        "fact-c908214-check-1"
+      ],
+      "conditions": "At the upper source tolerance measure D5 leakage and at minimum input measure Q3 loss at 0.5 A.",
+      "verdict": "NEEDS BENCH",
+      "refusal": "External regulation is required. Standoff alone does not bound clamp residual or startup stress."
+    },
+    {
+      "rule_id": "rule-bipolar-rail-protection",
+      "domain": "Bipolar rail protection",
+      "record_ids": [
+        "rec-c16072",
+        "rec-c87410",
+        "rec-c260889",
+        "rec-c353317"
+      ],
+      "fact_ids": [
+        "fact-c16072-check-1",
+        "fact-c87410-check-1",
+        "fact-c260889-check-1",
+        "fact-c353317-check-1"
+      ],
+      "conditions": "Verify startup, high-line leakage, source trip response and gate stress at tolerance extremes.",
+      "verdict": "NEEDS BENCH",
+      "refusal": "Do not infer transient survival from regulator set points or steady state calculations."
+    }
+  ]
+}

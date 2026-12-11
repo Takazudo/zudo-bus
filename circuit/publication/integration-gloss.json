@@ -1,0 +1,6 @@
+{
+  "IDC supply polarity": "The relationship between the header pin numbers and the negative supply stripe on a physical cable.",
+  "Input selection": "Which source and connector combinations are supported.",
+  "Five volt protection": "How the external five volt regulator, polarity protection and transient suppressor interact.",
+  "Bipolar rail protection": "What must be checked on each twelve volt rail during normal use and transient events."
+}

@@ -1,0 +1,35 @@
+name: Build circuit documentation
+description: Verify the manual evidence projection, site and self-contained assembly
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v4
+      with:
+        version: 11.5.2
+    - uses: actions/setup-node@v6
+      with:
+        node-version: '24'
+        cache: pnpm
+        cache-dependency-path: pnpm-lock.yaml
+    - uses: actions/setup-python@v6
+      with:
+        python-version: '3.13'
+    - name: Validate committed evidence and previews
+      shell: bash
+      run: |
+        pnpm install --frozen-lockfile --strict-peer-dependencies
+        pnpm circuit:doctor
+        pnpm circuit:check
+        pnpm check
+        pnpm previews:3d:check
+        pnpm circuit:generate
+        git diff --exit-code -- circuit/generated doc/src/content/docs/components
+    - name: Build Sumi documentation and validate publication
+      shell: bash
+      env:
+        GEN_DOC_HISTORY: '1'
+      run: |
+        pnpm build
+        pnpm check:site
+        test -f doc/dist/index.html
+        test -f doc/dist/_redirects

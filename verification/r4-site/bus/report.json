@@ -1,0 +1,3618 @@
+{
+  "sha": "0422954d2b0fef2a276d79445438c834cd0ea636",
+  "base": "http://127.0.0.1:8751/pj/zudo-bus/",
+  "recorded": "2026-12-11T23:40:18.829Z",
+  "captured": [
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/",
+      "hash": "f8f89be94f71fa62df84ebb04dc7f433b3e1a1bdea6db49b83a02ccba801e930",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "landing-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 1944.375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 1280,
+          "height": 1764.578125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 616,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/",
+      "hash": "f8f89be94f71fa62df84ebb04dc7f433b3e1a1bdea6db49b83a02ccba801e930",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "landing-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 1944.375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 1280,
+          "height": 1764.578125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 616,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/",
+      "hash": "f8f89be94f71fa62df84ebb04dc7f433b3e1a1bdea6db49b83a02ccba801e930",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "landing-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 3293.375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 3145.578125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/",
+      "hash": "f8f89be94f71fa62df84ebb04dc7f433b3e1a1bdea6db49b83a02ccba801e930",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "landing-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 3293.375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 3145.578125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "hash": "25b5216e424bf5cad4879a3e212aa9dc904155b6a07315fe58f40274f2ab343d",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "project-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus r4 | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 3000.25,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 2820.453125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "hash": "25b5216e424bf5cad4879a3e212aa9dc904155b6a07315fe58f40274f2ab343d",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "search-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus r4 | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 3000.25,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 2820.453125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "hash": "25b5216e424bf5cad4879a3e212aa9dc904155b6a07315fe58f40274f2ab343d",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "project-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus r4 | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 3000.25,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 2820.453125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "hash": "25b5216e424bf5cad4879a3e212aa9dc904155b6a07315fe58f40274f2ab343d",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "search-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus r4 | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 3000.25,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 2820.453125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "hash": "25b5216e424bf5cad4879a3e212aa9dc904155b6a07315fe58f40274f2ab343d",
+      "width": 1024,
+      "height": 900,
+      "theme": "light",
+      "file": "project-1024-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus r4 | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1024,
+          "height": 3163.25,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1024,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 800,
+          "height": 2983.453125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 736,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "hash": "25b5216e424bf5cad4879a3e212aa9dc904155b6a07315fe58f40274f2ab343d",
+      "width": 1024,
+      "height": 900,
+      "theme": "dark",
+      "file": "project-1024-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus r4 | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1024,
+          "height": 3163.25,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1024,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 800,
+          "height": 2983.453125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 736,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "hash": "25b5216e424bf5cad4879a3e212aa9dc904155b6a07315fe58f40274f2ab343d",
+      "width": 1023,
+      "height": 900,
+      "theme": "light",
+      "file": "project-1023-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus r4 | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1023,
+          "height": 3129.25,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1023,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 800,
+          "height": 2981.453125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 752,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "hash": "25b5216e424bf5cad4879a3e212aa9dc904155b6a07315fe58f40274f2ab343d",
+      "width": 1023,
+      "height": 900,
+      "theme": "dark",
+      "file": "project-1023-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus r4 | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1023,
+          "height": 3129.25,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1023,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 800,
+          "height": 2981.453125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 752,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "hash": "25b5216e424bf5cad4879a3e212aa9dc904155b6a07315fe58f40274f2ab343d",
+      "width": 768,
+      "height": 900,
+      "theme": "light",
+      "file": "project-768-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus r4 | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 768,
+          "height": 3069.25,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 768,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 768,
+          "height": 2921.453125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 720,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "hash": "25b5216e424bf5cad4879a3e212aa9dc904155b6a07315fe58f40274f2ab343d",
+      "width": 768,
+      "height": 900,
+      "theme": "dark",
+      "file": "project-768-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus r4 | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 768,
+          "height": 3069.25,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 768,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 768,
+          "height": 2921.453125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 720,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "hash": "25b5216e424bf5cad4879a3e212aa9dc904155b6a07315fe58f40274f2ab343d",
+      "width": 767,
+      "height": 900,
+      "theme": "light",
+      "file": "project-767-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus r4 | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 767,
+          "height": 3067.375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 767,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 767,
+          "height": 2919.578125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 719,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "hash": "25b5216e424bf5cad4879a3e212aa9dc904155b6a07315fe58f40274f2ab343d",
+      "width": 767,
+      "height": 900,
+      "theme": "dark",
+      "file": "project-767-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus r4 | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 767,
+          "height": 3067.375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 767,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 767,
+          "height": 2919.578125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 719,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "hash": "25b5216e424bf5cad4879a3e212aa9dc904155b6a07315fe58f40274f2ab343d",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "project-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus r4 | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 2738.015625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 2590.21875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "hash": "25b5216e424bf5cad4879a3e212aa9dc904155b6a07315fe58f40274f2ab343d",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "nav-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus r4 | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 2738.015625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 2590.21875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "hash": "25b5216e424bf5cad4879a3e212aa9dc904155b6a07315fe58f40274f2ab343d",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "search-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus r4 | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 2738.015625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 2590.21875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "hash": "25b5216e424bf5cad4879a3e212aa9dc904155b6a07315fe58f40274f2ab343d",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "project-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus r4 | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 2738.015625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 2590.21875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "hash": "25b5216e424bf5cad4879a3e212aa9dc904155b6a07315fe58f40274f2ab343d",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "nav-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus r4 | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 2738.015625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 2590.21875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/",
+      "hash": "25b5216e424bf5cad4879a3e212aa9dc904155b6a07315fe58f40274f2ab343d",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "search-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus r4 | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 2738.015625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 2590.21875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/catalog/",
+      "hash": "f4e00e53a1771e0dad99daef21d649240df67db6ecea35021c44b8f6a1411f7b",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "catalog-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Catalog | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 18958.578125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 18778.78125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/catalog/",
+      "hash": "f4e00e53a1771e0dad99daef21d649240df67db6ecea35021c44b8f6a1411f7b",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "catalog-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Catalog | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 18958.578125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 18778.78125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/catalog/",
+      "hash": "f4e00e53a1771e0dad99daef21d649240df67db6ecea35021c44b8f6a1411f7b",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "catalog-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Catalog | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 22288.8125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 22141.015625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/catalog/",
+      "hash": "f4e00e53a1771e0dad99daef21d649240df67db6ecea35021c44b8f6a1411f7b",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "catalog-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Catalog | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 22288.8125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 22141.015625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/records/c4749189/",
+      "hash": "8596bdcfa070b25004deed69ce6b7fbef92f8f63cc81b80da7613af39189c48f",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "connector-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "DW254P-2X8-L0 | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 16863.9375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 16684.140625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/records/c4749189/",
+      "hash": "8596bdcfa070b25004deed69ce6b7fbef92f8f63cc81b80da7613af39189c48f",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "connector-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "DW254P-2X8-L0 | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 16863.9375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 16684.140625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/records/c4749189/",
+      "hash": "8596bdcfa070b25004deed69ce6b7fbef92f8f63cc81b80da7613af39189c48f",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "connector-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "DW254P-2X8-L0 | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 22787.421875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 22639.625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 171.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/records/c4749189/",
+      "hash": "8596bdcfa070b25004deed69ce6b7fbef92f8f63cc81b80da7613af39189c48f",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "connector-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "DW254P-2X8-L0 | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 22787.421875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 22639.625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 171.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/records/c347462/",
+      "hash": "89d41aaa65a5a6a1fca5a13d816881673391f7be3496f20211d7af209544e97f",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "mosfet-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "AO4409 | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 11842.375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 11662.578125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/records/c347462/",
+      "hash": "89d41aaa65a5a6a1fca5a13d816881673391f7be3496f20211d7af209544e97f",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "mosfet-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "AO4409 | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 11842.375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 11662.578125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/records/c347462/",
+      "hash": "89d41aaa65a5a6a1fca5a13d816881673391f7be3496f20211d7af209544e97f",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "mosfet-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "AO4409 | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 16619.9375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 16472.140625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/components/records/c347462/",
+      "hash": "89d41aaa65a5a6a1fca5a13d816881673391f7be3496f20211d7af209544e97f",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "mosfet-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "AO4409 | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 16619.9375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 16472.140625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/ordering/",
+      "hash": "3dc40e2c79a34966c94a896565a23f07d1b7e2ee12888749e2f81da6746f50f6",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "ordering-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Prototype order files | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 4497.578125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 4317.78125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/ordering/",
+      "hash": "3dc40e2c79a34966c94a896565a23f07d1b7e2ee12888749e2f81da6746f50f6",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "ordering-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Prototype order files | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 4497.578125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 4317.78125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/ordering/",
+      "hash": "3dc40e2c79a34966c94a896565a23f07d1b7e2ee12888749e2f81da6746f50f6",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "ordering-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Prototype order files | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 6081.078125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 5933.28125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 171.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/ordering/",
+      "hash": "3dc40e2c79a34966c94a896565a23f07d1b7e2ee12888749e2f81da6746f50f6",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "ordering-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Prototype order files | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 6081.078125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 5933.28125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 171.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/power-budget/",
+      "hash": "fe6753752db3427b87a441b6deea0d0050c48c130b81c03cd458cbb0c054a347",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "budget-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Power budget | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 7773.671875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 7593.875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/power-budget/",
+      "hash": "fe6753752db3427b87a441b6deea0d0050c48c130b81c03cd458cbb0c054a347",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "budget-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Power budget | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 7773.671875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 7593.875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/power-budget/",
+      "hash": "fe6753752db3427b87a441b6deea0d0050c48c130b81c03cd458cbb0c054a347",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "budget-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Power budget | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 12234.34375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 12086.546875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 171.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/power-budget/",
+      "hash": "fe6753752db3427b87a441b6deea0d0050c48c130b81c03cd458cbb0c054a347",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "budget-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Power budget | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 12234.34375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 12086.546875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 171.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/bench-acceptance/",
+      "hash": "9615b66b6274c9f163d6da5e8a4f227a123b695ca89bbad0eb014c66a79701bd",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "bench-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Bench acceptance | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 6997.390625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 6817.59375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/bench-acceptance/",
+      "hash": "9615b66b6274c9f163d6da5e8a4f227a123b695ca89bbad0eb014c66a79701bd",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "bench-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Bench acceptance | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 6997.390625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 6817.59375,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 93.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/bench-acceptance/",
+      "hash": "9615b66b6274c9f163d6da5e8a4f227a123b695ca89bbad0eb014c66a79701bd",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "bench-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Bench acceptance | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 11544.703125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 11396.90625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 171.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/bench-acceptance/",
+      "hash": "9615b66b6274c9f163d6da5e8a4f227a123b695ca89bbad0eb014c66a79701bd",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "bench-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Bench acceptance | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 11544.703125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 11396.90625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 171.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/faston-cover/",
+      "hash": "4d69fe2d5831fa9fbd6f198605975156da8703dd0dc2b2ee96b8e6da873497d7",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "cover-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Cover for the four unused FASTON terminals | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 6335.421875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 6155.625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 171.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/faston-cover/",
+      "hash": "4d69fe2d5831fa9fbd6f198605975156da8703dd0dc2b2ee96b8e6da873497d7",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "cover-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Cover for the four unused FASTON terminals | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 6335.421875,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 756.8125,
+          "height": 6155.625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 692.8125,
+          "height": 171.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/faston-cover/",
+      "hash": "4d69fe2d5831fa9fbd6f198605975156da8703dd0dc2b2ee96b8e6da873497d7",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "cover-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Cover for the four unused FASTON terminals | zudo-bus",
+        "theme": "light",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 7942.953125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(247, 244, 236)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(253, 251, 245)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "main": {
+          "width": 375,
+          "height": 7795.15625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 327.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(27, 26, 24)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/docs/overview/faston-cover/",
+      "hash": "4d69fe2d5831fa9fbd6f198605975156da8703dd0dc2b2ee96b8e6da873497d7",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "cover-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "Cover for the four unused FASTON terminals | zudo-bus",
+        "theme": "dark",
+        "pack": "sumi",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 7942.953125,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(22, 21, 20)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "header": {
+          "width": 375,
+          "height": 56,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgb(29, 28, 26)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "main": {
+          "width": 375,
+          "height": 7795.15625,
+          "font": "\"Zen Kaku Gothic New\", \"Hiragino Kaku Gothic ProN\", system-ui, sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        },
+        "h1": {
+          "width": 327,
+          "height": 327.1875,
+          "font": "\"Shippori Mincho B1\", \"Hiragino Mincho ProN\", \"Yu Mincho\", serif",
+          "size": "48px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(236, 231, 219)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 900,
+      "height": 500,
+      "theme": "light",
+      "file": "short-assembled-900x500-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 900,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 900,
+          "height": 124.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 67.625,
+          "height": 19.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 600,
+          "height": 385,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 900,
+      "height": 500,
+      "theme": "dark",
+      "file": "short-assembled-900x500-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 900,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 900,
+          "height": 124.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 67.625,
+          "height": 19.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "16px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 600,
+          "height": 385,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 900,
+      "height": 501,
+      "theme": "light",
+      "file": "short-assembled-900x501-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 900,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 900,
+          "height": 124.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 600,
+          "height": 289,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 900,
+      "height": 501,
+      "theme": "dark",
+      "file": "short-assembled-900x501-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 900,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 900,
+          "height": 124.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 600,
+          "height": 289,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "viewer-assembled-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 127.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1140,
+          "height": 688,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "viewer-assembled-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 127.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1140,
+          "height": 688,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "viewer-exploded-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 127.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1140,
+          "height": 688,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "viewer-exploded-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 127.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1140,
+          "height": 688,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "file": "viewer-xray-1440-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 127.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1140,
+          "height": 688,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "file": "viewer-xray-1440-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 1440,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1440,
+          "height": 127.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 1140,
+          "height": 688,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 1051,
+      "height": 900,
+      "theme": "light",
+      "file": "viewer-assembled-1051-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 1051,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1051,
+          "height": 127.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 751,
+          "height": 688,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 1051,
+      "height": 900,
+      "theme": "dark",
+      "file": "viewer-assembled-1051-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 1051,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1051,
+          "height": 127.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 751,
+          "height": 688,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 1050,
+      "height": 900,
+      "theme": "light",
+      "file": "viewer-assembled-1050-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 1050,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1050,
+          "height": 124.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 750,
+          "height": 688,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 1050,
+      "height": 900,
+      "theme": "dark",
+      "file": "viewer-assembled-1050-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 1050,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 1050,
+          "height": 124.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 750,
+          "height": 688,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 761,
+      "height": 900,
+      "theme": "light",
+      "file": "viewer-assembled-761-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 761,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 761,
+          "height": 124.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 461,
+          "height": 688,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 761,
+      "height": 900,
+      "theme": "dark",
+      "file": "viewer-assembled-761-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 761,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 761,
+          "height": 124.5,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 269.9375,
+          "height": 28.796875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "24px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 461,
+          "height": 688,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 760,
+      "height": 900,
+      "theme": "light",
+      "file": "viewer-controls-760-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 760,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 760,
+          "height": 117.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 215.953125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 760,
+          "height": 624,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 760,
+      "height": 900,
+      "theme": "dark",
+      "file": "viewer-controls-760-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 760,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 760,
+          "height": 117.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 215.953125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 760,
+          "height": 624,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 760,
+      "height": 900,
+      "theme": "light",
+      "file": "viewer-assembled-760-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 760,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 760,
+          "height": 117.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 215.953125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 760,
+          "height": 624,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 760,
+      "height": 900,
+      "theme": "dark",
+      "file": "viewer-assembled-760-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 760,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 760,
+          "height": 117.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 215.953125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 760,
+          "height": 624,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "viewer-controls-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 117.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 215.953125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 536,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "viewer-controls-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 117.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 215.953125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 536,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "viewer-assembled-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 117.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 215.953125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 536,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "viewer-assembled-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 117.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 215.953125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 536,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "viewer-exploded-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 117.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 215.953125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 536,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "viewer-exploded-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 117.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 215.953125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 536,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 375,
+      "height": 812,
+      "theme": "light",
+      "file": "viewer-xray-375-light.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 117.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 215.953125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 536,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8751/pj/zudo-bus/assets/bus-preview/bus-3d.html",
+      "hash": "2e083817a42cc76c0d91102d2ecf7d5ae574017f31f462abbd5b7b27d1a144b2",
+      "width": 375,
+      "height": 812,
+      "theme": "dark",
+      "file": "viewer-xray-375-dark.png",
+      "metrics": {
+        "lang": "en",
+        "title": "zudo-bus · 3D assembly",
+        "overflow": 0,
+        "body": {
+          "width": 375,
+          "height": 0,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgb(11, 18, 25)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "header": {
+          "width": 375,
+          "height": 117.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "h1": {
+          "width": 215.953125,
+          "height": 25.1875,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "21px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        },
+        "canvas": {
+          "width": 375,
+          "height": 536,
+          "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+          "size": "14px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(233, 239, 239)"
+        }
+      }
+    }
+  ],
+  "errors": []
+}

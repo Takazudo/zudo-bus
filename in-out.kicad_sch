@@ -755,7 +755,7 @@
 					)
 				)
 			)
-			(property "Footprint" "zudo-bus:F1812"
+			(property "Footprint" "easyeda2kicad:LED0603-FD"
 				(at 0 -7.62 0)
 				(effects
 					(font
@@ -5605,7 +5605,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "zudo-bus:F1812"
+		(property "Footprint" "zudo-bus:F1812_BHFUSE"
 			(at 76.2 102.87 0)
 			(effects
 				(font
@@ -5683,7 +5683,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "zudo-bus:F1812"
+		(property "Footprint" "zudo-bus:F1812_BHFUSE"
 			(at 76.2 135.89 0)
 			(effects
 				(font
@@ -5761,7 +5761,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "zudo-bus:F1812"
+		(property "Footprint" "zudo-bus:F1812_BHFUSE"
 			(at 76.2 168.91 0)
 			(effects
 				(font
@@ -6594,7 +6594,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" "zudo-bus:SOD-123FL_L2.8-W1.8-LS3.7-BI"
+		(property "Footprint" "zudo-bus:D_SOD-123"
 			(at 132.08 176.53 0)
 			(effects
 				(font

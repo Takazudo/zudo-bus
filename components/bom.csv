@@ -1,20 +1,18 @@
 LCSC Part,Manufacturer,MPN,Quantity,Designators,Footprint
 C2286,Hubei KENTO Elec,KT-0603R,1,LED1,easyeda2kicad:LED0603-RD
-C2480,MDD Microdiode Semiconductor,SS14,2,"D7, D8",zudo-bus:SMA_L4.2-W2.6-LS5.0-RD_1
-C6187,Advanced Monolithic Systems,AMS1117-5.0,1,U1,Package_TO_SOT_SMD:SOT-223-3_TabPin2
 C8465,Ningbo Kangnex Elec,WJ500V-5.08-2P,2,"P1, P2",easyeda2kicad:CONN-TH_2P-P5.00_WJ500V-5.08-2P
 C14663,YAGEO,CC0603KRX7R9BB104,16,"C101, C102, C103, C104, C105, C106, C107, C108, C201, C202, C203, C204, C205, C206, C207, C208",easyeda2kicad:C0603
-C15850,Samsung Electro Mechanics,CL21A106KAYNNNE,1,C1,samsung-caps:C0805
-C25623,UNI ROYAL Uniroyal Elec,0805W8J0102T5E,3,"R1, R2, R3",easyeda2kicad:R0805
-C45783,Samsung Electro Mechanics,CL21A226MAQNNNE,1,C2,samsung-caps:C0805
-C49257,BOOMELE Boom Precision Elec,2.54-1*3P针,1,JP1,easyeda2kicad:HDR-TH_3P-P2.54-V-M-1
-C64898,MDD Microdiode Semiconductor,SM4007PL,3,"D2, D4, D6",easyeda2kicad:SOD-123F_L2.8-W1.8-LS3.7-RD
+C15850,Samsung Electro Mechanics,CL21A106KAYNNNE,3,"C1, C3, C4",samsung-caps:C0805
+C16072,Alpha & Omega Semicondutor,AO4407A,1,Q1,zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm
+C17520,UNI-ROYAL(Uniroyal Elec),0805W8F2201T5E,2,"R1, R2",easyeda2kicad:R0805
+C25623,UNI ROYAL Uniroyal Elec,0805W8J0102T5E,1,R3,easyeda2kicad:R0805
+C25804,UNI-ROYAL(Uniroyal Elec),0603WAF1002T5E,3,"R4, R5, R6",easyeda2kicad:R0603
+C87410,Alpha & Omega Semicondutor,AO4468,1,Q2,zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm
+C260889,Diodes Incorporated,BZT52C15S-7-F,1,D9,zudo-bus:D_SOD-323
 C305825,TE Connectivity,1217754-1,4,"P3, P4, P5, P6",zudo-bus:power-faston-pin
+C347462,"UMW(Youtai Semiconductor Co., Ltd.)",AO4409,1,Q3,zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm
 C353317,Shandong Jingdao Microelectronics,SMF12CA,2,"D1, D3",zudo-bus:SOD-123FL_L2.8-W1.8-LS3.7-BI
-C883150,BHFUSE,BSMD1812-110-33V,1,F4,zudo-bus:F1812
-C883154,BHFUSE,BSMD1812-150-33V,2,"F2, F3",zudo-bus:F1812
-C908214,FUXINSEMI,SMF5.0CA,1,D5,zudo-bus:SOD-123FL_L2.8-W1.8-LS3.7-BI
-C960026,BHFUSE,BSMD1812-200-30V,1,F1,zudo-bus:F1812
+C908214,FUXINSEMI,SMF5.0CA,1,D5,zudo-bus:D_SOD-123
 C4749189,DEALON,DW254P-2X8-L0,8,"J101, J102, J103, J104, J105, J106, J107, J108",zudo-bus:DEALON_DW254P-2X8-L0
 C5382145,Foshan NationStar Optoelectronics,NCD1608A1,1,LED3,easyeda2kicad:LED0603-RD
 C19171392,YONGYUTAI,YLED0603YG,1,LED2,easyeda2kicad:LED0603-FD

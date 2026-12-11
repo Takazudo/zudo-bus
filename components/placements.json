@@ -14,8 +14,8 @@
           "pin": "1",
           "net": "+12V rail",
           "xy_mm": [
-            17.75,
-            14.0
+            31.25,
+            17.35
           ],
           "size_mm": [
             1.41,
@@ -27,8 +27,8 @@
           "pin": "2",
           "net": "GND",
           "xy_mm": [
-            15.75,
-            14.0
+            31.25,
+            15.35
           ],
           "size_mm": [
             1.41,
@@ -37,25 +37,23 @@
           "drill_mm": 0.0
         }
       ]
-    }
-  ],
-  "C45783": [
+    },
     {
-      "reference": "C2",
-      "value": "22uF",
-      "symbol": "samsung-caps:CL21A226MAQNNNE",
+      "reference": "C3",
+      "value": "10uF",
+      "symbol": "samsung-caps:CL21A106KAYNNNE",
       "footprint": "samsung-caps:C0805",
       "pins": {
-        "1": "Net-(D7-A)",
+        "1": "-12V rail",
         "2": "GND"
       },
       "pads": [
         {
           "pin": "1",
-          "net": "Net-(D7-A)",
+          "net": "-12V rail",
           "xy_mm": [
-            20.5,
-            14.0
+            28.2,
+            11.95
           ],
           "size_mm": [
             1.41,
@@ -67,8 +65,46 @@
           "pin": "2",
           "net": "GND",
           "xy_mm": [
-            20.5,
-            12.0
+            26.2,
+            11.95
+          ],
+          "size_mm": [
+            1.41,
+            1.35
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C4",
+      "value": "10uF",
+      "symbol": "samsung-caps:CL21A106KAYNNNE",
+      "footprint": "samsung-caps:C0805",
+      "pins": {
+        "1": "+5V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+5V rail",
+          "xy_mm": [
+            30.6,
+            24.4
+          ],
+          "size_mm": [
+            1.41,
+            1.35
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            28.6,
+            24.4
           ],
           "size_mm": [
             1.41,
@@ -86,16 +122,16 @@
       "symbol": "zudo-bus-new-protection:SMF12CA_C353317",
       "footprint": "zudo-bus:SOD-123FL_L2.8-W1.8-LS3.7-BI",
       "pins": {
-        "1": "+12V in",
+        "1": "+12V rail",
         "2": "GND"
       },
       "pads": [
         {
           "pin": "1",
-          "net": "+12V in",
+          "net": "+12V rail",
           "xy_mm": [
-            12.64,
-            20.66
+            32.9,
+            15.9
           ],
           "size_mm": [
             1.2,
@@ -107,8 +143,8 @@
           "pin": "2",
           "net": "GND",
           "xy_mm": [
-            12.64,
-            17.26
+            36.3,
+            15.9
           ],
           "size_mm": [
             1.2,
@@ -124,16 +160,16 @@
       "symbol": "zudo-bus-new-protection:SMF12CA_C353317",
       "footprint": "zudo-bus:SOD-123FL_L2.8-W1.8-LS3.7-BI",
       "pins": {
-        "1": "-12V in",
+        "1": "-12V rail",
         "2": "GND"
       },
       "pads": [
         {
           "pin": "1",
-          "net": "-12V in",
+          "net": "-12V rail",
           "xy_mm": [
-            8.68,
-            5.84
+            28.9,
+            9.7
           ],
           "size_mm": [
             1.2,
@@ -145,128 +181,12 @@
           "pin": "2",
           "net": "GND",
           "xy_mm": [
-            8.68,
-            2.44
+            25.5,
+            9.7
           ],
           "size_mm": [
             1.2,
             1.4
-          ],
-          "drill_mm": 0.0
-        }
-      ]
-    }
-  ],
-  "C64898": [
-    {
-      "reference": "D2",
-      "value": "SM4007PL",
-      "symbol": "zudo-bus:SM4007PL",
-      "footprint": "easyeda2kicad:SOD-123F_L2.8-W1.8-LS3.7-RD",
-      "pins": {
-        "1": "+12V rail",
-        "2": "Net-(D2-A)"
-      },
-      "pads": [
-        {
-          "pin": "1",
-          "net": "+12V rail",
-          "xy_mm": [
-            12.75,
-            10.6
-          ],
-          "size_mm": [
-            1.0,
-            1.2
-          ],
-          "drill_mm": 0.0
-        },
-        {
-          "pin": "2",
-          "net": "Net-(D2-A)",
-          "xy_mm": [
-            12.75,
-            13.9
-          ],
-          "size_mm": [
-            1.0,
-            1.2
-          ],
-          "drill_mm": 0.0
-        }
-      ]
-    },
-    {
-      "reference": "D4",
-      "value": "SM4007PL",
-      "symbol": "zudo-bus:SM4007PL",
-      "footprint": "easyeda2kicad:SOD-123F_L2.8-W1.8-LS3.7-RD",
-      "pins": {
-        "1": "Net-(D4-C)",
-        "2": "-12V rail"
-      },
-      "pads": [
-        {
-          "pin": "1",
-          "net": "Net-(D4-C)",
-          "xy_mm": [
-            12.67,
-            2.05
-          ],
-          "size_mm": [
-            1.0,
-            1.2
-          ],
-          "drill_mm": 0.0
-        },
-        {
-          "pin": "2",
-          "net": "-12V rail",
-          "xy_mm": [
-            15.97,
-            2.05
-          ],
-          "size_mm": [
-            1.0,
-            1.2
-          ],
-          "drill_mm": 0.0
-        }
-      ]
-    },
-    {
-      "reference": "D6",
-      "value": "SM4007PL",
-      "symbol": "zudo-bus:SM4007PL",
-      "footprint": "easyeda2kicad:SOD-123F_L2.8-W1.8-LS3.7-RD",
-      "pins": {
-        "1": "+5V PSU",
-        "2": "Net-(D6-A)"
-      },
-      "pads": [
-        {
-          "pin": "1",
-          "net": "+5V PSU",
-          "xy_mm": [
-            16.6,
-            36.87
-          ],
-          "size_mm": [
-            1.0,
-            1.2
-          ],
-          "drill_mm": 0.0
-        },
-        {
-          "pin": "2",
-          "net": "Net-(D6-A)",
-          "xy_mm": [
-            13.3,
-            36.87
-          ],
-          "size_mm": [
-            1.0,
-            1.2
           ],
           "drill_mm": 0.0
         }
@@ -278,22 +198,22 @@
       "reference": "D5",
       "value": "SMF5.0CA_C908214",
       "symbol": "zudo-bus-protection:SMF5.0CA_C908214",
-      "footprint": "zudo-bus:SOD-123FL_L2.8-W1.8-LS3.7-BI",
+      "footprint": "zudo-bus:D_SOD-123",
       "pins": {
-        "1": "+5V in",
+        "1": "+5V rail",
         "2": "GND"
       },
       "pads": [
         {
           "pin": "1",
-          "net": "+5V in",
+          "net": "+5V rail",
           "xy_mm": [
-            8.75,
-            33.55
+            30.65,
+            26.5
           ],
           "size_mm": [
-            1.2,
-            1.4
+            0.9,
+            1.2
           ],
           "drill_mm": 0.0
         },
@@ -301,304 +221,54 @@
           "pin": "2",
           "net": "GND",
           "xy_mm": [
-            8.75,
-            36.95
+            27.35,
+            26.5
           ],
           "size_mm": [
-            1.2,
-            1.4
+            0.9,
+            1.2
           ],
           "drill_mm": 0.0
         }
       ]
     }
   ],
-  "C2480": [
+  "C260889": [
     {
-      "reference": "D7",
-      "value": "SS14",
-      "symbol": "zudo-bus-new-protection:SS14",
-      "footprint": "zudo-bus:SMA_L4.2-W2.6-LS5.0-RD_1",
+      "reference": "D9",
+      "value": "BZT52C15S-7-F",
+      "symbol": "zudo-bus-power-path:BZT52C15S-7-F",
+      "footprint": "zudo-bus:D_SOD-323",
       "pins": {
-        "1": "Net-(D7-K)",
-        "2": "Net-(D7-A)"
+        "1": "/in-out/Q2_G",
+        "2": "-12V rail"
       },
       "pads": [
         {
           "pin": "1",
-          "net": "Net-(D7-K)",
+          "net": "/in-out/Q2_G",
           "xy_mm": [
-            21.21,
-            26.93
+            28.55,
+            1.2
           ],
           "size_mm": [
-            1.52,
-            1.68
+            0.6,
+            0.45
           ],
           "drill_mm": 0.0
         },
         {
           "pin": "2",
-          "net": "Net-(D7-A)",
+          "net": "-12V rail",
           "xy_mm": [
-            17.29,
-            26.93
+            30.65,
+            1.2
           ],
           "size_mm": [
-            1.52,
-            1.68
+            0.6,
+            0.45
           ],
           "drill_mm": 0.0
-        }
-      ]
-    },
-    {
-      "reference": "D8",
-      "value": "SS14",
-      "symbol": "zudo-bus-new-protection:SS14",
-      "footprint": "zudo-bus:SMA_L4.2-W2.6-LS5.0-RD_1",
-      "pins": {
-        "1": "Net-(D8-K)",
-        "2": "+5V PSU"
-      },
-      "pads": [
-        {
-          "pin": "1",
-          "net": "Net-(D8-K)",
-          "xy_mm": [
-            22.14,
-            30.31
-          ],
-          "size_mm": [
-            1.52,
-            1.68
-          ],
-          "drill_mm": 0.0
-        },
-        {
-          "pin": "2",
-          "net": "+5V PSU",
-          "xy_mm": [
-            18.22,
-            30.31
-          ],
-          "size_mm": [
-            1.52,
-            1.68
-          ],
-          "drill_mm": 0.0
-        }
-      ]
-    }
-  ],
-  "C960026": [
-    {
-      "reference": "F1",
-      "value": "BSMD1812-200-30V",
-      "symbol": "zudo-bus-protection:BSMD1812-200-30V",
-      "footprint": "zudo-bus:F1812",
-      "pins": {
-        "1": "+12V in",
-        "2": "Net-(D2-A)"
-      },
-      "pads": [
-        {
-          "pin": "1",
-          "net": "+12V in",
-          "xy_mm": [
-            13.93,
-            26.86
-          ],
-          "size_mm": [
-            1.41,
-            3.5
-          ],
-          "drill_mm": 0.0
-        },
-        {
-          "pin": "2",
-          "net": "Net-(D2-A)",
-          "xy_mm": [
-            13.93,
-            23.16
-          ],
-          "size_mm": [
-            1.41,
-            3.5
-          ],
-          "drill_mm": 0.0
-        }
-      ]
-    }
-  ],
-  "C883154": [
-    {
-      "reference": "F2",
-      "value": "BSMD1812-150-33V",
-      "symbol": "zudo-bus-protection:BSMD1812-150-33V",
-      "footprint": "zudo-bus:F1812",
-      "pins": {
-        "1": "-12V in",
-        "2": "Net-(D4-C)"
-      },
-      "pads": [
-        {
-          "pin": "1",
-          "net": "-12V in",
-          "xy_mm": [
-            2.31,
-            4.17
-          ],
-          "size_mm": [
-            1.41,
-            3.5
-          ],
-          "drill_mm": 0.0
-        },
-        {
-          "pin": "2",
-          "net": "Net-(D4-C)",
-          "xy_mm": [
-            6.01,
-            4.17
-          ],
-          "size_mm": [
-            1.41,
-            3.5
-          ],
-          "drill_mm": 0.0
-        }
-      ]
-    },
-    {
-      "reference": "F3",
-      "value": "BSMD1812-150-33V",
-      "symbol": "zudo-bus-protection:BSMD1812-150-33V",
-      "footprint": "zudo-bus:F1812",
-      "pins": {
-        "1": "+5V in",
-        "2": "Net-(D6-A)"
-      },
-      "pads": [
-        {
-          "pin": "1",
-          "net": "+5V in",
-          "xy_mm": [
-            2.3,
-            35.25
-          ],
-          "size_mm": [
-            1.41,
-            3.5
-          ],
-          "drill_mm": 0.0
-        },
-        {
-          "pin": "2",
-          "net": "Net-(D6-A)",
-          "xy_mm": [
-            6.0,
-            35.25
-          ],
-          "size_mm": [
-            1.41,
-            3.5
-          ],
-          "drill_mm": 0.0
-        }
-      ]
-    }
-  ],
-  "C883150": [
-    {
-      "reference": "F4",
-      "value": "BSMD1812-110-33V",
-      "symbol": "zudo-bus-new-protection:BSMD1812-110-33V",
-      "footprint": "zudo-bus:F1812",
-      "pins": {
-        "1": "Net-(F4-Pad1)",
-        "2": "+5V rail"
-      },
-      "pads": [
-        {
-          "pin": "1",
-          "net": "Net-(F4-Pad1)",
-          "xy_mm": [
-            27.5,
-            28.5
-          ],
-          "size_mm": [
-            1.41,
-            3.5
-          ],
-          "drill_mm": 0.0
-        },
-        {
-          "pin": "2",
-          "net": "+5V rail",
-          "xy_mm": [
-            27.5,
-            24.8
-          ],
-          "size_mm": [
-            1.41,
-            3.5
-          ],
-          "drill_mm": 0.0
-        }
-      ]
-    }
-  ],
-  "C49257": [
-    {
-      "reference": "JP1",
-      "value": "3pin jumper",
-      "symbol": ":Header-Male-2.54_1x3_1",
-      "footprint": "easyeda2kicad:HDR-TH_3P-P2.54-V-M-1",
-      "pins": {
-        "1": "Net-(D7-K)",
-        "2": "Net-(F4-Pad1)",
-        "3": "Net-(D8-K)"
-      },
-      "pads": [
-        {
-          "pin": "1",
-          "net": "Net-(D7-K)",
-          "xy_mm": [
-            24.5,
-            31.71
-          ],
-          "size_mm": [
-            1.57,
-            1.8
-          ],
-          "drill_mm": 1.199998
-        },
-        {
-          "pin": "2",
-          "net": "Net-(F4-Pad1)",
-          "xy_mm": [
-            24.5,
-            34.25
-          ],
-          "size_mm": [
-            1.8,
-            1.8
-          ],
-          "drill_mm": 1.199998
-        },
-        {
-          "pin": "3",
-          "net": "Net-(D8-K)",
-          "xy_mm": [
-            24.5,
-            36.79
-          ],
-          "size_mm": [
-            1.8,
-            1.8
-          ],
-          "drill_mm": 1.199998
         }
       ]
     }
@@ -618,8 +288,8 @@
           "pin": "1",
           "net": "-12V rail",
           "xy_mm": [
-            25.5,
-            10.75
+            11.85,
+            14.2
           ],
           "size_mm": [
             0.8,
@@ -631,8 +301,8 @@
           "pin": "2",
           "net": "Net-(LED1-A)",
           "xy_mm": [
-            27.0,
-            10.75
+            13.35,
+            14.2
           ],
           "size_mm": [
             0.8,
@@ -658,8 +328,8 @@
           "pin": "1",
           "net": "+12V rail",
           "xy_mm": [
-            25.25,
-            12.75
+            11.75,
+            17.4
           ],
           "size_mm": [
             1.0,
@@ -671,8 +341,8 @@
           "pin": "2",
           "net": "Net-(LED2-K)",
           "xy_mm": [
-            26.95,
-            12.75
+            13.45,
+            17.4
           ],
           "size_mm": [
             1.0,
@@ -698,8 +368,8 @@
           "pin": "1",
           "net": "Net-(LED3--)",
           "xy_mm": [
-            25.5,
-            14.75
+            27.25,
+            22.4
           ],
           "size_mm": [
             0.8,
@@ -711,8 +381,8 @@
           "pin": "2",
           "net": "+5V rail",
           "xy_mm": [
-            27.0,
-            14.75
+            28.75,
+            22.4
           ],
           "size_mm": [
             0.8,
@@ -955,11 +625,383 @@
       ]
     }
   ],
-  "C25623": [
+  "C16072": [
+    {
+      "reference": "Q1",
+      "value": "AO4407A",
+      "symbol": "zudo-bus-power-path:AO4407A",
+      "footprint": "zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm",
+      "pins": {
+        "1": "+12V rail",
+        "2": "+12V rail",
+        "3": "+12V rail",
+        "4": "/in-out/Q1_G",
+        "5": "+12V in",
+        "6": "+12V in",
+        "7": "+12V in",
+        "8": "+12V in"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            28.875,
+            17.905
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "+12V rail",
+          "xy_mm": [
+            28.875,
+            16.635
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "3",
+          "net": "+12V rail",
+          "xy_mm": [
+            28.875,
+            15.365
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "4",
+          "net": "/in-out/Q1_G",
+          "xy_mm": [
+            28.875,
+            14.095
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "5",
+          "net": "+12V in",
+          "xy_mm": [
+            23.925,
+            14.095
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "6",
+          "net": "+12V in",
+          "xy_mm": [
+            23.925,
+            15.365
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "7",
+          "net": "+12V in",
+          "xy_mm": [
+            23.925,
+            16.635
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "8",
+          "net": "+12V in",
+          "xy_mm": [
+            23.925,
+            17.905
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "C87410": [
+    {
+      "reference": "Q2",
+      "value": "AO4468",
+      "symbol": "zudo-bus-power-path:AO4468",
+      "footprint": "zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm",
+      "pins": {
+        "1": "-12V rail",
+        "2": "-12V rail",
+        "3": "-12V rail",
+        "4": "/in-out/Q2_G",
+        "5": "-12V in",
+        "6": "-12V in",
+        "7": "-12V in",
+        "8": "-12V in"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            28.875,
+            7.105
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "-12V rail",
+          "xy_mm": [
+            28.875,
+            5.835
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "3",
+          "net": "-12V rail",
+          "xy_mm": [
+            28.875,
+            4.565
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "4",
+          "net": "/in-out/Q2_G",
+          "xy_mm": [
+            28.875,
+            3.295
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "5",
+          "net": "-12V in",
+          "xy_mm": [
+            23.925,
+            3.295
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "6",
+          "net": "-12V in",
+          "xy_mm": [
+            23.925,
+            4.565
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "7",
+          "net": "-12V in",
+          "xy_mm": [
+            23.925,
+            5.835
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "8",
+          "net": "-12V in",
+          "xy_mm": [
+            23.925,
+            7.105
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "C347462": [
+    {
+      "reference": "Q3",
+      "value": "AO4409",
+      "symbol": "zudo-bus-power-path:AO4409",
+      "footprint": "zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm",
+      "pins": {
+        "1": "+5V rail",
+        "2": "+5V rail",
+        "3": "+5V rail",
+        "4": "/in-out/Q3_G",
+        "5": "+5V in",
+        "6": "+5V in",
+        "7": "+5V in",
+        "8": "+5V in"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+5V rail",
+          "xy_mm": [
+            28.875,
+            35.905
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "+5V rail",
+          "xy_mm": [
+            28.875,
+            34.635
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "3",
+          "net": "+5V rail",
+          "xy_mm": [
+            28.875,
+            33.365
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "4",
+          "net": "/in-out/Q3_G",
+          "xy_mm": [
+            28.875,
+            32.095
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "5",
+          "net": "+5V in",
+          "xy_mm": [
+            23.925,
+            32.095
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "6",
+          "net": "+5V in",
+          "xy_mm": [
+            23.925,
+            33.365
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "7",
+          "net": "+5V in",
+          "xy_mm": [
+            23.925,
+            34.635
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "8",
+          "net": "+5V in",
+          "xy_mm": [
+            23.925,
+            35.905
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "C17520": [
     {
       "reference": "R1",
-      "value": "1k",
-      "symbol": ":0805W8J0102T5E_1",
+      "value": "2.2k",
+      "symbol": "zudo-bus-power-path:0805W8F2201T5E",
       "footprint": "easyeda2kicad:R0805",
       "pins": {
         "1": "Net-(LED1-A)",
@@ -970,8 +1012,8 @@
           "pin": "1",
           "net": "Net-(LED1-A)",
           "xy_mm": [
-            28.5,
-            8.25
+            14.9,
+            14.2
           ],
           "size_mm": [
             1.13,
@@ -983,8 +1025,8 @@
           "pin": "2",
           "net": "GND",
           "xy_mm": [
-            26.5,
-            8.25
+            16.9,
+            14.2
           ],
           "size_mm": [
             1.13,
@@ -996,8 +1038,8 @@
     },
     {
       "reference": "R2",
-      "value": "1k",
-      "symbol": ":0805W8J0102T5E_1",
+      "value": "2.2k",
+      "symbol": "zudo-bus-power-path:0805W8F2201T5E",
       "footprint": "easyeda2kicad:R0805",
       "pins": {
         "1": "Net-(LED2-K)",
@@ -1008,8 +1050,8 @@
           "pin": "1",
           "net": "Net-(LED2-K)",
           "xy_mm": [
-            27.5,
-            18.0
+            14.9,
+            17.4
           ],
           "size_mm": [
             1.13,
@@ -1021,8 +1063,8 @@
           "pin": "2",
           "net": "GND",
           "xy_mm": [
-            27.5,
-            20.0
+            16.9,
+            17.4
           ],
           "size_mm": [
             1.13,
@@ -1031,7 +1073,9 @@
           "drill_mm": 0.0
         }
       ]
-    },
+    }
+  ],
+  "C25623": [
     {
       "reference": "R3",
       "value": "1k",
@@ -1046,8 +1090,8 @@
           "pin": "1",
           "net": "Net-(LED3--)",
           "xy_mm": [
-            25.25,
-            16.75
+            26.1,
+            22.6
           ],
           "size_mm": [
             1.13,
@@ -1059,12 +1103,128 @@
           "pin": "2",
           "net": "GND",
           "xy_mm": [
-            25.25,
-            18.75
+            24.1,
+            22.6
           ],
           "size_mm": [
             1.13,
             1.38
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "C25804": [
+    {
+      "reference": "R4",
+      "value": "10k",
+      "symbol": "zudo-bus-power-path:0603WAF1002T5E",
+      "footprint": "easyeda2kicad:R0603",
+      "pins": {
+        "1": "/in-out/Q1_G",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "/in-out/Q1_G",
+          "xy_mm": [
+            30.8,
+            13.75
+          ],
+          "size_mm": [
+            0.81,
+            0.86
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            30.8,
+            12.25
+          ],
+          "size_mm": [
+            0.81,
+            0.86
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "R5",
+      "value": "10k",
+      "symbol": "zudo-bus-power-path:0603WAF1002T5E",
+      "footprint": "easyeda2kicad:R0603",
+      "pins": {
+        "1": "/in-out/Q2_G",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "/in-out/Q2_G",
+          "xy_mm": [
+            27.15,
+            1.2
+          ],
+          "size_mm": [
+            0.81,
+            0.86
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            25.65,
+            1.2
+          ],
+          "size_mm": [
+            0.81,
+            0.86
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "R6",
+      "value": "10k",
+      "symbol": "zudo-bus-power-path:0603WAF1002T5E",
+      "footprint": "easyeda2kicad:R0603",
+      "pins": {
+        "1": "/in-out/Q3_G",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "/in-out/Q3_G",
+          "xy_mm": [
+            27.6,
+            31.15
+          ],
+          "size_mm": [
+            0.81,
+            0.86
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            27.6,
+            29.65
+          ],
+          "size_mm": [
+            0.81,
+            0.86
           ],
           "drill_mm": 0.0
         }
@@ -1155,8 +1315,8 @@
           "pin": "1",
           "net": "+12V rail",
           "xy_mm": [
-            21.5,
-            2.16
+            34.6,
+            17.9
           ],
           "size_mm": [
             1.5,
@@ -1179,8 +1339,8 @@
           "pin": "1",
           "net": "-12V rail",
           "xy_mm": [
-            18.5,
-            2.16
+            30.6,
+            9.6
           ],
           "size_mm": [
             1.5,
@@ -1192,67 +1352,19 @@
     },
     {
       "reference": "TP3",
-      "value": "TestPoint +5V IN",
-      "symbol": "Connector:TestPoint",
-      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
-      "pins": {
-        "1": "+5V PSU"
-      },
-      "pads": [
-        {
-          "pin": "1",
-          "net": "+5V PSU",
-          "xy_mm": [
-            20.0,
-            36.75
-          ],
-          "size_mm": [
-            1.5,
-            1.5
-          ],
-          "drill_mm": 0.0
-        }
-      ]
-    },
-    {
-      "reference": "TP4",
-      "value": "TestPoint LDO +5V",
-      "symbol": "Connector:TestPoint",
-      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
-      "pins": {
-        "1": "Net-(D7-A)"
-      },
-      "pads": [
-        {
-          "pin": "1",
-          "net": "Net-(D7-A)",
-          "xy_mm": [
-            24.5,
-            2.16
-          ],
-          "size_mm": [
-            1.5,
-            1.5
-          ],
-          "drill_mm": 0.0
-        }
-      ]
-    },
-    {
-      "reference": "TP5",
       "value": "TestPoint +5V Rail",
       "symbol": "Connector:TestPoint",
       "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
       "pins": {
-        "1": "Net-(F4-Pad1)"
+        "1": "+5V rail"
       },
       "pads": [
         {
           "pin": "1",
-          "net": "Net-(F4-Pad1)",
+          "net": "+5V rail",
           "xy_mm": [
-            33.75,
-            28.5
+            31.0,
+            29.0
           ],
           "size_mm": [
             1.5,
@@ -1275,78 +1387,11 @@
           "pin": "1",
           "net": "GND",
           "xy_mm": [
-            27.5,
-            2.16
+            14.0,
+            22.5
           ],
           "size_mm": [
             1.5,
-            1.5
-          ],
-          "drill_mm": 0.0
-        }
-      ]
-    }
-  ],
-  "C6187": [
-    {
-      "reference": "U1",
-      "value": "AMS1117-5.0",
-      "symbol": "Regulator_Linear:AMS1117-5.0",
-      "footprint": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
-      "pins": {
-        "1": "GND",
-        "2": "Net-(D7-A)",
-        "3": "+12V rail"
-      },
-      "pads": [
-        {
-          "pin": "1",
-          "net": "GND",
-          "xy_mm": [
-            22.35,
-            16.52
-          ],
-          "size_mm": [
-            2.0,
-            1.5
-          ],
-          "drill_mm": 0.0
-        },
-        {
-          "pin": "2",
-          "net": "Net-(D7-A)",
-          "xy_mm": [
-            20.05,
-            16.52
-          ],
-          "size_mm": [
-            2.0,
-            1.5
-          ],
-          "drill_mm": 0.0
-        },
-        {
-          "pin": "2",
-          "net": "Net-(D7-A)",
-          "xy_mm": [
-            20.05,
-            22.82
-          ],
-          "size_mm": [
-            2.0,
-            3.8
-          ],
-          "drill_mm": 0.0
-        },
-        {
-          "pin": "3",
-          "net": "+12V rail",
-          "xy_mm": [
-            17.75,
-            16.52
-          ],
-          "size_mm": [
-            2.0,
             1.5
           ],
           "drill_mm": 0.0

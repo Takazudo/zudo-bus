@@ -23,6 +23,8 @@ const sidebars = {
     'overview/mechanical-design',
     'overview/faston-cover',
     'overview/ordering',
+    'overview/power-budget',
+    'overview/bench-acceptance',
   ],
   componentsSidebar: [
     'components/index',
@@ -46,7 +48,12 @@ const sidebars = {
     'how-to/create-circuit-svg',
   ],
   miscSidebar: ['misc/index', 'misc/footprint-preview'],
-  inboxSidebar: ['inbox/index', 'inbox/current-status', 'inbox/power-cable-recommendations'],
+  inboxSidebar: [
+    'inbox/index',
+    'inbox/current-status',
+    'inbox/power-cable-recommendations',
+    'inbox/mechanical-review-2026-12',
+  ],
 };
 
 export default sidebars;

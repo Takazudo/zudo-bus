@@ -4,12 +4,12 @@ sidebar_position: 2
 
 # Current Status
 
-**2026-09-20: JLCPCB order placed; awaiting fabrication and delivery.** The user confirmed correcting U1 by 180° in the vendor placement preview. The [r2 order package](../overview/ordering.md) retains the correction for future uploads; the PCB footprint is unchanged. Physical inspection and bench testing are next when the boards arrive.
+**2026-12-11: r3 prepared, not ordered.** The power path is redesigned for the regulated zudo-pd outputs: a reverse-polarity MOSFET per rail, TVS and bulk capacitance after it, overcurrent protection left to the zudo-pd source, and no local +5 V mode. The [r3 order package](../overview/ordering.md) passes export verification and tamper tests. Ordering is the owner's decision.
 
-The schematic and routed PCB have been updated for eight DEALON DW254P-2X8-L0 shrouded right-angle connectors. The printed shrouds and their long-edge PCB recesses are no longer required.
+**2026-09-20: r2 JLCPCB order placed; awaiting fabrication and delivery.** Physical inspection and the [bench acceptance](../overview/bench-acceptance.md) matrix are next when the boards arrive.
 
-The [component catalog](../components/catalog.md) covers all 19 purchasing parts and 52 purchased placements. Each part has a reusable component skill with source evidence, fitted pin maps, design decisions and unresolved checks. Six test points and ten mounting holes are tracked as board features. A mating shunt for JP1 still needs to be selected.
+The [component catalog](../components/catalog.md) covers all 17 purchasing parts and 49 purchased placements. Four test points and ten mounting holes are tracked as board features.
 
-The hardware has not been bench tested. [Integration findings](../components/integration.md) record the outstanding regulator, protection, voltage-drop, mechanical-fit and assembly checks. See the [validation report](../components/validation.md) for automated results and reproducible commands.
+No hardware has been bench tested. [Integration findings](../components/integration.md) record the outstanding checks. See the [validation report](../components/validation.md) for automated results and reproducible commands.
 
 Historical JLCPCB order snapshots describe older hardware and are not manufacturing files for this revision.

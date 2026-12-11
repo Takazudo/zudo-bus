@@ -1,0 +1,45 @@
+{
+  "bom_cpl_identity": "PASS",
+  "source_and_snapshot_hashes": "PASS",
+  "snapshot_geometry_preserved": "PASS",
+  "coordinates_sides_rotations": "PASS",
+  "pad_net_mapping": "PASS",
+  "gerber_zip_parse": "PASS",
+  "edge_slots": "PASS",
+  "separate_plated_nonplated_drills": "PASS",
+  "cover_mesh": "PASS",
+  "drill_positions_and_diameters": "PASS",
+  "drill_counts": {
+    "PTH": 251,
+    "NPTH": 10
+  },
+  "excellon_position_comparison_tolerance_mm": 0.000501,
+  "excellon_tool_comparison_tolerance_mm": 0.000501,
+  "outline_bounds_mm_including_stroke": [
+    203.05,
+    39.05
+  ],
+  "population": {
+    "parts": 49,
+    "bom_lines": 17,
+    "excluded_pcb_features": 14,
+    "sides": {
+      "Top": 49
+    },
+    "technology": {
+      "SMD": 35,
+      "THT": 14
+    }
+  },
+  "erc_findings": 0,
+  "drc_findings": 0,
+  "schematic_parity": 0,
+  "unconnected": 0,
+  "parser_warnings": [
+    "zudo-bus-NPTH.drl:12 \"G90\": G90 header statement found after end of header",
+    "zudo-bus-PTH.drl:22 \"G90\": G90 header statement found after end of header"
+  ],
+  "vendor_placement_preview_reviewed": false,
+  "user_confirmed_rotation_corrections": {},
+  "physical_hardware_tested": false
+}

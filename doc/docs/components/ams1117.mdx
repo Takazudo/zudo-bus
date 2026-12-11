@@ -2,10 +2,10 @@
 sidebar_position: 4
 ---
 
-# AMS1117-5.0
+# AMS1117-5.0 — retired in r3
 
-The maintained reference is the [C6187 component record](records/c6187.md), with the exact source, pin mapping, thermal constraints and open checks. U1 generates the optional 5 V source from the protected positive rail.
+The optional on-board +5 V mode (U1 AMS1117-5.0, C6187, with C2 and the JP1 selector) was removed in r3 by the owner's decision on 2026-12-11. +5 V now comes only from the external supply through F3 and Q3.
 
-The earlier unconditional 300 mA board limit and ceramic-capacitor stability claims have been withdrawn. The manufacturer's stability discussion uses 22 uF solid tantalum; this board fits a Samsung 22 uF X5R ceramic. Verify startup, load transients and enclosure temperatures before assigning a usable current rating.
+The r2 boards ordered on 2026-09-20 still carry U1. For those boards the earlier findings stand: the manufacturer's stability discussion uses 22 uF solid tantalum while r2 fits a 22 uF X5R ceramic, and no 5 V current rating has been verified. The r2 source record is preserved in the archived package under `manufacturing/jlcpcb/2026-09-20-r2/source/`.
 
-See the [actual source-selection circuit](../overview/circuit-diagrams.mdx) and [integration findings](integration.md).
+See the [current circuit](../overview/circuit-diagrams.mdx) and [bench acceptance](../overview/bench-acceptance.md).

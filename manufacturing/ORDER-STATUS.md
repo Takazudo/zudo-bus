@@ -1,4 +1,10 @@
-# Order placed — awaiting fabrication
+# r3 prepared, not ordered — r2 order awaiting fabrication
+
+## r3 (2026-12-11): prepared and verified, not ordered
+
+The `2026-12-11-r3` package carries the protected MOSFET power path for the regulated zudo-pd outputs. It passed the repository's export, independent verification and tamper tests. No r3 order has been placed; ordering is the owner's decision. Vendor stock, DFM and placement preview, and all physical tests are pending.
+
+## r2 (2026-09-20): order placed
 
 On 2026-09-20, the user confirmed that the JLCPCB order was placed. The project is now awaiting fabrication and delivery before physical inspection and bench testing.
 

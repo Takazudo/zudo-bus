@@ -25,7 +25,7 @@
     "Forward voltage is 2.7-3.3 V, 3.0 V typical, at the datasheet's 10 mA test current."
   ],
   "design_decisions": [
-    "The indicator sees the actual protected distribution voltage, including the source path's diode/fuse losses.",
+    "The indicator sees the protected +5 V rail after Q3.",
     "Use the device drawing's cathode marking rather than a generic blue-LED footprint assumption."
   ],
   "open_checks": [
@@ -33,8 +33,7 @@
   ],
   "related_parts": [
     "C25623",
-    "C2480",
-    "C883150"
+    "C347462"
   ],
   "hardware_tested": false,
   "placements": [
@@ -52,8 +51,8 @@
           "pin": "1",
           "net": "Net-(LED3--)",
           "xy_mm": [
-            25.5,
-            14.75
+            27.25,
+            22.4
           ],
           "size_mm": [
             0.8,
@@ -65,8 +64,8 @@
           "pin": "2",
           "net": "+5V rail",
           "xy_mm": [
-            27.0,
-            14.75
+            28.75,
+            22.4
           ],
           "size_mm": [
             0.8,

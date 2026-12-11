@@ -27,10 +27,10 @@
     "Use LED0603-FD and preserve the supplier-specific polarity mapping."
   ],
   "open_checks": [
-    "Check reel polarity and actual brightness/current with the 1 kilohm resistor."
+    "Check reel polarity and actual brightness/current with the 2.2 kOhm resistor."
   ],
   "related_parts": [
-    "C25623",
+    "C17520",
     "C2286"
   ],
   "hardware_tested": false,
@@ -49,8 +49,8 @@
           "pin": "1",
           "net": "+12V rail",
           "xy_mm": [
-            25.25,
-            12.75
+            11.75,
+            17.4
           ],
           "size_mm": [
             1.0,
@@ -62,8 +62,8 @@
           "pin": "2",
           "net": "Net-(LED2-K)",
           "xy_mm": [
-            26.95,
-            12.75
+            13.45,
+            17.4
           ],
           "size_mm": [
             1.0,

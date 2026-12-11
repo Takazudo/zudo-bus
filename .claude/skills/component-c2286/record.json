@@ -30,7 +30,7 @@
     "Confirm package cathode marking against reel samples and measure current/brightness at the actual rail voltage."
   ],
   "related_parts": [
-    "C25623"
+    "C17520"
   ],
   "hardware_tested": false,
   "placements": [
@@ -48,8 +48,8 @@
           "pin": "1",
           "net": "-12V rail",
           "xy_mm": [
-            25.5,
-            10.75
+            11.85,
+            14.2
           ],
           "size_mm": [
             0.8,
@@ -61,8 +61,8 @@
           "pin": "2",
           "net": "Net-(LED1-A)",
           "xy_mm": [
-            27.0,
-            10.75
+            13.35,
+            14.2
           ],
           "size_mm": [
             0.8,

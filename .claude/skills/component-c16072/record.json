@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "lcsc": "C16072",
+  "manufacturer": "Alpha & Omega Semicondutor",
+  "mpn": "AO4407A",
+  "role": "Q1 is the +12 V reverse-polarity P-channel MOSFET between the +12 V input and the protected +12 V rail.",
+  "source": {
+    "manufacturer": "Alpha & Omega Semicondutor",
+    "mpn": "AO4407A",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/6bf17916e7274c4fb32122c6ec48f2db.pdf?productCode=C16072",
+    "local_path": "components/sources/C16072.pdf",
+    "sha256": "747519e70105cd648686595995dc8cd25f218d8a0c76f56b1e5ee34755312e0d",
+    "page_count": 4,
+    "retrieved_on": "2026-12-11",
+    "identity_source": "https://www.lcsc.com/product-detail/C16072.html"
+  },
+  "reviewed_page_locators": [
+    1,
+    2
+  ],
+  "facts": [
+    "AOS AO4407A: VDS -30 V, VGS +/-25 V, ID -12 A at TA=25 C, SO-8.",
+    "RDS(ON) at most 13 mOhm at VGS=-10 V, ID=-12 A (10 mOhm typical); at most 38 mOhm at VGS=-5 V.",
+    "VGS(th) -1.7 to -3 V; body-diode VSD at most -1 V at -1 A; RthJA 60/75 C/W steady state (typ/max) on the datasheet test board."
+  ],
+  "design_decisions": [
+    "Power path (r3, 2026-12): input terminal -> reverse-polarity MOSFET -> protected rail, with the TVS and 10 uF bulk capacitor on the protected rail. The bus has no PTC: the zudo-pd source protects each rail (PD15 PTC 1.5/1.1/1.5 A hold, PD20 latched OC near 2.0/1.9/0.44 A), and a bus PTC (2 A hold, 4 A trip) would never act first while costing up to 0.1 ohm.",
+    "Drain (pins 5-8) on +12V in, source (pins 1-3) on +12V rail, gate pin 4 to GND through R4 (10 kOhm). The body diode conducts input-to-rail at power-up, then VGS of about -12 V enhances the channel.",
+    "With reversed input polarity the gate is at or above the source and the body diode is reverse biased, so the channel stays off.",
+    "The enhanced channel conducts in both directions. A source with active output discharge (PD20) can therefore discharge module capacitance; the board does not block reverse current from a daisy-chained second source.",
+    "At 1.7 A and an assumed hot RDS(ON) of 20 mOhm, conduction loss is about 58 mW."
+  ],
+  "open_checks": [
+    "Measure drop across Q1 at 1.2 A and 1.7 A on the prototype.",
+    "Check hot-plug and reverse-connection behavior with the bench procedure; reverse polarity has not been applied to hardware."
+  ],
+  "related_parts": [
+    "C353317",
+    "C25804"
+  ],
+  "hardware_tested": false,
+  "placements": [
+    {
+      "reference": "Q1",
+      "value": "AO4407A",
+      "symbol": "zudo-bus-power-path:AO4407A",
+      "footprint": "zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm",
+      "pins": {
+        "1": "+12V rail",
+        "2": "+12V rail",
+        "3": "+12V rail",
+        "4": "/in-out/Q1_G",
+        "5": "+12V in",
+        "6": "+12V in",
+        "7": "+12V in",
+        "8": "+12V in"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            28.875,
+            17.905
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "+12V rail",
+          "xy_mm": [
+            28.875,
+            16.635
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "3",
+          "net": "+12V rail",
+          "xy_mm": [
+            28.875,
+            15.365
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "4",
+          "net": "/in-out/Q1_G",
+          "xy_mm": [
+            28.875,
+            14.095
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "5",
+          "net": "+12V in",
+          "xy_mm": [
+            23.925,
+            14.095
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "6",
+          "net": "+12V in",
+          "xy_mm": [
+            23.925,
+            15.365
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "7",
+          "net": "+12V in",
+          "xy_mm": [
+            23.925,
+            16.635
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "8",
+          "net": "+12V in",
+          "xy_mm": [
+            23.925,
+            17.905
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ]
+}

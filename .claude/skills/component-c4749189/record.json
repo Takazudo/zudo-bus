@@ -27,7 +27,7 @@
     "Use the manufacturer hole size and a project footprint with full pin-and-body courtyard. Circular pads retain routing clearance; the silkscreen triangle identifies pin 1.",
     "New pin n occupies old pad 17-n. Both schematic pin numbers and board pad assignments were changed, preserving the physical rail locations.",
     "Pins 1-2: -12V; 3-8: GND; 9-10: +12V; 11-12: +5V; 13-14: CV; 15-16: GATE.",
-    "Retain connector origins and rotations, fill the obsolete long-edge shroud recesses, retain the two right-edge slots, and move TP5 to y=28.5 mm for probe clearance."
+    "Retain connector origins and rotations, fill the obsolete long-edge shroud recesses, retain the two right-edge slots."
   ],
   "open_checks": [
     "Check a physical keyed IDC cable: red stripe at -12V, full seating, latch/key orientation, and clearance with the case. Housing polarity cannot validate cable assembly wiring.",
@@ -35,10 +35,7 @@
     "Validate retention, mating cycles and aggregate cable/contact current under actual module load."
   ],
   "related_parts": [
-    "C14663",
-    "C960026",
-    "C883154",
-    "C883150"
+    "C14663"
   ],
   "hardware_tested": false,
   "placements": [

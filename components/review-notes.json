@@ -22,8 +22,7 @@
       "Validate retention, mating cycles and aggregate cable/contact current under actual module load."
     ],
     "related": [
-      "C14663",
-      "C960026"
+      "C14663"
     ]
   },
   "C353317": {
@@ -42,7 +41,7 @@
     "decisions": [
       "Retain the bidirectional CA variant on both rails and short shunt-current return paths.",
       "A 19.9 V clamp does not prove safety for loads rated only 15-18 V. Account for waveform, lead inductance, source impedance and downstream limits.",
-      "The TVS sits on the protected rail after the PTC and MOSFET, so a shorted TVS trips the PTC instead of loading the source directly.",
+      "The TVS sits on the protected rail after the MOSFET. A shorted TVS is a rail short: the zudo-pd source overcurrent protection must clear it; the bus has no fuse.",
       "The 12 V standoff is below the PD15 Board B maximum of 12.48 V; breakdown starts at 13.3 V. Accept with a bench leakage check at the highest supply voltage."
     ],
     "open_checks": [
@@ -50,7 +49,6 @@
       "Validate surge and sustained-overvoltage response with representative source impedance."
     ],
     "related": [
-      "C960026",
       "C16072",
       "C87410"
     ]
@@ -72,48 +70,14 @@
       "Correct the previous 11.7 A pulse-current claim; use the exact manufacturer's table.",
       "A 9.2 V clamp cannot by itself protect every nominal 5 V load.",
       "D5 now uses the SOD-123 land zudo-bus:D_SOD-123 (KiCad D_SOD-123 geometry) instead of the SOD-123FL land.",
-      "D5 is after F3 and Q3; the 5.20 V PD15 maximum is above the 5.0 V standoff but below the 6.40 V minimum breakdown, so leakage must be checked on the bench."
+      "D5 is after Q3; the 5.20 V PD15 maximum is above the 5.0 V standoff but below the 6.40 V minimum breakdown, so leakage must be checked on the bench."
     ],
     "open_checks": [
       "Measure D5 leakage at 5.20 V and confirm the solder joint on the SOD-123 land.",
       "Validate transient residual voltage at the farthest connector."
     ],
     "related": [
-      "C960026",
       "C347462"
-    ]
-  },
-  "C960026": {
-    "role": "F1-F3 are the per-rail resettable fuses (+12 V, -12 V and +5 V) ahead of the reverse-polarity MOSFETs.",
-    "pages": [
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8
-    ],
-    "facts": [
-      "BHFUSE BSMD1812-200-30V: 2 A hold, 4 A trip at 25 C, 30 V maximum, 40 A maximum fault current.",
-      "The 2025 series table specifies 2 s maximum trip time at 8 A, Rmin 0.020 ohm and R1max 0.100 ohm.",
-      "1812 package; device is nonpolar. Hold/trip behavior changes with ambient temperature and thermal environment."
-    ],
-    "decisions": [
-      "Use the exact 200-30V row, not a neighboring 200-16V or 200-33V part.",
-      "F1-F3 use the 2025 drawing land: 1.78 by 3.15 mm pads with a 3.45 mm inner gap (footprint zudo-bus:F1812_BHFUSE).",
-      "Ambient derating from the same table gives about 1.80 A hold at 40 C and 1.66 A at 50 C. The PD20 1.7 A continuous +12 V screen is therefore supported only up to 40 C ambient.",
-      "The PTC precedes the TVS, so a shorted TVS on the protected rail trips the PTC; the upstream PD supply still limits fault energy."
-    ],
-    "open_checks": [
-      "Validate trip time with the actual current-limited PSU, copper area and ambient temperature.",
-      "Check normal-load voltage drop, nuisance trips and cooling/reset behavior."
-    ],
-    "related": [
-      "C16072",
-      "C87410",
-      "C347462",
-      "C353317"
     ]
   },
   "C15850": {
@@ -250,7 +214,7 @@
       "Forward voltage is 2.7-3.3 V, 3.0 V typical, at the datasheet's 10 mA test current."
     ],
     "decisions": [
-      "The indicator sees the protected +5 V rail after F3 and Q3.",
+      "The indicator sees the protected +5 V rail after Q3.",
       "Use the device drawing's cathode marking rather than a generic blue-LED footprint assumption."
     ],
     "open_checks": [
@@ -281,7 +245,7 @@
       "Check wire gauge, torque and strain relief for the actual installation."
     ],
     "related": [
-      "C960026"
+      "C305825"
     ]
   },
   "C305825": {
@@ -304,11 +268,11 @@
       "Establish mating receptacle, wire, insertion-force and strain-relief requirements; test chain current separately from protected module current."
     ],
     "related": [
-      "C960026"
+      "C8465"
     ]
   },
   "C16072": {
-    "role": "Q1 is the +12 V reverse-polarity P-channel MOSFET between F1 and the protected +12 V rail.",
+    "role": "Q1 is the +12 V reverse-polarity P-channel MOSFET between the +12 V input and the protected +12 V rail.",
     "pages": [
       1,
       2
@@ -319,8 +283,8 @@
       "VGS(th) -1.7 to -3 V; body-diode VSD at most -1 V at -1 A; RthJA 60/75 C/W steady state (typ/max) on the datasheet test board."
     ],
     "decisions": [
-      "Power path (r3, 2026-12): input terminal -> PTC -> reverse-polarity MOSFET -> protected rail, with the TVS and 10 uF bulk capacitor on the protected rail.",
-      "Drain (pins 5-8) on +12V_FUSED, source (pins 1-3) on +12V rail, gate pin 4 to GND through R4 (10 kOhm). The body diode conducts input-to-rail at power-up, then VGS of about -12 V enhances the channel.",
+      "Power path (r3, 2026-12): input terminal -> reverse-polarity MOSFET -> protected rail, with the TVS and 10 uF bulk capacitor on the protected rail. The bus has no PTC: the zudo-pd source protects each rail (PD15 PTC 1.5/1.1/1.5 A hold, PD20 latched OC near 2.0/1.9/0.44 A), and a bus PTC (2 A hold, 4 A trip) would never act first while costing up to 0.1 ohm.",
+      "Drain (pins 5-8) on +12V in, source (pins 1-3) on +12V rail, gate pin 4 to GND through R4 (10 kOhm). The body diode conducts input-to-rail at power-up, then VGS of about -12 V enhances the channel.",
       "With reversed input polarity the gate is at or above the source and the body diode is reverse biased, so the channel stays off.",
       "The enhanced channel conducts in both directions. A source with active output discharge (PD20) can therefore discharge module capacitance; the board does not block reverse current from a daisy-chained second source.",
       "At 1.7 A and an assumed hot RDS(ON) of 20 mOhm, conduction loss is about 58 mW."
@@ -330,13 +294,12 @@
       "Check hot-plug and reverse-connection behavior with the bench procedure; reverse polarity has not been applied to hardware."
     ],
     "related": [
-      "C960026",
       "C353317",
       "C25804"
     ]
   },
   "C87410": {
-    "role": "Q2 is the -12 V reverse-polarity N-channel MOSFET between F2 and the protected -12 V rail.",
+    "role": "Q2 is the -12 V reverse-polarity N-channel MOSFET between the -12 V input and the protected -12 V rail.",
     "pages": [
       1,
       2
@@ -347,8 +310,8 @@
       "VGS(th) 1.2-2.4 V; IGSS test at +/-16 V."
     ],
     "decisions": [
-      "Power path (r3, 2026-12): input terminal -> PTC -> reverse-polarity MOSFET -> protected rail, with the TVS and 10 uF bulk capacitor on the protected rail.",
-      "Drain (pins 5-8) on -12V_FUSED, source (pins 1-3) on -12V rail, gate pin 4 to GND through R5. With -12 V applied the gate sits about 12 V above the source, so the channel is on; the body diode conducts rail-to-input, which is the normal -12 V current direction.",
+      "Power path (r3, 2026-12): input terminal -> reverse-polarity MOSFET -> protected rail, with the TVS and 10 uF bulk capacitor on the protected rail. The bus has no PTC: the zudo-pd source protects each rail (PD15 PTC 1.5/1.1/1.5 A hold, PD20 latched OC near 2.0/1.9/0.44 A), and a bus PTC (2 A hold, 4 A trip) would never act first while costing up to 0.1 ohm.",
+      "Drain (pins 5-8) on -12V in, source (pins 1-3) on -12V rail, gate pin 4 to GND through R5. With -12 V applied the gate sits about 12 V above the source, so the channel is on; the body diode conducts rail-to-input, which is the normal -12 V current direction.",
       "D9 (BZT52C15S, 13.8-15.6 V) clamps gate-source so a transient on the -12 V input stays inside the +/-20 V VGS rating.",
       "Reversed input (+ on the -12 V terminal) leaves VGS at or below zero and reverse-biases the body diode."
     ],
@@ -357,14 +320,13 @@
       "Confirm VGS with the PD15 maximum -12.37 V and with transients up to the D3 clamp."
     ],
     "related": [
-      "C960026",
       "C353317",
       "C260889",
       "C25804"
     ]
   },
   "C347462": {
-    "role": "Q3 is the +5 V reverse-polarity P-channel MOSFET between F3 and the protected +5 V rail.",
+    "role": "Q3 is the +5 V reverse-polarity P-channel MOSFET between the +5 V input and the protected +5 V rail.",
     "pages": [
       1,
       2
@@ -375,7 +337,7 @@
       "This is the UMW second-source AO4409 datasheet, not the AOS original; use its own limits."
     ],
     "decisions": [
-      "Power path (r3, 2026-12): input terminal -> PTC -> reverse-polarity MOSFET -> protected rail, with the TVS and 10 uF bulk capacitor on the protected rail.",
+      "Power path (r3, 2026-12): input terminal -> reverse-polarity MOSFET -> protected rail, with the TVS and 10 uF bulk capacitor on the protected rail. The bus has no PTC: the zudo-pd source protects each rail (PD15 PTC 1.5/1.1/1.5 A hold, PD20 latched OC near 2.0/1.9/0.44 A), and a bus PTC (2 A hold, 4 A trip) would never act first while costing up to 0.1 ohm.",
       "Gate to GND through R6. At a 4.81 V minimum input, VGS is about -4.8 V, inside the 12 mOhm (-4.5 V) row with margin above the -2.7 V maximum threshold.",
       "Replaces the D6+D8 series-diode path; with native external +5 V only (local AMS1117 mode retired by the owner on 2026-12-11) there is no selector."
     ],
@@ -384,7 +346,6 @@
       "Confirm the UMW part marking and pinout on reel samples."
     ],
     "related": [
-      "C960026",
       "C908214",
       "C25804"
     ]

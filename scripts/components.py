@@ -60,7 +60,7 @@ def inventory():
         groups['board-features'].append({'reference': ref, 'value': fp.GetValue(), 'footprint': footprint_id(fp), 'pins': {}, 'pads': []})
     for parts in groups.values():
         parts.sort(key=lambda x: natural(x['reference']))
-    assert sum(len(v) for k,v in groups.items() if k != 'board-features') == 52
+    assert sum(len(v) for k,v in groups.items() if k != 'board-features') == 49
     assert len(groups['board-features']) == 14
     expected = ['-12V rail']*2 + ['GND']*6 + ['+12V rail']*2 + ['+5V rail']*2 + ['CV rail']*2 + ['GATE rail']*2
     for part in groups['C4749189']:
@@ -75,11 +75,11 @@ def outputs(groups):
     sources = json.loads((ROOT / 'components/sources.json').read_text())
     assert set(notes) == set(groups)-{'board-features'} == set(sources)
     output = {}
-    bom = ['# Bill of Materials', '', 'Generated from the fitted schematic and PCB. Component research, exact pin maps and open checks are in the [component catalog](../components/catalog.md).', '', '**18 purchasing parts / 52 purchased placements**, plus four fabricated test pads and ten mounting holes. Hardware remains untested. Historical order snapshots are not manufacturing outputs for this revision.', '', '| LCSC | Manufacturer part | Quantity | References |', '| --- | --- | ---: | --- |']
+    bom = ['# Bill of Materials', '', 'Generated from the fitted schematic and PCB. Component research, exact pin maps and open checks are in the [component catalog](../components/catalog.md).', '', '**17 purchasing parts / 49 purchased placements**, plus four fabricated test pads and ten mounting holes. Hardware remains untested. Historical order snapshots are not manufacturing outputs for this revision.', '', '| LCSC | Manufacturer part | Quantity | References |', '| --- | --- | ---: | --- |']
     csv_stream = io.StringIO()
     writer = csv.writer(csv_stream, lineterminator='\n')
     writer.writerow(['LCSC Part','Manufacturer','MPN','Quantity','Designators','Footprint'])
-    catalog = ['---', 'sidebar_position: 2', '---', '', '# Component catalog', '', 'Generated from the KiCad files and reviewed component records. Run `scripts/components.py --check` with KiCad\'s Python to detect drift. Datasheet review and design checks do not constitute tested hardware.', '', '52 purchased placements, 18 purchasing parts, four test pads and ten mounting holes.', '', '| Part | Manufacturer part | References |', '| --- | --- | --- |']
+    catalog = ['---', 'sidebar_position: 2', '---', '', '# Component catalog', '', 'Generated from the KiCad files and reviewed component records. Run `scripts/components.py --check` with KiCad\'s Python to detect drift. Datasheet review and design checks do not constitute tested hardware.', '', '49 purchased placements, 17 purchasing parts, four test pads and ten mounting holes.', '', '| Part | Manufacturer part | References |', '| --- | --- | --- |']
     for code in sorted(notes, key=natural):
         note, source = notes[code], sources[code]
         local = ROOT / source['local_path']
@@ -108,7 +108,7 @@ def outputs(groups):
         output[f'doc/docs/components/records/{code.lower()}.md'] = '\n'.join(page)
     catalog += ['', 'See [integration findings](integration.md) for design limitations and bench acceptance checks.', '']
     output['doc/docs/components/catalog.md'] = '\n'.join(catalog)
-    bom += ['', '## Assembly and additional items', '', '- J101–J108 use DEALON DW254P-2X8-L0 (C4749189), replacing C5383092 and the custom printed shrouds. JLCPCB lists wave-solder assembly; confirm the process against the manufacturer drawing before ordering.', '- P1/P2 screw terminals and P3–P6 FASTON tabs are through-hole parts. Agree the actual assembly service or hand-assembly scope with the vendor.', '- Cables, screws, standoffs and washers are not counted among fitted purchasing parts. Covered copper lies inside the M3 washer envelope at H2, H3 and H5–H9; use insulating washers there (see the mechanical review).', '- The repository CSV is a purchasing inventory, not a released JLCPCB manufacturing package. Re-export and review Gerbers, drill files, BOM and placement files after resolving the [integration findings](../components/integration.md).', '', '## Power path (r3)', '', 'Each rail runs input terminal → PTC (F1–F3, BSMD1812-200-30V) → reverse-polarity MOSFET (Q1 AO4407A, Q2 AO4468, Q3 AO4409) → protected rail with TVS (D1, D3, D5) and 10 µF (C1, C3, C4). The local AMS1117 +5 V mode, JP1, F4, U1, C2 and the SM4007PL/SS14 diodes are removed. R1–R2 are 2.2 kohm 0805 (C17520); R3 stays 1 kohm (C25623). No board current rating is inferred from component nominal ratings.', '']
+    bom += ['', '## Assembly and additional items', '', '- J101–J108 use DEALON DW254P-2X8-L0 (C4749189), replacing C5383092 and the custom printed shrouds. JLCPCB lists wave-solder assembly; confirm the process against the manufacturer drawing before ordering.', '- P1/P2 screw terminals and P3–P6 FASTON tabs are through-hole parts. Agree the actual assembly service or hand-assembly scope with the vendor.', '- Cables, screws, standoffs and washers are not counted among fitted purchasing parts. Covered copper lies inside the M3 washer envelope at H2, H3 and H5–H9; use insulating washers there (see the mechanical review).', '- The repository CSV is a purchasing inventory, not a released JLCPCB manufacturing package. Re-export and review Gerbers, drill files, BOM and placement files after resolving the [integration findings](../components/integration.md).', '', '## Power path (r3)', '', 'Each rail runs input terminal → reverse-polarity MOSFET (Q1 AO4407A, Q2 AO4468, Q3 AO4409) → protected rail with TVS (D1, D3, D5) and 10 µF (C1, C3, C4). Overcurrent protection is the zudo-pd source (PD15 PTCs, PD20 latched OC); the bus PTCs of the r3 draft, F1–F3, were dropped because their resistance broke the 0.20 V drop budget and their 2 A hold could not act first. The local AMS1117 +5 V mode, JP1, F4, U1, C2 and the SM4007PL/SS14 diodes are removed. R1–R2 are 2.2 kohm 0805 (C17520); R3 stays 1 kohm (C25623). No board current rating is inferred from component nominal ratings.', '']
     output['doc/docs/overview/bom.md'] = '\n'.join(bom)
     output['components/bom.csv'] = csv_stream.getvalue()
     output['components/placements.json'] = dump(groups)
@@ -138,6 +138,6 @@ def main():
         elif not path.exists() or path.read_text()!=text:
             stale.append(name)
     if stale:raise SystemExit('Stale generated component artifacts:\n'+'\n'.join(stale))
-    print(f'{"Generated" if args.write else "Verified"} {len(generated)} artifacts; 18 purchasing parts, 52 purchased placements, 14 board features; all fitted pins match the netlist.')
+    print(f'{"Generated" if args.write else "Verified"} {len(generated)} artifacts; 17 purchasing parts, 49 purchased placements, 14 board features; all fitted pins match the netlist.')
 
 if __name__=='__main__':main()

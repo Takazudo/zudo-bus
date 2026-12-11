@@ -21,17 +21,19 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # Highest regulated input in a claimed mode (PD15 Board B LDO band, 2026-12 tracker #4).
 RAIL_MAX_V = {'+12V rail': 12.48, '-12V rail': 12.37, '+5V rail': 5.20}
-# rail: (input net, fuse, MOSFET, gate resistor, TVS, bulk capacitor, test point)
+# rail: (input net, MOSFET, gate resistor, TVS, bulk capacitor, test point)
 RAILS = {
-    '+12V rail': ('+12V in', 'F1', 'Q1', 'R4', 'D1', 'C1', 'TP1'),
-    '-12V rail': ('-12V in', 'F2', 'Q2', 'R5', 'D3', 'C3', 'TP2'),
-    '+5V rail': ('+5V in', 'F3', 'Q3', 'R6', 'D5', 'C4', 'TP3'),
+    '+12V rail': ('+12V in', 'Q1', 'R4', 'D1', 'C1', 'TP1'),
+    '-12V rail': ('-12V in', 'Q2', 'R5', 'D3', 'C3', 'TP2'),
+    '+5V rail': ('+5V in', 'Q3', 'R6', 'D5', 'C4', 'TP3'),
 }
 # LED, resistor, minimum resistance (ohm), rating (W), minimum LED Vf, rail
 LEDS = [('LED1', 'R1', 2200 * 0.99, 0.125, 1.9, '-12V rail'),
         ('LED2', 'R2', 2200 * 0.99, 0.125, 1.8, '+12V rail'),
         ('LED3', 'R3', 1000 * 0.95, 0.125, 2.7, '+5V rail')]
-RETIRED_REFS = {'U1', 'JP1', 'F4', 'D2', 'D4', 'D6', 'D7', 'D8', 'C2', 'TP4', 'TP5'}
+# F1-F3: bus PTCs dropped in r3 because their 0.1 ohm R1max broke the 0.20 V drop budget
+# while their 2 A hold could never act before the zudo-pd source protection.
+RETIRED_REFS = {'F1', 'F2', 'F3', 'U1', 'JP1', 'F4', 'D2', 'D4', 'D6', 'D7', 'D8', 'C2', 'TP4', 'TP5'}
 RETIRED_NETS = {'+5V PSU'}
 
 
@@ -59,14 +61,11 @@ def main():
     present = sorted(RETIRED_REFS & set(values))
     check(not present, 'retired r2 parts are absent' + (': found ' + ', '.join(present) if present else ''))
     check(not RETIRED_NETS & set(members), 'retired local +5 V selector net is absent')
-    for rail, (raw, fuse, fet, rgate, tvs, cap, tp) in RAILS.items():
-        fused = pins[fuse].get('2')
-        check(pins[fuse].get('1') == raw, f'{fuse} pin 1 is on {raw}')
-        check({r for r in members[raw] if not r.startswith('P')} == {fuse},
-              f'{raw} feeds only {fuse} (no TVS, diode or regulator on the raw input)')
-        check({pins[fet].get(p) for p in '5678'} == {fused}, f'{fet} drain pins 5-8 are on {fused}')
+    for rail, (raw, fet, rgate, tvs, cap, tp) in RAILS.items():
+        check({r for r in members[raw] if not r.startswith('P')} == {fet},
+              f'{raw} feeds only {fet} (no fuse, TVS, diode or regulator on the raw input)')
+        check({pins[fet].get(p) for p in '5678'} == {raw}, f'{fet} drain pins 5-8 are on {raw}')
         check({pins[fet].get(p) for p in '123'} == {rail}, f'{fet} source pins 1-3 are on {rail}')
-        check(members[fused] == {fuse, fet}, f'{fused} joins only {fuse} and {fet} (no series diode)')
         gate = pins[fet].get('4')
         check(set(pins[rgate].values()) == {gate, 'GND'}, f'{rgate} pulls {fet} gate to GND')
         check(set(pins[tvs].values()) == {rail, 'GND'}, f'{tvs} is on the protected {rail}')

@@ -273,122 +273,6 @@
       ]
     }
   ],
-  "C960026": [
-    {
-      "reference": "F1",
-      "value": "BSMD1812-200-30V",
-      "symbol": "zudo-bus-protection:BSMD1812-200-30V",
-      "footprint": "zudo-bus:F1812_BHFUSE",
-      "pins": {
-        "1": "+12V in",
-        "2": "/in-out/+12V_FUSED"
-      },
-      "pads": [
-        {
-          "pin": "1",
-          "net": "+12V in",
-          "xy_mm": [
-            20.65,
-            18.615
-          ],
-          "size_mm": [
-            1.78,
-            3.15
-          ],
-          "drill_mm": 0.0
-        },
-        {
-          "pin": "2",
-          "net": "/in-out/+12V_FUSED",
-          "xy_mm": [
-            20.65,
-            13.385
-          ],
-          "size_mm": [
-            1.78,
-            3.15
-          ],
-          "drill_mm": 0.0
-        }
-      ]
-    },
-    {
-      "reference": "F2",
-      "value": "BSMD1812-200-30V",
-      "symbol": "zudo-bus-protection:BSMD1812-200-30V",
-      "footprint": "zudo-bus:F1812_BHFUSE",
-      "pins": {
-        "1": "-12V in",
-        "2": "/in-out/-12V_FUSED"
-      },
-      "pads": [
-        {
-          "pin": "1",
-          "net": "-12V in",
-          "xy_mm": [
-            20.65,
-            7.815
-          ],
-          "size_mm": [
-            1.78,
-            3.15
-          ],
-          "drill_mm": 0.0
-        },
-        {
-          "pin": "2",
-          "net": "/in-out/-12V_FUSED",
-          "xy_mm": [
-            20.65,
-            2.585
-          ],
-          "size_mm": [
-            1.78,
-            3.15
-          ],
-          "drill_mm": 0.0
-        }
-      ]
-    },
-    {
-      "reference": "F3",
-      "value": "BSMD1812-200-30V",
-      "symbol": "zudo-bus-protection:BSMD1812-200-30V",
-      "footprint": "zudo-bus:F1812_BHFUSE",
-      "pins": {
-        "1": "+5V in",
-        "2": "/in-out/+5V_FUSED"
-      },
-      "pads": [
-        {
-          "pin": "1",
-          "net": "+5V in",
-          "xy_mm": [
-            20.65,
-            31.385
-          ],
-          "size_mm": [
-            1.78,
-            3.15
-          ],
-          "drill_mm": 0.0
-        },
-        {
-          "pin": "2",
-          "net": "/in-out/+5V_FUSED",
-          "xy_mm": [
-            20.65,
-            36.615
-          ],
-          "size_mm": [
-            1.78,
-            3.15
-          ],
-          "drill_mm": 0.0
-        }
-      ]
-    }
-  ],
   "C2286": [
     {
       "reference": "LED1",
@@ -752,10 +636,10 @@
         "2": "+12V rail",
         "3": "+12V rail",
         "4": "/in-out/Q1_G",
-        "5": "/in-out/+12V_FUSED",
-        "6": "/in-out/+12V_FUSED",
-        "7": "/in-out/+12V_FUSED",
-        "8": "/in-out/+12V_FUSED"
+        "5": "+12V in",
+        "6": "+12V in",
+        "7": "+12V in",
+        "8": "+12V in"
       },
       "pads": [
         {
@@ -812,7 +696,7 @@
         },
         {
           "pin": "5",
-          "net": "/in-out/+12V_FUSED",
+          "net": "+12V in",
           "xy_mm": [
             23.925,
             14.095
@@ -825,7 +709,7 @@
         },
         {
           "pin": "6",
-          "net": "/in-out/+12V_FUSED",
+          "net": "+12V in",
           "xy_mm": [
             23.925,
             15.365
@@ -838,7 +722,7 @@
         },
         {
           "pin": "7",
-          "net": "/in-out/+12V_FUSED",
+          "net": "+12V in",
           "xy_mm": [
             23.925,
             16.635
@@ -851,7 +735,7 @@
         },
         {
           "pin": "8",
-          "net": "/in-out/+12V_FUSED",
+          "net": "+12V in",
           "xy_mm": [
             23.925,
             17.905
@@ -876,10 +760,10 @@
         "2": "-12V rail",
         "3": "-12V rail",
         "4": "/in-out/Q2_G",
-        "5": "/in-out/-12V_FUSED",
-        "6": "/in-out/-12V_FUSED",
-        "7": "/in-out/-12V_FUSED",
-        "8": "/in-out/-12V_FUSED"
+        "5": "-12V in",
+        "6": "-12V in",
+        "7": "-12V in",
+        "8": "-12V in"
       },
       "pads": [
         {
@@ -936,7 +820,7 @@
         },
         {
           "pin": "5",
-          "net": "/in-out/-12V_FUSED",
+          "net": "-12V in",
           "xy_mm": [
             23.925,
             3.295
@@ -949,7 +833,7 @@
         },
         {
           "pin": "6",
-          "net": "/in-out/-12V_FUSED",
+          "net": "-12V in",
           "xy_mm": [
             23.925,
             4.565
@@ -962,7 +846,7 @@
         },
         {
           "pin": "7",
-          "net": "/in-out/-12V_FUSED",
+          "net": "-12V in",
           "xy_mm": [
             23.925,
             5.835
@@ -975,7 +859,7 @@
         },
         {
           "pin": "8",
-          "net": "/in-out/-12V_FUSED",
+          "net": "-12V in",
           "xy_mm": [
             23.925,
             7.105
@@ -1000,10 +884,10 @@
         "2": "+5V rail",
         "3": "+5V rail",
         "4": "/in-out/Q3_G",
-        "5": "/in-out/+5V_FUSED",
-        "6": "/in-out/+5V_FUSED",
-        "7": "/in-out/+5V_FUSED",
-        "8": "/in-out/+5V_FUSED"
+        "5": "+5V in",
+        "6": "+5V in",
+        "7": "+5V in",
+        "8": "+5V in"
       },
       "pads": [
         {
@@ -1060,7 +944,7 @@
         },
         {
           "pin": "5",
-          "net": "/in-out/+5V_FUSED",
+          "net": "+5V in",
           "xy_mm": [
             23.925,
             32.095
@@ -1073,7 +957,7 @@
         },
         {
           "pin": "6",
-          "net": "/in-out/+5V_FUSED",
+          "net": "+5V in",
           "xy_mm": [
             23.925,
             33.365
@@ -1086,7 +970,7 @@
         },
         {
           "pin": "7",
-          "net": "/in-out/+5V_FUSED",
+          "net": "+5V in",
           "xy_mm": [
             23.925,
             34.635
@@ -1099,7 +983,7 @@
         },
         {
           "pin": "8",
-          "net": "/in-out/+5V_FUSED",
+          "net": "+5V in",
           "xy_mm": [
             23.925,
             35.905

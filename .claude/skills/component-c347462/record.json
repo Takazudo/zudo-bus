@@ -3,7 +3,7 @@
   "lcsc": "C347462",
   "manufacturer": "UMW(Youtai Semiconductor Co., Ltd.)",
   "mpn": "AO4409",
-  "role": "Q3 is the +5 V reverse-polarity P-channel MOSFET between F3 and the protected +5 V rail.",
+  "role": "Q3 is the +5 V reverse-polarity P-channel MOSFET between the +5 V input and the protected +5 V rail.",
   "source": {
     "manufacturer": "UMW(Youtai Semiconductor Co., Ltd.)",
     "mpn": "AO4409",
@@ -24,7 +24,7 @@
     "This is the UMW second-source AO4409 datasheet, not the AOS original; use its own limits."
   ],
   "design_decisions": [
-    "Power path (r3, 2026-12): input terminal -> PTC -> reverse-polarity MOSFET -> protected rail, with the TVS and 10 uF bulk capacitor on the protected rail.",
+    "Power path (r3, 2026-12): input terminal -> reverse-polarity MOSFET -> protected rail, with the TVS and 10 uF bulk capacitor on the protected rail. The bus has no PTC: the zudo-pd source protects each rail (PD15 PTC 1.5/1.1/1.5 A hold, PD20 latched OC near 2.0/1.9/0.44 A), and a bus PTC (2 A hold, 4 A trip) would never act first while costing up to 0.1 ohm.",
     "Gate to GND through R6. At a 4.81 V minimum input, VGS is about -4.8 V, inside the 12 mOhm (-4.5 V) row with margin above the -2.7 V maximum threshold.",
     "Replaces the D6+D8 series-diode path; with native external +5 V only (local AMS1117 mode retired by the owner on 2026-12-11) there is no selector."
   ],
@@ -33,7 +33,6 @@
     "Confirm the UMW part marking and pinout on reel samples."
   ],
   "related_parts": [
-    "C960026",
     "C908214",
     "C25804"
   ],
@@ -49,10 +48,10 @@
         "2": "+5V rail",
         "3": "+5V rail",
         "4": "/in-out/Q3_G",
-        "5": "/in-out/+5V_FUSED",
-        "6": "/in-out/+5V_FUSED",
-        "7": "/in-out/+5V_FUSED",
-        "8": "/in-out/+5V_FUSED"
+        "5": "+5V in",
+        "6": "+5V in",
+        "7": "+5V in",
+        "8": "+5V in"
       },
       "pads": [
         {
@@ -109,7 +108,7 @@
         },
         {
           "pin": "5",
-          "net": "/in-out/+5V_FUSED",
+          "net": "+5V in",
           "xy_mm": [
             23.925,
             32.095
@@ -122,7 +121,7 @@
         },
         {
           "pin": "6",
-          "net": "/in-out/+5V_FUSED",
+          "net": "+5V in",
           "xy_mm": [
             23.925,
             33.365
@@ -135,7 +134,7 @@
         },
         {
           "pin": "7",
-          "net": "/in-out/+5V_FUSED",
+          "net": "+5V in",
           "xy_mm": [
             23.925,
             34.635
@@ -148,7 +147,7 @@
         },
         {
           "pin": "8",
-          "net": "/in-out/+5V_FUSED",
+          "net": "+5V in",
           "xy_mm": [
             23.925,
             35.905

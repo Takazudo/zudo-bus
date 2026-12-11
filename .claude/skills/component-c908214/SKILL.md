@@ -12,6 +12,6 @@ Read [record.json](record.json) before changing this part. It contains source ha
 - Correct the previous 11.7 A pulse-current claim; use the exact manufacturer's table.
 - A 9.2 V clamp cannot by itself protect every nominal 5 V load.
 - D5 now uses the SOD-123 land zudo-bus:D_SOD-123 (KiCad D_SOD-123 geometry) instead of the SOD-123FL land.
-- D5 is after F3 and Q3; the 5.20 V PD15 maximum is above the 5.0 V standoff but below the 6.40 V minimum breakdown, so leakage must be checked on the bench.
+- D5 is after Q3; the 5.20 V PD15 maximum is above the 5.0 V standoff but below the 6.40 V minimum breakdown, so leakage must be checked on the bench.
 
 For interacting parts, load their component skills named in related_parts. Run the repository component validator after schematic, footprint or BOM changes. Edit components/review-notes.json for maintained research; scripts/components.py generates this bundle and the human page. Never accept a matching package name or a clean ERC/DRC as proof of physical fit or rated-load performance.

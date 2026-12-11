@@ -29,14 +29,13 @@
     "Correct the previous 11.7 A pulse-current claim; use the exact manufacturer's table.",
     "A 9.2 V clamp cannot by itself protect every nominal 5 V load.",
     "D5 now uses the SOD-123 land zudo-bus:D_SOD-123 (KiCad D_SOD-123 geometry) instead of the SOD-123FL land.",
-    "D5 is after F3 and Q3; the 5.20 V PD15 maximum is above the 5.0 V standoff but below the 6.40 V minimum breakdown, so leakage must be checked on the bench."
+    "D5 is after Q3; the 5.20 V PD15 maximum is above the 5.0 V standoff but below the 6.40 V minimum breakdown, so leakage must be checked on the bench."
   ],
   "open_checks": [
     "Measure D5 leakage at 5.20 V and confirm the solder joint on the SOD-123 land.",
     "Validate transient residual voltage at the farthest connector."
   ],
   "related_parts": [
-    "C960026",
     "C347462"
   ],
   "hardware_tested": false,

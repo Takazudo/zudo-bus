@@ -59,7 +59,7 @@ MODES = {
 FAULTS = {
     'PD15 per-rail PTC (3 A trip)': 3.0,
     'PD20 latched trip (~2.1 A)': 2.1,
-    'Bus PTC BSMD1812-200 trip at 25 C (backstop)': 4.0,
+    '4 A screen (sources outside M1/M2, or a bus PTC trip at 25 C)': 4.0,
 }
 
 # ---------------------------------------------------------------- parts
@@ -187,21 +187,20 @@ def _base_rails(subst):
 
 
 def _revised_rails():
-    def rail(inputs, raw, fuse, fused, fet, part):
+    # r3: no bus PTC; overcurrent protection is the zudo-pd source (PD15 PTC, PD20 latched OC).
+    def rail(inputs, raw, fet, part):
         return {
             'input': inputs,
             'chain': [
-                {'net': raw, 'to': [fuse + '.1']},
-                {'kind': 'ptc', 'part': 'BSMD1812-200-30V', 'ref': fuse},
-                {'net': fused, 'from': [fuse + '.2'], 'to': [f'{fet}.{n}' for n in '5678']},
+                {'net': raw, 'to': [f'{fet}.{n}' for n in '5678']},
                 {'kind': 'mosfet', 'part': part, 'ref': fet},
                 {'net': raw.replace(' in', ' rail'), 'from': [f'{fet}.{n}' for n in '123'], 'to': 'load'},
             ],
         }
     return {
-        '+12V': rail({'screw': ['P2.2'], 'faston': ['P5.*']}, '+12V in', 'F1', '/in-out/+12V_FUSED', 'Q1', 'AO4407A'),
-        '-12V': rail({'screw': ['P1.2'], 'faston': ['P3.*']}, '-12V in', 'F2', '/in-out/-12V_FUSED', 'Q2', 'AO4468'),
-        '+5V': rail({'screw': ['P2.1'], 'faston': ['P6.*']}, '+5V in', 'F3', '/in-out/+5V_FUSED', 'Q3', 'AO4409'),
+        '+12V': rail({'screw': ['P2.2'], 'faston': ['P5.*']}, '+12V in', 'Q1', 'AO4407A'),
+        '-12V': rail({'screw': ['P1.2'], 'faston': ['P3.*']}, '-12V in', 'Q2', 'AO4468'),
+        '+5V': rail({'screw': ['P2.1'], 'faston': ['P6.*']}, '+5V in', 'Q3', 'AO4409'),
     }
 
 
@@ -212,10 +211,10 @@ PROFILES = {
         'rails': _base_rails({}),
         'ground': {'net': 'GND', 'input': {'screw': ['P1.1'], 'faston': ['P4.*']}},
     },
-    # Revised power path (branch claude/project-thread-x9fx9j, c8c47d6): input -> PTC -> MOSFET -> rail.
+    # Revised power path (r3): input -> reverse-polarity MOSFET -> rail; bus PTCs removed.
     'revised': {
         'board': 'zudo-bus.kicad_pcb',
-        'description': 'Revised board: BSMD1812-200-30V then AO4407A / AO4468 / AO4409 per rail; local +5 V mode retired.',
+        'description': 'Revised board r3: AO4407A / AO4468 / AO4409 reverse-polarity MOSFET per rail, no bus PTC; local +5 V mode retired.',
         'rails': _revised_rails(),
         'ground': {'net': 'GND', 'input': {'screw': ['P1.1'], 'faston': ['P4.*']}},
     },
@@ -1072,21 +1071,22 @@ def markdown(results):
         add('')
         t5 = data.get('typ5v')
         if t5:
-            add('External +5 V delivered at 5.00 V input, 0.5 A, datasheet typical diode curves at 25 C, PTC R1max, copper, return as above:')
+            add('External +5 V delivered at 5.00 V input, 0.5 A, datasheet typical diode curves at 25 C, any PTC at R1max, copper, return as above:')
             add('')
             add('| Input | Nearest | Farthest | Equal shares |')
             add('| --- | ---: | ---: | ---: |')
             for kind, row in t5.items():
                 add(f"| {kind} | {row['nearest']:.2f} V | {row['farthest']:.2f} V | {row['equal']:.2f} V |")
             add('')
-    add('### PTC hold screen (claimed current ≤ 0.8 × Ihold)')
-    add('')
-    add('| Rail | Ref | Part | Mode | Current | Limit 40 C | Limit 50 C | Result |')
-    add('| --- | --- | --- | --- | ---: | ---: | ---: | --- |')
-    for r in results['ptc']:
-        add(f"| {r['rail']} | {r['ref']} | {r['part']} | {r['mode']} | {r['current_a']:.2f} | {r['limit_40c_a']:.2f} | {r['limit_50c_a']:.2f} | "
-            f"{'pass' if r['pass_40c'] and r['pass_50c'] else ('pass at 40 C only' if r['pass_40c'] else 'FAIL')} |")
-    add('')
+    if results['ptc']:
+        add('### PTC hold screen (claimed current ≤ 0.8 × Ihold)')
+        add('')
+        add('| Rail | Ref | Part | Mode | Current | Limit 40 C | Limit 50 C | Result |')
+        add('| --- | --- | --- | --- | ---: | ---: | ---: | --- |')
+        for r in results['ptc']:
+            add(f"| {r['rail']} | {r['ref']} | {r['part']} | {r['mode']} | {r['current_a']:.2f} | {r['limit_40c_a']:.2f} | {r['limit_50c_a']:.2f} | "
+                f"{'pass' if r['pass_40c'] and r['pass_50c'] else ('pass at 40 C only' if r['pass_40c'] else 'FAIL')} |")
+        add('')
     if results['mosfet']:
         add('### Series semiconductor screen')
         add('')

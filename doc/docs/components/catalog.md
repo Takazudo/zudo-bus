@@ -6,7 +6,7 @@ sidebar_position: 2
 
 Generated from the KiCad files and reviewed component records. Run `scripts/components.py --check` with KiCad's Python to detect drift. Datasheet review and design checks do not constitute tested hardware.
 
-52 purchased placements, 18 purchasing parts, four test pads and ten mounting holes.
+49 purchased placements, 17 purchasing parts, four test pads and ten mounting holes.
 
 | Part                              | Manufacturer part | References                                                                                     |
 | --------------------------------- | ----------------- | ---------------------------------------------------------------------------------------------- |
@@ -24,7 +24,6 @@ Generated from the KiCad files and reviewed component records. Run `scripts/comp
 | [C347462](records/c347462.md)     | AO4409            | Q3                                                                                             |
 | [C353317](records/c353317.md)     | SMF12CA           | D1, D3                                                                                         |
 | [C908214](records/c908214.md)     | SMF5.0CA          | D5                                                                                             |
-| [C960026](records/c960026.md)     | BSMD1812-200-30V  | F1, F2, F3                                                                                     |
 | [C4749189](records/c4749189.md)   | DW254P-2X8-L0     | J101, J102, J103, J104, J105, J106, J107, J108                                                 |
 | [C5382145](records/c5382145.md)   | NCD1608A1         | LED3                                                                                           |
 | [C19171392](records/c19171392.md) | YLED0603YG        | LED2                                                                                           |

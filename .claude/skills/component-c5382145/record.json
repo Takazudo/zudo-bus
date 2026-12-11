@@ -25,7 +25,7 @@
     "Forward voltage is 2.7-3.3 V, 3.0 V typical, at the datasheet's 10 mA test current."
   ],
   "design_decisions": [
-    "The indicator sees the protected +5 V rail after F3 and Q3.",
+    "The indicator sees the protected +5 V rail after Q3.",
     "Use the device drawing's cathode marking rather than a generic blue-LED footprint assumption."
   ],
   "open_checks": [

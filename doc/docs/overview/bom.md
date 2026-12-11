@@ -2,7 +2,7 @@
 
 Generated from the fitted schematic and PCB. Component research, exact pin maps and open checks are in the [component catalog](../components/catalog.md).
 
-**18 purchasing parts / 52 purchased placements**, plus four fabricated test pads and ten mounting holes. Hardware remains untested. Historical order snapshots are not manufacturing outputs for this revision.
+**17 purchasing parts / 49 purchased placements**, plus four fabricated test pads and ten mounting holes. Hardware remains untested. Historical order snapshots are not manufacturing outputs for this revision.
 
 | LCSC                                            | Manufacturer part | Quantity | References                                                                                     |
 | ----------------------------------------------- | ----------------- | -------: | ---------------------------------------------------------------------------------------------- |
@@ -20,7 +20,6 @@ Generated from the fitted schematic and PCB. Component research, exact pin maps 
 | [C347462](../components/records/c347462.md)     | AO4409            |        1 | Q3                                                                                             |
 | [C353317](../components/records/c353317.md)     | SMF12CA           |        2 | D1, D3                                                                                         |
 | [C908214](../components/records/c908214.md)     | SMF5.0CA          |        1 | D5                                                                                             |
-| [C960026](../components/records/c960026.md)     | BSMD1812-200-30V  |        3 | F1, F2, F3                                                                                     |
 | [C4749189](../components/records/c4749189.md)   | DW254P-2X8-L0     |        8 | J101, J102, J103, J104, J105, J106, J107, J108                                                 |
 | [C5382145](../components/records/c5382145.md)   | NCD1608A1         |        1 | LED3                                                                                           |
 | [C19171392](../components/records/c19171392.md) | YLED0603YG        |        1 | LED2                                                                                           |
@@ -34,4 +33,4 @@ Generated from the fitted schematic and PCB. Component research, exact pin maps 
 
 ## Power path (r3)
 
-Each rail runs input terminal → PTC (F1–F3, BSMD1812-200-30V) → reverse-polarity MOSFET (Q1 AO4407A, Q2 AO4468, Q3 AO4409) → protected rail with TVS (D1, D3, D5) and 10 µF (C1, C3, C4). The local AMS1117 +5 V mode, JP1, F4, U1, C2 and the SM4007PL/SS14 diodes are removed. R1–R2 are 2.2 kohm 0805 (C17520); R3 stays 1 kohm (C25623). No board current rating is inferred from component nominal ratings.
+Each rail runs input terminal → reverse-polarity MOSFET (Q1 AO4407A, Q2 AO4468, Q3 AO4409) → protected rail with TVS (D1, D3, D5) and 10 µF (C1, C3, C4). Overcurrent protection is the zudo-pd source (PD15 PTCs, PD20 latched OC); the bus PTCs of the r3 draft, F1–F3, were dropped because their resistance broke the 0.20 V drop budget and their 2 A hold could not act first. The local AMS1117 +5 V mode, JP1, F4, U1, C2 and the SM4007PL/SS14 diodes are removed. R1–R2 are 2.2 kohm 0805 (C17520); R3 stays 1 kohm (C25623). No board current rating is inferred from component nominal ratings.

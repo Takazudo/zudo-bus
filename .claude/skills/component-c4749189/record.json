@@ -35,8 +35,7 @@
     "Validate retention, mating cycles and aggregate cable/contact current under actual module load."
   ],
   "related_parts": [
-    "C14663",
-    "C960026"
+    "C14663"
   ],
   "hardware_tested": false,
   "placements": [

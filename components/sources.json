@@ -168,15 +168,5 @@
     "page_count": 5,
     "retrieved_on": "2026-09-20",
     "identity_source": "https://jlcpcb.com/partdetail/C908214"
-  },
-  "C960026": {
-    "manufacturer": "BHFUSE",
-    "mpn": "BSMD1812-200-30V",
-    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588893375924092928",
-    "local_path": "components/sources/C883150.pdf",
-    "sha256": "a7f7e8936d26d547302e2920acc580c907da40b475082b3ba077d570dd14c5e2",
-    "page_count": 10,
-    "retrieved_on": "2026-09-20",
-    "identity_source": "https://jlcpcb.com/partdetail/C960026"
   }
 }

@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Independently verify and package an export; requires gerbonara, resvg-py, trimesh."""
+"""Independently verify and package an export.
+
+Dependencies: manufacturing/requirements.txt (gerbonara, resvg-py, trimesh with networkx).
+Without --archived, sources must still match the working tree. With --archived, a released
+package is checked against its own SHA256SUMS and source snapshot instead. Released packages
+listed in manufacturing/population.json are never rewritten in place: verify a copy.
+"""
 import argparse
 import collections
 import csv
@@ -17,6 +23,8 @@ import resvg_py
 import trimesh
 
 ROOT = Path(__file__).resolve().parents[1]
+POPULATION = ROOT / 'manufacturing/population.json'
+ZIP_TIMESTAMP = (1980, 1, 1, 0, 0, 0)
 
 
 def require(ok, message):
@@ -59,6 +67,46 @@ def rows(path):
         return list(csv.DictReader(stream))
 
 
+def write_zip(path, members):
+    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as archive:
+        for name, source in members:
+            info = zipfile.ZipInfo(name, ZIP_TIMESTAMP)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            archive.writestr(info, source.read_bytes())
+
+
+def expected_population(release, config_path):
+    config = json.loads(config_path.read_text())
+    return config['archived'].get(release.name, config['current'])
+
+
+def guard_archive(release):
+    config = json.loads(POPULATION.read_text())
+    for name in config['archived']:
+        archived = (ROOT / 'manufacturing/jlcpcb' / name).resolve()
+        require(release != archived, 'Refusing to rewrite archived package ' + name + '; verify a copy')
+
+
+def check_checksums(release):
+    sums = release / 'SHA256SUMS'
+    require(sums.is_file(), 'Archived package has no SHA256SUMS')
+    listed = {}
+    for line in sums.read_text().splitlines():
+        sha, name = line.split('  ', 1)
+        listed[name] = sha
+    present = {str(p.relative_to(release)) for p in release.rglob('*') if p.is_file() and p.name not in ('SHA256SUMS', '.DS_Store')
+               and not p.name.endswith(('.kicad_prl', '.lck'))}
+    require(set(listed) == present, 'Archived package files differ from SHA256SUMS')
+    for name, sha in listed.items():
+        require(digest(release / name) == sha, 'Archived package checksum mismatch: ' + name)
+
+
+def neutral_warning(message):
+    # Gerbonara reports the temporary extraction path; keep only the member name.
+    return re.sub(r'^.*[/\\]', '', message.split(':', 1)[0]) + ':' + message.split(':', 1)[1] if ':' in message else message
+
+
 def normalized(value):
     if isinstance(value, list):
         return [normalized(v) for v in value]
@@ -67,10 +115,14 @@ def normalized(value):
     return value
 
 
-def verify(release):
+def verify(release, archived=False, config_path=POPULATION):
+    population = expected_population(release, config_path)
+    if archived:
+        check_checksums(release)
     manifest = json.loads((release / 'manifest.json').read_text())
     for path, sha in manifest['source_hashes'].items():
-        require(digest(ROOT / path) == sha, 'Working source changed since export: ' + path)
+        if not archived:
+            require(digest(ROOT / path) == sha, 'Working source changed since export: ' + path)
         if path != 'zudo-bus.kicad_pcb':
             require(digest(release / 'source' / path) == sha, 'Source snapshot changed: ' + path)
     require(digest(release / 'raw/zudo-bus-before-refill.kicad_pcb') == manifest['source_hashes']['zudo-bus.kicad_pcb'], 'Pre-refill PCB mismatch')
@@ -90,7 +142,8 @@ def verify(release):
             require(row['Comment'] == expected[ref]['MPN'] and row['Footprint'] == expected[ref]['Footprint'], 'Wrong part identity: ' + ref)
             bom[ref] = row['JLCPCB Part #']
     require(bom == {r: e['LCSC Part'] for r, e in expected.items()}, 'BOM purchasing IDs differ')
-    require(len(bom) == 52 and len(rows(release / 'pcb/bom.csv')) == 19, 'Unexpected population')
+    require(len(bom) == population['fitted_parts'] and len(rows(release / 'pcb/bom.csv')) == population['bom_lines'],
+            'Population differs from manufacturing/population.json')
 
     board = sexpr(release / 'source/zudo-bus.kicad_pcb')
     before = sexpr(release / 'raw/zudo-bus-before-refill.kicad_pcb')
@@ -113,8 +166,10 @@ def verify(release):
     ox, oy = map(float, origin[0][1:]) if origin else (0.0, 0.0)
     require([ox, oy] == manifest['board']['origin_mm'], 'Origin manifest mismatch')
     raw = {r['Ref']: r for r in rows(release / 'raw/positions.csv')}
-    corrections = json.loads((release / 'source/manufacturing/jlcpcb-rotation-corrections.json').read_text())
-    require(corrections == manifest['rotation_corrections'] and set(corrections) <= set(bom), 'Rotation correction manifest mismatch')
+    corrections_path = release / 'source/manufacturing/jlcpcb-rotation-corrections.json'
+    # The superseded 2026-09-20 package predates the correction record.
+    corrections = json.loads(corrections_path.read_text()) if corrections_path.exists() else {}
+    require(corrections == manifest.get('rotation_corrections', {}) and set(corrections) <= set(bom), 'Rotation correction manifest mismatch')
     netlist = ET.parse(release / 'raw/netlist.xml')
     schematic = {c.get('ref'): c for c in netlist.findall('.//components/comp')}
     expected_nets = collections.defaultdict(dict)
@@ -153,7 +208,9 @@ def verify(release):
                 name = net[0][2] if len(net[0]) > 2 else net_names.get(net[0][1], net[0][1])
                 require(name == expected_nets[ref].get(pad[1]), 'Snapshot pad net mismatch: ' + ref)
     require(dict(technology) == manifest['population']['technology'], 'Technology count differs')
-    require(set(r['Designator'] for r in rows(release / 'pcb/excluded.csv')) == set(footprints) - set(bom), 'Exclusion list differs')
+    excluded = [r['Designator'] for r in rows(release / 'pcb/excluded.csv')]
+    require(set(excluded) == set(footprints) - set(bom), 'Exclusion list differs')
+    require(excluded == population['excluded_pcb_features'], 'Exclusions differ from manufacturing/population.json')
     for name in ['drc', 'erc']:
         report = json.loads((release / f'checks/{name}.json').read_text())
         findings = [v for s in report['sheets'] for v in s['violations']] if name == 'erc' else sum((report[k] for k in ['violations', 'unconnected_items', 'schematic_parity']), [])
@@ -171,7 +228,7 @@ def verify(release):
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter('always')
         stack = LayerStack.open(gerber_zip)
-    parser_warnings = [str(w.message) for w in caught if not issubclass(w.category, ResourceWarning)]
+    parser_warnings = [neutral_warning(str(w.message)) for w in caught if not issubclass(w.category, ResourceWarning)]
     require(all('G90 header statement found after end of header' in w for w in parser_warnings), 'Unexpected Gerber parser warning: ' + str(parser_warnings))
     require(len(stack.copper_layers) == 2, 'Expected two copper layers')
     require(stack.drill_pth is not None and stack.drill_npth is not None, 'Missing separate drill files')
@@ -235,7 +292,14 @@ def verify(release):
 
 
 def package(release):
-    (release / 'README.md').write_text('''# zudo-bus prototype order files
+    manifest = json.loads((release / 'manifest.json').read_text())
+    counts = manifest['population']
+    corrections = ''.join(
+        f'''{ref} includes the user-confirmed +{c['offset_degrees']:g}-degree JLCPCB correction (native {c['expected_native_degrees']:g} to
+CPL {(c['expected_native_degrees'] + c['offset_degrees']) % 360:g} degrees). Do not rotate {ref} another {c['offset_degrees']:g} degrees after uploading this CPL.
+
+''' for ref, c in sorted(manifest.get('rotation_corrections', {}).items()))
+    (release / 'README.md').write_text(f'''# zudo-bus prototype order files
 
 Read ORDER-NOTES.md before checkout. This is an untested prototype package.
 
@@ -248,14 +312,11 @@ Upload separately to JLC3DP:
 - One-piece resin cover: jlc3dp/faston-cover-v2.stl (millimetres, 100% scale)
 
 The outer ZIP is a handoff bundle, not a Gerber upload. Assembly includes all
-52 fitted parts (19 purchasing lines). Review connector soldering, existing
+{counts['parts']} fitted parts ({counts['bom_lines']} purchasing lines). Review connector soldering, existing
 land-pattern caveats, all vendor placements and the missing JP1 mating shunt.
 Stock, order quantities, final material choices and checkout remain unconfirmed.
 
-U1 includes the user-confirmed +180-degree JLCPCB correction (native 270 to
-CPL 90 degrees). Do not rotate U1 another 180 degrees after uploading this CPL.
-
-Checks and previews are included. No electrical/thermal qualification or
+{corrections}Checks and previews are included. No electrical/thermal qualification or
 physical cover fit test is claimed. SHA256SUMS covers every packaged file.
 ''')
     files = [p for p in sorted(release.rglob('*')) if p.is_file() and p.name != 'SHA256SUMS' and p.name != '.DS_Store'
@@ -263,9 +324,7 @@ physical cover fit test is claimed. SHA256SUMS covers every packaged file.
     sums = release / 'SHA256SUMS'
     sums.write_text(''.join(digest(p) + '  ' + str(p.relative_to(release)) + '\n' for p in files))
     bundle = release.parent / f'zudo-bus-order-{release.name}.zip'
-    with zipfile.ZipFile(bundle, 'w', zipfile.ZIP_DEFLATED) as archive:
-        for path in files + [sums]:
-            archive.write(path, str(path.relative_to(release)))
+    write_zip(bundle, [(str(path.relative_to(release)), path) for path in files + [sums]])
     with zipfile.ZipFile(bundle) as archive:
         require(archive.testzip() is None, 'Corrupted handoff ZIP')
         for path in files + [sums]:
@@ -277,9 +336,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('release', type=Path)
     parser.add_argument('--package', action='store_true')
+    parser.add_argument('--archived', action='store_true', help='verify a released package against its own SHA256SUMS and snapshot')
+    parser.add_argument('--population', type=Path, default=POPULATION, help='reviewed population config (tests only)')
     args = parser.parse_args()
     release = args.release.resolve()
-    result = verify(release)
+    guard_archive(release)
+    result = verify(release, args.archived, args.population.resolve())
     print(json.dumps(result, indent=2))
     if args.package:
         print('Packaged:', package(release))

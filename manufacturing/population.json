@@ -1,0 +1,21 @@
+{
+  "description": "Reviewed assembly population for JLCPCB exports. Update 'current' together with components/bom.csv when a reviewed revision changes the fitted parts or board-only features. Archived packages keep the population they were released with. 'reference_package' names the archived package that a clean export of the current design must reproduce (scripts/compare-export.py); set it to null while the design differs from every archived package.",
+  "current": {
+    "reference_package": "2026-09-20-r2",
+    "fitted_parts": 52,
+    "bom_lines": 19,
+    "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "TP1", "TP2", "TP3", "TP4", "TP5", "TP6"]
+  },
+  "archived": {
+    "2026-09-20": {
+      "fitted_parts": 52,
+      "bom_lines": 19,
+      "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "TP1", "TP2", "TP3", "TP4", "TP5", "TP6"]
+    },
+    "2026-09-20-r2": {
+      "fitted_parts": 52,
+      "bom_lines": 19,
+      "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "TP1", "TP2", "TP3", "TP4", "TP5", "TP6"]
+    }
+  }
+}

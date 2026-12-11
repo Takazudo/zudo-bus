@@ -45,6 +45,11 @@
         "docId": "inbox/power-cable-recommendations",
         "title": "Power Cable Recommendations",
         "position": 3
+      },
+      {
+        "docId": "inbox/mechanical-review-2026-12",
+        "title": "Mechanical and Land-Pattern Review (December 2026)",
+        "position": 4
       }
     ],
     "subcategories": []

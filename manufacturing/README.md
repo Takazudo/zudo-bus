@@ -1,8 +1,8 @@
 # Manufacturing exports
 
-Use the corrected package in `jlcpcb/2026-09-20-r2/`. The original `2026-09-20` package is superseded because U1 required a 180° vendor placement correction; do not use its CPL for new uploads. Historical files under `jlcpcb-order-snapshots/` are also not current. Read `ORDER-NOTES.md` before checkout.
+Use `jlcpcb/2026-12-11-r3/` for the current design (protected MOSFET power path, no local +5 V mode). It is prepared and verified but not ordered. The September packages stay immutable: `2026-09-20-r2` is the corrected reference for the order placed on 2026-09-20, and the original `2026-09-20` package is superseded because U1 required a 180° vendor placement correction. Historical files under `jlcpcb-order-snapshots/` are not current. Read the package's `ORDER-NOTES.md` before checkout.
 
-`jlcpcb-rotation-corrections.json` records the confirmed correction, guarded by part number, footprint, side and native angle. U1 remains at 270° in the PCB and exports at 90° in the JLCPCB CPL. Never apply this offset to an already-corrected CPL. The component bodies/pads in the PCB and Gerbers are unchanged.
+`jlcpcb-rotation-corrections.json` records confirmed vendor rotation corrections, guarded by part number, footprint, side and native angle. It is empty for r3: U1, the only corrected part, was removed. The r2 package keeps its own copy (U1 native 270° → CPL 90°). Never apply an offset to an already-corrected CPL.
 
 The reference workflow informed the dated snapshot, independent verification, preview and checksum structure. All data is generated from this repository's working tree. Uncommitted PCB changes are included and identified by hashes; the working design is not rewritten.
 

@@ -12,60 +12,15 @@ For the fitted topology and parts, use the [circuit diagrams](circuit-diagrams.m
 ## System Architecture
 
 ```
-                    ┌──────────────────────────────────────────────────┐
-                    │              zudo-bus Board                      │
-                    │                                                  │
-From PSU ──────────►│  Input Section          Output Section          │
-(FASTON or Screw)   │  ┌─────────┐           ┌─────────────┐          │
-                    │  │ +12V IN │──────────►│ 16-pin IDC  │──► Module
-                    │  │ -12V IN │──────────►│ Headers x8  │
-                    │  │ GND  IN │──────────►│             │          │
-                    │  │ +5V  IN │──┬───────►│             │          │
-                    │  └─────────┘  │        └─────────────┘          │
-                    │               │                                  │
-                    │               │  ┌──────────────────┐           │
-                    │               │  │ +5V LDO Section  │           │
-                    │               │  │                  │           │
-                    │  +12V ────────┼─►│ AMS1117 ─► +5V  │           │
-                    │               │  │                  │           │
-                    │               │  └────────┬─────────┘           │
-                    │               │           │                      │
-                    │               └───────────┤                      │
-                    │                    3-pin  │                      │
-                    │                   jumper  ▼                      │
-                    │                  ┌───────────┐                   │
-                    │                  │ SELECT    │                   │
-                    │                  │ PSU / LDO │                   │
-                    │                  └───────────┘                   │
-                    └──────────────────────────────────────────────────┘
+From PSU (FASTON or screw terminal)
+   +12V in ──► F1 PTC ──► Q1 reverse-polarity MOSFET ──► +12V rail ──┐
+   -12V in ──► F2 PTC ──► Q2 reverse-polarity MOSFET ──► -12V rail ──┼──► 8 × 16-pin IDC headers
+   +5V  in ──► F3 PTC ──► Q3 reverse-polarity MOSFET ──► +5V rail ───┤
+   GND ──────────────────────────────────────────────────────────────┘
+   (TVS, 10 uF, LED and test point on each protected rail)
 ```
 
-## +5V Selection Mechanism
-
-The 3-pin header allows users to select the +5V source:
-
-```
-3-Pin Header Positions:
-┌─────────────────────────────────────┐
-│  Position 1-2: Use LDO output       │
-│  (Generate +5V from +12V)           │
-│                                     │
-│  Position 2-3: Use PSU +5V          │
-│  (Direct from power supply)         │
-│                                     │
-│  No jumper: +5V rail disabled       │
-└─────────────────────────────────────┘
-
-     +5V from LDO    +5V to modules    +5V from PSU
-          │               │                │
-          ▼               ▼                ▼
-        ┌───┐           ┌───┐           ┌───┐
-        │ 1 │───────────│ 2 │───────────│ 3 │
-        └───┘           └───┘           └───┘
-              ▲                   ▲
-           Jumper              Jumper
-           1-2                 2-3
-```
+The +5 V rail comes only from the supply. The optional on-board AMS1117 +5 V mode and its selector were retired in r3 (2026-12-11).
 
 ## Design Rationale
 
@@ -85,19 +40,9 @@ The 3-pin header allows users to select the +5V source:
 - User-friendly for DIY builders
 - Good for permanent installations
 
-### +5V Generation
+### +5V From the Supply Only
 
-Most Eurorack modules only need ±12V. The +5V rail is optional and mainly used by:
-
-- Digital modules with 5V logic
-- Some older module designs
-- Specific manufacturer requirements
-
-By generating +5V on the bus board:
-
-- Reduces load on PSU +5V rail
-- Simpler cable requirements (only 3 wires from PSU)
-- Can be disabled if not needed
+zudo-pd provides a regulated +5 V output, so the bus distributes it directly through the same protection as the 12 V rails. Generating +5 V from +12 V on the bus would spend the shared +12 V budget and add regulator heat and stability questions, so r3 removes it.
 
 ### Component Selection
 

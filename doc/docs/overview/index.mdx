@@ -36,11 +36,9 @@ Current status: eight DEALON DW254P-2X8-L0 shrouded connectors, with [component 
    - 5.08mm screw terminals (easy wire connection)
    - User can choose preferred connection method
 
-2. **+5V Generation**
-   - On-board LDO regulator (AMS1117-5.0; thermal capacity and ceramic-capacitor stability require validation)
-   - Generated from +12V rail
-   - 3-pin header with jumper for ON/OFF selection
-   - Can bypass and use direct +5V from PSU
+2. **Protected Power Path (r3)**
+   - PTC and reverse-polarity MOSFET per rail, with TVS and bulk capacitor after them
+   - +5V comes directly from the supply; the on-board +5V regulator mode was retired
 
 3. **Multiple IDC Outputs**
    - Standard 16-pin Eurorack power connectors

@@ -8,7 +8,7 @@ J101–J104 face the lower long edge; J105–J108 face the upper long edge. Conn
 
 The manufacturer drawing specifies 27.94 mm nominal body length for 16 pins, 2.54 mm row/pin pitch, 0.64 mm square pins and diameter 1.02 mm PCB holes. The housing sits over the board and projects slightly beyond the straight edge. The project footprint includes body, key opening, pin-1 marker, stepped courtyard and supplier STEP model. The STEP model is a visual aid; the [drawing and component record](../components/records/c4749189.md) control dimensions.
 
-TP5 moved from (33.75, 29.75) to (33.75, 28.5) mm, with its connected trace endpoint moved, to retain clearance to J101 and probe access.
+In r3, TP5 was removed with the +5 V selector; TP1–TP3 sit on the protected rails beside their MOSFETs.
 
 ## Physical verification still required
 

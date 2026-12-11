@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "lcsc": "C347462",
+  "manufacturer": "UMW(Youtai Semiconductor Co., Ltd.)",
+  "mpn": "AO4409",
+  "role": "Q3 is the +5 V reverse-polarity P-channel MOSFET between F3 and the protected +5 V rail.",
+  "source": {
+    "manufacturer": "UMW(Youtai Semiconductor Co., Ltd.)",
+    "mpn": "AO4409",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/1a0561fed137f067d03d7cbe21ab64d6.pdf?productCode=C347462",
+    "local_path": "components/sources/C347462.pdf",
+    "sha256": "a144af807a937a5fcfe4a92ac201a4670f4e5fcd24307deac9cd60e43f2d2ba5",
+    "page_count": 8,
+    "retrieved_on": "2026-12-11",
+    "identity_source": "https://www.lcsc.com/product-detail/C347462.html"
+  },
+  "reviewed_page_locators": [
+    1,
+    2
+  ],
+  "facts": [
+    "UMW AO4409: VDS -30 V, VGS +/-20 V, ID -15 A at TA=25 C, SO-8.",
+    "RDS(ON) at most 7.5 mOhm at VGS=-10 V and at most 12 mOhm at VGS=-4.5 V; VGS(th) -1.4 to -2.7 V.",
+    "This is the UMW second-source AO4409 datasheet, not the AOS original; use its own limits."
+  ],
+  "design_decisions": [
+    "Power path (r3, 2026-12): input terminal -> PTC -> reverse-polarity MOSFET -> protected rail, with the TVS and 10 uF bulk capacitor on the protected rail.",
+    "Gate to GND through R6. At a 4.81 V minimum input, VGS is about -4.8 V, inside the 12 mOhm (-4.5 V) row with margin above the -2.7 V maximum threshold.",
+    "Replaces the D6+D8 series-diode path; with native external +5 V only (local AMS1117 mode retired by the owner on 2026-12-11) there is no selector."
+  ],
+  "open_checks": [
+    "Measure drop across Q3 at 0.5 A with the lowest supported +5 V input.",
+    "Confirm the UMW part marking and pinout on reel samples."
+  ],
+  "related_parts": [
+    "C960026",
+    "C908214",
+    "C25804"
+  ],
+  "hardware_tested": false,
+  "placements": [
+    {
+      "reference": "Q3",
+      "value": "AO4409",
+      "symbol": "zudo-bus-power-path:AO4409",
+      "footprint": "zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm",
+      "pins": {
+        "1": "+5V rail",
+        "2": "+5V rail",
+        "3": "+5V rail",
+        "4": "/in-out/Q3_G",
+        "5": "/in-out/+5V_FUSED",
+        "6": "/in-out/+5V_FUSED",
+        "7": "/in-out/+5V_FUSED",
+        "8": "/in-out/+5V_FUSED"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+5V rail",
+          "xy_mm": [
+            28.875,
+            35.905
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "+5V rail",
+          "xy_mm": [
+            28.875,
+            34.635
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "3",
+          "net": "+5V rail",
+          "xy_mm": [
+            28.875,
+            33.365
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "4",
+          "net": "/in-out/Q3_G",
+          "xy_mm": [
+            28.875,
+            32.095
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "5",
+          "net": "/in-out/+5V_FUSED",
+          "xy_mm": [
+            23.925,
+            32.095
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "6",
+          "net": "/in-out/+5V_FUSED",
+          "xy_mm": [
+            23.925,
+            33.365
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "7",
+          "net": "/in-out/+5V_FUSED",
+          "xy_mm": [
+            23.925,
+            34.635
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "8",
+          "net": "/in-out/+5V_FUSED",
+          "xy_mm": [
+            23.925,
+            35.905
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ]
+}

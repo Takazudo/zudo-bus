@@ -3,7 +3,7 @@
   "lcsc": "C15850",
   "manufacturer": "Samsung Electro Mechanics",
   "mpn": "CL21A106KAYNNNE",
-  "role": "C1 is the regulator input bypass/bulk capacitor.",
+  "role": "C1, C3 and C4 are 10 uF bulk capacitors on the protected +12 V, -12 V and +5 V rails.",
   "source": {
     "manufacturer": "Samsung Electro Mechanics",
     "mpn": "CL21A106KAYNNNE",
@@ -28,16 +28,17 @@
     "This is a nonpolar ceramic capacitor. Applied DC voltage, temperature and aging affect available capacitance."
   ],
   "design_decisions": [
-    "Keep close to U1 input and ground; the schematic and PCB use C0805.",
-    "A generic claim that all 25 V X5R capacitors retain 65% at 12 V is unsupported; use the exact part's bias curve."
+    "Place each capacitor beside its rail TVS after the reverse-polarity MOSFET.",
+    "A generic claim that all 25 V X5R capacitors retain 65% at 12 V is unsupported; use the exact part's bias curve.",
+    "Board bulk capacitance per rail is 10 uF plus eight 100 nF bypass capacitors on +/-12 V; PD20 B20 is sized for 150/150/100 uF total load capacitance, so module capacitance is the deciding term."
   ],
   "open_checks": [
-    "Obtain part-specific DC-bias data or measure capacitance at the actual input voltage.",
-    "Scope regulator-input disturbances with the intended cable and PSU."
+    "Obtain part-specific DC-bias data or measure capacitance at 12 V.",
+    "Scope rail startup with representative modules."
   ],
   "related_parts": [
-    "C6187",
-    "C45783"
+    "C353317",
+    "C908214"
   ],
   "hardware_tested": false,
   "placements": [
@@ -55,8 +56,8 @@
           "pin": "1",
           "net": "+12V rail",
           "xy_mm": [
-            17.75,
-            14.0
+            31.25,
+            17.35
           ],
           "size_mm": [
             1.41,
@@ -68,8 +69,84 @@
           "pin": "2",
           "net": "GND",
           "xy_mm": [
-            15.75,
-            14.0
+            31.25,
+            15.35
+          ],
+          "size_mm": [
+            1.41,
+            1.35
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C3",
+      "value": "10uF",
+      "symbol": "samsung-caps:CL21A106KAYNNNE",
+      "footprint": "samsung-caps:C0805",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            28.2,
+            11.95
+          ],
+          "size_mm": [
+            1.41,
+            1.35
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            26.2,
+            11.95
+          ],
+          "size_mm": [
+            1.41,
+            1.35
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C4",
+      "value": "10uF",
+      "symbol": "samsung-caps:CL21A106KAYNNNE",
+      "footprint": "samsung-caps:C0805",
+      "pins": {
+        "1": "+5V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+5V rail",
+          "xy_mm": [
+            30.6,
+            24.4
+          ],
+          "size_mm": [
+            1.41,
+            1.35
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            28.6,
+            24.4
           ],
           "size_mm": [
             1.41,

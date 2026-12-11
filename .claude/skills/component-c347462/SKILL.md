@@ -1,16 +1,16 @@
 ---
-name: component-c64898
-description: Review SM4007PL C64898 in zudo-bus for selection, schematic pin mapping, PCB footprint, ratings, substitution, and unresolved integration checks.
+name: component-c347462
+description: Review AO4409 C347462 in zudo-bus for selection, schematic pin mapping, PCB footprint, ratings, substitution, and unresolved integration checks.
 ---
 
-# SM4007PL (C64898)
+# AO4409 (C347462)
 
-D2, D4 and D6 provide series reverse-polarity blocking.
+Q3 is the +5 V reverse-polarity P-channel MOSFET between F3 and the protected +5 V rail.
 
 Read [record.json](record.json) before changing this part. It contains source hashes and page locators, exact fitted pin/net maps, footprint geometry, design decisions, related parts, and unresolved checks. Read the linked manufacturer PDF for ratings or mechanical changes. Treat facts, design decisions and open checks separately; hardware_tested remains false until bench evidence is recorded.
 
-- Positive rails use anode toward input and cathode toward output. The negative rail's diode direction is reversed relative to the positive rails.
-- These are series blocking diodes, not shunt clamps. Include their loss in rail-voltage and heat budgets.
-- F1's 2 A and F2/F3's 1.5 A hold ratings exceed this diode's 1 A rating; PTC hold current is not a permitted continuous system load.
+- Power path (r3, 2026-12): input terminal -> PTC -> reverse-polarity MOSFET -> protected rail, with the TVS and 10 uF bulk capacitor on the protected rail.
+- Gate to GND through R6. At a 4.81 V minimum input, VGS is about -4.8 V, inside the 12 mOhm (-4.5 V) row with margin above the -2.7 V maximum threshold.
+- Replaces the D6+D8 series-diode path; with native external +5 V only (local AMS1117 mode retired by the owner on 2026-12-11) there is no selector.
 
 For interacting parts, load their component skills named in related_parts. Run the repository component validator after schematic, footprint or BOM changes. Edit components/review-notes.json for maintained research; scripts/components.py generates this bundle and the human page. Never accept a matching package name or a clean ERC/DRC as proof of physical fit or rated-load performance.

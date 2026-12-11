@@ -84,8 +84,8 @@
           "pin": "1",
           "net": "+12V rail",
           "xy_mm": [
-            21.5,
-            2.16
+            34.6,
+            17.9
           ],
           "size_mm": [
             1.5,
@@ -108,8 +108,8 @@
           "pin": "1",
           "net": "-12V rail",
           "xy_mm": [
-            18.5,
-            2.16
+            30.6,
+            9.6
           ],
           "size_mm": [
             1.5,
@@ -121,67 +121,19 @@
     },
     {
       "reference": "TP3",
-      "value": "TestPoint +5V IN",
-      "symbol": "Connector:TestPoint",
-      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
-      "pins": {
-        "1": "+5V PSU"
-      },
-      "pads": [
-        {
-          "pin": "1",
-          "net": "+5V PSU",
-          "xy_mm": [
-            20.0,
-            36.75
-          ],
-          "size_mm": [
-            1.5,
-            1.5
-          ],
-          "drill_mm": 0.0
-        }
-      ]
-    },
-    {
-      "reference": "TP4",
-      "value": "TestPoint LDO +5V",
-      "symbol": "Connector:TestPoint",
-      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
-      "pins": {
-        "1": "Net-(D7-A)"
-      },
-      "pads": [
-        {
-          "pin": "1",
-          "net": "Net-(D7-A)",
-          "xy_mm": [
-            24.5,
-            2.16
-          ],
-          "size_mm": [
-            1.5,
-            1.5
-          ],
-          "drill_mm": 0.0
-        }
-      ]
-    },
-    {
-      "reference": "TP5",
       "value": "TestPoint +5V Rail",
       "symbol": "Connector:TestPoint",
       "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
       "pins": {
-        "1": "Net-(F4-Pad1)"
+        "1": "+5V rail"
       },
       "pads": [
         {
           "pin": "1",
-          "net": "Net-(F4-Pad1)",
+          "net": "+5V rail",
           "xy_mm": [
-            33.75,
-            28.5
+            31.0,
+            29.0
           ],
           "size_mm": [
             1.5,
@@ -204,8 +156,8 @@
           "pin": "1",
           "net": "GND",
           "xy_mm": [
-            27.5,
-            2.16
+            14.0,
+            22.5
           ],
           "size_mm": [
             1.5,
@@ -218,8 +170,8 @@
   ],
   "hardware_tested": false,
   "open_checks": [
-    "Check M3 screw-head and standoff clearance in the enclosure.",
-    "TP5 measures the selector output before F4; measure the final 5 V at a connector.",
+    "Check M3 screw-head, washer and standoff clearance in the enclosure; scripts/check-mechanical.py covers the board-side envelopes.",
+    "TP1, TP2 and TP3 measure the protected +12 V, -12 V and +5 V rails after the MOSFETs; TP6 is GND. Measure delivered voltage at the nearest and farthest connector as well.",
     "Use insulated probes; continuity and rail isolation must be checked before applying power."
   ]
 }

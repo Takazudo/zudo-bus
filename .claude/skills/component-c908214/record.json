@@ -3,7 +3,7 @@
   "lcsc": "C908214",
   "manufacturer": "FUXINSEMI",
   "mpn": "SMF5.0CA",
-  "role": "D5 is the external 5 V input's bidirectional transient suppressor.",
+  "role": "D5 is the protected +5 V rail bidirectional transient suppressor.",
   "source": {
     "manufacturer": "FUXINSEMI",
     "mpn": "SMF5.0CA",
@@ -27,17 +27,17 @@
   ],
   "design_decisions": [
     "Correct the previous 11.7 A pulse-current claim; use the exact manufacturer's table.",
-    "The existing design uses the project's SOD-123FL-named footprint. Similar package names are not proof of land-pattern compatibility.",
     "A 9.2 V clamp cannot by itself protect every nominal 5 V load.",
-    "Measured pad centres are 3.40 mm apart with 1.20 by 1.40 mm lands. These overlap the nominal SOD-123 terminal envelope; this dimensional check does not establish assembly tolerance or solder-joint acceptance."
+    "D5 now uses the SOD-123 land zudo-bus:D_SOD-123 (KiCad D_SOD-123 geometry) instead of the SOD-123FL land.",
+    "D5 is after F3 and Q3; the 5.20 V PD15 maximum is above the 5.0 V standoff but below the 6.40 V minimum breakdown, so leakage must be checked on the bench."
   ],
   "open_checks": [
-    "Confirm the actual D5 land pattern and solder-joint acceptance against this SOD-123 drawing before assembly.",
-    "D5 is before F3, directly across the raw supply. Validate upstream current limiting/fusing for a shorted TVS, normal-supply tolerance and transient residual voltage."
+    "Measure D5 leakage at 5.20 V and confirm the solder joint on the SOD-123 land.",
+    "Validate transient residual voltage at the farthest connector."
   ],
   "related_parts": [
-    "C883154",
-    "C64898"
+    "C960026",
+    "C347462"
   ],
   "hardware_tested": false,
   "placements": [
@@ -45,22 +45,22 @@
       "reference": "D5",
       "value": "SMF5.0CA_C908214",
       "symbol": "zudo-bus-protection:SMF5.0CA_C908214",
-      "footprint": "zudo-bus:SOD-123FL_L2.8-W1.8-LS3.7-BI",
+      "footprint": "zudo-bus:D_SOD-123",
       "pins": {
-        "1": "+5V in",
+        "1": "+5V rail",
         "2": "GND"
       },
       "pads": [
         {
           "pin": "1",
-          "net": "+5V in",
+          "net": "+5V rail",
           "xy_mm": [
-            8.75,
-            33.55
+            30.65,
+            26.5
           ],
           "size_mm": [
-            1.2,
-            1.4
+            0.9,
+            1.2
           ],
           "drill_mm": 0.0
         },
@@ -68,12 +68,12 @@
           "pin": "2",
           "net": "GND",
           "xy_mm": [
-            8.75,
-            36.95
+            27.35,
+            26.5
           ],
           "size_mm": [
-            1.2,
-            1.4
+            0.9,
+            1.2
           ],
           "drill_mm": 0.0
         }

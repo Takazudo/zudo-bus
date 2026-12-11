@@ -32,9 +32,7 @@
     "Establish mating receptacle, wire, insertion-force and strain-relief requirements; test chain current separately from protected module current."
   ],
   "related_parts": [
-    "C8465",
-    "C960026",
-    "C883154"
+    "C960026"
   ],
   "hardware_tested": false,
   "placements": [

@@ -3,7 +3,7 @@
   "lcsc": "C25623",
   "manufacturer": "UNI ROYAL Uniroyal Elec",
   "mpn": "0805W8J0102T5E",
-  "role": "R1-R3 limit current through the rail indicator LEDs.",
+  "role": "R3 limits current through the +5 V rail indicator LED.",
   "source": {
     "manufacturer": "UNI ROYAL Uniroyal Elec",
     "mpn": "0805W8J0102T5E",
@@ -25,95 +25,16 @@
   ],
   "design_decisions": [
     "Correct the stale 0603 symbol identity in the human BOM while retaining the fitted 0805 footprint and C25623.",
-    "At a nominal 12 V rail and 2 V LED drop, current is about 10 mA and resistor dissipation about 0.10 W; that is close enough to 0.125 W to require worst-case analysis."
+    "At 5.20 V maximum and 2.7 V minimum LED Vf the current is about 2.6 mA and dissipation about 7 mW; R1 and R2 moved to 2.2 kOhm C17520."
   ],
   "open_checks": [
-    "Calculate (Vrail-Vf)^2/R using maximum rail voltage, minimum LED Vf and minimum resistor value, then apply ambient derating.",
-    "Measure enclosure temperatures and brightness before accepting these values for production."
+    "Check LED3 brightness at the lowest supported +5 V (4.81 V) where current falls to about 1.4 mA."
   ],
   "related_parts": [
-    "C2286",
-    "C19171392",
     "C5382145"
   ],
   "hardware_tested": false,
   "placements": [
-    {
-      "reference": "R1",
-      "value": "1k",
-      "symbol": ":0805W8J0102T5E_1",
-      "footprint": "easyeda2kicad:R0805",
-      "pins": {
-        "1": "Net-(LED1-A)",
-        "2": "GND"
-      },
-      "pads": [
-        {
-          "pin": "1",
-          "net": "Net-(LED1-A)",
-          "xy_mm": [
-            28.5,
-            8.25
-          ],
-          "size_mm": [
-            1.13,
-            1.38
-          ],
-          "drill_mm": 0.0
-        },
-        {
-          "pin": "2",
-          "net": "GND",
-          "xy_mm": [
-            26.5,
-            8.25
-          ],
-          "size_mm": [
-            1.13,
-            1.38
-          ],
-          "drill_mm": 0.0
-        }
-      ]
-    },
-    {
-      "reference": "R2",
-      "value": "1k",
-      "symbol": ":0805W8J0102T5E_1",
-      "footprint": "easyeda2kicad:R0805",
-      "pins": {
-        "1": "Net-(LED2-K)",
-        "2": "GND"
-      },
-      "pads": [
-        {
-          "pin": "1",
-          "net": "Net-(LED2-K)",
-          "xy_mm": [
-            27.5,
-            18.0
-          ],
-          "size_mm": [
-            1.13,
-            1.38
-          ],
-          "drill_mm": 0.0
-        },
-        {
-          "pin": "2",
-          "net": "GND",
-          "xy_mm": [
-            27.5,
-            20.0
-          ],
-          "size_mm": [
-            1.13,
-            1.38
-          ],
-          "drill_mm": 0.0
-        }
-      ]
-    },
     {
       "reference": "R3",
       "value": "1k",
@@ -128,8 +49,8 @@
           "pin": "1",
           "net": "Net-(LED3--)",
           "xy_mm": [
-            25.25,
-            16.75
+            26.1,
+            22.6
           ],
           "size_mm": [
             1.13,
@@ -141,8 +62,8 @@
           "pin": "2",
           "net": "GND",
           "xy_mm": [
-            25.25,
-            18.75
+            24.1,
+            22.6
           ],
           "size_mm": [
             1.13,

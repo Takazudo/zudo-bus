@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "lcsc": "C260889",
+  "manufacturer": "Diodes Incorporated",
+  "mpn": "BZT52C15S-7-F",
+  "role": "D9 clamps the Q2 gate-source voltage.",
+  "source": {
+    "manufacturer": "Diodes Incorporated",
+    "mpn": "BZT52C15S-7-F",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/e91584fb3d2d85e136baa2628fef5f07.pdf?productCode=C260889",
+    "local_path": "components/sources/C260889.pdf",
+    "sha256": "2c741d3bc71639b70c60d6a7aa891bf334b893def155516d1987a0e20fb329af",
+    "page_count": 5,
+    "retrieved_on": "2026-12-11",
+    "identity_source": "https://www.lcsc.com/product-detail/C260889.html"
+  },
+  "reviewed_page_locators": [
+    1,
+    2
+  ],
+  "facts": [
+    "Diodes Inc. BZT52C15S-7-F: SOD-323, 200 mW, VZ 13.8-15.6 V at IZT 5 mA, IR 0.1 uA at VR 10.5 V."
+  ],
+  "design_decisions": [
+    "Cathode (pin 1) on Q2 gate, anode (pin 2) on the -12 V rail (Q2 source). Normal VGS (up to 12.37 V from PD15) stays below the minimum VZ.",
+    "R5 limits zener current during transients; with a 19.9 V TVS clamp the current is below 1 mA."
+  ],
+  "open_checks": [
+    "Check zener leakage at the highest normal -12 V magnitude does not reduce Q2 enhancement."
+  ],
+  "related_parts": [
+    "C87410",
+    "C25804"
+  ],
+  "hardware_tested": false,
+  "placements": [
+    {
+      "reference": "D9",
+      "value": "BZT52C15S-7-F",
+      "symbol": "zudo-bus-power-path:BZT52C15S-7-F",
+      "footprint": "zudo-bus:D_SOD-323",
+      "pins": {
+        "1": "/in-out/Q2_G",
+        "2": "-12V rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "/in-out/Q2_G",
+          "xy_mm": [
+            28.55,
+            1.2
+          ],
+          "size_mm": [
+            0.6,
+            0.45
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "-12V rail",
+          "xy_mm": [
+            30.65,
+            1.2
+          ],
+          "size_mm": [
+            0.6,
+            0.45
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ]
+}

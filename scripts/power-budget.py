@@ -89,11 +89,11 @@ DIODE = {
     },
 }
 
-# AOS datasheets: RDS(on) max at 25 C for the stated gate drive, and the
-# max(125 C)/max(25 C) ratio from the 10 V/20 V rows, interpolated to 100 C.
+# Maximum RDS(on) at 25 C for the stated gate drive, scaled linearly to 100 C.
 MOSFET = {
     'AO4407A': {'rds25': 0.013, 'vgs': -10.0, 'ratio125': 15.0 / 11.0},
     'AO4468': {'rds25': 0.017, 'vgs': 10.0, 'ratio125': 24.0 / 17.0},
+    # UMW C347462 p.2 gives 12 mOhm. The inherited hot ratio is a sensitivity assumption.
     'AO4409': {'rds25': 0.012, 'vgs': -4.5, 'ratio125': 11.5 / 7.5},
 }
 MOSFET_TJ_C = 100.0
@@ -214,7 +214,7 @@ PROFILES = {
     # Revised power path (r3): input -> reverse-polarity MOSFET -> rail; bus PTCs removed.
     'revised': {
         'board': 'zudo-bus.kicad_pcb',
-        'description': 'Revised board r3: AO4407A / AO4468 / AO4409 reverse-polarity MOSFET per rail, no bus PTC; local +5 V mode retired.',
+        'description': 'Revised power path: AO4407A / AO4468 / AO4409 reverse-polarity MOSFET per rail, no bus PTC; local +5 V mode retired.',
         'rails': _revised_rails(),
         'ground': {'net': 'GND', 'input': {'screw': ['P1.1'], 'faston': ['P4.*']}},
     },
@@ -380,7 +380,7 @@ def _dot(x, y):
 
 
 def _laplacian_solve(a, b, g, m, ref, rhs):
-    """Solve L x = rhs with x[ref] = 0. Dense for small nets, Jacobi-PCG otherwise."""
+    """Solve L x = rhs with x[ref] = 0. Use sparse LU for board planes when SciPy is installed."""
     if m <= 4000:
         lap = np.zeros((m, m))
         np.add.at(lap, (a, a), g)
@@ -392,6 +392,23 @@ def _laplacian_solve(a, b, g, m, ref, rhs):
         x = np.zeros_like(rhs)
         x[keep] = np.linalg.solve(lap[np.ix_(keep, keep)], rhs[keep])
         return x
+    if m > 20000:
+        try:
+            from scipy.sparse import coo_matrix
+            from scipy.sparse.linalg import splu
+        except ImportError:
+            pass
+        else:
+            rows = np.concatenate((a, b, a, b))
+            cols = np.concatenate((a, b, b, a))
+            values = np.concatenate((g, g, -g, -g))
+            lap = coo_matrix((values, (rows, cols)), shape=(m, m)).tocsc()
+            keep = np.arange(m) != ref
+            x = np.zeros_like(rhs)
+            x[keep] = splu(lap[keep][:, keep]).solve(rhs[keep])
+            if np.linalg.norm((lap @ x - rhs)[keep]) > PCG_TOL * np.linalg.norm(rhs):
+                raise RuntimeError('Sparse solution failed residual check')
+            return x
     diag = np.bincount(a, g, m) + np.bincount(b, g, m)
     diag[ref] = 1.0
 
@@ -797,6 +814,10 @@ def _rows(nw, v, t):
         row = {'net': nw.net, 'kind': info['kind'], 'current_a': float(cur[k]), 'rise_k': float(rise[k])}
         if info['kind'] == 'via':
             row.update({'at': info['xy'], 'width_mm': info['drill_mm']})
+            row['branches'] = [
+                {'at': nw.einfo[j]['xy'], 'current_a': float(cur[j]), 'rise_k': float(rise[j])}
+                for j in np.flatnonzero(via)
+            ]
         else:
             row.update({'layer': info['layer'], 'at': info['from'], 'to': info['to'], 'width_mm': info['width_mm'], 'a_per_mm': float(cur[k]) / info['width_mm']})
         rows.append(row)
@@ -819,13 +840,17 @@ def single(k):
 EQUAL = [1.0 / len(HEADERS)] * len(HEADERS)
 
 
-def load_cases(budget, kind):
-    """Nearest and farthest header per rail by copper resistance, plus equal shares."""
+def load_cases():
+    return {**{header: single(k) for k, header in enumerate(HEADERS)}, 'equal': EQUAL}
+
+
+def resistance_extremes(budget, kind):
+    """Legacy report labels only. Thermal extrema need not coincide with these."""
     cases = {}
     for rail in RAILS:
         series, mat = budget.rail_copper(rail, kind)
         diag = np.diag(mat) + series + np.diag(budget.ground_matrix(kind))
-        cases[rail] = {'nearest': int(np.argmin(diag)), 'farthest': int(np.argmax(diag))}
+        cases[rail] = {'nearest': HEADERS[np.argmin(diag)], 'farthest': HEADERS[np.argmax(diag)]}
     return cases
 
 
@@ -834,6 +859,8 @@ def run(profile_name, board_path=None, cell_mm=0.25, refill=True):
     profile = PROFILES[profile_name]
     path = Path(board_path) if board_path else ROOT / profile['board']
     board = pcb.LoadBoard(str(path))
+    if board is None:
+        raise ValueError(f'KiCad failed to load {path}')
     if refill:
         pcb.ZONE_FILLER(board).Fill(board.Zones())
     results = {'profile': profile_name, 'description': profile['description'], 'board': str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
@@ -859,40 +886,48 @@ def evaluate_all(budget, t):
         g = budget.ground_matrix(kind)
         res['GND'] = {'header_ohm': {h: float(g[k, k]) for k, h in enumerate(HEADERS)}, 'chain_through_ohm': budget.ground_chain_through(kind)}
         out['resistance'][kind] = res
-        cases = load_cases(budget, kind)
+        extremes = resistance_extremes(budget, kind)
+        out.setdefault('cases', {})[kind] = extremes
         for mode, m in MODES.items():
+            currents = m['current']
+            returns = out['modes'].setdefault(mode, {}).setdefault(kind, {})
             for ret in ('magnitude', 'signed'):
-                for case in ('nearest', 'farthest', 'equal'):
-                    rows = {}
-                    for rail in RAILS:
-                        w = EQUAL if case == 'equal' else single(cases[rail][case])
-                        rows[rail] = budget.evaluate(m['current'], kind, w, ret)[rail]
-                    out['modes'].setdefault(mode, {}).setdefault(kind, {}).setdefault(ret, {})[case] = rows
-        for mode, m in MODES.items():
-            worst = []
-            for rail in RAILS:
-                for case in ('nearest', 'farthest'):
-                    worst.extend(budget.segment_heating(rail, kind, m['current'][rail], single(cases[rail][case])))
-            ret = sum(abs(m['current'][r]) for r in RAILS)
-            for case in ('nearest', 'farthest'):
-                k = cases['+12V'][case]
-                worst.extend(budget.ground_heating(kind, ret, single(k)))
-            _merge(out['heating'].setdefault(mode, {}), worst)
+                cases = {case: budget.evaluate(currents, kind, w, ret) for case, w in load_cases().items()}
+                for label in ('nearest', 'farthest'):
+                    cases[label] = {rail: cases[extremes[rail][label]][rail] for rail in RAILS}
+                returns[ret] = cases
+            screen_loads(out, budget, kind, mode, currents)
         for name, amps in FAULTS.items():
-            worst = []
-            for rail in RAILS:
-                for case in ('nearest', 'farthest'):
-                    worst.extend(budget.segment_heating(rail, kind, amps, single(cases[rail][case])))
-                    worst.extend(budget.ground_heating(kind, amps, single(cases[rail][case])))
-            _merge(out['faults'].setdefault(name, {}), worst)
-        typ = {}
-        currents = MODES['M1']['current']
-        for case in ('nearest', 'farthest', 'equal'):
-            w = EQUAL if case == 'equal' else single(cases['+5V'][case])
-            typ[case] = 5.0 - budget.evaluate(currents, kind, w, 'magnitude', model='typ25')['+5V']['total_v']
+            screen_loads(out, budget, kind, name, dict.fromkeys(RAILS, amps), fault=True)
+        typ = {case: 5.0 - budget.evaluate(MODES['M1']['current'], kind, w, 'magnitude',
+                                           model='typ25')['+5V']['total_v']
+               for case, w in load_cases().items()}
+        typ.update({label: typ[header] for label, header in extremes['+5V'].items()})
         out.setdefault('typ5v', {})[kind] = typ
-        out['cases'] = {kind: {r: {c: HEADERS[i] for c, i in v.items()} for r, v in load_cases(budget, kind).items()} for kind in ('screw', 'faston')}
     return out
+
+
+def screen_loads(out, budget, kind, name, currents, fault=False):
+    """Compare simultaneous operating loads or independent one-rail faults."""
+    summary = out['faults' if fault else 'heating'].setdefault(name, {})
+    cases = out.setdefault('screens', {}).setdefault(name, {}).setdefault(kind, {})
+    # Each fault uses the same single-rail return, so solve GND once per distribution.
+    ret = next(iter(currents.values())) if fault else sum(map(abs, currents.values()))
+    for case, w in load_cases().items():
+        rows = budget.ground_heating(kind, ret, w)
+        losses = {}
+        for rail in RAILS:
+            rows.extend(budget.segment_heating(rail, kind, currents[rail], w))
+            if fault:
+                isolated = dict.fromkeys(RAILS, 0.0)
+                isolated[rail] = currents[rail]
+                losses[rail] = budget.evaluate(isolated, kind, w, 'magnitude')[rail]
+        for row in rows:
+            row.update(input=kind, case=case)
+        cases[case] = {'elements': rows, 'return_a': ret}
+        if fault:
+            cases[case]['single_rail_losses'] = losses
+        _merge(summary, rows)
 
 
 def _merge(store, rows):
@@ -994,7 +1029,7 @@ def end_to_end(results, label='2oz', kind='screw', mode='M1'):
         rail_path = (ribbon_c + 2 * HARNESS['idc_contact_ohm']) / 2      # two conductors per rail
         gnd_path = (ribbon_c + 2 * HARNESS['idc_contact_ohm']) / 6       # six GND conductors
         ribbon = per_header * rail_path + ret_i / len(HEADERS) * gnd_path
-        bus = max(modes[c][rail]['total_v'] for c in ('nearest', 'farthest', 'equal'))
+        bus = max(modes[c][rail]['total_v'] for c in load_cases())
         low = SOURCE_BAND[rail][0]
         load = low - harness - bus - ribbon
         rows[rail] = {'source_min_v': low, 'harness_v': harness, 'bus_v': bus, 'ribbon_v': ribbon, 'load_end_v': load,
@@ -1012,7 +1047,7 @@ def markdown(results):
     add(f"Profile `{results['profile']}`: {results['description']}")
     add('')
     for label, data in results['copper'].items():
-        add(f"### Copper {label} ({data['thickness_um']:.1f} um finished, {COPPER_TEMP_C:.0f} C)")
+        add(f"### Copper {label} ({data['thickness_um']:.1f} um modelled after tolerance, {COPPER_TEMP_C:.0f} C)")
         add('')
         add('Copper-only resistance, input terminal to header (rail path, mOhm), with GND return:')
         add('')
@@ -1027,14 +1062,14 @@ def markdown(results):
                 add(f"| {kind} | {rail} | {r['series_ohm'] * 1e3:.1f} | {n} {r['header_ohm'][n] * 1e3:.1f} | {f} {r['header_ohm'][f] * 1e3:.1f} | "
                     f"{min(gh.values()) * 1e3:.1f}–{max(gh.values()) * 1e3:.1f} | {r['chain_through_ohm'] * 1e3:.1f} / {res['GND']['chain_through_ohm'] * 1e3:.1f} |")
         add('')
-        add('Bus loss (mV) against the 200 mV rail+return allocation, worst header of each case, return as the sum of rail magnitudes (signed-balanced in brackets). Parts use datasheet maxima.')
+        add('Bus loss (mV) against the 200 mV rail+return allocation, worst header of each case, return as the sum of rail magnitudes (signed-balanced in brackets). Parts use the profile limits and assumed temperature scaling.')
         add('')
         add('| Mode | Input | Rail | Case | Copper | Parts | Return | Total | Result |')
         add('| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |')
         for mode, kinds in data['modes'].items():
             for kind, rets in kinds.items():
                 for rail in RAILS:
-                    for case in ('nearest', 'farthest', 'equal'):
+                    for case in load_cases():
                         r = rets['magnitude'][case][rail]
                         s = rets['signed'][case][rail]
                         verdict = 'pass' if r['total_v'] <= BUS_ALLOWANCE_V else 'FAIL'
@@ -1044,8 +1079,8 @@ def markdown(results):
         cols = list(data['heating']) + list(data['faults'])
         names = [f'{m} ({"/".join(f"{x:g}" for x in MODES[m]["current"].values())} A)' for m in data['heating']] + [f'{FAULTS[f]:g} A fault' for f in data['faults']]
         nets = sorted({n for d in list(data['heating'].values()) + list(data['faults'].values()) for n in d})
-        add('Worst copper element per net (IPC-2221 external screen, rise in K at the element with the highest rise; '
-            'all claimed current at the nearest or farthest header, both input types; faults are one rail at a time with its return):')
+        add('Worst copper rise per net in K from the IPC-2221 external screen. We evaluate '
+            'each header individually and equal shares, both inputs. Faults use one rail at a time with its return. These steady-state screens do not predict pulse temperatures or source clearing times.')
         add('')
         add('| Net | ' + ' | '.join(names) + ' |')
         add('| --- |' + ' ---: |' * len(names))
@@ -1057,7 +1092,7 @@ def markdown(results):
                 cells.append('–' if r is None else f"{r['rise_k']:.1f} ({r['width_mm']:.2f} mm, {r['current_a']:.2f} A)")
             add(f'| {net} | ' + ' | '.join(cells) + ' |')
         add('')
-        add(f'Hottest via per net (single via, barrel screened as a {VIA_PLATING_UM:.0f} um conductor of equal area; current A / rise K):')
+        add(f'Hottest via per net, assuming {VIA_PLATING_UM:.0f} µm plating. Cells show current in A, rise in K, coordinates in mm, input and distribution.')
         add('')
         add('| Net | ' + ' | '.join(names) + ' |')
         add('| --- |' + ' ---: |' * len(names))
@@ -1066,7 +1101,7 @@ def markdown(results):
             for c in cols:
                 src = data['heating'].get(c, data['faults'].get(c, {}))
                 r = src.get(net, {}).get('via')
-                cells.append('–' if r is None else f"{r['current_a']:.2f} / {r['rise_k']:.0f} at ({r['at'][0]:.1f}, {r['at'][1]:.1f})")
+                cells.append('–' if r is None else f"{r['current_a']:.2f} / {r['rise_k']:.1f} at ({r['at'][0]}, {r['at'][1]}) {r['input']} {r['case']}")
             add(f'| {net} | ' + ' | '.join(cells) + ' |')
         add('')
         t5 = data.get('typ5v')

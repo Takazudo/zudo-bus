@@ -49,13 +49,13 @@ At the worst M1 header for each path the loss breaks down as follows, in mV. Cop
 
 The old r3 check sampled the nearest and farthest headers by resistance. On −12 V it reported 11.4 K at J104 in a 3 A fault screen. J101, J102 and J103 each drove a single via at 3 A for a **55.2 K** screen. The archived-board regression now loads all eight headers and verifies the 13 original full-current rail vias.
 
-The values below are the largest individual barrel currents and corresponding IPC-2221 external-conductor rise estimates under a sustained 3 A single-rail load. Coordinates are in KiCad millimetres. Parallel vias share current according to the network geometry.
+The values below are the largest individual barrel currents and corresponding IPC-2221 external-conductor rise estimates under a sustained 3 A single-rail load. Coordinates are in KiCad millimetres. Parallel vias share current according to the network geometry. For tied rises within 1e-9 K, the report lists the first element in board order and the first matching load case.
 
 | Protected rail | r3 A / K | r4 A / K | r4 location | r4 case |
 | --- | ---: | ---: | --- | --- |
-| +12V | 3.00 / 55.2 | 1.77 / 16.7 | 151.35, 23.9 | J104 |
-| -12V | 3.00 / 55.2 | 1.55 / 12.3 | 92.9, 18.55 | J102 |
-| +5V | 3.00 / 55.2 | 1.77 / 16.7 | 41.782675, 16.20302 | J105 |
+| +12V | 3.00 / 55.2 | 1.77 / 16.7 | 79.75, 23.7 | J102 |
+| -12V | 3.00 / 55.2 | 1.55 / 12.3 | 56.4, 18.55 | J101 |
+| +5V | 3.00 / 55.2 | 1.77 / 16.7 | 41.782675, 16.20302 | J102 |
 
 ### Check trace necks and input transitions separately
 

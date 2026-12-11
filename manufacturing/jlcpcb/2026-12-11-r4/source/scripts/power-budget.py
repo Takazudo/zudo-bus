@@ -798,6 +798,16 @@ class Budget:
         return _rows(self.gnet, v, self.t)
 
 
+# Series segments can differ by roundoff across BLAS builds. Keep the first
+# tied location in board order without rounding the actual reported results.
+RISE_TIE_K = 1e-9
+
+
+def hottest_index(rise, mask):
+    peak = np.max(rise[mask])
+    return int(np.flatnonzero(mask & (rise >= peak - RISE_TIE_K))[0])
+
+
 def _rows(nw, v, t):
     """Worst copper element and worst via of one net, both ranked by screened rise."""
     cur = np.abs(nw.branch_currents(v))
@@ -809,7 +819,7 @@ def _rows(nw, v, t):
     for mask, key in ((~via, rise), (via, rise)):
         if not mask.any():
             continue
-        k = int(np.flatnonzero(mask)[np.argmax(key[mask])])
+        k = hottest_index(key, mask)
         info = nw.einfo[k]
         row = {'net': nw.net, 'kind': info['kind'], 'current_a': float(cur[k]), 'rise_k': float(rise[k])}
         if info['kind'] == 'via':
@@ -936,7 +946,7 @@ def _merge(store, rows):
         slot = store.setdefault(r['net'], {})
         key = 'via' if r['kind'] == 'via' else 'copper'
         metric = 'rise_k'
-        if key not in slot or r[metric] > slot[key][metric]:
+        if key not in slot or r[metric] > slot[key][metric] + RISE_TIE_K:
             slot[key] = r
 
 

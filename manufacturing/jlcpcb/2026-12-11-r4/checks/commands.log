@@ -1,7 +1,7 @@
 $ /tmp/bus-bin/kpython <project>/scripts/components.py --check
 Verified 39 artifacts; 17 purchasing parts, 49 purchased placements, 14 board features; all fitted pins match the netlist.
 
-$ /tmp/bus-bin/kpython <project>/scripts/power-budget.py --profile revised --json /tmp/bus-final-ref/2026-12-11-r4/checks/power-budget.json
+$ /tmp/bus-bin/kpython <project>/scripts/power-budget.py --profile revised --json /tmp/bus-final-ties/2026-12-11-r4/checks/power-budget.json
 Profile `revised`: Revised power path: AO4407A / AO4468 / AO4409 reverse-polarity MOSFET per rail, no bus PTC; local +5 V mode retired.
 
 ### Copper 2oz (63.0 um modelled after tolerance, 60 C)
@@ -201,11 +201,11 @@ Hottest via per net, assuming 18 µm plating. Cells show current in A, rise in K
 | Net | M1 (1.2/0.8/0.5 A) | M2 (1.7/1.6/0.3 A) | M2-T (2/1.9/0.4 A) | 3 A fault | 2.1 A fault | 4 A fault |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | +12V in | – | – | – | – | – | – |
-| +12V rail | 0.71 / 2.1 at (151.35, 23.9) screw J104 | 1.01 / 4.6 at (151.35, 23.9) screw J104 | 1.18 / 6.7 at (151.35, 23.9) screw J104 | 1.77 / 16.7 at (151.35, 23.9) screw J104 | 1.24 / 7.4 at (151.35, 23.9) screw J104 | 2.37 / 32.2 at (151.35, 23.9) screw J104 |
+| +12V rail | 0.71 / 2.1 at (79.75, 23.7) screw J102 | 1.01 / 4.6 at (79.75, 23.7) screw J102 | 1.18 / 6.7 at (79.75, 23.7) screw J102 | 1.77 / 16.7 at (79.75, 23.7) screw J102 | 1.24 / 7.4 at (79.75, 23.7) screw J102 | 2.37 / 32.2 at (79.75, 23.7) screw J102 |
 | +5V in | – | – | – | – | – | – |
-| +5V rail | 0.30 / 0.3 at (41.782675, 16.20302) screw J105 | 0.18 / 0.1 at (41.782675, 16.20302) screw J105 | 0.24 / 0.2 at (41.782675, 16.20302) screw J105 | 1.77 / 16.7 at (41.782675, 16.20302) screw J105 | 1.24 / 7.4 at (41.782675, 16.20302) screw J105 | 2.37 / 32.2 at (41.782675, 16.20302) screw J105 |
+| +5V rail | 0.30 / 0.3 at (41.782675, 16.20302) screw J102 | 0.18 / 0.1 at (41.782675, 16.20302) screw J102 | 0.24 / 0.2 at (41.782675, 16.20302) screw J102 | 1.77 / 16.7 at (41.782675, 16.20302) screw J102 | 1.24 / 7.4 at (41.782675, 16.20302) screw J102 | 2.37 / 32.2 at (41.782675, 16.20302) screw J102 |
 | -12V in | 0.42 / 0.3 at (33.6, 22.35) faston J101 | 0.83 / 1.3 at (33.6, 22.35) faston J101 | 0.99 / 1.9 at (33.6, 22.35) faston J101 | 1.56 / 5.4 at (33.6, 22.35) faston J101 | 1.09 / 2.4 at (33.6, 22.35) faston J101 | 2.08 / 10.4 at (33.6, 22.35) faston J101 |
-| -12V rail | 0.41 / 0.6 at (92.9, 18.55) screw J102 | 0.83 / 2.9 at (92.9, 18.55) screw J102 | 0.98 / 4.3 at (92.9, 18.55) screw J102 | 1.55 / 12.3 at (92.9, 18.55) screw J102 | 1.08 / 5.4 at (92.9, 18.55) screw J102 | 2.06 / 23.6 at (92.9, 18.55) screw J102 |
+| -12V rail | 0.41 / 0.6 at (56.4, 18.55) screw J101 | 0.83 / 2.9 at (56.4, 18.55) screw J101 | 0.98 / 4.3 at (56.4, 18.55) screw J101 | 1.55 / 12.3 at (56.4, 18.55) screw J101 | 1.08 / 5.4 at (56.4, 18.55) screw J101 | 2.06 / 23.6 at (56.4, 18.55) screw J101 |
 | GND | 0.04 / 0.0 at (160.5, 23.7) faston J104 | 0.06 / 0.0 at (160.5, 23.7) faston J104 | 0.07 / 0.0 at (160.5, 23.7) faston J104 | 0.05 / 0.0 at (160.5, 23.7) faston J104 | 0.03 / 0.0 at (160.5, 23.7) faston J104 | 0.07 / 0.0 at (160.5, 23.7) faston J104 |
 
 External +5 V delivered at 5.00 V input, 0.5 A, datasheet typical diode curves at 25 C, any PTC at R1max, copper, return as above:
@@ -412,11 +412,11 @@ Hottest via per net, assuming 18 µm plating. Cells show current in A, rise in K
 | Net | M1 (1.2/0.8/0.5 A) | M2 (1.7/1.6/0.3 A) | M2-T (2/1.9/0.4 A) | 3 A fault | 2.1 A fault | 4 A fault |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | +12V in | – | – | – | – | – | – |
-| +12V rail | 0.79 / 2.6 at (151.35, 23.9) screw J104 | 1.11 / 5.8 at (151.35, 23.9) screw J104 | 1.31 / 8.4 at (151.35, 23.9) screw J104 | 1.96 / 21.1 at (151.35, 23.9) screw J104 | 1.38 / 9.4 at (151.35, 23.9) screw J104 | 2.62 / 40.6 at (151.35, 23.9) screw J104 |
+| +12V rail | 0.79 / 2.6 at (79.75, 23.7) screw J102 | 1.11 / 5.8 at (79.75, 23.7) screw J102 | 1.31 / 8.4 at (79.75, 23.7) screw J102 | 1.96 / 21.1 at (79.75, 23.7) screw J102 | 1.38 / 9.4 at (79.75, 23.7) screw J102 | 2.62 / 40.6 at (79.75, 23.7) screw J102 |
 | +5V in | – | – | – | – | – | – |
-| +5V rail | 0.33 / 0.4 at (41.782675, 16.20302) screw J104 | 0.20 / 0.1 at (41.782675, 16.20302) screw J104 | 0.26 / 0.2 at (41.782675, 16.20302) screw J104 | 1.96 / 21.1 at (41.782675, 16.20302) screw J104 | 1.38 / 9.4 at (41.782675, 16.20302) screw J104 | 2.62 / 40.6 at (41.782675, 16.20302) screw J104 |
+| +5V rail | 0.33 / 0.4 at (41.782675, 16.20302) screw J102 | 0.20 / 0.1 at (41.782675, 16.20302) screw J102 | 0.26 / 0.2 at (41.782675, 16.20302) screw J102 | 1.96 / 21.1 at (41.782675, 16.20302) screw J102 | 1.38 / 9.4 at (41.782675, 16.20302) screw J102 | 2.62 / 40.6 at (41.782675, 16.20302) screw J102 |
 | -12V in | 0.43 / 0.3 at (33.6, 22.35) faston J101 | 0.85 / 1.4 at (33.6, 22.35) faston J101 | 1.01 / 2.0 at (33.6, 22.35) faston J101 | 1.60 / 5.7 at (33.6, 22.35) faston J101 | 1.12 / 2.5 at (33.6, 22.35) faston J101 | 2.13 / 10.9 at (33.6, 22.35) faston J101 |
-| -12V rail | 0.42 / 0.6 at (92.9, 18.55) screw J102 | 0.84 / 3.1 at (92.9, 18.55) screw J102 | 1.00 / 4.6 at (92.9, 18.55) screw J102 | 1.58 / 12.9 at (92.9, 18.55) screw J102 | 1.11 / 5.7 at (92.9, 18.55) screw J102 | 2.11 / 24.8 at (92.9, 18.55) screw J102 |
+| -12V rail | 0.42 / 0.6 at (56.4, 18.55) screw J101 | 0.84 / 3.1 at (56.4, 18.55) screw J101 | 1.00 / 4.6 at (56.4, 18.55) screw J101 | 1.58 / 12.9 at (56.4, 18.55) screw J101 | 1.11 / 5.7 at (56.4, 18.55) screw J101 | 2.11 / 24.8 at (56.4, 18.55) screw J101 |
 | GND | 0.06 / 0.0 at (160.5, 23.7) faston J104 | 0.08 / 0.0 at (160.5, 23.7) faston J104 | 0.10 / 0.0 at (160.5, 23.7) faston J104 | 0.07 / 0.0 at (160.5, 23.7) faston J104 | 0.05 / 0.0 at (160.5, 23.7) faston J104 | 0.09 / 0.0 at (160.5, 23.7) faston J104 |
 
 External +5 V delivered at 5.00 V input, 0.5 A, datasheet typical diode curves at 25 C, any PTC at R1max, copper, return as above:
@@ -467,51 +467,51 @@ External +5 V delivered at 5.00 V input, 0.5 A, datasheet typical diode curves a
 | +5V | 4.81 | 35 mV | 56 mV | 7 mV | 4.71 | 4.75 | -39 mV |
 
 
-$ /tmp/bus-bin/kicad-cli pcb drc --refill-zones --save-board --schematic-parity --format json -o /tmp/bus-final-ref/2026-12-11-r4/checks/drc.json /tmp/bus-final-ref/2026-12-11-r4/source/zudo-bus.kicad_pcb
+$ /tmp/bus-bin/kicad-cli pcb drc --refill-zones --save-board --schematic-parity --format json -o /tmp/bus-final-ties/2026-12-11-r4/checks/drc.json /tmp/bus-final-ties/2026-12-11-r4/source/zudo-bus.kicad_pcb
 Found 0 violations
 Found 0 unconnected items
 Found 0 schematic parity issues
-Saved DRC Report to /tmp/bus-final-ref/2026-12-11-r4/checks/drc.json
+Saved DRC Report to /tmp/bus-final-ties/2026-12-11-r4/checks/drc.json
 Saved board
 
-$ /tmp/bus-bin/kicad-cli sch erc --format json -o /tmp/bus-final-ref/2026-12-11-r4/checks/erc.json /tmp/bus-final-ref/2026-12-11-r4/source/zudo-bus.kicad_sch
+$ /tmp/bus-bin/kicad-cli sch erc --format json -o /tmp/bus-final-ties/2026-12-11-r4/checks/erc.json /tmp/bus-final-ties/2026-12-11-r4/source/zudo-bus.kicad_sch
 Found 0 violations
-Saved ERC Report to /tmp/bus-final-ref/2026-12-11-r4/checks/erc.json
+Saved ERC Report to /tmp/bus-final-ties/2026-12-11-r4/checks/erc.json
 
-$ /tmp/bus-bin/kicad-cli sch export netlist --format kicadxml -o /tmp/bus-final-ref/2026-12-11-r4/raw/netlist.xml /tmp/bus-final-ref/2026-12-11-r4/source/zudo-bus.kicad_sch
+$ /tmp/bus-bin/kicad-cli sch export netlist --format kicadxml -o /tmp/bus-final-ties/2026-12-11-r4/raw/netlist.xml /tmp/bus-final-ties/2026-12-11-r4/source/zudo-bus.kicad_sch
 
-$ /tmp/bus-bin/kicad-cli pcb export pos --format csv --units mm --use-drill-file-origin --exclude-dnp -o /tmp/bus-final-ref/2026-12-11-r4/raw/positions.csv /tmp/bus-final-ref/2026-12-11-r4/source/zudo-bus.kicad_pcb
-Wrote position data to '/tmp/bus-final-ref/2026-12-11-r4/raw/positions.csv'.
+$ /tmp/bus-bin/kicad-cli pcb export pos --format csv --units mm --use-drill-file-origin --exclude-dnp -o /tmp/bus-final-ties/2026-12-11-r4/raw/positions.csv /tmp/bus-final-ties/2026-12-11-r4/source/zudo-bus.kicad_pcb
+Wrote position data to '/tmp/bus-final-ties/2026-12-11-r4/raw/positions.csv'.
 
-$ /tmp/bus-bin/kpython <project>/scripts/check-alternate-population.py /tmp/bus-final-ref/2026-12-11-r4
+$ /tmp/bus-bin/kpython <project>/scripts/check-alternate-population.py /tmp/bus-final-ties/2026-12-11-r4
 Alternate split verified: 35 SMD / 14 lines + 14 THT / 3 lines
 
-$ /tmp/bus-bin/kicad-cli pcb export gerbers -l F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts,F.Paste,B.Paste --use-drill-file-origin --subtract-soldermask --disable-aperture-macros -o /tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers /tmp/bus-final-ref/2026-12-11-r4/source/zudo-bus.kicad_pcb
-Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-F_Cu.gtl'.
-Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-B_Cu.gbl'.
-Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-F_Paste.gtp'.
-Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-B_Paste.gbp'.
-Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-F_Silkscreen.gto'.
-Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-B_Silkscreen.gbo'.
-Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-F_Mask.gts'.
-Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-B_Mask.gbs'.
-Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-Edge_Cuts.gm1'.
+$ /tmp/bus-bin/kicad-cli pcb export gerbers -l F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts,F.Paste,B.Paste --use-drill-file-origin --subtract-soldermask --disable-aperture-macros -o /tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers /tmp/bus-final-ties/2026-12-11-r4/source/zudo-bus.kicad_pcb
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-F_Cu.gtl'.
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-B_Cu.gbl'.
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-F_Paste.gtp'.
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-B_Paste.gbp'.
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-F_Silkscreen.gto'.
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-B_Silkscreen.gbo'.
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-F_Mask.gts'.
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-B_Mask.gbs'.
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-Edge_Cuts.gm1'.
 
-$ /tmp/bus-bin/kicad-cli pcb export drill --format excellon --drill-origin plot --excellon-units mm --excellon-separate-th --excellon-oval-format route -o /tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers /tmp/bus-final-ref/2026-12-11-r4/source/zudo-bus.kicad_pcb
-Created file '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-PTH.drl'
-Created file '/tmp/bus-final-ref/2026-12-11-r4/pcb/gerbers/zudo-bus-NPTH.drl'
+$ /tmp/bus-bin/kicad-cli pcb export drill --format excellon --drill-origin plot --excellon-units mm --excellon-separate-th --excellon-oval-format route -o /tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers /tmp/bus-final-ties/2026-12-11-r4/source/zudo-bus.kicad_pcb
+Created file '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-PTH.drl'
+Created file '/tmp/bus-final-ties/2026-12-11-r4/pcb/gerbers/zudo-bus-NPTH.drl'
 Done.
 
-$ /tmp/bus-bin/kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet --sketch-pads-on-fab-layers -l F.Cu,F.Fab,F.Silkscreen,Edge.Cuts -o /tmp/bus-final-ref/2026-12-11-r4/pcb/assembly-top.svg /tmp/bus-final-ref/2026-12-11-r4/source/zudo-bus.kicad_pcb
-Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/assembly-top.svg'.
+$ /tmp/bus-bin/kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet --sketch-pads-on-fab-layers -l F.Cu,F.Fab,F.Silkscreen,Edge.Cuts -o /tmp/bus-final-ties/2026-12-11-r4/pcb/assembly-top.svg /tmp/bus-final-ties/2026-12-11-r4/source/zudo-bus.kicad_pcb
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/assembly-top.svg'.
 Done.
 
-$ /tmp/bus-bin/kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet --sketch-pads-on-fab-layers -l B.Cu,B.Fab,B.Silkscreen,Edge.Cuts -o /tmp/bus-final-ref/2026-12-11-r4/pcb/assembly-bottom.svg --mirror /tmp/bus-final-ref/2026-12-11-r4/source/zudo-bus.kicad_pcb
-Plotted to '/tmp/bus-final-ref/2026-12-11-r4/pcb/assembly-bottom.svg'.
+$ /tmp/bus-bin/kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet --sketch-pads-on-fab-layers -l B.Cu,B.Fab,B.Silkscreen,Edge.Cuts -o /tmp/bus-final-ties/2026-12-11-r4/pcb/assembly-bottom.svg --mirror /tmp/bus-final-ties/2026-12-11-r4/source/zudo-bus.kicad_pcb
+Plotted to '/tmp/bus-final-ties/2026-12-11-r4/pcb/assembly-bottom.svg'.
 Done.
 
 $ git rev-parse HEAD
-d27aec9524bfb96812c03eb3e723d0b6aac0fd11
+39983aeec106901be9042a7367180f90f0c8d716
 
 $ /tmp/bus-bin/kicad-cli --version
 10.0.8

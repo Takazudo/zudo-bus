@@ -100,7 +100,8 @@ def check_budget(data, geometry):
                         branches = row['branches']
                         require(len(branches) == len(positions) and {tuple(b['at']) for b in branches} == positions,
                                 f'Via coordinates differ for {mode} {case} {row["net"]}')
-                        worst = max(branches, key=lambda b: b['rise_k'])
+                        peak = max(b['rise_k'] for b in branches)
+                        worst = next(b for b in branches if b['rise_k'] >= peak - 1e-9)
                         require(all(worst[k] == row[k] for k in ['at', 'current_a', 'rise_k']),
                                 f'Worst via mismatch for {mode} {case} {row["net"]}')
 

@@ -21,6 +21,19 @@ def mm(v):
     return pcb.FromMM(v)
 
 
+class PeakSelectionTests(unittest.TestCase):
+    def test_roundoff_cannot_move_a_tied_hotspot(self):
+        mask = np.array([False, True, True])
+        for delta in [-1e-12, 1e-12, 1e-5]:
+            rises = np.array([100., 12., 12. + delta])
+            selected = pb.hottest_index(rises, mask)
+            self.assertEqual(selected, 2 if delta > 1e-9 else 1)
+            summary = {}
+            pb._merge(summary, [dict(net='n', kind='via', rise_k=rises[k], case=k)
+                                for k in (1, 2)])
+            self.assertEqual(summary['n']['via']['case'], selected)
+
+
 class Synthetic:
     def __init__(self):
         self.board = pcb.BOARD()

@@ -17,6 +17,12 @@ sidebar_position: 7
 - Parts moved out of the M3 washer envelopes at H1 and H4, and the copper pour is pulled back 4.25 mm from every hole.
 - Legends are at least 1.0 mm high with a 0.15 mm stroke; the board legend reads "zudo-bus r3".
 
+## Supported configurations
+
+- PD15 (P15 + Board B) on the screw terminals or the FASTON tabs, native external +5 V, 2 oz copper. At the PD15 low regulator limit the calculated far-header load end is 41 mV below an assumed −5 % module minimum on +12 V and 46 mV below on +5 V; check module tolerance.
+- PD20 is screened on the screw terminals only.
+- Not supported: PD20 on the FASTON tabs, 1 oz copper, daisy-chaining another bus at any current, sources without per-rail overcurrent protection, two sources, hot-plugging. See the [power budget](./power-budget.md).
+
 ## Upload to JLCPCB
 
 | Upload             | File                                                               |

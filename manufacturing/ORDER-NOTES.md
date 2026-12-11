@@ -34,8 +34,10 @@ Mask-covered tracks lie inside the 4.04 mm M3 washer envelope at H2, H3 and H5�
 ## Supported configurations are limited
 
 - Supported for prototype testing: PD15 (P15 + Board B) on P1/P2 or on the FASTON tabs, with native external +5 V, at the claimed currents in the power budget.
+- At the PD15 low regulator limit, the calculated far-header load end is 41 mV below an assumed −5 % module minimum on +12 V and 46 mV below it on +5 V, mostly from the source tolerance and harness. Check module supply tolerance before relying on it.
 - Screened only: PD20 (Board P r3 + B20) on the P1/P2 screw input, continuous and 20 ms. OSC-specific sequencing is not claimed.
-- Not supported: PD20 on the FASTON input (±12 V exceeds the 0.20 V drop allocation at the far headers), 1 oz copper, daisy-chained buses at the claimed currents, sources without their own overcurrent protection, the retired local +5 V mode, hot-plugging the bus input, an open GND conductor, two sources feeding one bus, and PD20 with total module capacitance above 180 µF per rail.
+- Daisy-chaining another bus is not supported at any current: the downstream bus adds 55–65 mΩ per rail and has no protection of its own beyond the source.
+- Not supported: PD20 on the FASTON input (±12 V exceeds the 0.20 V drop allocation at the far headers), 1 oz copper, sources without their own overcurrent protection, the retired local +5 V mode, hot-plugging the bus input, an open GND conductor, two sources feeding one bus, and PD20 with total module capacitance above 180 µF per rail.
 
 ## Order the cover separately from JLC3DP
 

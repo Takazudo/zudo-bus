@@ -93,15 +93,15 @@ Both shortfalls are set by the source's low limit: from 11.53 V and 4.81 V, the 
 
 ## Unsupported configurations
 
-| Configuration                                               | Reason                                                                                                                                                                                    |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PD20 (M2, M2-T) on the FASTON input                         | ±12 V exceeds the 0.20 V allocation at the far headers; the raw FASTON runs add 53–68 mΩ.                                                                                                 |
-| Sources without per-rail overcurrent protection             | r3 has no bus fuse; PD15's PTCs or PD20's latch are the only overcurrent protection.                                                                                                      |
-| 1 oz copper                                                 | M1 +12 V at the farthest header fails on the screw input, and several FASTON cases fail.                                                                                                  |
-| Daisy-chained buses                                         | The downstream bus adds the chain-through drop (55–65 mΩ rail, 3.4 mΩ GND) on top of its own loss, and the whole-supply limits are shared. No chain is supported at the claimed currents. |
-| Two sources on one bus, hot-plugging, an open GND conductor | The MOSFETs conduct in both directions once on; none of these is screened.                                                                                                                |
-| PD20 with more than 180 µF of module capacitance per rail   | PD20 B20 is sized for 150/150/100 µF of load capacitance.                                                                                                                                 |
-| September board in any mode                                 | Series diodes exceed the allocation; D2 is over its rating at M1.                                                                                                                         |
+| Configuration                                               | Reason                                                                                                                                                                           |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PD20 (M2, M2-T) on the FASTON input                         | ±12 V exceeds the 0.20 V allocation at the far headers; the raw FASTON runs add 53–68 mΩ.                                                                                        |
+| Sources without per-rail overcurrent protection             | r3 has no bus fuse; PD15's PTCs or PD20's latch are the only overcurrent protection.                                                                                             |
+| 1 oz copper                                                 | M1 +12 V at the farthest header fails on the screw input, and several FASTON cases fail.                                                                                         |
+| Daisy-chained buses                                         | The downstream bus adds the chain-through drop (55–65 mΩ rail, 3.4 mΩ GND) on top of its own loss, and the whole-supply limits are shared. No chain is supported at any current. |
+| Two sources on one bus, hot-plugging, an open GND conductor | The MOSFETs conduct in both directions once on; none of these is screened.                                                                                                       |
+| PD20 with more than 180 µF of module capacitance per rail   | PD20 B20 is sized for 150/150/100 µF of load capacitance.                                                                                                                        |
+| September board in any mode                                 | Series diodes exceed the allocation; D2 is over its rating at M1.                                                                                                                |
 
 ## Method
 

@@ -50,8 +50,9 @@ __inbox/
 # env
 .env
 
-# Local Netlify folder
+# Local deployment artifacts
 .netlify
+.cloudflare/
 # Dependencies and build output
 node_modules
 doc/dist

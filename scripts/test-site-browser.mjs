@@ -12,7 +12,7 @@ import { createServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
 import { chromium } from "playwright";
 
-const base = "/pj/zudo-bus/";
+const base = "/";
 const dist = resolve("doc/dist");
 const out = process.env.BUS_UI_OUTPUT || "/tmp/bus-ui";
 mkdirSync(out, { recursive: true });
@@ -63,6 +63,7 @@ const sha = (data) => createHash("sha256").update(data).digest("hex");
 const routes = {
   landing: ["", "zudo-bus"],
   project: ["docs/overview/", "zudo-bus"],
+  assembly: ["docs/assembly/", "Interactive 3D assembly"],
   catalog: ["docs/components/catalog/", "C4749189"],
   connector: ["docs/components/records/c4749189/", "DW254P-2X8-L0"],
   q3: ["docs/components/records/c347462/", "AO4409"],
@@ -105,7 +106,7 @@ try {
       (await page.locator("body").innerText()).includes(expected),
       id + " missing " + expected,
     );
-    if (["project", "ordering"].includes(id)) {
+    if (["assembly", "project", "ordering"].includes(id)) {
       await page
         .locator('a[href$="/assets/bus-preview/bus-3d.html"]:visible')
         .first()
@@ -158,7 +159,7 @@ try {
           path: out + "/" + file,
           animations: "disabled",
         });
-        assert.equal(state.pack, "sumi");
+        assert.equal(state.pack, "graphite");
         assert.equal(state.lang, "en");
         assert(
           state.font >= 16 &&

@@ -21,13 +21,14 @@
     "test:site:browser": "node scripts/test-site-browser.mjs"
   },
   "devDependencies": {
-    "@takazudo/zudo-circuit-doc": "^0.5.0",
     "@takazudo/zfb": "8.3.1",
+    "@takazudo/zudo-circuit-doc": "^0.5.0",
     "@takazudo/zudo-doc": "15.0.3",
-    "three": "0.185.1",
+    "cf": "1.1.0",
     "esbuild": "^0.28.0",
     "playwright": "^1.58.0",
     "prettier": "^3.7.4",
+    "three": "0.185.1",
     "typescript": "^7.0.2"
   }
 }

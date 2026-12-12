@@ -6,9 +6,11 @@ const url = new URL(
   import.meta.url,
 );
 const browser = await chromium.launch({
-  executablePath: existsSync(chromium.executablePath())
-    ? undefined
-    : "/usr/bin/chromium",
+  executablePath:
+    process.env.CHROMIUM_PATH ||
+    (!existsSync(chromium.executablePath()) && existsSync("/usr/bin/chromium")
+      ? "/usr/bin/chromium"
+      : undefined),
   args: ["--enable-unsafe-swiftshader", "--use-angle=swiftshader"],
 });
 try {
@@ -19,7 +21,7 @@ try {
   const errors = [];
   const fixture = process.argv.includes("--fixture");
   const address = fixture
-    ? "https://preview.invalid/pj/zudo-bus/assets/bus-preview/bus-3d.html"
+    ? "https://preview.invalid/assets/bus-preview/bus-3d.html"
     : url.href;
   if (fixture)
     await page.route(address + "**", (route) =>

@@ -4,15 +4,17 @@ A bus board for distributing power from USB-PD power supply to Eurorack modular 
 
 ## Documentation
 
-**Main documentation is in the `/doc/` Docusaurus site**
+**Documentation:** <https://zudo-bus.zudolab.dev/>
 
-```bash
-cd doc
-pnpm install
-pnpm start
-```
+The site uses [zudo-circuit-doc](https://github.com/Takazudo/zudo-circuit-doc)
+and the default [zudo-doc](https://github.com/zudolab/zudo-doc) theme.
 
-Open http://localhost:3333 in your browser to view the documentation.
+- [Project index](https://zudo-bus.zudolab.dev/docs/overview/)
+- [Component evidence](https://zudo-bus.zudolab.dev/docs/components/)
+- [Interactive 3D assembly](https://zudo-bus.zudolab.dev/docs/assembly/)
+
+Run `pnpm install --frozen-lockfile --strict-peer-dependencies` and `pnpm dev`
+from the repository root to edit the site locally.
 
 ## Project Overview
 
@@ -35,13 +37,13 @@ Bus board for distributing power from zudo-pd USB-PD power supply to Eurorack mo
 
 ## Repository Structure
 
-- `/doc/` - Docusaurus documentation site **<- Main documentation**
+- `/doc/` - zudo-circuit-doc documentation site **<- Main documentation**
 - `/components/` - Reviewed component facts, purchasing BOM, fitted pin maps and hashed source PDFs
 - `/.claude/skills/component-*/` - Reusable skills for all 19 purchasing parts and board features
 - `/scripts/components.py` - Generate or verify the skills, catalog and BOM against the KiCad files
 - `/__inbox/` - Working directory (gitignored, temporary files)
 
-The current connector is DEALON DW254P-2X8-L0 / C4749189; printed shrouds are no longer required. Start with the [component catalog](doc/docs/components/catalog.md) and [unresolved integration findings](doc/docs/components/integration.md). This revision has not been bench tested.
+The current connector is DEALON DW254P-2X8-L0 / C4749189; printed shrouds are no longer required. Start with the [component catalog](doc/src/content/docs/components/catalog/index.mdx) and [unresolved integration findings](doc/src/content/docs/components/integration/index.mdx). This revision has not been bench tested.
 
 ## Related Projects
 

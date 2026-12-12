@@ -8,14 +8,11 @@ This is a hardware project for designing a Eurorack bus board for modular synthe
 
 ## Deployment
 
-The documentation is automatically deployed to Netlify:
-
-- **Production URL**: https://takazudomodular.com/pj/zudo-bus/
-- **Netlify URL**: https://zudobus.netlify.app/pj/zudo-bus/ (rewritten to production URL)
-- **Base Path**: `/pj/zudo-bus/`
-- **Deployment**: Automatic on every push to `main` branch
-- **Technology**: zudo-doc/ZFB static site deployed via Netlify CLI on GitHub Actions
-- **Configuration**: See `.github/workflows/main-deploy.yml` for deployment workflow
+The standalone documentation is served by a Cloudflare Workers Static Assets
+project at <https://zudo-bus.zudolab.dev/>. The site is built with zudo-circuit-doc
+and ZFB, uses the zudo-doc default theme, and deploys on pushes to `main` via
+`.github/workflows/main-deploy.yml`. The previous shop publication is not
+changed by this workflow.
 
 ## Repository Structure
 
@@ -74,12 +71,8 @@ Use English for all text to ensure international accessibility and collaboration
 
 ## URL Reference Guidelines
 
-When the user provides URLs starting with `http://localhost:3333/pj/zudo-bus/` or `http://zudobus.localhost:3333/pj/zudo-bus/` in the conversation:
-
-- **DO NOT fetch the URL** - These are local documentation URLs served by zudo-doc/ZFB
-- **Instead, find and read the corresponding markdown file** in the `/doc/` directory
-- Map URLs to file paths following zudo-doc/ZFB routing (note: `/pj/zudo-bus/` is the base path)
-- Use the Read tool to access the actual markdown source files
+Map local or production documentation URLs to their Markdown sources under
+`doc/src/content/docs/`. The standalone site is served from `/`.
 
 ## File Types
 

@@ -59,7 +59,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: '24'
+          node-version: '24.22.1'
           cache: 'pnpm'
           cache-dependency-path: pnpm-lock.yaml
 
@@ -158,7 +158,7 @@ jobs:
       - name: Build circuit documentation
         uses: ./.github/actions/build-doc
 
-      - name: Exercise production subpath and offline WebGL
+      - name: Exercise standalone site and offline WebGL
         run: |
           pnpm exec playwright install --with-deps chromium
           pnpm test:site:browser

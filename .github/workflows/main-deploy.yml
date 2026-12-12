@@ -57,7 +57,33 @@ jobs:
           check "zudo-bus Worker access" workers/scripts/zudo-bus/settings
 
       - name: Deploy the verified artifact to the zudo-bus Worker
-        run: pnpm exec cf deploy ./doc/dist --no-provision
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Only the 404 placeholder that reserved our new Worker can be
+          # replaced without cf's remote-edit prompt. No later Worker
+          # version or traffic split qualifies for this initial rollout.
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID"
+          state="$(printf 'header = "Authorization: Bearer %s"\n' "$CLOUDFLARE_API_TOKEN" |
+            curl --config - --silent --show-error --fail --max-time 15 "$api/workers/scripts/zudo-bus/deployments")"
+          initial="$(printf %s "$state" | node -e '
+            const x = JSON.parse(require("node:fs").readFileSync(0,"utf8"));
+            const list = x.result?.deployments;
+            if (!x.success || !Array.isArray(list)) process.exit(1);
+            const d = list[0];
+            const first = list.length === 1 &&
+              d.id === "2f0d1506-bd9c-4d1e-af4c-e5363ef372a6" && d.source === "api" &&
+              d.versions?.length === 1 &&
+              d.versions[0].version_id === "61a95c0f-9474-45f7-87e0-8e0e08a9c347" &&
+              d.versions[0].percentage === 100;
+            process.stdout.write(first ? "yes" : "no");
+          ')"
+          if [[ "$initial" == yes ]]; then
+            echo "Replacing the verified initial zudo-bus placeholder"
+            pnpm exec cf deploy ./doc/dist --no-provision --force
+          else
+            pnpm exec cf deploy ./doc/dist --no-provision
+          fi
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

@@ -2,15 +2,14 @@
 
 Write English Markdown or MDX in `doc/src/content/docs/`. Give every document
 a frontmatter title and, when needed, a numeric `sidebar_position`. Use
-`index.mdx` for category landings. The Sumi host in `doc/zfb.config.ts`
-owns header navigation. Add new top-level categories there. Use
-`/docs/overview/` for site routes and `/orders/...` for public downloads.
-ZFB applies `/pj/zudo-bus/` once. Explicit JSX bindings must include the
-prefix themselves. Netlify serves the flat `doc/dist` tree via `_redirects`.
+`index.mdx` for category landings. The zudo-doc host in `doc/zfb.config.ts` owns navigation.
+Use `/docs/overview/` for site routes and `/orders/...` for public downloads.
+The default theme is used without overriding the theme pack. The artifact is
+served at the domain root with Workers Static Assets.
 
 ## Keep records reproducible
 
-Run commands at the repository root with Node 24, pnpm 11.5.2, Python 3.12+
+Run commands at the repository root with Node 24.22.1, pnpm 11.5.2, Python 3.12+
 and KiCad 10. Start with `pnpm install --frozen-lockfile --strict-peer-dependencies`.
 Use KiCad's Python for `scripts/components.py --write` after reviewing parts,
 then run `pnpm circuit:generate`. Commit generated pages under
@@ -34,7 +33,11 @@ Run `pnpm circuit:doctor`, `pnpm circuit:check`, `pnpm check` before generation
 to detect drift, then `pnpm previews:3d:check`, `GEN_DOC_HISTORY=1 pnpm build`
 and `pnpm check:site`. Use a full-history checkout for history builds. Run
 `pnpm test:site:browser` and `pnpm test:bus-preview:browser` with Playwright
-Chromium installed. The site test serves the actual Netlify mount. The stock
-ZFB preview server does not reproduce this rewrite. Use `pnpm dev` for editing.
+Chromium installed. The site test serves the built tree at the domain root. Use `pnpm dev` for editing.
 If a board or model changes, regenerate with `pnpm previews:3d:generate`,
 review registration and update the screenshots before accepting the change.
+
+Production deploy uses the main-only GitHub environment `zudo-bus-docs-production`.
+Its deploy credential has Editor scope for `zudo-bus` only. Domain attachment
+is a separately managed Cloudflare Worker setting; the deployment does not
+manage DNS or custom domains.

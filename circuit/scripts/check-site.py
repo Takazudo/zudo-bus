@@ -1,10 +1,9 @@
-"""Check Netlify's flat artifact against the actual HTML and the audited placements."""
+"""Check the standalone static artifact against the actual HTML and the audited placements."""
 import json
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-BASE = "/pj/zudo-bus/"
 DIST = Path("doc/dist")
 PUBLIC = Path("doc/public")
 
@@ -32,9 +31,9 @@ class Page(HTMLParser):
             if not value or not value.startswith("/") or value.startswith("//"):
                 continue
             url = urlsplit(value)
-            if not url.path.startswith(BASE):
-                raise ValueError(f"{self.path}: outside deployment base: {value}")
-            target = DIST / unquote(url.path[len(BASE):])
+            if url.path == "/pj/zudo-bus" or url.path.startswith("/pj/zudo-bus/"):
+                raise ValueError(f"{self.path}: obsolete shop base: {value}")
+            target = DIST / unquote(url.path.lstrip("/"))
             if not target.is_file() and not (target / "index.html").is_file():
                 raise ValueError(f"{self.path}: missing {value}")
             if url.path.endswith("/bus-preview/bus-3d.html") and url.query.startswith("ref="):

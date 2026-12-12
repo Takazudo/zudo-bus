@@ -7,3 +7,6 @@ packages: ["doc"]
 minimumReleaseAge: 0
 allowBuilds:
   esbuild: true
+
+  # Static publishing does not start Workerd or need its installer.
+  workerd: false

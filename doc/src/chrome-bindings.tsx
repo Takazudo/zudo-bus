@@ -2,7 +2,7 @@ import { defineChromeBindings } from '@takazudo/zudo-doc/chrome-bindings';
 import { circuitDocMdxExtras } from '@takazudo/zudo-circuit-doc/mdx-extras';
 import pins from '../../.circuit-cache/pads.json';
 
-const viewer = '/pj/zudo-bus/assets/bus-preview/bus-3d.html';
+const viewer = '/assets/bus-preview/bus-3d.html';
 type Placement = { ref: string; points: [string, number, number][] };
 
 function PinDiagram({ designator, points }: { designator: string; points: Placement['points'] }) {
@@ -58,12 +58,12 @@ function EvidenceAnchor({ id }: { id: string }) {
       <>
         {anchor}
         <p id="bench-acceptance-sequence">
-          <a href="/pj/zudo-bus/docs/overview/integration/#bench-acceptance-sequence">
+          <a href="/docs/overview/integration/#bench-acceptance-sequence">
             Bench acceptance sequence
           </a>
         </p>
         <p id="reusable-records">
-          <a href="/pj/zudo-bus/docs/overview/integration/#reusable-records">Reusable records</a>
+          <a href="/docs/overview/integration/#reusable-records">Reusable records</a>
         </p>
       </>
     );

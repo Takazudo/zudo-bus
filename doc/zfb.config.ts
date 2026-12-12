@@ -6,12 +6,9 @@ const site = zudoDoc({
   siteDescription:
     'Eight Eurorack outputs for one regulated supply. Review the circuit, assembly and prototype checks.',
   logo: '/img/logo.svg',
-  siteUrl: 'https://takazudomodular.com',
+  siteUrl: 'https://zudo-bus.zudolab.dev',
   githubUrl: 'https://github.com/Takazudo/zudo-bus',
-  base: '/pj/zudo-bus/',
   defaultLocale: 'en',
-  themePack: 'sumi',
-  themePacks: ['sumi'],
   llmsTxt: true,
   dynamicPageTransition: true,
   docHistory: true,
@@ -29,18 +26,19 @@ const site = zudoDoc({
   docSources: [],
   chromeBindingsModule: './src/chrome-bindings.tsx',
   headerNav: [
-    { label: 'Project', path: '/docs/overview', categoryMatch: 'overview' },
-    { label: 'Components', path: '/docs/components', categoryMatch: 'components' },
-    { label: 'Guides', path: '/docs/how-to', categoryMatch: 'how-to' },
     {
-      label: 'Archive',
-      path: '/docs/inbox',
+      label: 'Project',
+      path: '/docs/overview',
       children: [
+        { label: 'Project index', path: '/docs/overview', categoryMatch: 'overview' },
+        { label: 'Guides', path: '/docs/how-to', categoryMatch: 'how-to' },
         { label: 'Design notes', path: '/docs/inbox', categoryMatch: 'inbox' },
         { label: 'Learning', path: '/docs/learning', categoryMatch: 'learning' },
         { label: 'Footprints', path: '/docs/misc', categoryMatch: 'misc' },
       ],
     },
+    { label: 'Components', path: '/docs/components', categoryMatch: 'components' },
+    { label: '3D assembly', path: '/docs/assembly' },
   ],
   headerRightItems: [
     { type: 'component', component: 'github-link' },
@@ -51,6 +49,4 @@ const site = zudoDoc({
 
 // The built HTML checker resolves IDs rendered by EvidenceAnchor.
 delete site.markdown?.features?.linkValidation;
-// Netlify rewrites the base once, serving public files from the artifact root.
-site.copyPublicWithBase = false;
 export default defineConfig(site);

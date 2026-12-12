@@ -422,7 +422,7 @@ function fallback(error) {
     error.message +
     " Eight keyed outputs, screw and FASTON inputs, and a removable cover.";
   const link = document.createElement("a");
-  link.href = "https://takazudomodular.com/pj/zudo-bus/";
+  link.href = "https://zudo-bus.zudolab.dev/docs/assembly/";
   link.textContent = "Read the board documentation";
   $("#loading-message").append(link);
   window.__preview = { ready: false, error: error.message };

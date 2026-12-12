@@ -8,7 +8,7 @@ runs:
         version: 11.5.2
     - uses: actions/setup-node@v6
       with:
-        node-version: '24'
+        node-version: '24.22.1'
         cache: pnpm
         cache-dependency-path: pnpm-lock.yaml
     - uses: actions/setup-python@v6
@@ -24,7 +24,7 @@ runs:
         pnpm previews:3d:check
         pnpm circuit:generate
         git diff --exit-code -- circuit/generated doc/src/content/docs/components
-    - name: Build Sumi documentation and validate publication
+    - name: Build standalone documentation and validate publication
       shell: bash
       env:
         GEN_DOC_HISTORY: '1'

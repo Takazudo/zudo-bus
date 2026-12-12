@@ -3,7 +3,8 @@ export default {
   worker: {
     name: "zudo-bus",
     compatibilityDate: "2026-12-12",
-    domains: ["zudo-bus.zudolab.dev"],
+    // The custom hostname is bound once on the Worker. CI has Worker Editor
+    // access only, with no zone or DNS write permission.
     workersDev: false,
     previewUrls: false,
     assets: {

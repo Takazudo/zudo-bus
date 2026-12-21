@@ -106,12 +106,12 @@
       "reason": "Existing public site metadata, icon or project illustration retained for URL compatibility."
     },
     {
-      "path": "img/favicon.ico",
+      "path": "img/logo.svg",
       "reason": "Existing public site metadata, icon or project illustration retained for URL compatibility."
     },
     {
-      "path": "img/logo.svg",
-      "reason": "Existing public site metadata, icon or project illustration retained for URL compatibility."
+      "path": "img/social-card.png",
+      "reason": "Open Graph and Twitter social card for the standalone documentation site."
     },
     {
       "path": "kicad/footprint-library-setup.png",

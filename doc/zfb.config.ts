@@ -6,6 +6,19 @@ const site = zudoDoc({
   siteDescription:
     'Eight Eurorack outputs for one regulated supply. Review the circuit, assembly and prototype checks.',
   logo: '/img/logo.svg',
+  favicon: {
+    svg: '/favicon.svg',
+    ico: '/favicon.ico',
+    png32: '/favicon-32x32.png',
+    png16: '/favicon-16x16.png',
+  },
+  metaTags: {
+    description: true,
+    keywords: false,
+    ogImage: '/img/social-card.png',
+    ogSiteName: true,
+    twitterCard: 'summary_large_image',
+  },
   siteUrl: 'https://zudo-bus.zudolab.dev',
   githubUrl: 'https://github.com/Takazudo/zudo-bus',
   defaultLocale: 'en',

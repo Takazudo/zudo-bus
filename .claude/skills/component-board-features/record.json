@@ -72,6 +72,20 @@
       "pads": []
     },
     {
+      "reference": "H11",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H12",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
       "reference": "TP1",
       "value": "TestPoint +12V Rail",
       "symbol": "Connector:TestPoint",
@@ -84,8 +98,8 @@
           "pin": "1",
           "net": "+12V rail",
           "xy_mm": [
-            34.6,
-            17.9
+            17.3,
+            24.6
           ],
           "size_mm": [
             1.5,
@@ -108,8 +122,8 @@
           "pin": "1",
           "net": "-12V rail",
           "xy_mm": [
-            30.6,
-            9.6
+            29.7,
+            16.6
           ],
           "size_mm": [
             1.5,
@@ -132,8 +146,8 @@
           "pin": "1",
           "net": "+5V rail",
           "xy_mm": [
-            31.0,
-            29.0
+            23.3,
+            25.2
           ],
           "size_mm": [
             1.5,
@@ -156,8 +170,8 @@
           "pin": "1",
           "net": "GND",
           "xy_mm": [
-            14.0,
-            22.5
+            14.5,
+            12.4
           ],
           "size_mm": [
             1.5,

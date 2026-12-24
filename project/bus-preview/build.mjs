@@ -26,7 +26,7 @@ const substitutions = {
   DATA: data.replaceAll("<", "\\u003c"),
   LICENSES: [
     "Adapted from Takazudo/zudo-pd project/pd-preview at 01356b8397dfa374002388df7883791248eb1f6c and Takazudo/zudo-osc-hole-field.",
-    "Project WRL and cover from Takazudo/zudo-bus.",
+    "Project WRL from Takazudo/zudo-bus.",
     "Stock package meshes tessellated from KiCad 10.0.0, © KiCad, CC BY-SA 4.0 with design exception. https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/10.0.0/LICENSE.md",
     "Three.js and OrbitControls " +
       JSON.parse(read("../../node_modules/three/package.json")).version,

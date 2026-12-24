@@ -10,7 +10,6 @@
     "rec-c25623",
     "rec-c25804",
     "rec-c260889",
-    "rec-c305825",
     "rec-c347462",
     "rec-c353317",
     "rec-c4749189",
@@ -29,7 +28,6 @@
     "src-c25623",
     "src-c25804",
     "src-c260889",
-    "src-c305825",
     "src-c347462",
     "src-c353317",
     "src-c4749189",
@@ -48,7 +46,6 @@
     "src-c25623",
     "src-c25804",
     "src-c260889",
-    "src-c305825",
     "src-c347462",
     "src-c353317",
     "src-c4749189",
@@ -104,11 +101,6 @@
       "documentKind": "datasheet"
     },
     {
-      "recordId": "rec-c305825",
-      "sourceId": "src-c305825",
-      "documentKind": "datasheet"
-    },
-    {
       "recordId": "rec-c347462",
       "sourceId": "src-c347462",
       "documentKind": "datasheet"
@@ -145,8 +137,8 @@
     }
   ],
   "expect": {
-    "records": 17,
-    "sources": 17,
+    "records": 16,
+    "sources": 16,
     "integrationRules": 4,
     "packages": 0
   }

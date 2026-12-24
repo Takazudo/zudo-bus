@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a hardware project for designing a Eurorack bus board for modular synthesizers. The bus board distributes power from the USB-PD power supply (zudo-pd) to multiple Eurorack modules via eight 16-pin IDC connectors.
+This is a hardware project for designing a Eurorack bus board for modular synthesizers. The bus board distributes power from the USB-PD power supply (zudo-pd) to multiple Eurorack modules via twelve 16-pin IDC connectors.
 
 ## Deployment
 
@@ -32,11 +32,11 @@ changed by this workflow.
 
 Load `.claude/skills/component-cNNN/SKILL.md` for the exact LCSC part being changed. Each bundle contains source evidence, fitted pin maps, design decisions and unresolved checks. Load related component records when changing a shared protection or regulator path. `components/review-notes.json` is maintained research; `scripts/components.py --write` generates skills, fitted data and the purchasing BOM. Run `pnpm circuit:generate` for public component pages. Run `--check` with KiCad's Python after changes, plus ERC and PCB DRC with zone refill and schematic parity. See `doc/src/content/docs/overview/validation.md` for commands.
 
-Current schematic/netlist and source-backed records supersede historical planning notes. The board remains untested. In particular, TVS diodes follow the reverse-polarity MOSFETs, external regulated +5 V and per-rail source protection are required, and the new C4749189 connector maps pins 1–2 to -12 V. Do not infer a board current rating or ceramic-capacitor stability from nominal part ratings.
+Current schematic/netlist and source-backed records supersede historical planning notes. The board remains untested. In particular, TVS diodes follow the reverse-polarity MOSFETs, external regulated +5 V and per-rail source protection are required, and the new C4749189 connector maps pins 1–2 to -12 V. The 220 × 42 mm outline is limited by the 40HP zudo-case: run `scripts/check-case-fit.py` after moving parts or the outline. Do not infer a board current rating or ceramic-capacitor stability from nominal part ratings.
 
 The bus board provides:
 
-1. **Power Input**: Screw terminal connection from USB-PD power supply
+1. **Power Input**: The same screw terminals at both ends (P1/P2 left, P7/P8 right). Feed one end only
    - +12V rail
    - -12V rail
    - +5V rail
@@ -53,9 +53,9 @@ The bus board provides:
 
 ## Key Design Features
 
-- **JLCPCB compatibility**: 35 SMD and 14 through-hole parts, pending supplier confirmation
+- **JLCPCB compatibility**: 43 SMD and 16 through-hole parts, pending supplier confirmation
 - **Screw terminal input**: Easy connection to USB-PD power supply
-- **Multiple module support**: eight module connections per board
+- **Multiple module support**: twelve module connections per board
 - **Status LEDs**: Visual confirmation of power status
 
 ## Documentation Language

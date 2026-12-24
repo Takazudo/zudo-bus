@@ -60,8 +60,8 @@ def main():
             if page.refs != expected:
                 raise ValueError(f"{path}: expected viewer references {expected}, got {page.refs}")
             found += len(expected)
-    if found != 49:
-        raise ValueError(f"Expected all 49 fitted placements, found {found}")
+    if found != 59:
+        raise ValueError(f"Expected all 59 fitted placements, found {found}")
     print("All fitted viewer links, site paths and public file bytes verified.")
 
 

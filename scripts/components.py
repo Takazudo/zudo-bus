@@ -60,14 +60,14 @@ def inventory():
         groups['board-features'].append({'reference': ref, 'value': fp.GetValue(), 'footprint': footprint_id(fp), 'pins': {}, 'pads': []})
     for parts in groups.values():
         parts.sort(key=lambda x: natural(x['reference']))
-    assert sum(len(v) for k,v in groups.items() if k != 'board-features') == 49
-    assert len(groups['board-features']) == 14
+    assert sum(len(v) for k,v in groups.items() if k != 'board-features') == 59
+    assert len(groups['board-features']) == 16
     expected = ['-12V rail']*2 + ['GND']*6 + ['+12V rail']*2 + ['+5V rail']*2 + ['CV rail']*2 + ['GATE rail']*2
     for part in groups['C4749189']:
         assert [part['pins'][str(i)] for i in range(1,17)] == expected
         assert len(part['pads']) == 16
         assert all(abs(pad['drill_mm']-1.02)<1e-6 for pad in part['pads'])
-    assert len(groups['C4749189']) == 8
+    assert len(groups['C4749189']) == 12
     return groups
 
 def outputs(groups):
@@ -75,7 +75,7 @@ def outputs(groups):
     sources = json.loads((ROOT / 'components/sources.json').read_text())
     assert set(notes) == set(groups)-{'board-features'} == set(sources)
     output = {}
-    bom = ['---', 'title: Bill of Materials', '---', '', 'Generated from the fitted schematic and PCB. Component research, exact pin maps and open checks are in the [component catalog](/docs/components/).', '', '**17 purchasing parts / 49 purchased placements**, plus four fabricated test pads and ten mounting holes. Hardware remains untested. Historical order snapshots are not manufacturing outputs for this revision.', '', '| LCSC | Manufacturer part | Quantity | References |', '| --- | --- | ---: | --- |']
+    bom = ['---', 'title: Bill of Materials', '---', '', 'Generated from the fitted schematic and PCB. Component research, exact pin maps and open checks are in the [component catalog](/docs/components/).', '', '**16 purchasing parts / 59 purchased placements**, plus four fabricated test pads and twelve mounting holes. Hardware remains untested. Historical order snapshots are not manufacturing outputs for this revision.', '', '| LCSC | Manufacturer part | Quantity | References |', '| --- | --- | ---: | --- |']
     csv_stream = io.StringIO()
     writer = csv.writer(csv_stream, lineterminator='\n')
     writer.writerow(['LCSC Part','Manufacturer','MPN','Quantity','Designators','Footprint'])
@@ -94,12 +94,12 @@ def outputs(groups):
         refs = ', '.join(x['reference'] for x in groups[code])
         bom.append(f'| [{code}](/docs/components/records/{code.lower()}/) | {source["mpn"]} | {len(groups[code])} | {refs} |')
         writer.writerow([code,source['manufacturer'],source['mpn'],len(groups[code]),refs,groups[code][0]['footprint']])
-    bom += ['', '## Assembly and additional items', '', '- J101–J108 use DEALON DW254P-2X8-L0 (C4749189), replacing C5383092 and the custom printed shrouds. JLCPCB lists wave-solder assembly; confirm the process against the manufacturer drawing before ordering.', '- P1/P2 screw terminals and P3–P6 FASTON tabs are through-hole parts. Agree the actual assembly service or hand-assembly scope with the vendor.', '- Cables, screws, standoffs and washers are not counted among fitted purchasing parts. Use insulating washers and verify both faces against the actual hardware.', '- The repository CSV is a purchasing inventory, not a released JLCPCB manufacturing package. Re-export and review Gerbers, drill files, BOM and placement files after resolving the [integration findings](/docs/overview/integration/).', '', '## Power path (r4)', '', 'Each rail runs input terminal → reverse-polarity MOSFET (Q1 AO4407A, Q2 AO4468, Q3 AO4409) → protected rail with TVS (D1, D3, D5) and 10 µF (C1, C3, C4). Overcurrent protection is the zudo-pd source (PD15 PTCs, PD20 latched OC); the bus PTCs of the r3 draft, F1–F3, were dropped because their resistance broke the 0.20 V drop budget and their 2 A hold could not act first. The local AMS1117 +5 V mode, JP1, F4, U1, C2 and the SM4007PL/SS14 diodes are removed. R1–R2 are 2.2 kohm 0805 (C17520); R3 stays 1 kohm (C25623). No board current rating is inferred from component nominal ratings.', '']
+    bom += ['', '## Assembly and additional items', '', '- J101–J112 use DEALON DW254P-2X8-L0 (C4749189), replacing C5383092 and the custom printed shrouds. JLCPCB lists wave-solder assembly; confirm the process against the manufacturer drawing before ordering.', '- P1/P2 (left end) and P7/P8 (right end) are the same through-hole screw terminal. Feed one end only. Agree the actual assembly service or hand-assembly scope with the vendor.', '- Cables, screws, standoffs and washers are not counted among fitted purchasing parts. Use insulating washers and verify both faces against the actual hardware.', '- The repository CSV is a purchasing inventory, not a released JLCPCB manufacturing package. Re-export and review Gerbers, drill files, BOM and placement files after resolving the [integration findings](/docs/overview/integration/).', '', '## Power path (r5)', '', 'Each rail runs input terminal → reverse-polarity MOSFET (Q1 AO4407A, Q2 AO4468, Q3 AO4409) → protected rail with TVS (D1, D3, D5) and 10 µF (C1, C3, C4). Overcurrent protection is the zudo-pd source (PD15 PTCs, PD20 latched OC); the bus PTCs of the r3 draft, F1–F3, were dropped because their resistance broke the 0.20 V drop budget and their 2 A hold could not act first. The local AMS1117 +5 V mode, JP1, F4, U1, C2, the SM4007PL/SS14 diodes and the r2–r4 FASTON tabs P3–P6 are removed. R1–R2 are 2.2 kohm 0805 (C17520); R3 stays 1 kohm (C25623). No board current rating is inferred from component nominal ratings.', '']
     output['doc/src/content/docs/overview/bom.md'] = '\n'.join(bom)
     output['components/bom.csv'] = csv_stream.getvalue()
     output['components/placements.json'] = dump(groups)
     output['.claude/skills/component-board-features/record.json'] = dump({'schema_version':1, 'placements':groups['board-features'], 'hardware_tested':False, 'open_checks':['Check M3 screw-head, washer and standoff clearance in the enclosure; scripts/check-mechanical.py covers the board-side envelopes.', 'TP1, TP2 and TP3 measure the protected +12 V, -12 V and +5 V rails after the MOSFETs; TP6 is GND. Measure delivered voltage at the nearest and farthest connector as well.', 'Use insulated probes; continuity and rail isolation must be checked before applying power.']})
-    output['.claude/skills/component-board-features/SKILL.md'] = '---\nname: component-board-features\ndescription: Review zudo-bus PCB test points, mounting holes, probe access and mechanical-only BOM exclusions.\n---\n\n# Board features\n\nRead [record.json](record.json) for the four test pads and ten board-only mounting holes. These are fabricated PCB features, not LCSC purchases. TP1-TP3 measure the protected rails after the MOSFETs and TP6 is GND. Retain unique H1-H10 references and board_only / BOM exclusions on mounting holes. Check M3 hardware and probe access with the assembled enclosure. Run scripts/components.py --check after edits.\n'
+    output['.claude/skills/component-board-features/SKILL.md'] = '---\nname: component-board-features\ndescription: Review zudo-bus PCB test points, mounting holes, probe access and mechanical-only BOM exclusions.\n---\n\n# Board features\n\nRead [record.json](record.json) for the four test pads and twelve board-only mounting holes. These are fabricated PCB features, not LCSC purchases. TP1-TP3 measure the protected rails after the MOSFETs and TP6 is GND. Retain unique H1-H12 references and board_only / BOM exclusions on mounting holes. Check M3 hardware and probe access with the assembled enclosure. Run scripts/components.py --check after edits.\n'
     markdown = {name: text for name, text in output.items() if name.startswith('doc/') and name.endswith('.md')}
     formatter = "const prettier=require('prettier'); (async()=>{let data='';for await(const chunk of process.stdin){data+=chunk;}const input=JSON.parse(data); const result={}; for(const [name,text] of Object.entries(input)){const options=await prettier.resolveConfig(name.slice(4));result[name]=await prettier.format(text,{...options,filepath:name.slice(4)});} process.stdout.write(JSON.stringify(result));})().catch(e=>{console.error(e);process.exit(1);});"
     formatted = subprocess.run(['node', '-e', formatter], input=json.dumps(markdown), text=True, capture_output=True, cwd=ROOT/'doc')
@@ -124,6 +124,6 @@ def main():
         elif not path.exists() or path.read_text()!=text:
             stale.append(name)
     if stale:raise SystemExit('Stale generated component artifacts:\n'+'\n'.join(stale))
-    print(f'{"Generated" if args.write else "Verified"} {len(generated)} artifacts; 17 purchasing parts, 49 purchased placements, 14 board features; all fitted pins match the netlist.')
+    print(f'{"Generated" if args.write else "Verified"} {len(generated)} artifacts; 16 purchasing parts, 59 purchased placements, 16 board features; all fitted pins match the netlist.')
 
 if __name__=='__main__':main()

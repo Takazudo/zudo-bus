@@ -149,10 +149,10 @@ def verify(release, archived=False, config_path=POPULATION):
     if archived:
         check_checksums(release)
     manifest = json.loads((release / 'manifest.json').read_text())
-    legacy = archived and release.name in json.loads(POPULATION.read_text())['archived']
-    if legacy:
-        require(manifest['source_hashes']['zudo-bus.kicad_pcb'] == population['board_sha256'], 'Unknown historical PCB')
-    else:
+    legacy = not population['handoff_checks']
+    if 'board_sha256' in population:
+        require(archived and manifest['source_hashes']['zudo-bus.kicad_pcb'] == population['board_sha256'], 'Unknown historical PCB')
+    if not legacy:
         check_order(release, manifest)
     for path, sha in manifest['source_hashes'].items():
         if not archived:
@@ -305,26 +305,36 @@ def verify(release, archived=False, config_path=POPULATION):
                     for a, e, tolerance in zip(actual, expected_hit, [.000501, .000501, .000501])),
                 'Drill locations or diameters differ from PCB')
     width, height = stack.outline.size('mm')
-    require(abs(width - 203) < .11 and abs(height - 39) < .11, 'Wrong outline size')
+    require(all(abs(a - b) < .11 for a, b in zip((width, height), population['outline_mm'])), 'Wrong outline size')
+    slotted = population['slotted_edge_and_cover']
     endpoints = {(round(getattr(o, x), 4), round(getattr(o, y), 4))
                  for o in stack.outline.objects for x, y in [('x1', 'y1'), ('x2', 'y2')] if hasattr(o, x)}
-    for x, y in [(190, 2), (200, 2), (190, 4), (200, 4), (190, 35), (200, 35), (190, 37), (200, 37)]:
-        require((round(x - ox, 4), round(oy - y, 4)) in endpoints, 'Missing slot vertex in exported outline')
+    if slotted:
+        for x, y in [(190, 2), (200, 2), (190, 4), (200, 4), (190, 35), (200, 35), (190, 37), (200, 37)]:
+            require((round(x - ox, 4), round(oy - y, 4)) in endpoints, 'Missing slot vertex in exported outline')
+    else:
+        board_w, board_h = population['outline_mm']
+        require(len(stack.outline.objects) == 4 and endpoints == {
+            (round(x - ox, 4), round(oy - y, 4)) for x in (0, board_w) for y in (0, board_h)}, 'Outline is not a plain rectangle')
     for side in ['top', 'bottom']:
         svg = str(stack.to_pretty_svg(side=side))
         (release / f'pcb/gerber-{side}.svg').write_text(svg)
         (release / f'pcb/gerber-{side}.png').write_bytes(resvg_py.svg_to_bytes(svg_string=svg, width=2600, dpi=96))
 
-    cover = release / 'jlc3dp/faston-cover-v2.stl'
-    fit = json.loads((release / 'jlc3dp/fit-report.json').read_text())
-    require(fit['pcb_sha256'] == manifest['source_hashes']['zudo-bus.kicad_pcb'], 'Stale cover fit report')
-    require(digest(cover) == fit['meshes']['cover']['sha256'], 'Cover hash differs')
-    mesh = trimesh.load_mesh(cover)
-    require(mesh.is_watertight and mesh.is_winding_consistent and len(mesh.split()) == 1 and mesh.volume > 0, 'Invalid cover STL')
-    require(all(abs(a - b) < .001 for a, b in zip(mesh.extents, [24.5, 34.2, 15])), 'Cover scale differs')
+    if slotted:
+        cover = release / 'jlc3dp/faston-cover-v2.stl'
+        fit = json.loads((release / 'jlc3dp/fit-report.json').read_text())
+        require(fit['pcb_sha256'] == manifest['source_hashes']['zudo-bus.kicad_pcb'], 'Stale cover fit report')
+        require(digest(cover) == fit['meshes']['cover']['sha256'], 'Cover hash differs')
+        mesh = trimesh.load_mesh(cover)
+        require(mesh.is_watertight and mesh.is_winding_consistent and len(mesh.split()) == 1 and mesh.volume > 0, 'Invalid cover STL')
+        require(all(abs(a - b) < .001 for a, b in zip(mesh.extents, [24.5, 34.2, 15])), 'Cover scale differs')
+    else:
+        require(not (release / 'jlc3dp').exists(), 'Unexpected cover files')
     result = {'bom_cpl_identity': 'PASS', 'source_and_snapshot_hashes': 'PASS', 'snapshot_geometry_preserved': 'PASS',
               'coordinates_sides_rotations': 'PASS', 'pad_net_mapping': 'PASS', 'gerber_zip_parse': 'PASS',
-              'edge_slots': 'PASS', 'separate_plated_nonplated_drills': 'PASS', 'cover_mesh': 'PASS',
+              **({'edge_slots': 'PASS', 'cover_mesh': 'PASS'} if slotted else {'rectangular_outline': 'PASS'}),
+              'separate_plated_nonplated_drills': 'PASS',
               'drill_positions_and_diameters': 'PASS', 'drill_counts': {'PTH': len(expected_pth), 'NPTH': len(expected_npth)},
               'excellon_position_comparison_tolerance_mm': .000501,
               'excellon_tool_comparison_tolerance_mm': .000501,
@@ -351,6 +361,11 @@ CPL {(c['expected_native_degrees'] + c['offset_degrees']) % 360:g} degrees). Do 
     caveats = ('Review connector soldering, existing\nland-pattern caveats, all vendor placements and the missing JP1 mating shunt.'
                if 'JP1' in manifest.get('placements', {}) else
                'Review connector soldering, land-pattern\ncaveats and every vendor placement preview.')
+    cover = ('''Upload separately to JLC3DP:
+- One-piece resin cover: jlc3dp/faston-cover-v2.stl (millimetres, 100% scale)
+
+''' if (release / 'jlc3dp').exists() else '')
+    claim = 'physical cover fit test' if cover else 'physical case-fit test'
     (release / 'README.md').write_text(f'''# zudo-bus prototype order files
 
 Read ORDER-NOTES.md before checkout. This is an untested prototype package.
@@ -360,15 +375,12 @@ Upload to JLCPCB:
 - Assembly BOM: pcb/bom.csv
 - Assembly placements: pcb/cpl.csv
 
-Upload separately to JLC3DP:
-- One-piece resin cover: jlc3dp/faston-cover-v2.stl (millimetres, 100% scale)
-
-The outer ZIP is a handoff bundle, not a Gerber upload. Assembly includes all
+{cover}The outer ZIP is a handoff bundle, not a Gerber upload. Assembly includes all
 {counts['parts']} fitted parts ({counts['bom_lines']} purchasing lines). {caveats}
 Stock, order quantities, final material choices and checkout remain unconfirmed.
 
 {corrections}Checks and previews are included. No electrical/thermal qualification or
-physical cover fit test is claimed. SHA256SUMS covers every packaged file.
+{claim} is claimed. SHA256SUMS covers every packaged file.
 ''')
     files = [p for p in sorted(release.rglob('*')) if p.is_file() and p.name != 'SHA256SUMS' and p.name != '.DS_Store'
              and not p.name.endswith(('.kicad_prl', '.lck'))]

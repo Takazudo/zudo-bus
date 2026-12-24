@@ -4,7 +4,7 @@ import { zudoDoc } from '@takazudo/zudo-doc/config';
 const site = zudoDoc({
   siteName: 'zudo-bus',
   siteDescription:
-    'Eight Eurorack outputs for one regulated supply. Review the circuit, assembly and prototype checks.',
+    'Twelve Eurorack outputs for one regulated supply. Review the circuit, assembly and prototype checks.',
   logo: '/img/logo.svg',
   favicon: {
     svg: '/favicon.svg',

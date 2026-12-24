@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only r4 release checks, independent of the fresh export and archived tests."""
-import ast
-import csv
+"""Read-only release checks for the current package, independent of the fresh export and archived tests."""
 import hashlib
 import json
 import math
@@ -13,11 +11,14 @@ from jlcpcb_sexpr import nodes, only, sexpr
 
 ROOT = Path(__file__).resolve().parents[1]
 RAILS = {'+12V', '-12V', '+5V'}
-HEADERS = {f'J{i}' for i in range(101, 109)}
+HEADERS = {f'J{i}' for i in range(101, 113)}
+INPUTS = ['left', 'right']
 MODES = {'M1': 2.5, 'M2': 3.6, 'M2-T': 4.3}
 TRIP = 'PD15 per-rail PTC (3 A trip)'
 FAULTS = {TRIP: 3.0, 'PD20 latched trip (~2.1 A)': 2.1,
           '4 A screen (sources outside M1/M2, or a bus PTC trip at 25 C)': 4.0}
+# Four parallel vias per power drop: no single via may carry half of the full 3 A trip current.
+VIA_SHARE_LIMIT = 0.5
 
 
 def require(ok, message):
@@ -49,15 +50,12 @@ def check_downloads(release, handoff, public):
     pairs = [(handoff, orders / handoff.name), (release / 'ORDER-NOTES.md', orders / 'ORDER-NOTES.txt')]
     for name in ['zudo-bus-gerbers.zip', 'bom.csv', 'cpl.csv', 'gerber-top.png', 'gerber-bottom.png']:
         pairs.append((release / 'pcb' / name, orders / name))
-    for name in ['faston-cover-v2.stl', 'faston-cover-v2.step', 'faston-cover-fit-assembly.step',
-                 'fit-report.json', 'exploded.png', 'fitted.png', 'rails.png', 'underside.png']:
-        pairs.append((release / 'jlc3dp' / name, public / 'models/faston-cover' / name))
     for original, download in pairs:
         require(original.read_bytes() == download.read_bytes(), f'Stale public download {download}')
 
 
 def board_vias(path):
-    result = {'GND': set(), '-12V in': set(), **{rail + ' rail': set() for rail in RAILS}}
+    result = {'GND': set(), **{rail + ' rail': set() for rail in RAILS}}
     for via in nodes(sexpr(path), 'via'):
         net = only(via, 'net')[1]
         if net in result:
@@ -81,7 +79,7 @@ def check_budget(data, geometry):
         copper = data['copper'][weight]
         require(copper['thickness_um'] == thickness, f'Wrong model thickness for {weight}')
         for mode, current in {**MODES, **FAULTS}.items():
-            for kind in ['screw', 'faston']:
+            for kind in INPUTS:
                 screens = copper['screens'][mode][kind]
                 require(set(screens) == HEADERS | {'equal'}, f'Incomplete {mode} {kind} screens')
                 for case, screen in screens.items():
@@ -106,28 +104,19 @@ def check_budget(data, geometry):
                                 f'Worst via mismatch for {mode} {case} {row["net"]}')
 
 
-def check_sharing(data, pairs):
-    screens = data['copper']['2oz']['screens'][TRIP]
-    counts = {'+12V rail': 5, '-12V rail': 3, '+5V rail': 5, '-12V in': 1}
-    seen = set()
-    for pair in pairs:
-        net = pair['net']
-        rows = screens[pair['input']][pair['header']]['elements']
-        via, = [row for row in rows if row['net'] == net and row['kind'] == 'via']
-        currents = {tuple(b['at']): b['current_a'] for b in via['branches']}
-        total = 0
-        for index in (1, 2):
-            point = ast.literal_eval(pair[f'via_{index}_mm'])
-            require(point in currents and point not in seen, f'Unknown or repeated via at {point}')
-            seen.add(point)
-            current = currents[point]
-            require(0 < current < 3 and abs(current - float(pair[f'via_{index}_A'])) <= .000501,
-                    f'Via sharing mismatch at {point}')
-            total += current
-        require(math.isclose(total, 3.0, abs_tol=1e-6) and float(pair['total_A']) == 3.0,
-                f'Pair does not carry full 3 A on {net}')
-        counts[net] -= 1
-    require(not any(counts.values()), 'Incomplete r4 via evidence')
+def check_sharing(data, geometry):
+    worst = 0
+    for kind in INPUTS:
+        for case, screen in data['copper']['2oz']['screens'][TRIP][kind].items():
+            for row in screen['elements']:
+                if row['kind'] != 'via' or row['net'] == 'GND':
+                    continue
+                share = max(b['current_a'] for b in row['branches']) / FAULTS[TRIP]
+                require(share < VIA_SHARE_LIMIT, f"One via carries {share:.0%} on {row['net']} at {case}")
+                worst = max(worst, share)
+    for rail in RAILS:
+        require(len(geometry[rail + ' rail']) >= 4, f'Too few vias on {rail}')
+    return worst
 
 
 def main():
@@ -141,12 +130,10 @@ def main():
     board = release / 'raw/zudo-bus-before-refill.kicad_pcb'
     require(digest(board) == digest(ROOT / 'zudo-bus.kicad_pcb'), 'Reference PCB is stale')
     data = json.loads((release / 'checks/power-budget.json').read_text())
-    check_budget(data, board_vias(board))
-    evidence = release / 'source/manufacturing/r4-via-sharing.tsv'
-    require(digest(evidence) == digest(mfg / evidence.name), 'Reference sharing evidence is stale')
-    with evidence.open(newline='') as stream:
-        check_sharing(data, csv.DictReader(stream, delimiter='\t'))
-    print(f'PASS {name} handoff, checksums, public downloads, budget coverage and 14 via pairs')
+    geometry = board_vias(board)
+    check_budget(data, geometry)
+    share = check_sharing(data, geometry)
+    print(f'PASS {name} handoff, checksums, public downloads, budget coverage; highest via share {share:.0%} of 3 A')
 
 
 if __name__ == '__main__':

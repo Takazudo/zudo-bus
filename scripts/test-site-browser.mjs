@@ -71,6 +71,7 @@ const routes = {
   budget: ["docs/overview/power-budget/", "PD15"],
   bench: ["docs/overview/bench-acceptance/", "PD15"],
   cover: ["docs/overview/faston-cover/", "FASTON"],
+  casefit: ["docs/overview/case-fit/", "226.4"],
 };
 let browser;
 try {
@@ -266,9 +267,9 @@ try {
     "bom.csv",
     "cpl.csv",
     "zudo-bus-gerbers.zip",
-    "zudo-bus-order-2026-12-11-r4.zip",
+    "zudo-bus-order-2026-12-24-r5.zip",
   ])
-    assert(report.downloads["orders/2026-12-11-r4/" + file], file);
+    assert(report.downloads["orders/2026-12-24-r5/" + file], file);
   assert.deepEqual(report.errors, []);
   console.log(
     "Passed",

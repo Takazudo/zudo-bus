@@ -213,7 +213,7 @@ class R3RegressionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         archive = pb.ROOT / 'manufacturing/jlcpcb/2026-12-11-r3/source/zudo-bus.kicad_pcb'
-        cls.copper = pb.run('revised', archive)['copper']
+        cls.copper = pb.run('r4', archive)['copper']
 
     def test_farthest_voltage_losses(self):
         for label, mode, kind, rail, mv in (
@@ -229,7 +229,7 @@ class R3RegressionTests(unittest.TestCase):
                 self.assertAlmostEqual(rows['farthest'][rail]['total_v'] * 1000, mv, delta=0.2)
 
     def test_all_headers_and_distributed_loads(self):
-        cases = {*pb.HEADERS, 'equal'}
+        cases = {*pb.ARCHIVED_HEADERS, 'equal'}
         for data in self.copper.values():
             for kind in ('screw', 'faston'):
                 for name in (*pb.MODES, *pb.FAULTS):
@@ -270,10 +270,43 @@ class R3RegressionTests(unittest.TestCase):
         for net, coords in expected.items():
             current = pb.MODES['M1']['current'][net.split()[0]]
             screens = self.copper['2oz']['screens']['M1']['screw']
-            full = {tuple(v['at']) for header in pb.HEADERS for row in screens[header]['elements']
+            full = {tuple(v['at']) for header in pb.ARCHIVED_HEADERS for row in screens[header]['elements']
                     if row['kind'] == 'via' and row['net'] == net for v in row['branches']
                     if math.isclose(v['current_a'], current, abs_tol=1e-6)}
             self.assertFalse(coords - full, (net, coords - full))
+
+
+class CurrentBoardTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = pb.run('revised')
+
+    def test_twelve_headers_and_both_inputs(self):
+        self.assertEqual(self.data['headers'], [f'J{i}' for i in range(101, 113)])
+        self.assertEqual(self.data['inputs'], ['left', 'right'])
+        for copper in self.data['copper'].values():
+            for mode in (*pb.MODES, *pb.FAULTS):
+                for kind in self.data['inputs']:
+                    self.assertEqual(set(copper['screens'][mode][kind]), {*pb.HEADERS, 'equal'})
+
+    def test_pd15_and_pd20_loss_at_every_header(self):
+        for mode in pb.MODES:
+            for kind in self.data['inputs']:
+                for case, rows in self.data['copper']['2oz']['modes'][mode][kind]['magnitude'].items():
+                    for rail, row in rows.items():
+                        with self.subTest(mode=mode, kind=kind, case=case, rail=rail):
+                            self.assertLess(row['total_v'], .2)
+
+    def test_chained_pair_adds_the_first_board_and_link(self):
+        chain = self.data['copper']['2oz']['chain']
+        for mode in pb.MODES:
+            for kind in self.data['inputs']:
+                for rail, row in chain[mode][kind].items():
+                    self.assertGreater(row['first_board_v'], 0)
+                    self.assertAlmostEqual(row['bus_v'], row['first_board_v'] + row['second_board_v'])
+                    self.assertAlmostEqual(row['total_v'], row['bus_v'] + row['link_v'])
+        self.assertLess(max(r['total_v'] for k in chain['M1'].values() for r in k.values()), .2)
+        self.assertGreater(max(r['total_v'] for k in chain['M2'].values() for r in k.values()), .2)
 
 
 if __name__ == '__main__':

@@ -164,8 +164,6 @@ async function init() {
     $("#layer-controls").append(label);
   }
   for (const part of data.parts) makePart(part);
-  const cover = mesh(triangles(data.cover), 0x478ec3);
-  scene.add(cover);
   const highlight = new THREE.Box3Helper(new THREE.Box3(), 0xffcd53);
   scene.add(highlight);
   highlight.visible = false;
@@ -182,7 +180,6 @@ async function init() {
     };
     const box = new THREE.Box3().setFromObject(board);
     if (bodies.visible) box.expandByObject(bodies);
-    if (cover.visible) box.expandByObject(cover);
     const center = box.getCenter(vec());
     camera.up.set(0, 1, 0);
     if (view === "side") camera.up.set(0, 0, 1);
@@ -209,12 +206,9 @@ async function init() {
   function refresh() {
     bodies.visible = $("#components-toggle").checked;
     copper.visible = $("#copper-toggle").checked;
-    cover.visible = $("#cover-toggle").checked;
-    cover.position.x = (data.travel * lift) / 30;
     bodies.position.z = lift;
     for (const item of [
       board,
-      cover,
       ...bodies.children.flatMap((g) => g.children),
     ]) {
       item.material.transparent = mode === "xray";
@@ -232,9 +226,6 @@ async function init() {
       { assembled: "Assembled", exploded: "Exploded", xray: "X-ray" }[mode] +
       " · " +
       view;
-    $("#view-note").textContent = cover.visible
-      ? "Cover displacement +" + cover.position.x + " mm along X"
-      : "";
     highlight.visible = !!selected && bodies.visible;
     if (selected) highlight.box.setFromObject(selected).expandByScalar(0.35);
     frame();
@@ -275,8 +266,7 @@ async function init() {
     panel(false);
     $("#part-search").value = "";
     $("#search-results").replaceChildren();
-    for (const input of all("input[type=checkbox]"))
-      input.checked = input.id !== "cover-toggle";
+    for (const input of all("input[type=checkbox]")) input.checked = true;
     for (const layer of copper.children) layer.visible = true;
     view = "overview";
     setMode("assembled");
@@ -324,11 +314,10 @@ async function init() {
     }
     $("#part-note").textContent =
       p.fidelity + ". Check the component drawing before assembly.";
-    const path =
-      "/pj/zudo-bus/docs/components/records/" + p.id.toLowerCase() + "/";
+    const path = "/docs/components/records/" + p.id.toLowerCase() + "/";
     $("#part-source").href =
       location.protocol === "file:"
-        ? "https://takazudomodular.com" + path
+        ? "https://zudo-bus.zudolab.dev" + path
         : path;
     refresh();
     $("#focus-part").focus({ preventScroll: true });
@@ -408,7 +397,6 @@ async function init() {
     ready: true,
     board,
     bodies,
-    cover,
     copper,
     camera,
     controls,
@@ -420,7 +408,7 @@ function fallback(error) {
   $("#loading .loader").hidden = true;
   $("#loading-message").textContent =
     error.message +
-    " Eight keyed outputs, screw and FASTON inputs, and a removable cover.";
+    " Twelve keyed outputs with screw terminals at both ends.";
   const link = document.createElement("a");
   link.href = "https://zudo-bus.zudolab.dev/docs/assembly/";
   link.textContent = "Read the board documentation";

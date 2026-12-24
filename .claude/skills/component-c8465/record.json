@@ -3,7 +3,7 @@
   "lcsc": "C8465",
   "manufacturer": "Ningbo Kangnex Elec",
   "mpn": "WJ500V-5.08-2P",
-  "role": "P1/P2 are the two-pole screw-terminal power inputs.",
+  "role": "P1/P2 (left end) and P7/P8 (right end) are the two-pole screw-terminal power inputs. Feed one end only.",
   "source": {
     "manufacturer": "Ningbo Kangnex Elec",
     "mpn": "WJ500V-5.08-2P",
@@ -23,16 +23,19 @@
     "Ratings of the terminal alone do not rate the bus-board traces, fuses or diodes."
   ],
   "design_decisions": [
-    "P1 pin 1 is GND, pin 2 is -12 V input; P2 pin 1 is +5 V input, pin 2 is +12 V input.",
+    "P1 and P7 pin 1 is GND, pin 2 is -12 V input; P2 and P8 pin 1 is +5 V input, pin 2 is +12 V input. The two ends are the same raw input nets.",
+    "P1/P7 face the top long edge and P2/P8 face the bottom long edge, so no wire leaves past the 220 mm board width. The wire entry is the 5.5 mm face of the section view, footprint -Y.",
+    "The unused end may only continue the harness of the same supply. Never connect a second source to it.",
     "Preserve terminal-facing polarity labels and verify the assembled viewpoint.",
     "The footprint has the correct 5.08 mm pitch despite its P5.00 filename. Existing 1.30 mm drills are larger than the drawing's 1.20 mm recommendation; retain them pending assembly-process approval."
   ],
   "open_checks": [
     "Verify footprint drills, wire access and enclosure clearance with the purchased part.",
-    "Check wire gauge, torque and strain relief for the actual installation."
+    "Check wire gauge, torque and strain relief for the actual installation.",
+    "Check both ends against the front and back polarity labels before connecting a supply."
   ],
   "related_parts": [
-    "C305825"
+    "C4749189"
   ],
   "hardware_tested": false,
   "placements": [
@@ -50,8 +53,8 @@
           "pin": "1",
           "net": "GND",
           "xy_mm": [
-            6.0,
-            15.58
+            3.66,
+            5.7
           ],
           "size_mm": [
             2.0,
@@ -63,8 +66,8 @@
           "pin": "2",
           "net": "-12V in",
           "xy_mm": [
-            6.0,
-            10.5
+            8.74,
+            5.7
           ],
           "size_mm": [
             2.0,
@@ -88,8 +91,8 @@
           "pin": "1",
           "net": "+5V in",
           "xy_mm": [
-            6.0,
-            28.58
+            8.74,
+            36.3
           ],
           "size_mm": [
             2.0,
@@ -101,8 +104,84 @@
           "pin": "2",
           "net": "+12V in",
           "xy_mm": [
-            6.0,
-            23.5
+            3.66,
+            36.3
+          ],
+          "size_mm": [
+            2.0,
+            2.0
+          ],
+          "drill_mm": 1.300023
+        }
+      ]
+    },
+    {
+      "reference": "P7",
+      "value": "WJ500V-5.08-2P-14-00A",
+      "symbol": "zudo-bus:WJ500V-5.08-2P-14-00A",
+      "footprint": "easyeda2kicad:CONN-TH_2P-P5.00_WJ500V-5.08-2P",
+      "pins": {
+        "1": "GND",
+        "2": "-12V in"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "GND",
+          "xy_mm": [
+            211.26,
+            5.7
+          ],
+          "size_mm": [
+            2.0,
+            2.0
+          ],
+          "drill_mm": 1.300023
+        },
+        {
+          "pin": "2",
+          "net": "-12V in",
+          "xy_mm": [
+            216.34,
+            5.7
+          ],
+          "size_mm": [
+            2.0,
+            2.0
+          ],
+          "drill_mm": 1.300023
+        }
+      ]
+    },
+    {
+      "reference": "P8",
+      "value": "WJ500V-5.08-2P-14-00A",
+      "symbol": "zudo-bus:WJ500V-5.08-2P-14-00A",
+      "footprint": "easyeda2kicad:CONN-TH_2P-P5.00_WJ500V-5.08-2P",
+      "pins": {
+        "1": "+5V in",
+        "2": "+12V in"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+5V in",
+          "xy_mm": [
+            216.34,
+            36.3
+          ],
+          "size_mm": [
+            2.0,
+            2.0
+          ],
+          "drill_mm": 1.300023
+        },
+        {
+          "pin": "2",
+          "net": "+12V in",
+          "xy_mm": [
+            211.26,
+            36.3
           ],
           "size_mm": [
             2.0,

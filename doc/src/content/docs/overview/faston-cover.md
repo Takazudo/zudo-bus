@@ -2,6 +2,8 @@
 title: "Cover for the four unused FASTON terminals"
 ---
 
+**This cover is for r2–r4 only.** r5 has no FASTON terminals and no edge slots.
+
 Version 2 is a **single-piece slide-on cover for JLC3DP resin printing**. Its hollow interior has no dividing walls. Two integral rails engage the existing PCB edge slots: no screws, separate retaining plate, snap clips or tight clamping.
 
 ![Cover aligned with the short edge for horizontal insertion](/models/faston-cover/exploded.png)
@@ -34,7 +36,7 @@ Allow approximately 30 mm of outward travel for installation/removal. This is a 
 
 ## Dimensions and source checks
 
-The source is the local TE 1217754-1 drawing, `components/sources/C305825.pdf`, C-1217754 revision D1, sheet 1. The terminal body is 20.32 mm long, its profile is 8.89 mm above the seating plane, and its metal thickness is 0.77–0.83 mm. Row positions come from the PCB: y=7.72, 15.5, 23.5 and 31.5 mm.
+The source is the local TE 1217754-1 drawing, `components/sources/C305825.pdf` in the r4 order bundle, C-1217754 revision D1, sheet 1. The terminal body is 20.32 mm long, its profile is 8.89 mm above the seating plane, and its metal thickness is 0.77–0.83 mm. Row positions come from the PCB: y=7.72, 15.5, 23.5 and 31.5 mm.
 
 | Feature                                 | Dimension                         |
 | --------------------------------------- | --------------------------------- |

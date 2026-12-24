@@ -18,10 +18,6 @@
       "reason": "Offline board preview and reviewed assembly views. Geometry is illustrative."
     },
     {
-      "path": "assets/bus-preview/cover.png",
-      "reason": "Offline board preview and reviewed assembly views. Geometry is illustrative."
-    },
-    {
       "path": "assets/bus-preview/exploded.png",
       "reason": "Offline board preview and reviewed assembly views. Geometry is illustrative."
     },

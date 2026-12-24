@@ -96,16 +96,21 @@ def main():
         ('reflected-y', 'pcb/cpl.csv', lambda d: csv_change(d, 'Mid Y', '14.0000mm'), 'Wrong Y'),
         ('wrong-rotation', 'pcb/cpl.csv', lambda d: csv_change(d, 'Rotation', '37'), 'Wrong rotation'),
         ('missing-gerber', 'pcb/gerbers/zudo-bus-F_Cu.gtl', lambda d: None, 'Archive member mismatch'),
-        ('changed-cover', 'jlc3dp/faston-cover-v2.stl', lambda d: d + b'corrupted', 'Cover hash differs'),
         ('extra-exclusion', 'pcb/excluded.csv', lambda d: d + b'U1,Fabricated PCB feature\r\n', 'Exclusion list differs'),
     ]
+    config = json.loads((ROOT / 'manufacturing/population.json').read_text())
+    population = config['archived'].get(args.release.name, config['current'])
+    if population['slotted_edge_and_cover']:
+        content_cases.append(('changed-cover', 'jlc3dp/faston-cover-v2.stl', lambda d: d + b'corrupted', 'Cover hash differs'))
+    else:
+        content_cases.append(('unexpected-cover', 'jlc3dp/faston-cover-v2.stl', lambda d: b'x', 'Unexpected cover files'))
     # Each recorded vendor rotation correction must be rejected when its CPL row reverts to the native angle.
     manifest = json.loads((args.release / 'manifest.json').read_text())
     for ref, c in sorted(manifest.get('rotation_corrections', {}).items()):
         native = f"{c['expected_native_degrees']:g}"
         content_cases.append((ref.lower() + '-missing-or-double-correction', 'pcb/cpl.csv',
                               lambda d, ref=ref, native=native: csv_change(d, 'Rotation', native, ref), 'Wrong rotation: ' + ref))
-    legacy = args.archived and args.release.name in json.loads((ROOT / 'manufacturing/population.json').read_text())['archived']
+    legacy = not population['handoff_checks']
     if not legacy:
         content_cases += [
             ('order-copper', 'ORDER-NOTES.md', lambda d: d.replace(b'2 oz', b'1 oz'), 'Missing or inconsistent copper order'),
@@ -123,6 +128,7 @@ def main():
         ('population-count', population_change('fitted_parts', lambda v: v - 1), 'Population differs from manufacturing/population.json'),
         ('population-exclusions', population_change('excluded_pcb_features', lambda v: v[:-1]),
          'Exclusions differ from manufacturing/population.json'),
+        ('population-outline', population_change('outline_mm', lambda v: [v[0] - 1, v[1]]), 'Wrong outline size'),
     ]
     failures = []
 
@@ -150,6 +156,7 @@ def main():
         for name, relative, mutate, expected in cases:
             work = fresh(name)
             target = work / relative
+            target.parent.mkdir(exist_ok=True)
             changed = mutate(target.read_bytes() if target.exists() else b'')
             if changed is None:
                 target.unlink()

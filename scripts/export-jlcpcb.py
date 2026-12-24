@@ -78,7 +78,7 @@ def main():
     population = json.loads((ROOT / 'manufacturing/population.json').read_text())['current']
     cli = shutil.which('kicad-cli')
     require(cli, 'kicad-cli must be on PATH')
-    for sub in ['source', 'raw', 'checks', 'pcb/gerbers', 'jlc3dp']:
+    for sub in ['source', 'raw', 'checks', 'pcb/gerbers']:
         (dest / sub).mkdir(parents=True, exist_ok=True)
     log = dest / 'checks/commands.log'
 
@@ -104,10 +104,10 @@ def main():
                  'components/bom.csv', 'components/placements.json', 'components/sources.json', 'components/review-notes.json',
                  'doc/src/content/docs/overview/integration.md', 'doc/src/content/docs/overview/power-budget.md',
                  'doc/src/content/docs/overview/bench-acceptance.md', 'manufacturing/ORDER-NOTES.md',
-                 'manufacturing/r4-review.md', 'manufacturing/r4-via-sharing.tsv', 'scripts/jlcpcb_sexpr.py', 'scripts/check-mechanical.py',
+                 'manufacturing/r5-review.md', 'doc/src/content/docs/overview/case-fit.md', 'mechanical/case-fit.json',
+                 'scripts/check-case-fit.py', 'scripts/jlcpcb_sexpr.py', 'scripts/check-mechanical.py',
                  'scripts/power-budget.py', 'scripts/test-power-budget.py', 'scripts/components.py', 'scripts/check-alternate-population.py',
-                 'mechanical/faston-cover/build.py', 'mechanical/faston-cover/parameters.json',
-                 'mechanical/faston-cover/requirements.txt', 'scripts/export-jlcpcb.py', 'scripts/verify-jlcpcb.py',
+                 'scripts/export-jlcpcb.py', 'scripts/verify-jlcpcb.py',
                  'scripts/test-jlcpcb.py', 'manufacturing/requirements.txt', 'manufacturing/README.md',
                  'manufacturing/jlcpcb-rotation-corrections.json', 'manufacturing/population.json',
                  'scripts/compare-export.py', 'scripts/test-archived-packages.py']:
@@ -118,6 +118,7 @@ def main():
     board_path = dest / 'source/zudo-bus.kicad_pcb'
     schematic = dest / 'source/zudo-bus.kicad_sch'
     check_stackup(board_path)
+    run([sys.executable, ROOT / 'scripts/check-case-fit.py', board_path, '--json', dest / 'checks/case-fit.json'])
     run([sys.executable, ROOT / 'scripts/power-budget.py', '--profile', 'revised', '--json', dest / 'checks/power-budget.json'])
     shutil.copyfile(board_path, dest / 'raw/zudo-bus-before-refill.kicad_pcb')
     run([cli, 'pcb', 'drc', '--refill-zones', '--save-board', '--schematic-parity', '--format', 'json',
@@ -213,14 +214,6 @@ def main():
              '--sketch-pads-on-fab-layers', '-l', f'{layer}.Cu,{layer}.Fab,{layer}.Silkscreen,Edge.Cuts',
              '-o', dest / f'pcb/assembly-{side}.svg', *(['--mirror'] if side == 'bottom' else []), board_path])
 
-    cover_dir = ROOT / 'doc/public/models/faston-cover'
-    cover_report = json.loads((cover_dir / 'fit-report.json').read_text())
-    require(cover_report['pcb_sha256'] == original_hashes['zudo-bus.kicad_pcb'], 'Cover check is stale for this PCB')
-    require(digest(cover_dir / 'faston-cover-v2.stl') == cover_report['meshes']['cover']['sha256'], 'Cover mesh hash mismatch')
-    for name in ['faston-cover-v2.stl', 'faston-cover-v2.step', 'faston-cover-fit-assembly.step',
-                 'fit-report.json', 'exploded.png', 'underside.png', 'rails.png', 'fitted.png']:
-        shutil.copyfile(cover_dir / name, dest / 'jlc3dp' / name)
-    shutil.copyfile(ROOT / 'mechanical/faston-cover/README.md', dest / 'jlc3dp/DESIGN-NOTES.md')
     shutil.copyfile(ROOT / 'manufacturing/ORDER-NOTES.md', dest / 'ORDER-NOTES.md')
     require('2 oz (70 µm) finished outer copper' in (dest / 'ORDER-NOTES.md').read_text(), 'Missing 2 oz order specification')
     bounds = board.GetBoardEdgesBoundingBox()

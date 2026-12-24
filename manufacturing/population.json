@@ -1,7 +1,7 @@
 {
   "description": "Reviewed assembly population for JLCPCB exports. Update 'current' together with components/bom.csv when a reviewed revision changes the fitted parts or board-only features. Archived packages keep the population they were released with. 'reference_package' names the archived package that a clean export of the current design must reproduce (scripts/compare-export.py); set it to null while the design differs from every archived package. 'outline_mm' is the routed board size. 'slotted_edge_and_cover' marks the r2-r4 boards with two right-edge slots and a resin FASTON cover. 'handoff_checks' is false for packages released before the 2 oz stackup and bundle-link checks existed.",
   "current": {
-    "reference_package": null,
+    "reference_package": "2026-12-24-r5",
     "fitted_parts": 59,
     "bom_lines": 16,
     "outline_mm": [220, 42],

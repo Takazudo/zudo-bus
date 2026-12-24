@@ -35,7 +35,7 @@ Use the viewer to inspect both copper faces, find a reference or separate the pa
 | Assembly parts     | [BOM CSV](/orders/2026-12-24-r5/bom.csv)                           |
 | Assembly positions | [CPL CSV](/orders/2026-12-24-r5/cpl.csv)                           |
 
-Upload these three files separately, not the complete handoff bundle. The board is **220 × 42 mm, two layers, 1.6 mm thick, 2 oz outer copper**, with all 59 fitted parts requested for top-side assembly: 43 SMD and 16 through-hole components across 16 purchasing lines. Four test pads and twelve mounting holes are excluded from purchasing.
+Upload these three files separately, not the complete handoff bundle. The board is **220 × 42 mm, two layers, 1.6 mm thick, 2 oz (70 µm) outer copper**, with all 59 fitted parts requested for top-side assembly: 43 SMD and 16 through-hole components across 16 purchasing lines. Four test pads and twelve mounting holes are excluded from purchasing.
 
 Read the [full order notes](/orders/2026-12-24-r5/ORDER-NOTES.txt) before checkout. In particular:
 

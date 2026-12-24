@@ -5,12 +5,12 @@ Run with KiCad's Python (pcbnew 10.x):
 
     /usr/bin/python3 scripts/check-mechanical.py [BOARD.kicad_pcb] [--json OUT] [--strict-covered]
 
-For every mounting hole (default: references H1-H10) and every hardware envelope
+For every mounting hole (default: references H1-H12) and every hardware envelope
 (screw head, hex standoff, plain washer) the script measures, on the front and the
 back face, the shortest distance from the hole centre to:
 
 * exposed copper (pads with a mask opening on that face, untented vias) -> VIOLATION
-* component bodies (convex hull of the footprint's Fab graphics and pads, on its own side) -> VIOLATION
+* component bodies (hull of the footprint's Fab graphics, and hull of its pads and leads, on its own side) -> VIOLATION
 * mask-covered copper (tracks, refilled zones, tented vias, covered pads) -> WARN
   (solder mask is not rated insulation under a clamped metal fixing; --strict-covered
   promotes non-GND covered copper to a violation)
@@ -155,9 +155,16 @@ def hull_area(hull) -> float:
     return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(hull, hull[1:] + hull[:1]))) / 2 if len(hull) >= 3 else 0.0
 
 
-def body_hull(footprint, fab_layer, cu_layer):
-    """Convex hull of Fab graphics and pad copper: the pads bound the body even when Fab is only a pin-1 dot."""
-    points = list(fab_hull(footprint, fab_layer))
+def body_hulls(footprint, fab_layer, cu_layer):
+    """Hulls covering a component body, measured separately.
+
+    The first hull is the Fab outline. The second spans the pads and their straight leads: every pad
+    point plus its projection onto the Fab bounding box. One hull over both would also fill the empty
+    corners beside the leads of a right-angle header, where nothing exists. Footprints whose Fab layer
+    is only a pin-1 dot keep a single hull bounded by the pads.
+    """
+    fab = fab_hull(footprint, fab_layer)
+    pads = []
     for pad in footprint.Pads():
         if not pad.IsOnLayer(cu_layer):
             continue
@@ -166,8 +173,12 @@ def body_hull(footprint, fab_layer, cu_layer):
             outline = poly.Outline(o)
             for i in range(outline.PointCount()):
                 q = outline.CPoint(i)
-                points.append((mm(q.x), mm(q.y)))
-    return convex_hull(points)
+                pads.append((mm(q.x), mm(q.y)))
+    if hull_area(fab) < 1.0:
+        return [convex_hull(list(fab) + pads)]
+    xs, ys = [p[0] for p in fab], [p[1] for p in fab]
+    leads = [(min(max(x, min(xs)), max(xs)), min(max(y, min(ys)), max(ys))) for x, y in pads]
+    return [fab, convex_hull(pads + leads)]
 
 
 def fab_hull(footprint, fab_layer):
@@ -217,7 +228,7 @@ def check(board_path: Path, hole_pattern: str, refill: bool, strict_covered: boo
                 court = fp.GetCourtyard(crtyd)
                 items.append(("courtyard", ref, "", poly_distance(court, centre)))
                 if fp.IsFlipped() == (face == "back"):
-                    items.append(("component body", ref, "", hull_distance(body_hull(fp, fab, cu), cxy)))
+                    items.append(("component body", ref, "", min(hull_distance(h, cxy) for h in body_hulls(fp, fab, cu))))
             for track in board.GetTracks():
                 if not track.IsOnLayer(cu):
                     continue
@@ -280,7 +291,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("board", nargs="?", default="zudo-bus.kicad_pcb", type=Path)
     parser.add_argument("--holes", default=r"H\d+", help="regex for mounting-hole references")
-    parser.add_argument("--expect-holes", type=int, default=10)
+    parser.add_argument("--expect-holes", type=int, default=12)
     parser.add_argument("--no-refill", action="store_true", help="use stored zone fills")
     parser.add_argument("--strict-covered", action="store_true",
                         help="treat mask-covered non-GND copper inside an envelope as a violation")

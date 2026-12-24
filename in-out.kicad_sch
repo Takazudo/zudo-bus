@@ -867,124 +867,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "zudo-bus:1217754-1"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "U"
-				(at 0 6.35 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "1217754-1"
-				(at 0 -6.35 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "easyeda2kicad:CONN-TH_1217754-1"
-				(at 0 -8.89 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "LCSC Part" "C305825"
-				(at 0 -11.43 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "1217754-1_0_1"
-				(rectangle
-					(start -2.54 3.81)
-					(end 2.54 -3.81)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(circle
-					(center -1.27 2.54)
-					(radius 0.38)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 1.27 0)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -1.27 0)
-					(length 2.54)
-					(name "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "zudo-bus:KT-0603R"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -3307,44 +3189,10 @@
 		)
 	)
 	(junction
-		(at 125.73 55.88)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "12f8401a-5cd9-4af9-aee8-3ae3582a4b67")
-	)
-	(junction
-		(at 125.73 25.4)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "40d3f154-b2a5-46b1-a60c-68d4bf579798")
-	)
-	(junction
-		(at 125.73 35.56)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5e55a33b-8fca-4ea3-a445-eb4a06561259")
-	)
-	(junction
-		(at 125.73 45.72)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9a4190f6-aea6-4292-bcc0-a2f8a973ae23")
-	)
-	(junction
 		(at 38.1 58.42)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f6a033ff-6058-47b3-bc44-e680cc04ce98")
-	)
-	(wire
-		(pts
-			(xy 127 38.1) (xy 125.73 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0a423ad2-fa5c-4f4c-a842-2058ac2e82b0")
 	)
 	(wire
 		(pts
@@ -3365,26 +3213,6 @@
 			(type default)
 		)
 		(uuid "0f5d984f-9476-4542-80ad-b15d44f3b465")
-	)
-	(wire
-		(pts
-			(xy 125.73 48.26) (xy 125.73 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1ed5eb72-8ce9-4269-8fdc-251a0c876c95")
-	)
-	(wire
-		(pts
-			(xy 125.73 27.94) (xy 125.73 25.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "21ab3d5e-420c-4916-ac36-2bba794080f1")
 	)
 	(wire
 		(pts
@@ -3418,16 +3246,6 @@
 	)
 	(wire
 		(pts
-			(xy 125.73 38.1) (xy 125.73 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5016d7ab-2b48-4b96-9b43-10b2136d93c8")
-	)
-	(wire
-		(pts
 			(xy 204.47 43.18) (xy 208.28 43.18)
 		)
 		(stroke
@@ -3435,16 +3253,6 @@
 			(type default)
 		)
 		(uuid "51474eae-a03d-4856-95df-adc6953578da")
-	)
-	(wire
-		(pts
-			(xy 125.73 45.72) (xy 127 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "51903910-5228-453e-a048-27136a30e46e")
 	)
 	(wire
 		(pts
@@ -3488,16 +3296,6 @@
 	)
 	(wire
 		(pts
-			(xy 127 58.42) (xy 125.73 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "723dbe84-b459-4b6e-845b-59d58fedb584")
-	)
-	(wire
-		(pts
 			(xy 208.28 43.18) (xy 208.28 46.99)
 		)
 		(stroke
@@ -3518,16 +3316,6 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 25.4) (xy 125.73 25.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "849d4fe5-a8e4-4595-b999-a8e07eaa16cc")
-	)
-	(wire
-		(pts
 			(xy 88.9 41.91) (xy 91.44 41.91)
 		)
 		(stroke
@@ -3535,66 +3323,6 @@
 			(type default)
 		)
 		(uuid "85d1b23d-00a4-4e1f-bd1c-146e8d902814")
-	)
-	(wire
-		(pts
-			(xy 123.19 55.88) (xy 125.73 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8b4aa44b-095d-41eb-a4df-31a9de513417")
-	)
-	(wire
-		(pts
-			(xy 123.19 45.72) (xy 125.73 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "92692ae0-dc6e-4ab9-a508-9a1e7e133874")
-	)
-	(wire
-		(pts
-			(xy 123.19 35.56) (xy 125.73 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "98c0b882-4614-4b29-95d3-30c278951c9b")
-	)
-	(wire
-		(pts
-			(xy 125.73 35.56) (xy 127 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "99561fb1-c8a9-4508-8436-d7d07eb96651")
-	)
-	(wire
-		(pts
-			(xy 127 48.26) (xy 125.73 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a07aea05-3416-487b-9011-b19c29735f30")
-	)
-	(wire
-		(pts
-			(xy 125.73 55.88) (xy 127 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a24245b1-3776-4da8-a7c0-2671237b0fa8")
 	)
 	(wire
 		(pts
@@ -3618,16 +3346,6 @@
 	)
 	(wire
 		(pts
-			(xy 125.73 58.42) (xy 125.73 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "adf53b73-6f96-4e19-a232-d481dc6e4543")
-	)
-	(wire
-		(pts
 			(xy 88.9 39.37) (xy 91.44 39.37)
 		)
 		(stroke
@@ -3635,16 +3353,6 @@
 			(type default)
 		)
 		(uuid "b1a0c6be-8443-486f-bb6f-cd7433bf3e40")
-	)
-	(wire
-		(pts
-			(xy 125.73 25.4) (xy 127 25.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c26d3dd3-d8fe-4c44-adff-595e151e511d")
 	)
 	(wire
 		(pts
@@ -3716,16 +3424,6 @@
 		)
 		(uuid "e6d2ac76-5485-4a2e-973b-e4b8ef7b41be")
 	)
-	(wire
-		(pts
-			(xy 127 27.94) (xy 125.73 27.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f5e8212d-6b3b-47e7-b224-f3a934df92f0")
-	)
 	(global_label "+5V in"
 		(shape input)
 		(at 91.44 41.91 0)
@@ -3792,28 +3490,6 @@
 			)
 		)
 	)
-	(global_label "+5V in"
-		(shape input)
-		(at 123.19 55.88 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "373dfcec-026e-4314-90dc-52aaaff0ffe5")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 113.6129 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "+12V rail"
 		(shape input)
 		(at 39.37 34.29 0)
@@ -3860,28 +3536,6 @@
 	)
 	(global_label "-12V in"
 		(shape input)
-		(at 123.19 25.4 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "51de6ef6-e918-4807-953f-ccadc56f67b1")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 112.4034 25.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "-12V in"
-		(shape input)
 		(at 91.44 25.4 0)
 		(fields_autoplaced yes)
 		(effects
@@ -3898,28 +3552,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "+12V in"
-		(shape input)
-		(at 123.19 45.72 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "6b22a98a-59e9-41f6-b353-e9e4924bbb3b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 112.4034 45.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 				(hide yes)
 			)
 		)
@@ -4008,28 +3640,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape input)
-		(at 123.19 35.56 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "cfdc3365-3f4a-4f0c-8fef-b5c158d79870")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 116.3343 35.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 				(hide yes)
 			)
 		)
@@ -4419,164 +4029,6 @@
 		)
 	)
 	(symbol
-		(lib_id "zudo-bus:1217754-1")
-		(at 132.08 36.83 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "3604b1c7-2617-42fc-8e1a-69b11d634268")
-		(property "Reference" "P4"
-			(at 135.89 35.5599 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Faston GND"
-			(at 135.89 38.0999 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "zudo-bus:power-faston-pin"
-			(at 132.08 45.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 132.08 36.83 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 132.08 36.83 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC Part" "C305825"
-			(at 132.08 48.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "0f3dd213-e4e9-4478-8b60-75f40e6d5f24")
-		)
-		(pin "1"
-			(uuid "a6944752-b1c1-4ae2-9059-ed74ae359e28")
-		)
-		(instances
-			(project "zudo-bus"
-				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/fe2b7cfb-b823-4b77-a106-9cc058484f8e"
-					(reference "P4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "zudo-bus:1217754-1")
-		(at 132.08 57.15 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "36ff6704-3676-4609-9731-120d85c06656")
-		(property "Reference" "P6"
-			(at 135.89 55.8799 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Faston +5V"
-			(at 135.89 58.4199 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "zudo-bus:power-faston-pin"
-			(at 132.08 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 132.08 57.15 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 132.08 57.15 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC Part" "C305825"
-			(at 132.08 68.58 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "23dc0d74-23e7-4ca3-b628-4c9589951d3e")
-		)
-		(pin "1"
-			(uuid "f3db4ecd-9b4a-4530-a007-74c6d13b0e65")
-		)
-		(instances
-			(project "zudo-bus"
-				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/fe2b7cfb-b823-4b77-a106-9cc058484f8e"
-					(reference "P6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 45.72 58.42 180)
 		(unit 1)
@@ -4714,85 +4166,6 @@
 			(project "zudo-bus"
 				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/fe2b7cfb-b823-4b77-a106-9cc058484f8e"
 					(reference "P1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "zudo-bus:1217754-1")
-		(at 132.08 26.67 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "66b23870-ea55-4f82-9909-81e14a19e2f1")
-		(property "Reference" "P3"
-			(at 135.89 25.3999 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Faston -12V"
-			(at 135.89 27.9399 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "zudo-bus:power-faston-pin"
-			(at 132.08 35.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 132.08 26.67 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 132.08 26.67 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC Part" "C305825"
-			(at 132.08 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "708af4ce-bd7c-4491-ac33-cda16d636344")
-		)
-		(pin "1"
-			(uuid "51c20f28-06ff-4640-b8fb-f0806f9b774a")
-		)
-		(instances
-			(project "zudo-bus"
-				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/fe2b7cfb-b823-4b77-a106-9cc058484f8e"
-					(reference "P3")
 					(unit 1)
 				)
 			)
@@ -5086,85 +4459,6 @@
 		)
 	)
 	(symbol
-		(lib_id "zudo-bus:1217754-1")
-		(at 132.08 46.99 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "b24a5dd2-276e-4aa9-8e9c-f841c010dedd")
-		(property "Reference" "P5"
-			(at 135.89 45.7199 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Faston +12V"
-			(at 135.89 48.2599 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "zudo-bus:power-faston-pin"
-			(at 132.08 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 132.08 46.99 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 132.08 46.99 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC Part" "C305825"
-			(at 132.08 58.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "21e9668d-47c7-49de-a7c9-17ef04b517dd")
-		)
-		(pin "1"
-			(uuid "7cd7076e-998a-4738-9fd6-9fa15ea3e282")
-		)
-		(instances
-			(project "zudo-bus"
-				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/fe2b7cfb-b823-4b77-a106-9cc058484f8e"
-					(reference "P5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "zudo-bus-power-path:0805W8F2201T5E")
 		(at 199.39 25.4 90)
 		(unit 1)
@@ -5449,7 +4743,7 @@
 			)
 		)
 	)
-	(text "Each rail: input -> reverse-polarity MOSFET -> protected rail with TVS and 10 uF. Overcurrent protection is the zudo-pd source (PD15 PTC, PD20 latched OC).\nThe MOSFET body diode conducts until the gate enhances; gates are referenced to GND through 10 k.\nD9 clamps Q2 gate-source. The local +5 V regulator mode was retired by owner decision on 2026-12-11."
+	(text "Each rail: input -> reverse-polarity MOSFET -> protected rail with TVS and 10 uF. Overcurrent protection is the zudo-pd source (PD15 PTC, PD20 latched OC).\nThe MOSFET body diode conducts until the gate enhances; gates are referenced to GND through 10 k.\nD9 clamps Q2 gate-source. The local +5 V regulator mode was retired by owner decision on 2026-12-11.\nr5: P7/P8 repeat P1/P2 at the right end on the same input nets. Feed one end only; the other end may feed a second board."
 		(exclude_from_sim no)
 		(at 15.24 190.5 0)
 		(effects
@@ -7360,5 +6654,287 @@
 			(type default)
 		)
 		(uuid "59babae1-55fc-47af-81a4-63fc81f9ef70")
+	)
+	(wire
+		(pts
+			(xy 124.46 25.4) (xy 127 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "23679c19-e399-48dc-a7a0-0a72cdc0c9d7")
+	)
+	(wire
+		(pts
+			(xy 124.46 41.91) (xy 127 41.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "098f8739-444d-4165-a181-c0b7c3ebf43f")
+	)
+	(wire
+		(pts
+			(xy 124.46 39.37) (xy 127 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e0eb1881-3a30-4aea-a055-d0c91584c2f7")
+	)
+	(wire
+		(pts
+			(xy 124.46 27.94) (xy 127 27.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15f5a8c4-4f25-4f8f-a33e-c696b6e43ebb")
+	)
+	(global_label "+5V in"
+		(shape input)
+		(at 127 41.91 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "66357606-21ee-48a0-bd7b-4b5a3ce9be5f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 136.577 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "+12V in"
+		(shape input)
+		(at 127 39.37 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "91da3a27-2276-4f07-ab02-b7e41981259b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 137.787 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "-12V in"
+		(shape input)
+		(at 127 25.4 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "85206c11-d398-478e-b271-a9d16d405177")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 137.787 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 127 27.94 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "51e52c03-868c-4b70-bcf4-a1bbdf8ee651")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 133.856 27.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "zudo-bus:WJ500V-5.08-2P-14-00A")
+		(at 119.38 40.64 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f8c9153b-232e-43a1-9afd-f04cb9c722ae")
+		(property "Reference" "P8"
+			(at 116.84 35.052 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "WJ500V-5.08-2P-14-00A"
+			(at 116.84 34.29 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "easyeda2kicad:CONN-TH_2P-P5.00_WJ500V-5.08-2P"
+			(at 132.08 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://lcsc.com/product-detail/Terminal-Blocks_WJ500V-5-08-2P_C8465.html"
+			(at 134.62 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 119.38 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" "C8465"
+			(at 137.16 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "1eefc99b-c28f-43a0-bbb5-b7d14513d6d1")
+		)
+		(pin "1"
+			(uuid "1ceea7fe-f174-45c8-a05d-1d525fc609ae")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/fe2b7cfb-b823-4b77-a106-9cc058484f8e"
+					(reference "P8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "zudo-bus:WJ500V-5.08-2P-14-00A")
+		(at 119.38 26.67 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ba445a87-0373-47c5-9f99-48420f6bc765")
+		(property "Reference" "P7"
+			(at 116.84 21.082 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "WJ500V-5.08-2P-14-00A"
+			(at 116.84 20.32 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "easyeda2kicad:CONN-TH_2P-P5.00_WJ500V-5.08-2P"
+			(at 132.08 26.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://lcsc.com/product-detail/Terminal-Blocks_WJ500V-5-08-2P_C8465.html"
+			(at 134.62 26.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 119.38 26.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" "C8465"
+			(at 137.16 26.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "fef41a4e-1d15-4084-914e-456204af76eb")
+		)
+		(pin "1"
+			(uuid "05a80440-b50b-4ca3-9b38-40c75d6356dd")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/fe2b7cfb-b823-4b77-a106-9cc058484f8e"
+					(reference "P7")
+					(unit 1)
+				)
+			)
+		)
 	)
 )

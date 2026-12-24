@@ -40,7 +40,8 @@ COPPER_RISE_LIMIT_K = 20.0
 MOSFET_TJ_LIMIT_C = 100.0
 PTC_HOLD_FRACTION = 0.80
 
-HEADERS = ['J101', 'J102', 'J103', 'J104', 'J105', 'J106', 'J107', 'J108']
+HEADERS = [f'J{n}' for n in range(101, 113)]          # r5; archived boards stop at J108
+ARCHIVED_HEADERS = HEADERS[:8]
 RAIL_PINS = {'+12V': ['9', '10'], '-12V': ['1', '2'], '+5V': ['11', '12']}
 GND_PINS = ['3', '4', '5', '6', '7', '8']
 RAILS = ['+12V', '-12V', '+5V']
@@ -186,8 +187,8 @@ def _base_rails(subst):
     }
 
 
-def _revised_rails():
-    # r3: no bus PTC; overcurrent protection is the zudo-pd source (PD15 PTC, PD20 latched OC).
+def _revised_rails(second):
+    # r3 on: no bus PTC; overcurrent protection is the zudo-pd source (PD15 PTC, PD20 latched OC).
     def rail(inputs, raw, fet, part):
         return {
             'input': inputs,
@@ -197,10 +198,11 @@ def _revised_rails():
                 {'net': raw.replace(' in', ' rail'), 'from': [f'{fet}.{n}' for n in '123'], 'to': 'load'},
             ],
         }
+    first, other = ('screw', 'faston') if second['+12V'] == 'P5.*' else ('left', 'right')
     return {
-        '+12V': rail({'screw': ['P2.2'], 'faston': ['P5.*']}, '+12V in', 'Q1', 'AO4407A'),
-        '-12V': rail({'screw': ['P1.2'], 'faston': ['P3.*']}, '-12V in', 'Q2', 'AO4468'),
-        '+5V': rail({'screw': ['P2.1'], 'faston': ['P6.*']}, '+5V in', 'Q3', 'AO4409'),
+        '+12V': rail({first: ['P2.2'], other: [second['+12V']]}, '+12V in', 'Q1', 'AO4407A'),
+        '-12V': rail({first: ['P1.2'], other: [second['-12V']]}, '-12V in', 'Q2', 'AO4468'),
+        '+5V': rail({first: ['P2.1'], other: [second['+5V']]}, '+5V in', 'Q3', 'AO4409'),
     }
 
 
@@ -211,11 +213,19 @@ PROFILES = {
         'rails': _base_rails({}),
         'ground': {'net': 'GND', 'input': {'screw': ['P1.1'], 'faston': ['P4.*']}},
     },
-    # Revised power path (r3): input -> reverse-polarity MOSFET -> rail; bus PTCs removed.
+    # Current board (r5): input -> reverse-polarity MOSFET -> rail, the same screw terminals at both ends.
     'revised': {
         'board': 'zudo-bus.kicad_pcb',
-        'description': 'Revised power path: AO4407A / AO4468 / AO4409 reverse-polarity MOSFET per rail, no bus PTC; local +5 V mode retired.',
-        'rails': _revised_rails(),
+        'description': 'r5, twelve headers: AO4407A / AO4468 / AO4409 reverse-polarity MOSFET per rail, no bus PTC; screw terminals P1/P2 (left) and P7/P8 (right).',
+        'rails': _revised_rails({'+12V': 'P8.2', '-12V': 'P7.2', '+5V': 'P8.1'}),
+        'ground': {'net': 'GND', 'input': {'left': ['P1.1'], 'right': ['P7.1']}},
+        'headers': HEADERS,
+    },
+    # Archived eight-header boards with the same power path and FASTON second input.
+    'r4': {
+        'board': 'manufacturing/jlcpcb/2026-12-11-r4/source/zudo-bus.kicad_pcb',
+        'description': 'r3/r4, eight headers: AO4407A / AO4468 / AO4409 reverse-polarity MOSFET per rail, no bus PTC; screw and FASTON inputs.',
+        'rails': _revised_rails({'+12V': 'P5.*', '-12V': 'P3.*', '+5V': 'P6.*'}),
         'ground': {'net': 'GND', 'input': {'screw': ['P1.1'], 'faston': ['P4.*']}},
     },
     # Copper-only preview: base geometry with the planned series parts in the
@@ -392,7 +402,7 @@ def _laplacian_solve(a, b, g, m, ref, rhs):
         x = np.zeros_like(rhs)
         x[keep] = np.linalg.solve(lap[np.ix_(keep, keep)], rhs[keep])
         return x
-    if m > 20000:
+    if m > 4000:
         try:
             from scipy.sparse import coo_matrix
             from scipy.sparse.linalg import splu
@@ -659,6 +669,8 @@ class Budget:
     def __init__(self, board, profile, thickness_m, cell_mm=0.25):
         self.profile = profile
         self.t = thickness_m
+        self.headers = profile.get('headers', ARCHIVED_HEADERS)
+        self.kinds = list(profile['ground']['input'])
         self.nets = {}
         self.rails = {}
         for rail, spec in profile['rails'].items():
@@ -667,13 +679,13 @@ class Budget:
         gw = build_network(board, g['net'], thickness_m, cell_mm)
         for kind, pads in g['input'].items():
             define_port(gw, 'in:' + kind, pads)
-        for h in HEADERS:
+        for h in self.headers:
             define_port(gw, h, [f'{h}.{p}' for p in GND_PINS])
         gw.finalize()
         self.ground = {}
         for kind in g['input']:
             other = [k for k in g['input'] if k != kind]
-            self.ground[kind] = gw.solve_ports('in:' + kind, HEADERS + ['in:' + o for o in other])
+            self.ground[kind] = gw.solve_ports('in:' + kind, self.headers + ['in:' + o for o in other])
         self.gnet = gw
 
     def _build_chain(self, board, rail, spec, cell_mm):
@@ -695,10 +707,10 @@ class Budget:
                 out.append({'net': nw, 'first': True, 'sol': sol})
             elif item['to'] == 'load':
                 define_port(nw, 'in', item['from'])
-                for h in HEADERS:
+                for h in self.headers:
                     define_port(nw, h, [f'{h}.{p}' for p in RAIL_PINS[rail]])
                 nw.finalize()
-                out.append({'net': nw, 'load': True, 'sol': nw.solve_ports('in', HEADERS)})
+                out.append({'net': nw, 'load': True, 'sol': nw.solve_ports('in', self.headers)})
             else:
                 define_port(nw, 'in', item['from'])
                 define_port(nw, 'out', item['to'])
@@ -725,12 +737,12 @@ class Budget:
                 series += -v[nw.port_index('out')]
         load = chain[-1]
         nw = load['net']
-        mat = np.array([[-load['sol'][h][nw.port_index(k)] for h in HEADERS] for k in HEADERS])
+        mat = np.array([[-load['sol'][h][nw.port_index(k)] for h in self.headers] for k in self.headers])
         return series, mat
 
     def ground_matrix(self, kind):
         nw = self.gnet
-        return np.array([[-self.ground[kind][h][nw.port_index(k)] for h in HEADERS] for k in HEADERS])
+        return np.array([[-self.ground[kind][h][nw.port_index(k)] for h in self.headers] for k in self.headers])
 
     def chain_through(self, rail, kind):
         item = self.rails[rail][0]
@@ -769,7 +781,7 @@ class Budget:
             total = copper + parts + gd
             k = int(np.argmax(np.where(active, total, -np.inf)))
             result[rail] = {
-                'header': HEADERS[k], 'copper_v': float(copper[k]), 'parts_v': float(parts),
+                'header': self.headers[k], 'copper_v': float(copper[k]), 'parts_v': float(parts),
                 'return_v': float(gd[k]), 'total_v': float(total[k]),
                 'bus_v': float(copper[k] + gd[k] + parts),
             }
@@ -786,7 +798,7 @@ class Budget:
             if item.get('first'):
                 v = item['sol'][kind]['out'] * current
             elif item.get('load'):
-                v = sum(item['sol'][h] * w[k] for k, h in enumerate(HEADERS))
+                v = sum(item['sol'][h] * w[k] for k, h in enumerate(self.headers))
             else:
                 v = item['sol']['out'] * current
             rows.extend(_rows(nw, v, self.t))
@@ -794,7 +806,7 @@ class Budget:
 
     def ground_heating(self, kind, return_current, header_weights):
         w = np.asarray(header_weights, dtype=float) * return_current
-        v = sum(self.ground[kind][h] * w[k] for k, h in enumerate(HEADERS))
+        v = sum(self.ground[kind][h] * w[k] for k, h in enumerate(self.headers))
         return _rows(self.gnet, v, self.t)
 
 
@@ -841,17 +853,35 @@ def ipc_rise_array(current, width_mm, thickness_m):
 
 # ---------------------------------------------------------------- report
 
-def single(k):
-    w = [0.0] * len(HEADERS)
-    w[k] = 1.0
-    return w
+def load_cases(headers):
+    singles = {header: [float(k == j) for j in range(len(headers))] for k, header in enumerate(headers)}
+    return {**singles, 'equal': [1.0 / len(headers)] * len(headers)}
 
 
-EQUAL = [1.0 / len(HEADERS)] * len(HEADERS)
+LINK_LEAD_M = 0.3              # ASSUMPTION: 18 AWG link between two chained boards
 
 
-def load_cases():
-    return {**{header: single(k) for k, header in enumerate(HEADERS)}, 'equal': EQUAL}
+def chained_pair(budget, currents):
+    """Loss from the source terminals to the worst header of a second board fed through the first.
+
+    The second board is wired from the first board's opposite end, so its rails pass their own MOSFETs
+    but not the first board's. All load sits on the second board, which is the worst split of one source.
+    'bus_v' is PCB copper and parts of both boards; 'link_v' is the wire and two screw clamps per conductor.
+    """
+    out = {}
+    ret = sum(abs(currents[r]) for r in RAILS)
+    link = LINK_LEAD_M * HARNESS['lead_ohm_per_m_20c'] * copper_rho() / RHO_CU_20C + 2 * HARNESS['screw_contact_ohm']
+    for kind in budget.kinds:
+        single = [budget.evaluate(currents, kind, w, 'magnitude') for w in load_cases(budget.headers).values()]
+        out[kind] = {}
+        for rail in RAILS:
+            worst = max((case[rail] for case in single), key=lambda row: row['total_v'])
+            through = currents[rail] * budget.chain_through(rail, kind) + ret * budget.ground_chain_through(kind)
+            bus = through + worst['total_v']
+            out[kind][rail] = {'header': worst['header'], 'first_board_v': through, 'second_board_v': worst['total_v'],
+                               'bus_v': bus, 'link_v': (currents[rail] + ret) * link,
+                               'total_v': bus + (currents[rail] + ret) * link}
+    return out
 
 
 def resistance_extremes(budget, kind):
@@ -860,7 +890,7 @@ def resistance_extremes(budget, kind):
     for rail in RAILS:
         series, mat = budget.rail_copper(rail, kind)
         diag = np.diag(mat) + series + np.diag(budget.ground_matrix(kind))
-        cases[rail] = {'nearest': HEADERS[np.argmin(diag)], 'farthest': HEADERS[np.argmax(diag)]}
+        cases[rail] = {'nearest': budget.headers[np.argmin(diag)], 'farthest': budget.headers[np.argmax(diag)]}
     return cases
 
 
@@ -874,6 +904,7 @@ def run(profile_name, board_path=None, cell_mm=0.25, refill=True):
     if refill:
         pcb.ZONE_FILLER(board).Fill(board.Zones())
     results = {'profile': profile_name, 'description': profile['description'], 'board': str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path),
+               'headers': profile.get('headers', ARCHIVED_HEADERS), 'inputs': list(profile['ground']['input']),
                'assumptions': assumptions(), 'copper': {}}
     for label, oz in (('2oz', 2.0), ('1oz', 1.0)):
         t = OZ_UM * oz * COPPER_TOLERANCE * 1e-6
@@ -887,14 +918,14 @@ def run(profile_name, board_path=None, cell_mm=0.25, refill=True):
 
 def evaluate_all(budget, t):
     out = {'thickness_um': t * 1e6, 'resistance': {}, 'modes': {}, 'heating': {}, 'faults': {}, 'chain': {}}
-    for kind in ('screw', 'faston'):
+    for kind in budget.kinds:
         res = {}
         for rail in RAILS:
             series, mat = budget.rail_copper(rail, kind)
-            res[rail] = {'series_ohm': series, 'header_ohm': {h: float(mat[k, k]) for k, h in enumerate(HEADERS)},
+            res[rail] = {'series_ohm': series, 'header_ohm': {h: float(mat[k, k]) for k, h in enumerate(budget.headers)},
                          'chain_through_ohm': budget.chain_through(rail, kind)}
         g = budget.ground_matrix(kind)
-        res['GND'] = {'header_ohm': {h: float(g[k, k]) for k, h in enumerate(HEADERS)}, 'chain_through_ohm': budget.ground_chain_through(kind)}
+        res['GND'] = {'header_ohm': {h: float(g[k, k]) for k, h in enumerate(budget.headers)}, 'chain_through_ohm': budget.ground_chain_through(kind)}
         out['resistance'][kind] = res
         extremes = resistance_extremes(budget, kind)
         out.setdefault('cases', {})[kind] = extremes
@@ -902,7 +933,7 @@ def evaluate_all(budget, t):
             currents = m['current']
             returns = out['modes'].setdefault(mode, {}).setdefault(kind, {})
             for ret in ('magnitude', 'signed'):
-                cases = {case: budget.evaluate(currents, kind, w, ret) for case, w in load_cases().items()}
+                cases = {case: budget.evaluate(currents, kind, w, ret) for case, w in load_cases(budget.headers).items()}
                 for label in ('nearest', 'farthest'):
                     cases[label] = {rail: cases[extremes[rail][label]][rail] for rail in RAILS}
                 returns[ret] = cases
@@ -911,9 +942,11 @@ def evaluate_all(budget, t):
             screen_loads(out, budget, kind, name, dict.fromkeys(RAILS, amps), fault=True)
         typ = {case: 5.0 - budget.evaluate(MODES['M1']['current'], kind, w, 'magnitude',
                                            model='typ25')['+5V']['total_v']
-               for case, w in load_cases().items()}
+               for case, w in load_cases(budget.headers).items()}
         typ.update({label: typ[header] for label, header in extremes['+5V'].items()})
         out.setdefault('typ5v', {})[kind] = typ
+    if budget.kinds == ['left', 'right']:
+        out['chain'] = {mode: chained_pair(budget, m['current']) for mode, m in MODES.items()}
     return out
 
 
@@ -923,7 +956,7 @@ def screen_loads(out, budget, kind, name, currents, fault=False):
     cases = out.setdefault('screens', {}).setdefault(name, {}).setdefault(kind, {})
     # Each fault uses the same single-rail return, so solve GND once per distribution.
     ret = next(iter(currents.values())) if fault else sum(map(abs, currents.values()))
-    for case, w in load_cases().items():
+    for case, w in load_cases(budget.headers).items():
         rows = budget.ground_heating(kind, ret, w)
         losses = {}
         for rail in RAILS:
@@ -1024,22 +1057,24 @@ def assumptions():
     }
 
 
-def end_to_end(results, label='2oz', kind='screw', mode='M1'):
+def end_to_end(results, label='2oz', kind=None, mode='M1'):
     """Information only: worst load-end voltage from the low end of the source band."""
     rho20 = RHO_CU_20C
     rows = {}
+    headers = results['headers']
+    kind = kind or results['inputs'][0]
     modes = results['copper'][label]['modes'][mode][kind]['magnitude']
     for rail in RAILS:
         i = MODES[mode]['current'][rail]
         lead = HARNESS['lead_m'] * HARNESS['lead_ohm_per_m_20c'] * copper_rho(AMBIENT_C) / rho20
         ret_i = sum(abs(MODES[mode]['current'][r]) for r in RAILS)
         harness = i * (lead + HARNESS['screw_contact_ohm']) + ret_i * (lead + HARNESS['screw_contact_ohm'])
-        per_header = i / len(HEADERS)
+        per_header = i / len(headers)
         ribbon_c = HARNESS['ribbon_m'] * HARNESS['ribbon_ohm_per_m_20c'] * copper_rho(AMBIENT_C) / rho20
         rail_path = (ribbon_c + 2 * HARNESS['idc_contact_ohm']) / 2      # two conductors per rail
         gnd_path = (ribbon_c + 2 * HARNESS['idc_contact_ohm']) / 6       # six GND conductors
-        ribbon = per_header * rail_path + ret_i / len(HEADERS) * gnd_path
-        bus = max(modes[c][rail]['total_v'] for c in load_cases())
+        ribbon = per_header * rail_path + ret_i / len(headers) * gnd_path
+        bus = max(modes[c][rail]['total_v'] for c in load_cases(headers))
         low = SOURCE_BAND[rail][0]
         load = low - harness - bus - ribbon
         rows[rail] = {'source_min_v': low, 'harness_v': harness, 'bus_v': bus, 'ribbon_v': ribbon, 'load_end_v': load,
@@ -1079,7 +1114,7 @@ def markdown(results):
         for mode, kinds in data['modes'].items():
             for kind, rets in kinds.items():
                 for rail in RAILS:
-                    for case in load_cases():
+                    for case in load_cases(results['headers']):
                         r = rets['magnitude'][case][rail]
                         s = rets['signed'][case][rail]
                         verdict = 'pass' if r['total_v'] <= BUS_ALLOWANCE_V else 'FAIL'
@@ -1114,6 +1149,19 @@ def markdown(results):
                 cells.append('–' if r is None else f"{r['current_a']:.2f} / {r['rise_k']:.1f} at ({r['at'][0]}, {r['at'][1]}) {r['input']} {r['case']}")
             add(f'| {net} | ' + ' | '.join(cells) + ' |')
         add('')
+        if data['chain']:
+            add('Chained pair: the second board is fed from the first board\'s opposite terminals and carries the whole load. The bus column covers both PCBs '
+                f"against the same 200 mV; the link column adds {LINK_LEAD_M:g} m of 18 AWG and two screw clamps per conductor.")
+            add('')
+            add('| Mode | First board fed at | Rail | First board | Second board | Bus | Link | Total | Bus only | With link |')
+            add('| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |')
+            for mode, kinds in data['chain'].items():
+                for kind, rails in kinds.items():
+                    for rail, r in rails.items():
+                        verdict = ['pass' if r[k] <= BUS_ALLOWANCE_V else 'FAIL' for k in ('bus_v', 'total_v')]
+                        add(f"| {mode} | {kind} | {rail} | {fmt_mv(r['first_board_v'])} | {fmt_mv(r['second_board_v'])} ({r['header']}) | {fmt_mv(r['bus_v'])} | "
+                            f"{fmt_mv(r['link_v'])} | {fmt_mv(r['total_v'])} | {verdict[0]} | {verdict[1]} |")
+            add('')
         t5 = data.get('typ5v')
         if t5:
             add('External +5 V delivered at 5.00 V input, 0.5 A, datasheet typical diode curves at 25 C, any PTC at R1max, copper, return as above:')
@@ -1157,11 +1205,11 @@ def markdown(results):
             add(f"- {model}: {parts}; {d['after_diodes_v']:.2f} V after the diodes, before resistive losses.")
         add(f"- Resistive parts at R1max/shunt: {b['resistive_parts_v'] * 1e3:.0f} mV more, plus copper.")
         add('')
-    add('### End-to-end screen, information only (2 oz, screw input, M1)')
+    add(f"### End-to-end screen, information only (2 oz, {results['inputs'][0]} input, M1)")
     add('')
     add('| Rail | Source min | Harness | Bus | Ribbon (equal shares) | Load end | Module min (assumed) | Margin |')
     add('| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |')
-    for kind in ('screw',):
+    for kind in results['inputs'][:1]:
         for rail, r in end_to_end(results, '2oz', kind, 'M1').items():
             add(f"| {rail} | {r['source_min_v']:.2f} | {fmt_mv(r['harness_v'])} mV | {fmt_mv(r['bus_v'])} mV | {fmt_mv(r['ribbon_v'])} mV | "
                 f"{r['load_end_v']:.2f} | {r['module_min_v']:.2f} | {r['margin_v'] * 1000:+.0f} mV |")

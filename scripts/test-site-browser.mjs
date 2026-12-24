@@ -70,7 +70,7 @@ const routes = {
   ordering: ["docs/overview/ordering/", "70 µm"],
   budget: ["docs/overview/power-budget/", "PD15"],
   bench: ["docs/overview/bench-acceptance/", "PD15"],
-  cover: ["docs/overview/faston-cover/", "FASTON"],
+  earlier: ["docs/overview/earlier-revisions/", "Use r5 for any new order"],
   casefit: ["docs/overview/case-fit/", "226.4"],
 };
 let browser;
@@ -254,7 +254,6 @@ try {
     );
   for (const path of [
     ...orders,
-    "models/faston-cover/faston-cover-v2.stl",
     "assets/bus-preview/bus-3d.html",
   ]) {
     const r = await page.request.get(url + path);

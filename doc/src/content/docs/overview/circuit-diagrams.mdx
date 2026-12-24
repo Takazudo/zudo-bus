@@ -1,10 +1,10 @@
 ---
-title: "Circuit Diagrams"
+title: 'Circuit Diagrams'
 ---
 
-This describes the actual KiCad netlist after the connector revision. Detailed per-pin connections are in the [component catalog](/docs/components/). The hardware remains untested; see the [integration findings](/docs/overview/integration/).
+This describes the KiCad netlist of r5. Detailed per-pin connections are in the [component catalog](/docs/components/). The hardware remains untested; see the [integration findings](/docs/overview/integration/).
 
-## Input and protection (r5)
+## Input and protection
 
 ```mermaid
 flowchart LR
@@ -20,13 +20,13 @@ Each MOSFET is a reverse-polarity switch. Q1 and Q3 have drain on the raw input,
 
 The channel conducts in both directions once on. A source with active output discharge (zudo-pd PD20) can discharge the bus, and the board does not block current from a second source on a daisy-chained bus. Two sources on one bus are not supported.
 
-**D1, D3 and D5 now sit on the protected rails after the MOSFETs**, so a reversed input cannot forward-bias them. The bus has no fuse: overcurrent and a shorted TVS are cleared by the zudo-pd source (PD15 per-rail PTCs, PD20 latched trip). A bus PTC sized above the 1.2–1.7 A claims (2 A hold, 4 A trip) could never act before those, and its 0.1 Ω maximum resistance used most of the 0.20 V drop allocation, so the r3 draft's F1–F3 were removed. Use only a source with its own per-rail overcurrent protection.
+**D1, D3 and D5 sit on the protected rails after the MOSFETs**, so a reversed input cannot forward-bias them. The bus has no fuse: overcurrent and a shorted TVS are cleared by the zudo-pd source (PD15 per-rail PTCs, PD20 latched trip). Use only a source with its own per-rail overcurrent protection.
 
 P7 and P8 at the right end are the same terminals on the same raw nets as P1 and P2 at the left end: pin 1 of P1/P7 is GND, pin 2 is −12 V, pin 1 of P2/P8 is +5 V and pin 2 is +12 V. Either end feeds the same protection path. The unfed end carries the raw supply, not the protected module rails.
 
 ## +5 V comes only from the external source
 
-The local AMS1117 +5 V mode, its JP1 selector, F4, U1, C2, D7 and the D6+D8 series diodes were removed by the owner's decision on 2026-12-11. The previous path dropped about 1.3 V at 0.5 A in its two diodes. +5 V now follows the same MOSFET path as the 12 V rails.
+The board has no regulator and no selector. +5 V follows the same MOSFET path as the 12 V rails, so the supply must provide it regulated.
 
 ## Twelve module connectors
 
@@ -43,7 +43,7 @@ J101–J112 use DEALON **DW254P-2X8-L0 / C4749189**, a shrouded right-angle conn
 
 CV and GATE are separate shared buses with no on-board driver. Confirm connected modules' bus behavior before use. For each connector J1xx, C1xx bypasses -12 V to GND and C2xx bypasses +12 V to GND; all twenty-four capacitors are 100 nF.
 
-The former custom footprint numbered the physical positions in reverse. The replacement maps new pin `n` to old pad `17-n` in both schematic and PCB. Physical copper nets and connector placement remain consistent. The circle in the schematic and triangle on the PCB identify the new pin 1.
+The circle in the schematic and the triangle on the PCB mark pin 1.
 
 ## Indicators and test points
 

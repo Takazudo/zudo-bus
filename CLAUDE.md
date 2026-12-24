@@ -11,18 +11,19 @@ This is a hardware project for designing a Eurorack bus board for modular synthe
 The standalone documentation is served by a Cloudflare Workers Static Assets
 project at <https://zudo-bus.zudolab.dev/>. The site is built with zudo-circuit-doc
 and ZFB, uses the zudo-doc default theme, and deploys on pushes to `main` via
-`.github/workflows/main-deploy.yml`. The previous shop publication is not
-changed by this workflow.
+`.github/workflows/main-deploy.yml`.
 
 ## Repository Structure
 
 ### Current Documentation (Use These)
 - `/doc/src/content/docs/` - **Primary documentation** (zudo-doc/ZFB-based, organized)
   - `overview/` - Project overview and specifications
-  - `components/` - Individual component datasheets and specifications
+  - `assembly/` - Interactive 3D assembly page
+  - `components/` - Generated component records
   - `learning/` - Design learning notes
   - `how-to/` - How-to guides
-  - `inbox/` - Working documentation and current status
+  - `inbox/` - Current status and project notes
+  - `overview/earlier-revisions.md` - The only page for r2–r4. Every other page describes the current revision
 - `/doc/public/` - **Documentation assets** (images, PDFs, SVGs)
 - `/__inbox/` - **Temporary files** (gitignored, use for working files)
 
@@ -32,7 +33,7 @@ changed by this workflow.
 
 Load `.claude/skills/component-cNNN/SKILL.md` for the exact LCSC part being changed. Each bundle contains source evidence, fitted pin maps, design decisions and unresolved checks. Load related component records when changing a shared protection or regulator path. `components/review-notes.json` is maintained research; `scripts/components.py --write` generates skills, fitted data and the purchasing BOM. Run `pnpm circuit:generate` for public component pages. Run `--check` with KiCad's Python after changes, plus ERC and PCB DRC with zone refill and schematic parity. See `doc/src/content/docs/overview/validation.md` for commands.
 
-Current schematic/netlist and source-backed records supersede historical planning notes. The board remains untested. In particular, TVS diodes follow the reverse-polarity MOSFETs, external regulated +5 V and per-rail source protection are required, and the new C4749189 connector maps pins 1–2 to -12 V. The 220 × 42 mm outline is limited by the 40HP zudo-case: run `scripts/check-case-fit.py` after moving parts or the outline. Do not infer a board current rating or ceramic-capacitor stability from nominal part ratings.
+Current schematic/netlist and source-backed records supersede historical planning notes. The board remains untested. In particular, TVS diodes follow the reverse-polarity MOSFETs, external regulated +5 V and per-rail source protection are required, and the C4749189 connector maps pins 1–2 to -12 V. The 220 × 42 mm outline is limited by the 40HP zudo-case: run `scripts/check-case-fit.py` after moving parts or the outline. Do not infer a board current rating or ceramic-capacitor stability from nominal part ratings.
 
 The bus board provides:
 
@@ -45,7 +46,7 @@ The bus board provides:
 2. **Power Distribution**: Multiple 16-pin IDC headers for Eurorack modules
    - Standard Eurorack pinout (keyed)
    - Proper decoupling capacitors per header
-   - LED indicators for each rail
+   - One indicator LED per rail
 
 3. **Protection**: Per-rail protection components
    - Reverse polarity protection

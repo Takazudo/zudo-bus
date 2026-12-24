@@ -32,9 +32,9 @@ Bus board for distributing power from zudo-pd USB-PD power supply to Eurorack mo
 
 1. **Screw Terminal Input** - Easy connection from USB-PD power supply
 2. **Multiple IDC Headers** - Standard Eurorack 16-pin connectors
-3. **Per-Rail Protection** - Reverse polarity and overcurrent protection
+3. **Per-Rail Protection** - Reverse-polarity MOSFET and TVS on each rail; the supply must provide overcurrent protection
 4. **Visual Feedback** - LED indicators for power status
-5. **JLCPCB Compatible** - All parts available from JLCPCB
+5. **JLCPCB Assembly** - Every part has an LCSC number; confirm stock and process before ordering
 
 ## Repository Structure
 
@@ -44,7 +44,7 @@ Bus board for distributing power from zudo-pd USB-PD power supply to Eurorack mo
 - `/scripts/components.py` - Generate or verify the skills, catalog and BOM against the KiCad files
 - `/__inbox/` - Working directory (gitignored, temporary files)
 
-The current connector is DEALON DW254P-2X8-L0 / C4749189; printed shrouds are no longer required. Start with the [component catalog](doc/src/content/docs/components/catalog/index.mdx) and [unresolved integration findings](doc/src/content/docs/components/integration/index.mdx). This revision has not been bench tested.
+The current connector is DEALON DW254P-2X8-L0 / C4749189. Start with the [component catalog](doc/src/content/docs/components/catalog/index.mdx) and [unresolved integration findings](doc/src/content/docs/components/integration/index.mdx). This revision has not been bench tested.
 
 ## Related Projects
 

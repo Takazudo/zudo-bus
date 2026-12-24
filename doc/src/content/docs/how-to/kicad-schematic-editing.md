@@ -1,8 +1,8 @@
 ---
-title: "KiCad Schematic File Editing"
+title: 'KiCad Schematic File Editing'
 ---
 
-> These tool examples include historical power-supply circuits. Use the [bus BOM](/docs/overview/bom/) and [order procedure](/docs/overview/ordering/) for this board. Use the KiCad GUI for complex schematic changes.
+> The coordinates and references in these examples are illustrative. Use the [circuit diagrams](/docs/overview/circuit-diagrams/) for this board's connections. Use the KiCad GUI for complex schematic changes.
 
 Guide for programmatically editing KiCad schematic files (`.kicad_sch`) to add connections, labels, and wires.
 
@@ -505,43 +505,14 @@ Organize schematic components into logical blocks for readability.
 
 ### Recommended Layout Structure
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                        SCHEMATIC LAYOUT                             │
-│                                                                     │
-│  TOP AREA (Y: 0-100mm)                                              │
-│  ┌─────────────────────────────────────────────────────────────┐   │
-│  │ PROTECTION CIRCUITS                                         │   │
-│  │ - PTC Fuses (F1-F4)                                         │   │
-│  │ - TVS Diodes (D1-D3)                                        │   │
-│  │ - Reverse Diodes (D6-D9)                                    │   │
-│  │ - Input Bulk Caps (C5, C6)                                  │   │
-│  └─────────────────────────────────────────────────────────────┘   │
-│                                                                     │
-│  MIDDLE AREA (Y: 100-200mm)                                         │
-│  ┌──────────────────────┐  ┌──────────────────────┐                │
-│  │ LDO SECTION          │  │ INPUT CONNECTORS     │                │
-│  │ - LDO U1             │  │ - FASTON U12-U15     │                │
-│  │ - Caps C1-C4         │  │ - Screw P1, P2       │                │
-│  │ - Schottky D4, D5    │  │                      │                │
-│  │ - Jumper H1          │  │                      │                │
-│  └──────────────────────┘  └──────────────────────┘                │
-│                                                                     │
-│  BOTTOM AREA (Y: 200-400mm)                                         │
-│  ┌─────────────────────────────────────────────────────────────┐   │
-│  │ IDC HEADERS (J1-J8) with decoupling capacitors (C7-C22)     │   │
-│  │                                                             │   │
-│  │  [J1+C7+C15] [J2+C8+C16] [J3+C9+C17] [J4+C10+C18]          │   │
-│  │  [J5+C11+C19] [J6+C12+C20] [J7+C13+C21] [J8+C14+C22]       │   │
-│  └─────────────────────────────────────────────────────────────┘   │
-│                                                                     │
-│  INDICATORS & TEST POINTS (Right side)                              │
-│  ┌────────────────┐                                                │
-│  │ LEDs + R1-R3   │                                                │
-│  │ Test Points    │                                                │
-│  └────────────────┘                                                │
-└─────────────────────────────────────────────────────────────────────┘
-```
+The project splits the circuit into two sheets. Keep new parts in the matching group.
+
+| Sheet              | Group                         | Parts                                    |
+| ------------------ | ----------------------------- | ---------------------------------------- |
+| `in-out.kicad_sch` | Inputs                        | P1, P2, P7, P8                           |
+| `in-out.kicad_sch` | Protection                    | Q1–Q3, D1, D3, D5, D9, R4–R6, C1, C3, C4 |
+| `in-out.kicad_sch` | Indicators and test points    | LED1–LED3, R1–R3, TP1–TP3, TP6           |
+| `rail.kicad_sch`   | Headers and bypass capacitors | J101–J112, C101–C112, C201–C212          |
 
 ### Signal Flow Direction
 
@@ -550,7 +521,7 @@ Arrange components following signal/power flow:
 ```
 LEFT → RIGHT: Input → Protection → Distribution → Output
 
-TOP → BOTTOM: Power sources → Regulation → Headers
+TOP → BOTTOM: Inputs → Protection → Headers
 ```
 
 ### Spacing Guidelines
@@ -592,7 +563,7 @@ For readable schematics, labels should extend **outward** from components, not o
 
 ### Component Type Wiring Patterns
 
-#### 1. Two-Pin Horizontal Components (LEDs, Resistors, Diodes, PTC Fuses)
+#### 1. Two-Pin Horizontal Components (LEDs, Resistors, Diodes)
 
 Both pins on same Y axis - labels extend outward from both sides:
 
@@ -611,128 +582,14 @@ Both pins on same Y axis - labels extend outward from both sides:
 [LED1_R1 ←]───[Pin1]═══[LED1]═══[Pin2]───[→ GND rail]
 ```
 
-**Example - PTC Fuse (F3):**
+#### 2. Headers and Screw Terminals
 
-```
-[+5V in ←]───[Pin1]═══[F3]═══[Pin2]───[→ +5V rail]
-```
-
-#### 2. Single-Pin Connectors (FASTON Terminals)
-
-FASTON 1217754-1 is a quick-connect terminal. Label points toward the input side:
-
-```
-[← Input Label]───[Pin]═══[FASTON]
-```
-
-| Pin   | Label Direction | Rotation |
-| ----- | --------------- | -------- |
-| Pin 1 | Points LEFT     | 180      |
-
-**Example - FASTON U12 (+12V input):**
-
-```
-[+12V in ←]───[Pin1]═══[U12]
-```
-
-**Note:** If FASTON has 2 pins (input/output), apply the 2-pin horizontal pattern.
-
-#### 3. Two-Pin Connectors (FASTON with 2 pins)
-
-If the FASTON or similar connector has both input and output pins:
-
-```
-[← Input Label]───[Pin1]═══[FASTON]═══[Pin2]───[Output Label →]
-```
-
-**Example - 2-pin FASTON for power distribution:**
-
-```
-[+12V in ←]───[Pin1]═══[U12]═══[Pin2]───[→ +12V rail]
-```
-
-#### 4. Multi-Pin Headers with Pins on One Side (H1, IDC Headers)
-
-Headers with all pins on one side - all labels point away from component body:
-
-```
-                    ┌─────────────┐
-[← LDO out]─────────┤ Pin 1       │
-[← +5V rail]────────┤ Pin 2   H1  │
-[← +5V in]──────────┤ Pin 3       │
-                    └─────────────┘
-```
+Point every label away from the component body. For J101–J112 and the screw terminals, take the pin nets from the [circuit diagrams](/docs/overview/circuit-diagrams/).
 
 | Pin Side | Label Direction | Rotation |
 | -------- | --------------- | -------- |
 | Left     | Points LEFT     | 180      |
 | Right    | Points RIGHT    | 0        |
-
-#### 5. Two-Pin Screw Terminals (P1, P2 - Vertical Wiring Pattern)
-
-For 2-pin screw terminals with vertical wire routing, use this pattern:
-
-```
-           [Terminal]
-             ┌────┐
-             │1  2│
-             └─┬──┘
-               │
-               │ ← Vertical wires go DOWN
-               │
-[← Left Label]─┴─[Right Label →]
-```
-
-| Pin           | Label Direction | Rotation |
-| ------------- | --------------- | -------- |
-| Pin 1 (left)  | Points LEFT     | 180      |
-| Pin 2 (right) | Points RIGHT    | 0        |
-
-**Example - P2 (-12V and GND screw terminal):**
-
-```
-             P2
-           ┌────┐
-           │1  2│
-           └─┬──┘
-             │
-[← -12V in]──┴──[GND in →]
-```
-
-**Example - P1 (+12V and GND screw terminal):**
-
-```
-             P1
-           ┌────┐
-           │1  2│
-           └─┬──┘
-             │
-[← +12V in]──┴──[GND in →]
-```
-
-**Key Points:**
-
-- Both labels at the SAME Y level (below the terminal)
-- Vertical wires from pins meet a horizontal bus
-- Left label extends LEFT with rotation 180
-- Right label extends RIGHT with rotation 0
-
-#### 6. IDC Headers (16-pin Eurorack)
-
-IDC headers have pins on both left and right sides:
-
-```
-                ┌─────────────────┐
-[← -12V rail]───┤ Pin 1    Pin 9  ├───[→ -12V rail]
-[← GND rail]────┤ Pin 2    Pin 10 ├───[→ GND rail]
-[← GND rail]────┤ Pin 3    Pin 11 ├───[→ GND rail]
-[← GND rail]────┤ Pin 4    Pin 12 ├───[→ GND rail]
-[← +12V rail]───┤ Pin 5    Pin 13 ├───[→ +12V rail]
-[← +5V rail]────┤ Pin 6    Pin 14 ├───[→ +5V rail]
-[← CV rail]─────┤ Pin 7    Pin 15 ├───[→ CV rail]
-[← GATE rail]───┤ Pin 8    Pin 16 ├───[→ GATE rail]
-                └─────────────────┘
-```
 
 ### Wire Length Standard
 
@@ -810,7 +667,7 @@ Don't create duplicate labels when fixing orientation:
 
 ### Fixing Overlapping Labels Checklist
 
-1. **Identify the component type** (2-pin horizontal, FASTON, header, etc.)
+1. **Identify the component type** (2-pin horizontal, header, etc.)
 2. **Determine correct label directions** based on pin positions
 3. **Check for duplicates** - should only have ONE label per connection point
 4. **Verify wire connections** - each label needs a wire to its pin
@@ -821,10 +678,7 @@ Don't create duplicate labels when fixing orientation:
 | Component            | Left Pin | Right Pin | Notes              |
 | -------------------- | -------- | --------- | ------------------ |
 | LED, Resistor, Diode | ← (180)  | → (0)     | 2-pin horizontal   |
-| PTC Fuse             | ← (180)  | → (0)     | 2-pin horizontal   |
 | TVS Diode            | ← (180)  | → (0)     | 2-pin horizontal   |
-| FASTON (1-pin)       | ← (180)  | N/A       | Single connection  |
-| FASTON (2-pin)       | ← (180)  | → (0)     | Input/output       |
 | Header (pins left)   | ← (180)  | N/A       | All pins same side |
 | Header (pins right)  | N/A      | → (0)     | All pins same side |
 | IDC Header           | ← (180)  | → (0)     | Pins both sides    |

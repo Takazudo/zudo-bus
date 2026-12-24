@@ -52,8 +52,9 @@ Released packages are never rewritten. The verifier refuses to write into them; 
 `population.json` `current.reference_package` names the archived package that a clean export of the current design must reproduce. `scripts/compare-export.py REFERENCE EXPORT` requires every file to match byte-for-byte except these documented differences:
 
 - generator version and dates in Gerber, drill and job headers; ERC/DRC report date, KiCad version and source path; netlist source path, date and tool;
-- manifest git commit, KiCad version, refilled-board hash and hashes of export tooling (`source/scripts/`, `source/manufacturing/requirements.txt`, `README.md`, `population.json`);
+- manifest git commit, KiCad version, refilled-board hash and hashes of export tooling (`source/scripts/`, `source/manufacturing/requirements.txt`, `README.md`, `population.json`) and documentation pages;
 - `checks/commands.log`, `checks/negative-tests.log`, `SHA256SUMS`, `source/zudo-bus.kicad_prl`, the refilled `source/zudo-bus.kicad_pcb` (its unrefilled copy must be identical) and the preview SVG/PNG renders;
+- documentation pages under `source/doc/`, which the site may revise after a release (each page must still be present);
 - Gerber layers whose text differs only in path order or zone-fill vertices must rasterize (25 µm per pixel) with no difference beyond 50 µm of the reference edges.
 
 With KiCad 10.0.8 against r2 (exported with 10.0.0), BOM, CPL, exclusions, positions, drills, masks, paste and F.Cu are identical apart from headers; B.Cu differs by 2 pixels within the edge band; Edge.Cuts and F.Silkscreen differ only in drawing order. `scripts/test-compare-export.py` proves the comparison rejects a changed CPL row, moved copper, a missing layer and an extra BOM line. Set `reference_package` to `null` while the design differs from every archived package, and to the new release once it is archived.

@@ -47,7 +47,6 @@ const site = zudoDoc({
         { label: 'Guides', path: '/docs/how-to', categoryMatch: 'how-to' },
         { label: 'Design notes', path: '/docs/inbox', categoryMatch: 'inbox' },
         { label: 'Learning', path: '/docs/learning', categoryMatch: 'learning' },
-        { label: 'Footprints', path: '/docs/misc', categoryMatch: 'misc' },
       ],
     },
     { label: 'Components', path: '/docs/components', categoryMatch: 'components' },

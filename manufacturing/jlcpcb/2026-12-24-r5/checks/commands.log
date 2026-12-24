@@ -1,0 +1,739 @@
+$ /tmp/bin/python3 <project>/scripts/components.py --check
+Verified 37 artifacts; 16 purchasing parts, 59 purchased placements, 16 board features; all fitted pins match the netlist.
+
+$ /tmp/bin/python3 <project>/scripts/check-case-fit.py <project>/manufacturing/jlcpcb/2026-12-24-r5/source/zudo-bus.kicad_pcb --json <project>/manufacturing/jlcpcb/2026-12-24-r5/checks/case-fit.json
+PASS printed-5mm y=+76 side_parts: 3.20 mm, PCB to left wall
+PASS printed-5mm y=+76 floor: 3.00 mm, J101 leads to floor
+PASS printed-5mm y=+76 side_frame: 6.40 mm, P1 to side frame
+PASS printed-5mm y=-76 side_parts: 3.20 mm, PCB to left wall
+PASS printed-5mm y=-76 floor: 3.00 mm, J101 leads to floor
+PASS printed-5mm y=-76 side_frame: 6.40 mm, P1 to side frame
+PASS printed-5mm between boards other_board: 78.77 mm, J101 plug to J107 plug
+PASS printed-5mm y=+76 turned side_parts: 3.20 mm, PCB to left wall
+PASS printed-5mm y=+76 turned floor: 3.00 mm, J101 leads to floor
+PASS printed-5mm y=+76 turned side_frame: 6.40 mm, P1 to side frame
+PASS printed-5mm y=-76 turned side_parts: 3.20 mm, PCB to left wall
+PASS printed-5mm y=-76 turned floor: 3.00 mm, J101 leads to floor
+PASS printed-5mm y=-76 turned side_frame: 6.40 mm, P1 to side frame
+PASS printed-5mm between boards turned other_board: 78.77 mm, J107 plug to J101 plug
+PASS metal-r15 y=+48 side_parts: 2.38 mm, J112 plug to floor bracket (+1x, +1y)
+PASS metal-r15 y=+48 floor: 3.00 mm, J101 leads to floor
+PASS metal-r15 y=+48 side_frame: 6.40 mm, P1 to side frame
+PASS metal-r15 y=-48 side_parts: 2.38 mm, J106 plug to floor bracket (+1x, -1y)
+PASS metal-r15 y=-48 floor: 3.00 mm, J101 leads to floor
+PASS metal-r15 y=-48 side_frame: 6.40 mm, P1 to side frame
+PASS metal-r15 between boards other_board: 22.77 mm, J101 plug to J107 plug
+PASS metal-r15 y=+48 turned side_parts: 2.38 mm, J106 plug to floor bracket (-1x, +1y)
+PASS metal-r15 y=+48 turned floor: 3.00 mm, J101 leads to floor
+PASS metal-r15 y=+48 turned side_frame: 6.40 mm, P1 to side frame
+PASS metal-r15 y=-48 turned side_parts: 2.38 mm, J112 plug to floor bracket (-1x, -1y)
+PASS metal-r15 y=-48 turned floor: 3.00 mm, J101 leads to floor
+PASS metal-r15 y=-48 turned side_frame: 6.40 mm, P1 to side frame
+PASS metal-r15 between boards turned other_board: 22.77 mm, J107 plug to J101 plug
+Board 220 x 42 mm, 92 volumes, 0 collision(s)
+
+$ /tmp/bin/python3 <project>/scripts/power-budget.py --profile revised --json <project>/manufacturing/jlcpcb/2026-12-24-r5/checks/power-budget.json
+Profile `revised`: r5, twelve headers: AO4407A / AO4468 / AO4409 reverse-polarity MOSFET per rail, no bus PTC; screw terminals P1/P2 (left) and P7/P8 (right).
+
+### Copper 2oz (63.0 um modelled after tolerance, 60 C)
+
+Copper-only resistance, input terminal to header (rail path, mOhm), with GND return:
+
+| Input | Rail | Series nets | Nearest header | Farthest header | GND nearest–farthest | Chain-through rail / GND |
+| --- | --- | ---: | --- | --- | --- | --- |
+| left | +12V | 1.1 | J107 5.7 | J106 24.6 | 0.6–3.3 | 17.6 / 3.5 |
+| left | -12V | 0.4 | J107 1.1 | J106 27.7 | 0.6–3.3 | 8.6 / 3.5 |
+| left | +5V | 1.3 | J101 3.4 | J112 27.0 | 0.6–3.3 | 19.0 / 3.5 |
+| right | +12V | 18.7 | J101 5.5 | J106 24.6 | 0.7–3.3 | 17.6 / 3.5 |
+| right | -12V | 8.3 | J107 1.1 | J106 27.7 | 0.7–3.3 | 8.6 / 3.5 |
+| right | +5V | 17.7 | J101 3.4 | J112 27.0 | 0.7–3.3 | 19.0 / 3.5 |
+
+Bus loss (mV) against the 200 mV rail+return allocation, worst header of each case, return as the sum of rail magnitudes (signed-balanced in brackets). Parts use the profile limits and assumed temperature scaling.
+
+| Mode | Input | Rail | Case | Copper | Parts | Return | Total | Result |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| M1 | left | +12V | J101 (J101) | 8 | 20 | 2 (1) | 30 (29) | pass |
+| M1 | left | +12V | J102 (J102) | 13 | 20 | 4 (1) | 36 (34) | pass |
+| M1 | left | +12V | J103 (J103) | 17 | 20 | 5 (2) | 42 (39) | pass |
+| M1 | left | +12V | J104 (J104) | 22 | 20 | 6 (2) | 48 (44) | pass |
+| M1 | left | +12V | J105 (J105) | 26 | 20 | 7 (3) | 54 (49) | pass |
+| M1 | left | +12V | J106 (J106) | 31 | 20 | 8 (3) | 59 (54) | pass |
+| M1 | left | +12V | J107 (J107) | 8 | 20 | 2 (1) | 30 (29) | pass |
+| M1 | left | +12V | J108 (J108) | 13 | 20 | 3 (1) | 36 (34) | pass |
+| M1 | left | +12V | J109 (J109) | 17 | 20 | 4 (2) | 42 (39) | pass |
+| M1 | left | +12V | J110 (J110) | 22 | 20 | 6 (2) | 47 (44) | pass |
+| M1 | left | +12V | J111 (J111) | 26 | 20 | 7 (2) | 53 (49) | pass |
+| M1 | left | +12V | J112 (J112) | 31 | 20 | 8 (3) | 59 (54) | pass |
+| M1 | left | +12V | equal (J106) | 17 | 20 | 4 (2) | 42 (39) | pass |
+| M1 | left | -12V | J101 (J101) | 5 | 18 | 2 (-1) | 25 (22) | pass |
+| M1 | left | -12V | J102 (J102) | 9 | 18 | 4 (-1) | 30 (25) | pass |
+| M1 | left | -12V | J103 (J103) | 12 | 18 | 5 (-2) | 35 (28) | pass |
+| M1 | left | -12V | J104 (J104) | 16 | 18 | 6 (-2) | 40 (31) | pass |
+| M1 | left | -12V | J105 (J105) | 19 | 18 | 7 (-3) | 44 (34) | pass |
+| M1 | left | -12V | J106 (J106) | 22 | 18 | 8 (-3) | 49 (37) | pass |
+| M1 | left | -12V | J107 (J107) | 1 | 18 | 2 (-1) | 21 (18) | pass |
+| M1 | left | -12V | J108 (J108) | 6 | 18 | 3 (-1) | 27 (22) | pass |
+| M1 | left | -12V | J109 (J109) | 9 | 18 | 4 (-2) | 31 (25) | pass |
+| M1 | left | -12V | J110 (J110) | 13 | 18 | 6 (-2) | 36 (28) | pass |
+| M1 | left | -12V | J111 (J111) | 16 | 18 | 7 (-2) | 41 (31) | pass |
+| M1 | left | -12V | J112 (J112) | 19 | 18 | 8 (-3) | 45 (34) | pass |
+| M1 | left | -12V | equal (J106) | 11 | 18 | 4 (-2) | 33 (27) | pass |
+| M1 | left | +5V | J101 (J101) | 2 | 8 | 2 (1) | 13 (12) | pass |
+| M1 | left | +5V | J102 (J102) | 4 | 8 | 4 (1) | 17 (14) | pass |
+| M1 | left | +5V | J103 (J103) | 7 | 8 | 5 (2) | 20 (17) | pass |
+| M1 | left | +5V | J104 (J104) | 9 | 8 | 6 (2) | 23 (19) | pass |
+| M1 | left | +5V | J105 (J105) | 11 | 8 | 7 (3) | 27 (22) | pass |
+| M1 | left | +5V | J106 (J106) | 13 | 8 | 8 (3) | 30 (24) | pass |
+| M1 | left | +5V | J107 (J107) | 3 | 8 | 2 (1) | 13 (12) | pass |
+| M1 | left | +5V | J108 (J108) | 6 | 8 | 3 (1) | 17 (15) | pass |
+| M1 | left | +5V | J109 (J109) | 8 | 8 | 4 (2) | 20 (18) | pass |
+| M1 | left | +5V | J110 (J110) | 10 | 8 | 6 (2) | 24 (20) | pass |
+| M1 | left | +5V | J111 (J111) | 12 | 8 | 7 (2) | 27 (23) | pass |
+| M1 | left | +5V | J112 (J112) | 14 | 8 | 8 (3) | 30 (25) | pass |
+| M1 | left | +5V | equal (J112) | 7 | 8 | 4 (2) | 20 (17) | pass |
+| M1 | right | +12V | J101 (J101) | 29 | 20 | 8 (3) | 57 (52) | pass |
+| M1 | right | +12V | J102 (J102) | 34 | 20 | 7 (2) | 60 (56) | pass |
+| M1 | right | +12V | J103 (J103) | 38 | 20 | 6 (2) | 64 (60) | pass |
+| M1 | right | +12V | J104 (J104) | 43 | 20 | 4 (2) | 67 (64) | pass |
+| M1 | right | +12V | J105 (J105) | 47 | 20 | 3 (1) | 71 (68) | pass |
+| M1 | right | +12V | J106 (J106) | 52 | 20 | 2 (1) | 74 (73) | pass |
+| M1 | right | +12V | J107 (J107) | 29 | 20 | 8 (3) | 57 (52) | pass |
+| M1 | right | +12V | J108 (J108) | 34 | 20 | 7 (3) | 61 (56) | pass |
+| M1 | right | +12V | J109 (J109) | 38 | 20 | 6 (2) | 64 (60) | pass |
+| M1 | right | +12V | J110 (J110) | 43 | 20 | 5 (2) | 67 (64) | pass |
+| M1 | right | +12V | J111 (J111) | 48 | 20 | 3 (1) | 71 (69) | pass |
+| M1 | right | +12V | J112 (J112) | 52 | 20 | 2 (1) | 74 (73) | pass |
+| M1 | right | +12V | equal (J111) | 38 | 20 | 2 (0) | 60 (59) | pass |
+| M1 | right | -12V | J101 (J101) | 12 | 18 | 8 (-3) | 37 (27) | pass |
+| M1 | right | -12V | J102 (J102) | 15 | 18 | 7 (-2) | 40 (30) | pass |
+| M1 | right | -12V | J103 (J103) | 18 | 18 | 6 (-2) | 42 (34) | pass |
+| M1 | right | -12V | J104 (J104) | 22 | 18 | 4 (-2) | 44 (38) | pass |
+| M1 | right | -12V | J105 (J105) | 25 | 18 | 3 (-1) | 46 (42) | pass |
+| M1 | right | -12V | J106 (J106) | 29 | 18 | 2 (-1) | 49 (46) | pass |
+| M1 | right | -12V | J107 (J107) | 7 | 18 | 8 (-3) | 33 (22) | pass |
+| M1 | right | -12V | J108 (J108) | 12 | 18 | 7 (-3) | 37 (27) | pass |
+| M1 | right | -12V | J109 (J109) | 15 | 18 | 6 (-2) | 39 (31) | pass |
+| M1 | right | -12V | J110 (J110) | 19 | 18 | 5 (-2) | 41 (35) | pass |
+| M1 | right | -12V | J111 (J111) | 22 | 18 | 3 (-1) | 43 (39) | pass |
+| M1 | right | -12V | J112 (J112) | 26 | 18 | 2 (-1) | 45 (43) | pass |
+| M1 | right | -12V | equal (J105) | 17 | 18 | 2 (-0) | 37 (35) | pass |
+| M1 | right | +5V | J101 (J101) | 11 | 8 | 8 (3) | 27 (22) | pass |
+| M1 | right | +5V | J102 (J102) | 13 | 8 | 7 (2) | 28 (24) | pass |
+| M1 | right | +5V | J103 (J103) | 15 | 8 | 6 (2) | 29 (25) | pass |
+| M1 | right | +5V | J104 (J104) | 17 | 8 | 4 (2) | 30 (27) | pass |
+| M1 | right | +5V | J105 (J105) | 19 | 8 | 3 (1) | 31 (29) | pass |
+| M1 | right | +5V | J106 (J106) | 21 | 8 | 2 (1) | 32 (30) | pass |
+| M1 | right | +5V | J107 (J107) | 12 | 8 | 8 (3) | 28 (23) | pass |
+| M1 | right | +5V | J108 (J108) | 14 | 8 | 7 (3) | 29 (25) | pass |
+| M1 | right | +5V | J109 (J109) | 16 | 8 | 6 (2) | 30 (26) | pass |
+| M1 | right | +5V | J110 (J110) | 18 | 8 | 5 (2) | 31 (28) | pass |
+| M1 | right | +5V | J111 (J111) | 20 | 8 | 3 (1) | 32 (30) | pass |
+| M1 | right | +5V | J112 (J112) | 22 | 8 | 2 (1) | 32 (31) | pass |
+| M1 | right | +5V | equal (J110) | 15 | 8 | 3 (1) | 26 (24) | pass |
+| M2 | left | +12V | J101 (J101) | 11 | 28 | 3 (0) | 43 (40) | pass |
+| M2 | left | +12V | J102 (J102) | 18 | 28 | 5 (1) | 51 (46) | pass |
+| M2 | left | +12V | J103 (J103) | 24 | 28 | 7 (1) | 60 (53) | pass |
+| M2 | left | +12V | J104 (J104) | 31 | 28 | 9 (1) | 68 (60) | pass |
+| M2 | left | +12V | J105 (J105) | 37 | 28 | 11 (1) | 76 (67) | pass |
+| M2 | left | +12V | J106 (J106) | 44 | 28 | 12 (1) | 84 (73) | pass |
+| M2 | left | +12V | J107 (J107) | 12 | 28 | 2 (0) | 42 (40) | pass |
+| M2 | left | +12V | J108 (J108) | 18 | 28 | 4 (0) | 51 (47) | pass |
+| M2 | left | +12V | J109 (J109) | 25 | 28 | 6 (1) | 59 (53) | pass |
+| M2 | left | +12V | J110 (J110) | 31 | 28 | 8 (1) | 67 (60) | pass |
+| M2 | left | +12V | J111 (J111) | 38 | 28 | 10 (1) | 76 (67) | pass |
+| M2 | left | +12V | J112 (J112) | 44 | 28 | 11 (1) | 84 (73) | pass |
+| M2 | left | +12V | equal (J106) | 24 | 28 | 6 (1) | 59 (53) | pass |
+| M2 | left | -12V | J101 (J101) | 11 | 36 | 3 (-0) | 49 (46) | pass |
+| M2 | left | -12V | J102 (J102) | 17 | 36 | 5 (-1) | 58 (52) | pass |
+| M2 | left | -12V | J103 (J103) | 24 | 36 | 7 (-1) | 67 (59) | pass |
+| M2 | left | -12V | J104 (J104) | 31 | 36 | 9 (-1) | 76 (66) | pass |
+| M2 | left | -12V | J105 (J105) | 38 | 36 | 11 (-1) | 84 (72) | pass |
+| M2 | left | -12V | J106 (J106) | 45 | 36 | 12 (-1) | 93 (79) | pass |
+| M2 | left | -12V | J107 (J107) | 2 | 36 | 2 (-0) | 40 (38) | pass |
+| M2 | left | -12V | J108 (J108) | 11 | 36 | 4 (-0) | 52 (47) | pass |
+| M2 | left | -12V | J109 (J109) | 18 | 36 | 6 (-1) | 60 (53) | pass |
+| M2 | left | -12V | J110 (J110) | 25 | 36 | 8 (-1) | 69 (60) | pass |
+| M2 | left | -12V | J111 (J111) | 32 | 36 | 10 (-1) | 78 (67) | pass |
+| M2 | left | -12V | J112 (J112) | 39 | 36 | 11 (-1) | 86 (73) | pass |
+| M2 | left | -12V | equal (J106) | 22 | 36 | 6 (-1) | 64 (57) | pass |
+| M2 | left | +5V | J101 (J101) | 1 | 5 | 3 (0) | 10 (7) | pass |
+| M2 | left | +5V | J102 (J102) | 3 | 5 | 5 (1) | 13 (8) | pass |
+| M2 | left | +5V | J103 (J103) | 4 | 5 | 7 (1) | 16 (10) | pass |
+| M2 | left | +5V | J104 (J104) | 5 | 5 | 9 (1) | 19 (11) | pass |
+| M2 | left | +5V | J105 (J105) | 7 | 5 | 11 (1) | 22 (13) | pass |
+| M2 | left | +5V | J106 (J106) | 8 | 5 | 12 (1) | 25 (14) | pass |
+| M2 | left | +5V | J107 (J107) | 2 | 5 | 2 (0) | 9 (7) | pass |
+| M2 | left | +5V | J108 (J108) | 3 | 5 | 4 (0) | 13 (9) | pass |
+| M2 | left | +5V | J109 (J109) | 5 | 5 | 6 (1) | 16 (10) | pass |
+| M2 | left | +5V | J110 (J110) | 6 | 5 | 8 (1) | 19 (12) | pass |
+| M2 | left | +5V | J111 (J111) | 7 | 5 | 10 (1) | 22 (13) | pass |
+| M2 | left | +5V | J112 (J112) | 8 | 5 | 11 (1) | 25 (15) | pass |
+| M2 | left | +5V | equal (J106) | 4 | 5 | 6 (1) | 16 (10) | pass |
+| M2 | right | +12V | J101 (J101) | 41 | 28 | 11 (1) | 81 (70) | pass |
+| M2 | right | +12V | J102 (J102) | 48 | 28 | 10 (1) | 86 (77) | pass |
+| M2 | right | +12V | J103 (J103) | 54 | 28 | 8 (1) | 90 (83) | pass |
+| M2 | right | +12V | J104 (J104) | 61 | 28 | 6 (1) | 95 (89) | pass |
+| M2 | right | +12V | J105 (J105) | 67 | 28 | 5 (1) | 100 (96) | pass |
+| M2 | right | +12V | J106 (J106) | 74 | 28 | 3 (0) | 105 (102) | pass |
+| M2 | right | +12V | J107 (J107) | 41 | 28 | 12 (1) | 81 (71) | pass |
+| M2 | right | +12V | J108 (J108) | 48 | 28 | 10 (1) | 86 (77) | pass |
+| M2 | right | +12V | J109 (J109) | 54 | 28 | 9 (1) | 91 (83) | pass |
+| M2 | right | +12V | J110 (J110) | 61 | 28 | 7 (1) | 96 (90) | pass |
+| M2 | right | +12V | J111 (J111) | 67 | 28 | 5 (1) | 100 (96) | pass |
+| M2 | right | +12V | J112 (J112) | 74 | 28 | 2 (0) | 104 (102) | pass |
+| M2 | right | +12V | equal (J111) | 53 | 28 | 3 (0) | 85 (83) | pass |
+| M2 | right | -12V | J101 (J101) | 23 | 36 | 11 (-1) | 70 (57) | pass |
+| M2 | right | -12V | J102 (J102) | 30 | 36 | 10 (-1) | 75 (65) | pass |
+| M2 | right | -12V | J103 (J103) | 37 | 36 | 8 (-1) | 81 (72) | pass |
+| M2 | right | -12V | J104 (J104) | 44 | 36 | 6 (-1) | 86 (79) | pass |
+| M2 | right | -12V | J105 (J105) | 51 | 36 | 5 (-1) | 91 (86) | pass |
+| M2 | right | -12V | J106 (J106) | 58 | 36 | 3 (-0) | 96 (93) | pass |
+| M2 | right | -12V | J107 (J107) | 15 | 36 | 12 (-1) | 62 (49) | pass |
+| M2 | right | -12V | J108 (J108) | 24 | 36 | 10 (-1) | 70 (59) | pass |
+| M2 | right | -12V | J109 (J109) | 31 | 36 | 9 (-1) | 75 (66) | pass |
+| M2 | right | -12V | J110 (J110) | 38 | 36 | 7 (-1) | 80 (73) | pass |
+| M2 | right | -12V | J111 (J111) | 45 | 36 | 5 (-1) | 85 (80) | pass |
+| M2 | right | -12V | J112 (J112) | 52 | 36 | 2 (-0) | 90 (87) | pass |
+| M2 | right | -12V | equal (J105) | 34 | 36 | 3 (-0) | 72 (70) | pass |
+| M2 | right | +5V | J101 (J101) | 6 | 5 | 11 (1) | 23 (13) | pass |
+| M2 | right | +5V | J102 (J102) | 8 | 5 | 10 (1) | 22 (14) | pass |
+| M2 | right | +5V | J103 (J103) | 9 | 5 | 8 (1) | 22 (15) | pass |
+| M2 | right | +5V | J104 (J104) | 10 | 5 | 6 (1) | 22 (16) | pass |
+| M2 | right | +5V | J105 (J105) | 11 | 5 | 5 (1) | 21 (17) | pass |
+| M2 | right | +5V | J106 (J106) | 13 | 5 | 3 (0) | 21 (18) | pass |
+| M2 | right | +5V | J107 (J107) | 7 | 5 | 12 (1) | 24 (13) | pass |
+| M2 | right | +5V | J108 (J108) | 8 | 5 | 10 (1) | 24 (14) | pass |
+| M2 | right | +5V | J109 (J109) | 10 | 5 | 9 (1) | 23 (16) | pass |
+| M2 | right | +5V | J110 (J110) | 11 | 5 | 7 (1) | 23 (17) | pass |
+| M2 | right | +5V | J111 (J111) | 12 | 5 | 5 (1) | 22 (18) | pass |
+| M2 | right | +5V | J112 (J112) | 13 | 5 | 2 (0) | 21 (19) | pass |
+| M2 | right | +5V | equal (J109) | 8 | 5 | 6 (0) | 19 (15) | pass |
+| M2-T | left | +12V | J101 (J101) | 13 | 33 | 4 (0) | 50 (47) | pass |
+| M2-T | left | +12V | J102 (J102) | 21 | 33 | 6 (1) | 60 (55) | pass |
+| M2-T | left | +12V | J103 (J103) | 29 | 33 | 9 (1) | 70 (63) | pass |
+| M2-T | left | +12V | J104 (J104) | 36 | 33 | 11 (1) | 80 (71) | pass |
+| M2-T | left | +12V | J105 (J105) | 44 | 33 | 13 (1) | 90 (78) | pass |
+| M2-T | left | +12V | J106 (J106) | 51 | 33 | 14 (2) | 99 (86) | pass |
+| M2-T | left | +12V | J107 (J107) | 14 | 33 | 3 (0) | 49 (47) | pass |
+| M2-T | left | +12V | J108 (J108) | 21 | 33 | 5 (1) | 60 (55) | pass |
+| M2-T | left | +12V | J109 (J109) | 29 | 33 | 8 (1) | 69 (63) | pass |
+| M2-T | left | +12V | J110 (J110) | 37 | 33 | 10 (1) | 79 (71) | pass |
+| M2-T | left | +12V | J111 (J111) | 44 | 33 | 12 (1) | 89 (79) | pass |
+| M2-T | left | +12V | J112 (J112) | 52 | 33 | 14 (2) | 99 (86) | pass |
+| M2-T | left | +12V | equal (J106) | 29 | 33 | 8 (1) | 70 (63) | pass |
+| M2-T | left | -12V | J101 (J101) | 12 | 42 | 4 (-0) | 59 (54) | pass |
+| M2-T | left | -12V | J102 (J102) | 21 | 42 | 6 (-1) | 69 (62) | pass |
+| M2-T | left | -12V | J103 (J103) | 29 | 42 | 9 (-1) | 80 (70) | pass |
+| M2-T | left | -12V | J104 (J104) | 37 | 42 | 11 (-1) | 90 (78) | pass |
+| M2-T | left | -12V | J105 (J105) | 45 | 42 | 13 (-1) | 100 (86) | pass |
+| M2-T | left | -12V | J106 (J106) | 53 | 42 | 14 (-2) | 110 (94) | pass |
+| M2-T | left | -12V | J107 (J107) | 3 | 42 | 3 (-0) | 48 (45) | pass |
+| M2-T | left | -12V | J108 (J108) | 14 | 42 | 5 (-1) | 61 (55) | pass |
+| M2-T | left | -12V | J109 (J109) | 22 | 42 | 8 (-1) | 72 (63) | pass |
+| M2-T | left | -12V | J110 (J110) | 30 | 42 | 10 (-1) | 82 (71) | pass |
+| M2-T | left | -12V | J111 (J111) | 38 | 42 | 12 (-1) | 92 (79) | pass |
+| M2-T | left | -12V | J112 (J112) | 46 | 42 | 14 (-2) | 102 (87) | pass |
+| M2-T | left | -12V | equal (J106) | 26 | 42 | 8 (-1) | 76 (67) | pass |
+| M2-T | left | +5V | J101 (J101) | 2 | 7 | 4 (0) | 12 (9) | pass |
+| M2-T | left | +5V | J102 (J102) | 4 | 7 | 6 (1) | 17 (11) | pass |
+| M2-T | left | +5V | J103 (J103) | 5 | 7 | 9 (1) | 21 (13) | pass |
+| M2-T | left | +5V | J104 (J104) | 7 | 7 | 11 (1) | 25 (15) | pass |
+| M2-T | left | +5V | J105 (J105) | 9 | 7 | 13 (1) | 28 (17) | pass |
+| M2-T | left | +5V | J106 (J106) | 10 | 7 | 14 (2) | 32 (19) | pass |
+| M2-T | left | +5V | J107 (J107) | 3 | 7 | 3 (0) | 12 (10) | pass |
+| M2-T | left | +5V | J108 (J108) | 4 | 7 | 5 (1) | 17 (12) | pass |
+| M2-T | left | +5V | J109 (J109) | 6 | 7 | 8 (1) | 20 (14) | pass |
+| M2-T | left | +5V | J110 (J110) | 8 | 7 | 10 (1) | 24 (16) | pass |
+| M2-T | left | +5V | J111 (J111) | 10 | 7 | 12 (1) | 28 (18) | pass |
+| M2-T | left | +5V | J112 (J112) | 11 | 7 | 14 (2) | 32 (20) | pass |
+| M2-T | left | +5V | equal (J106) | 6 | 7 | 8 (1) | 20 (13) | pass |
+| M2-T | right | +12V | J101 (J101) | 48 | 33 | 14 (2) | 95 (83) | pass |
+| M2-T | right | +12V | J102 (J102) | 56 | 33 | 12 (1) | 101 (90) | pass |
+| M2-T | right | +12V | J103 (J103) | 64 | 33 | 10 (1) | 106 (98) | pass |
+| M2-T | right | +12V | J104 (J104) | 71 | 33 | 8 (1) | 112 (105) | pass |
+| M2-T | right | +12V | J105 (J105) | 79 | 33 | 6 (1) | 118 (113) | pass |
+| M2-T | right | +12V | J106 (J106) | 87 | 33 | 4 (0) | 123 (120) | pass |
+| M2-T | right | +12V | J107 (J107) | 49 | 33 | 14 (2) | 96 (83) | pass |
+| M2-T | right | +12V | J108 (J108) | 56 | 33 | 12 (1) | 102 (91) | pass |
+| M2-T | right | +12V | J109 (J109) | 64 | 33 | 10 (1) | 107 (98) | pass |
+| M2-T | right | +12V | J110 (J110) | 72 | 33 | 8 (1) | 113 (106) | pass |
+| M2-T | right | +12V | J111 (J111) | 79 | 33 | 6 (1) | 118 (113) | pass |
+| M2-T | right | +12V | J112 (J112) | 87 | 33 | 3 (0) | 123 (120) | pass |
+| M2-T | right | +12V | equal (J111) | 63 | 33 | 4 (0) | 100 (97) | pass |
+| M2-T | right | -12V | J101 (J101) | 27 | 42 | 14 (-2) | 83 (68) | pass |
+| M2-T | right | -12V | J102 (J102) | 36 | 42 | 12 (-1) | 90 (77) | pass |
+| M2-T | right | -12V | J103 (J103) | 44 | 42 | 10 (-1) | 96 (85) | pass |
+| M2-T | right | -12V | J104 (J104) | 52 | 42 | 8 (-1) | 102 (93) | pass |
+| M2-T | right | -12V | J105 (J105) | 60 | 42 | 6 (-1) | 108 (102) | pass |
+| M2-T | right | -12V | J106 (J106) | 68 | 42 | 4 (-0) | 114 (110) | pass |
+| M2-T | right | -12V | J107 (J107) | 18 | 42 | 14 (-2) | 74 (58) | pass |
+| M2-T | right | -12V | J108 (J108) | 29 | 42 | 12 (-1) | 83 (69) | pass |
+| M2-T | right | -12V | J109 (J109) | 37 | 42 | 10 (-1) | 89 (78) | pass |
+| M2-T | right | -12V | J110 (J110) | 45 | 42 | 8 (-1) | 95 (86) | pass |
+| M2-T | right | -12V | J111 (J111) | 53 | 42 | 6 (-1) | 101 (95) | pass |
+| M2-T | right | -12V | J112 (J112) | 61 | 42 | 3 (-0) | 106 (103) | pass |
+| M2-T | right | -12V | equal (J105) | 40 | 42 | 4 (-0) | 86 (83) | pass |
+| M2-T | right | +5V | J101 (J101) | 8 | 7 | 14 (2) | 29 (17) | pass |
+| M2-T | right | +5V | J102 (J102) | 10 | 7 | 12 (1) | 29 (18) | pass |
+| M2-T | right | +5V | J103 (J103) | 12 | 7 | 10 (1) | 28 (20) | pass |
+| M2-T | right | +5V | J104 (J104) | 14 | 7 | 8 (1) | 28 (21) | pass |
+| M2-T | right | +5V | J105 (J105) | 15 | 7 | 6 (1) | 28 (23) | pass |
+| M2-T | right | +5V | J106 (J106) | 17 | 7 | 4 (0) | 27 (24) | pass |
+| M2-T | right | +5V | J107 (J107) | 9 | 7 | 14 (2) | 30 (18) | pass |
+| M2-T | right | +5V | J108 (J108) | 11 | 7 | 12 (1) | 30 (19) | pass |
+| M2-T | right | +5V | J109 (J109) | 13 | 7 | 10 (1) | 30 (21) | pass |
+| M2-T | right | +5V | J110 (J110) | 14 | 7 | 8 (1) | 29 (22) | pass |
+| M2-T | right | +5V | J111 (J111) | 16 | 7 | 6 (1) | 29 (24) | pass |
+| M2-T | right | +5V | J112 (J112) | 18 | 7 | 3 (0) | 27 (25) | pass |
+| M2-T | right | +5V | equal (J109) | 11 | 7 | 7 (0) | 24 (19) | pass |
+
+Worst copper rise per net in K from the IPC-2221 external screen. We evaluate each header individually and equal shares, both inputs. Faults use one rail at a time with its return. These steady-state screens do not predict pulse temperatures or source clearing times.
+
+| Net | M1 (1.2/0.8/0.5 A) | M2 (1.7/1.6/0.3 A) | M2-T (2/1.9/0.4 A) | 3 A fault | 2.1 A fault | 4 A fault |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| +12V in | 0.1 (0.25 mm, 0.20 A) | 0.3 (0.25 mm, 0.29 A) | 0.4 (0.25 mm, 0.34 A) | 1.1 (0.25 mm, 0.50 A) | 0.5 (0.25 mm, 0.35 A) | 2.1 (0.25 mm, 0.67 A) |
+| +12V rail | 0.5 (1.40 mm, 1.20 A) | 1.0 (1.40 mm, 1.70 A) | 1.5 (1.40 mm, 2.00 A) | 3.7 (1.40 mm, 3.00 A) | 1.6 (1.40 mm, 2.10 A) | 7.0 (1.40 mm, 4.00 A) |
+| +5V in | 0.0 (0.25 mm, 0.08 A) | 0.0 (0.25 mm, 0.05 A) | 0.0 (0.25 mm, 0.07 A) | 1.1 (0.25 mm, 0.50 A) | 0.5 (0.25 mm, 0.35 A) | 2.0 (0.25 mm, 0.67 A) |
+| +5V rail | 0.1 (1.40 mm, 0.50 A) | 0.0 (1.40 mm, 0.30 A) | 0.0 (1.40 mm, 0.40 A) | 3.7 (1.40 mm, 3.00 A) | 1.6 (1.40 mm, 2.10 A) | 7.0 (1.40 mm, 4.00 A) |
+| -12V in | 0.0 (0.25 mm, 0.08 A) | 0.1 (0.25 mm, 0.15 A) | 0.1 (0.25 mm, 0.18 A) | 0.3 (0.25 mm, 0.29 A) | 0.1 (0.25 mm, 0.20 A) | 0.6 (0.25 mm, 0.38 A) |
+| -12V rail | 0.2 (0.25 mm, 0.25 A) | 1.1 (0.25 mm, 0.50 A) | 1.6 (0.25 mm, 0.59 A) | 4.4 (0.25 mm, 0.94 A) | 2.0 (0.25 mm, 0.66 A) | 8.5 (0.25 mm, 1.25 A) |
+| GND | 0.2 (0.25 mm, 0.26 A) | 0.5 (0.25 mm, 0.37 A) | 0.8 (0.25 mm, 0.44 A) | 0.4 (0.25 mm, 0.31 A) | 0.2 (0.25 mm, 0.22 A) | 0.7 (0.25 mm, 0.41 A) |
+
+Hottest via per net, assuming 18 µm plating. Cells show current in A, rise in K, coordinates in mm, input and distribution.
+
+| Net | M1 (1.2/0.8/0.5 A) | M2 (1.7/1.6/0.3 A) | M2-T (2/1.9/0.4 A) | 3 A fault | 2.1 A fault | 4 A fault |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| +12V in | – | – | – | – | – | – |
+| +12V rail | 0.35 / 0.3 at (43.72, 20.45) left J107 | 0.50 / 0.6 at (43.72, 20.45) left J107 | 0.59 / 0.9 at (43.72, 20.45) left J107 | 0.89 / 2.2 at (43.72, 20.45) left J107 | 0.62 / 1.0 at (43.72, 20.45) left J107 | 1.18 / 4.1 at (43.72, 20.45) left J107 |
+| +5V in | – | – | – | – | – | – |
+| +5V rail | 0.15 / 0.0 at (68.64, 24.05) left J102 | 0.09 / 0.0 at (68.64, 24.05) left J102 | 0.12 / 0.0 at (68.64, 24.05) left J102 | 0.90 / 2.2 at (68.64, 24.05) left J102 | 0.63 / 1.0 at (68.64, 24.05) left J102 | 1.20 / 4.3 at (68.64, 24.05) left J102 |
+| -12V in | – | – | – | – | – | – |
+| -12V rail | 0.24 / 0.1 at (63.56, 17.95) left J108 | 0.47 / 0.5 at (63.56, 17.95) left J108 | 0.56 / 0.8 at (63.56, 17.95) left J108 | 0.89 / 2.2 at (63.56, 17.95) left J108 | 0.62 / 1.0 at (63.56, 17.95) left J108 | 1.18 / 4.2 at (63.56, 17.95) left J108 |
+| GND | 0.22 / 0.1 at (32.2, 24.75) left J101 | 0.31 / 0.3 at (32.2, 24.75) left J101 | 0.37 / 0.5 at (32.2, 24.75) left J101 | 0.26 / 0.2 at (32.2, 24.75) left J101 | 0.18 / 0.1 at (32.2, 24.75) left J101 | 0.35 / 0.4 at (32.2, 24.75) left J101 |
+
+Chained pair: the second board is fed from the first board's opposite terminals and carries the whole load. The bus column covers both PCBs against the same 200 mV; the link column adds 0.3 m of 18 AWG and two screw clamps per conductor.
+
+| Mode | First board fed at | Rail | First board | Second board | Bus | Link | Total | Bus only | With link |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| M1 | left | +12V | 30 | 59 (J106) | 89 | 64 | 153 | pass | pass |
+| M1 | left | -12V | 16 | 49 (J106) | 64 | 57 | 121 | pass | pass |
+| M1 | left | +5V | 18 | 30 (J112) | 49 | 52 | 101 | pass | pass |
+| M1 | right | +12V | 30 | 74 (J106) | 104 | 64 | 168 | pass | pass |
+| M1 | right | -12V | 16 | 49 (J106) | 64 | 57 | 121 | pass | pass |
+| M1 | right | +5V | 18 | 32 (J112) | 51 | 52 | 102 | pass | pass |
+| M2 | left | +12V | 43 | 84 (J106) | 126 | 92 | 218 | pass | FAIL |
+| M2 | left | -12V | 26 | 93 (J106) | 119 | 90 | 209 | pass | FAIL |
+| M2 | left | +5V | 18 | 25 (J112) | 43 | 67 | 111 | pass | pass |
+| M2 | right | +12V | 43 | 105 (J106) | 147 | 92 | 239 | pass | FAIL |
+| M2 | right | -12V | 26 | 96 (J106) | 123 | 90 | 213 | pass | FAIL |
+| M2 | right | +5V | 18 | 24 (J107) | 42 | 67 | 109 | pass | pass |
+| M2-T | left | +12V | 50 | 99 (J106) | 149 | 109 | 258 | pass | FAIL |
+| M2-T | left | -12V | 32 | 110 (J106) | 142 | 107 | 249 | pass | FAIL |
+| M2-T | left | +5V | 23 | 32 (J112) | 54 | 81 | 136 | pass | pass |
+| M2-T | right | +12V | 50 | 123 (J106) | 174 | 109 | 282 | pass | FAIL |
+| M2-T | right | -12V | 32 | 114 (J106) | 146 | 107 | 253 | pass | FAIL |
+| M2-T | right | +5V | 23 | 30 (J108) | 53 | 81 | 134 | pass | pass |
+
+External +5 V delivered at 5.00 V input, 0.5 A, datasheet typical diode curves at 25 C, any PTC at R1max, copper, return as above:
+
+| Input | Nearest | Farthest | Equal shares |
+| --- | ---: | ---: | ---: |
+| left | 4.99 V | 4.97 V | 4.98 V |
+| right | 4.97 V | 4.97 V | 4.97 V |
+
+### Copper 1oz (31.5 um modelled after tolerance, 60 C)
+
+Copper-only resistance, input terminal to header (rail path, mOhm), with GND return:
+
+| Input | Rail | Series nets | Nearest header | Farthest header | GND nearest–farthest | Chain-through rail / GND |
+| --- | --- | ---: | --- | --- | --- | --- |
+| left | +12V | 2.2 | J107 11.0 | J106 48.8 | 1.3–6.7 | 35.1 / 7.0 |
+| left | -12V | 0.8 | J107 2.1 | J106 54.9 | 1.3–6.7 | 17.3 / 7.0 |
+| left | +5V | 2.6 | J101 6.4 | J112 53.5 | 1.3–6.7 | 37.9 / 7.0 |
+| right | +12V | 37.3 | J101 10.6 | J106 48.8 | 1.3–6.5 | 35.1 / 7.0 |
+| right | -12V | 16.6 | J107 2.1 | J106 54.9 | 1.3–6.5 | 17.3 / 7.0 |
+| right | +5V | 35.4 | J101 6.4 | J112 53.5 | 1.3–6.5 | 37.9 / 7.0 |
+
+Bus loss (mV) against the 200 mV rail+return allocation, worst header of each case, return as the sum of rail magnitudes (signed-balanced in brackets). Parts use the profile limits and assumed temperature scaling.
+
+| Mode | Input | Rail | Case | Copper | Parts | Return | Total | Result |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| M1 | left | +12V | J101 (J101) | 15 | 20 | 4 (2) | 40 (37) | pass |
+| M1 | left | +12V | J102 (J102) | 25 | 20 | 7 (3) | 52 (47) | pass |
+| M1 | left | +12V | J103 (J103) | 34 | 20 | 10 (4) | 64 (57) | pass |
+| M1 | left | +12V | J104 (J104) | 43 | 20 | 12 (4) | 75 (67) | pass |
+| M1 | left | +12V | J105 (J105) | 52 | 20 | 15 (5) | 87 (77) | pass |
+| M1 | left | +12V | J106 (J106) | 61 | 20 | 17 (6) | 98 (87) | pass |
+| M1 | left | +12V | J107 (J107) | 16 | 20 | 3 (1) | 39 (37) | pass |
+| M1 | left | +12V | J108 (J108) | 25 | 20 | 6 (2) | 51 (47) | pass |
+| M1 | left | +12V | J109 (J109) | 34 | 20 | 9 (3) | 63 (57) | pass |
+| M1 | left | +12V | J110 (J110) | 43 | 20 | 11 (4) | 74 (67) | pass |
+| M1 | left | +12V | J111 (J111) | 52 | 20 | 14 (5) | 86 (77) | pass |
+| M1 | left | +12V | J112 (J112) | 62 | 20 | 16 (6) | 97 (87) | pass |
+| M1 | left | +12V | equal (J106) | 34 | 20 | 9 (3) | 63 (57) | pass |
+| M1 | left | -12V | J101 (J101) | 10 | 18 | 4 (-2) | 32 (26) | pass |
+| M1 | left | -12V | J102 (J102) | 17 | 18 | 7 (-3) | 42 (32) | pass |
+| M1 | left | -12V | J103 (J103) | 24 | 18 | 10 (-4) | 52 (38) | pass |
+| M1 | left | -12V | J104 (J104) | 31 | 18 | 12 (-4) | 61 (44) | pass |
+| M1 | left | -12V | J105 (J105) | 38 | 18 | 15 (-5) | 70 (50) | pass |
+| M1 | left | -12V | J106 (J106) | 45 | 18 | 17 (-6) | 79 (56) | pass |
+| M1 | left | -12V | J107 (J107) | 2 | 18 | 3 (-1) | 23 (19) | pass |
+| M1 | left | -12V | J108 (J108) | 11 | 18 | 6 (-2) | 35 (27) | pass |
+| M1 | left | -12V | J109 (J109) | 18 | 18 | 9 (-3) | 45 (33) | pass |
+| M1 | left | -12V | J110 (J110) | 25 | 18 | 11 (-4) | 54 (39) | pass |
+| M1 | left | -12V | J111 (J111) | 32 | 18 | 14 (-5) | 63 (45) | pass |
+| M1 | left | -12V | J112 (J112) | 39 | 18 | 16 (-6) | 72 (51) | pass |
+| M1 | left | -12V | equal (J106) | 22 | 18 | 9 (-3) | 48 (36) | pass |
+| M1 | left | +5V | J101 (J101) | 4 | 8 | 4 (2) | 17 (14) | pass |
+| M1 | left | +5V | J102 (J102) | 9 | 8 | 7 (3) | 25 (20) | pass |
+| M1 | left | +5V | J103 (J103) | 13 | 8 | 10 (4) | 31 (25) | pass |
+| M1 | left | +5V | J104 (J104) | 17 | 8 | 12 (4) | 38 (30) | pass |
+| M1 | left | +5V | J105 (J105) | 22 | 8 | 15 (5) | 45 (35) | pass |
+| M1 | left | +5V | J106 (J106) | 26 | 8 | 17 (6) | 51 (40) | pass |
+| M1 | left | +5V | J107 (J107) | 7 | 8 | 3 (1) | 18 (16) | pass |
+| M1 | left | +5V | J108 (J108) | 11 | 8 | 6 (2) | 25 (22) | pass |
+| M1 | left | +5V | J109 (J109) | 15 | 8 | 9 (3) | 32 (27) | pass |
+| M1 | left | +5V | J110 (J110) | 19 | 8 | 11 (4) | 39 (32) | pass |
+| M1 | left | +5V | J111 (J111) | 24 | 8 | 14 (5) | 46 (37) | pass |
+| M1 | left | +5V | J112 (J112) | 28 | 8 | 16 (6) | 52 (42) | pass |
+| M1 | left | +5V | equal (J112) | 15 | 8 | 9 (3) | 32 (26) | pass |
+| M1 | right | +12V | J101 (J101) | 58 | 20 | 16 (6) | 93 (83) | pass |
+| M1 | right | +12V | J102 (J102) | 67 | 20 | 14 (5) | 100 (91) | pass |
+| M1 | right | +12V | J103 (J103) | 76 | 20 | 11 (4) | 107 (100) | pass |
+| M1 | right | +12V | J104 (J104) | 85 | 20 | 9 (3) | 114 (108) | pass |
+| M1 | right | +12V | J105 (J105) | 94 | 20 | 7 (2) | 121 (116) | pass |
+| M1 | right | +12V | J106 (J106) | 103 | 20 | 4 (2) | 128 (125) | pass |
+| M1 | right | +12V | J107 (J107) | 58 | 20 | 16 (6) | 94 (84) | pass |
+| M1 | right | +12V | J108 (J108) | 67 | 20 | 14 (5) | 101 (92) | pass |
+| M1 | right | +12V | J109 (J109) | 76 | 20 | 12 (4) | 108 (100) | pass |
+| M1 | right | +12V | J110 (J110) | 85 | 20 | 9 (3) | 115 (109) | pass |
+| M1 | right | +12V | J111 (J111) | 95 | 20 | 7 (2) | 121 (117) | pass |
+| M1 | right | +12V | J112 (J112) | 104 | 20 | 3 (1) | 127 (125) | pass |
+| M1 | right | +12V | equal (J111) | 75 | 20 | 5 (1) | 100 (97) | pass |
+| M1 | right | -12V | J101 (J101) | 23 | 18 | 16 (-6) | 56 (35) | pass |
+| M1 | right | -12V | J102 (J102) | 30 | 18 | 14 (-5) | 61 (43) | pass |
+| M1 | right | -12V | J103 (J103) | 37 | 18 | 11 (-4) | 66 (50) | pass |
+| M1 | right | -12V | J104 (J104) | 43 | 18 | 9 (-3) | 70 (58) | pass |
+| M1 | right | -12V | J105 (J105) | 50 | 18 | 7 (-2) | 75 (66) | pass |
+| M1 | right | -12V | J106 (J106) | 57 | 18 | 4 (-2) | 79 (73) | pass |
+| M1 | right | -12V | J107 (J107) | 15 | 18 | 16 (-6) | 49 (27) | pass |
+| M1 | right | -12V | J108 (J108) | 24 | 18 | 14 (-5) | 56 (36) | pass |
+| M1 | right | -12V | J109 (J109) | 31 | 18 | 12 (-4) | 60 (44) | pass |
+| M1 | right | -12V | J110 (J110) | 38 | 18 | 9 (-3) | 65 (52) | pass |
+| M1 | right | -12V | J111 (J111) | 44 | 18 | 7 (-2) | 69 (60) | pass |
+| M1 | right | -12V | J112 (J112) | 51 | 18 | 3 (-1) | 72 (68) | pass |
+| M1 | right | -12V | equal (J105) | 34 | 18 | 4 (-1) | 56 (51) | pass |
+| M1 | right | +5V | J101 (J101) | 21 | 8 | 16 (6) | 45 (35) | pass |
+| M1 | right | +5V | J102 (J102) | 25 | 8 | 14 (5) | 47 (38) | pass |
+| M1 | right | +5V | J103 (J103) | 29 | 8 | 11 (4) | 49 (42) | pass |
+| M1 | right | +5V | J104 (J104) | 34 | 8 | 9 (3) | 51 (45) | pass |
+| M1 | right | +5V | J105 (J105) | 38 | 8 | 7 (2) | 53 (49) | pass |
+| M1 | right | +5V | J106 (J106) | 42 | 8 | 4 (2) | 55 (52) | pass |
+| M1 | right | +5V | J107 (J107) | 23 | 8 | 16 (6) | 48 (37) | pass |
+| M1 | right | +5V | J108 (J108) | 27 | 8 | 14 (5) | 50 (41) | pass |
+| M1 | right | +5V | J109 (J109) | 32 | 8 | 12 (4) | 52 (44) | pass |
+| M1 | right | +5V | J110 (J110) | 36 | 8 | 9 (3) | 54 (48) | pass |
+| M1 | right | +5V | J111 (J111) | 40 | 8 | 7 (2) | 55 (51) | pass |
+| M1 | right | +5V | J112 (J112) | 44 | 8 | 3 (1) | 56 (54) | pass |
+| M1 | right | +5V | equal (J110) | 29 | 8 | 6 (2) | 44 (40) | pass |
+| M2 | left | +12V | J101 (J101) | 22 | 28 | 6 (1) | 56 (51) | pass |
+| M2 | left | +12V | J102 (J102) | 35 | 28 | 11 (1) | 74 (64) | pass |
+| M2 | left | +12V | J103 (J103) | 48 | 28 | 14 (2) | 90 (78) | pass |
+| M2 | left | +12V | J104 (J104) | 61 | 28 | 18 (2) | 107 (91) | pass |
+| M2 | left | +12V | J105 (J105) | 74 | 28 | 21 (2) | 123 (104) | pass |
+| M2 | left | +12V | J106 (J106) | 87 | 28 | 24 (3) | 139 (118) | pass |
+| M2 | left | +12V | J107 (J107) | 22 | 28 | 5 (1) | 55 (51) | pass |
+| M2 | left | +12V | J108 (J108) | 35 | 28 | 9 (1) | 72 (65) | pass |
+| M2 | left | +12V | J109 (J109) | 48 | 28 | 13 (1) | 89 (78) | pass |
+| M2 | left | +12V | J110 (J110) | 61 | 28 | 16 (2) | 106 (91) | pass |
+| M2 | left | +12V | J111 (J111) | 74 | 28 | 20 (2) | 122 (105) | pass |
+| M2 | left | +12V | J112 (J112) | 87 | 28 | 23 (3) | 138 (118) | pass |
+| M2 | left | +12V | equal (J106) | 49 | 28 | 13 (1) | 90 (78) | pass |
+| M2 | left | -12V | J101 (J101) | 20 | 36 | 6 (-1) | 62 (55) | pass |
+| M2 | left | -12V | J102 (J102) | 34 | 36 | 11 (-1) | 80 (69) | pass |
+| M2 | left | -12V | J103 (J103) | 48 | 36 | 14 (-2) | 98 (82) | pass |
+| M2 | left | -12V | J104 (J104) | 62 | 36 | 18 (-2) | 115 (95) | pass |
+| M2 | left | -12V | J105 (J105) | 75 | 36 | 21 (-2) | 132 (109) | pass |
+| M2 | left | -12V | J106 (J106) | 89 | 36 | 24 (-3) | 149 (122) | pass |
+| M2 | left | -12V | J107 (J107) | 5 | 36 | 5 (-1) | 45 (40) | pass |
+| M2 | left | -12V | J108 (J108) | 22 | 36 | 9 (-1) | 67 (57) | pass |
+| M2 | left | -12V | J109 (J109) | 36 | 36 | 13 (-1) | 84 (70) | pass |
+| M2 | left | -12V | J110 (J110) | 50 | 36 | 16 (-2) | 101 (84) | pass |
+| M2 | left | -12V | J111 (J111) | 64 | 36 | 20 (-2) | 119 (97) | pass |
+| M2 | left | -12V | J112 (J112) | 77 | 36 | 23 (-3) | 136 (110) | pass |
+| M2 | left | -12V | equal (J106) | 43 | 36 | 13 (-1) | 92 (78) | pass |
+| M2 | left | +5V | J101 (J101) | 3 | 5 | 6 (1) | 14 (8) | pass |
+| M2 | left | +5V | J102 (J102) | 5 | 5 | 11 (1) | 21 (11) | pass |
+| M2 | left | +5V | J103 (J103) | 8 | 5 | 14 (2) | 27 (14) | pass |
+| M2 | left | +5V | J104 (J104) | 10 | 5 | 18 (2) | 33 (17) | pass |
+| M2 | left | +5V | J105 (J105) | 13 | 5 | 21 (2) | 39 (20) | pass |
+| M2 | left | +5V | J106 (J106) | 16 | 5 | 24 (3) | 45 (23) | pass |
+| M2 | left | +5V | J107 (J107) | 4 | 5 | 5 (1) | 14 (10) | pass |
+| M2 | left | +5V | J108 (J108) | 7 | 5 | 9 (1) | 20 (13) | pass |
+| M2 | left | +5V | J109 (J109) | 9 | 5 | 13 (1) | 27 (16) | pass |
+| M2 | left | +5V | J110 (J110) | 12 | 5 | 16 (2) | 33 (19) | pass |
+| M2 | left | +5V | J111 (J111) | 14 | 5 | 20 (2) | 39 (21) | pass |
+| M2 | left | +5V | J112 (J112) | 17 | 5 | 23 (3) | 45 (24) | pass |
+| M2 | left | +5V | equal (J106) | 9 | 5 | 13 (1) | 27 (15) | pass |
+| M2 | right | +12V | J101 (J101) | 82 | 28 | 23 (3) | 132 (112) | pass |
+| M2 | right | +12V | J102 (J102) | 94 | 28 | 20 (2) | 142 (125) | pass |
+| M2 | right | +12V | J103 (J103) | 107 | 28 | 16 (2) | 152 (137) | pass |
+| M2 | right | +12V | J104 (J104) | 120 | 28 | 13 (1) | 161 (150) | pass |
+| M2 | right | +12V | J105 (J105) | 133 | 28 | 10 (1) | 171 (163) | pass |
+| M2 | right | +12V | J106 (J106) | 146 | 28 | 6 (1) | 181 (175) | pass |
+| M2 | right | +12V | J107 (J107) | 82 | 28 | 23 (3) | 134 (113) | pass |
+| M2 | right | +12V | J108 (J108) | 95 | 28 | 21 (2) | 144 (125) | pass |
+| M2 | right | +12V | J109 (J109) | 108 | 28 | 17 (2) | 153 (138) | pass |
+| M2 | right | +12V | J110 (J110) | 121 | 28 | 14 (2) | 163 (151) | pass |
+| M2 | right | +12V | J111 (J111) | 134 | 28 | 10 (1) | 172 (163) | pass |
+| M2 | right | +12V | J112 (J112) | 147 | 28 | 5 (1) | 180 (176) | pass |
+| M2 | right | +12V | equal (J111) | 106 | 28 | 7 (0) | 141 (137) | pass |
+| M2 | right | -12V | J101 (J101) | 46 | 36 | 23 (-3) | 104 (79) | pass |
+| M2 | right | -12V | J102 (J102) | 59 | 36 | 20 (-2) | 115 (93) | pass |
+| M2 | right | -12V | J103 (J103) | 73 | 36 | 16 (-2) | 125 (107) | pass |
+| M2 | right | -12V | J104 (J104) | 87 | 36 | 13 (-1) | 135 (121) | pass |
+| M2 | right | -12V | J105 (J105) | 101 | 36 | 10 (-1) | 146 (135) | pass |
+| M2 | right | -12V | J106 (J106) | 114 | 36 | 6 (-1) | 156 (149) | pass |
+| M2 | right | -12V | J107 (J107) | 30 | 36 | 23 (-3) | 89 (63) | pass |
+| M2 | right | -12V | J108 (J108) | 48 | 36 | 21 (-2) | 104 (81) | pass |
+| M2 | right | -12V | J109 (J109) | 61 | 36 | 17 (-2) | 114 (95) | pass |
+| M2 | right | -12V | J110 (J110) | 75 | 36 | 14 (-2) | 124 (109) | pass |
+| M2 | right | -12V | J111 (J111) | 89 | 36 | 10 (-1) | 134 (123) | pass |
+| M2 | right | -12V | J112 (J112) | 103 | 36 | 5 (-1) | 143 (138) | pass |
+| M2 | right | -12V | equal (J105) | 67 | 36 | 6 (-0) | 109 (104) | pass |
+| M2 | right | +5V | J101 (J101) | 13 | 5 | 23 (3) | 40 (20) | pass |
+| M2 | right | +5V | J102 (J102) | 15 | 5 | 20 (2) | 40 (22) | pass |
+| M2 | right | +5V | J103 (J103) | 18 | 5 | 16 (2) | 39 (25) | pass |
+| M2 | right | +5V | J104 (J104) | 20 | 5 | 13 (1) | 38 (27) | pass |
+| M2 | right | +5V | J105 (J105) | 23 | 5 | 10 (1) | 37 (29) | pass |
+| M2 | right | +5V | J106 (J106) | 25 | 5 | 6 (1) | 37 (31) | pass |
+| M2 | right | +5V | J107 (J107) | 14 | 5 | 23 (3) | 42 (21) | pass |
+| M2 | right | +5V | J108 (J108) | 16 | 5 | 21 (2) | 42 (24) | pass |
+| M2 | right | +5V | J109 (J109) | 19 | 5 | 17 (2) | 41 (26) | pass |
+| M2 | right | +5V | J110 (J110) | 22 | 5 | 14 (2) | 40 (28) | pass |
+| M2 | right | +5V | J111 (J111) | 24 | 5 | 10 (1) | 39 (30) | pass |
+| M2 | right | +5V | J112 (J112) | 27 | 5 | 5 (1) | 36 (32) | pass |
+| M2 | right | +5V | equal (J109) | 16 | 5 | 11 (0) | 32 (24) | pass |
+| M2-T | left | +12V | J101 (J101) | 26 | 33 | 7 (1) | 66 (60) | pass |
+| M2-T | left | +12V | J102 (J102) | 41 | 33 | 13 (1) | 87 (76) | pass |
+| M2-T | left | +12V | J103 (J103) | 56 | 33 | 17 (2) | 107 (91) | pass |
+| M2-T | left | +12V | J104 (J104) | 72 | 33 | 21 (2) | 126 (107) | pass |
+| M2-T | left | +12V | J105 (J105) | 87 | 33 | 26 (3) | 146 (123) | pass |
+| M2-T | left | +12V | J106 (J106) | 102 | 33 | 29 (3) | 164 (139) | pass |
+| M2-T | left | +12V | J107 (J107) | 26 | 33 | 5 (1) | 65 (60) | pass |
+| M2-T | left | +12V | J108 (J108) | 42 | 33 | 11 (1) | 85 (76) | pass |
+| M2-T | left | +12V | J109 (J109) | 57 | 33 | 15 (2) | 105 (92) | pass |
+| M2-T | left | +12V | J110 (J110) | 72 | 33 | 19 (2) | 125 (108) | pass |
+| M2-T | left | +12V | J111 (J111) | 87 | 33 | 23 (3) | 144 (123) | pass |
+| M2-T | left | +12V | J112 (J112) | 103 | 33 | 27 (3) | 163 (139) | pass |
+| M2-T | left | +12V | equal (J106) | 57 | 33 | 15 (2) | 106 (92) | pass |
+| M2-T | left | -12V | J101 (J101) | 24 | 42 | 7 (-1) | 74 (66) | pass |
+| M2-T | left | -12V | J102 (J102) | 41 | 42 | 13 (-1) | 96 (81) | pass |
+| M2-T | left | -12V | J103 (J103) | 57 | 42 | 17 (-2) | 116 (97) | pass |
+| M2-T | left | -12V | J104 (J104) | 73 | 42 | 21 (-2) | 137 (113) | pass |
+| M2-T | left | -12V | J105 (J105) | 90 | 42 | 26 (-3) | 157 (129) | pass |
+| M2-T | left | -12V | J106 (J106) | 106 | 42 | 29 (-3) | 177 (145) | pass |
+| M2-T | left | -12V | J107 (J107) | 6 | 42 | 5 (-1) | 53 (47) | pass |
+| M2-T | left | -12V | J108 (J108) | 26 | 42 | 11 (-1) | 79 (67) | pass |
+| M2-T | left | -12V | J109 (J109) | 43 | 42 | 15 (-2) | 100 (83) | pass |
+| M2-T | left | -12V | J110 (J110) | 59 | 42 | 19 (-2) | 121 (99) | pass |
+| M2-T | left | -12V | J111 (J111) | 75 | 42 | 23 (-3) | 141 (115) | pass |
+| M2-T | left | -12V | J112 (J112) | 92 | 42 | 27 (-3) | 161 (131) | pass |
+| M2-T | left | -12V | equal (J106) | 52 | 42 | 15 (-2) | 109 (92) | pass |
+| M2-T | left | +5V | J101 (J101) | 4 | 7 | 7 (1) | 18 (11) | pass |
+| M2-T | left | +5V | J102 (J102) | 7 | 7 | 13 (1) | 26 (15) | pass |
+| M2-T | left | +5V | J103 (J103) | 10 | 7 | 17 (2) | 34 (19) | pass |
+| M2-T | left | +5V | J104 (J104) | 14 | 7 | 21 (2) | 42 (23) | pass |
+| M2-T | left | +5V | J105 (J105) | 17 | 7 | 26 (3) | 50 (27) | pass |
+| M2-T | left | +5V | J106 (J106) | 21 | 7 | 29 (3) | 56 (31) | pass |
+| M2-T | left | +5V | J107 (J107) | 5 | 7 | 5 (1) | 17 (13) | pass |
+| M2-T | left | +5V | J108 (J108) | 9 | 7 | 11 (1) | 26 (17) | pass |
+| M2-T | left | +5V | J109 (J109) | 12 | 7 | 15 (2) | 34 (21) | pass |
+| M2-T | left | +5V | J110 (J110) | 16 | 7 | 19 (2) | 42 (25) | pass |
+| M2-T | left | +5V | J111 (J111) | 19 | 7 | 23 (3) | 49 (28) | pass |
+| M2-T | left | +5V | J112 (J112) | 22 | 7 | 27 (3) | 56 (32) | pass |
+| M2-T | left | +5V | equal (J106) | 12 | 7 | 15 (2) | 34 (20) | pass |
+| M2-T | right | +12V | J101 (J101) | 96 | 33 | 27 (3) | 156 (132) | pass |
+| M2-T | right | +12V | J102 (J102) | 111 | 33 | 23 (3) | 168 (147) | pass |
+| M2-T | right | +12V | J103 (J103) | 126 | 33 | 19 (2) | 179 (162) | pass |
+| M2-T | right | +12V | J104 (J104) | 142 | 33 | 15 (2) | 190 (177) | pass |
+| M2-T | right | +12V | J105 (J105) | 157 | 33 | 11 (1) | 202 (191) | FAIL |
+| M2-T | right | +12V | J106 (J106) | 172 | 33 | 7 (1) | 213 (206) | FAIL |
+| M2-T | right | +12V | J107 (J107) | 97 | 33 | 28 (3) | 158 (133) | pass |
+| M2-T | right | +12V | J108 (J108) | 112 | 33 | 25 (3) | 170 (148) | pass |
+| M2-T | right | +12V | J109 (J109) | 127 | 33 | 21 (2) | 181 (163) | pass |
+| M2-T | right | +12V | J110 (J110) | 142 | 33 | 16 (2) | 192 (177) | pass |
+| M2-T | right | +12V | J111 (J111) | 158 | 33 | 11 (1) | 202 (192) | FAIL |
+| M2-T | right | +12V | J112 (J112) | 173 | 33 | 6 (1) | 212 (207) | FAIL |
+| M2-T | right | +12V | equal (J111) | 125 | 33 | 8 (1) | 166 (161) | pass |
+| M2-T | right | -12V | J101 (J101) | 54 | 42 | 27 (-3) | 124 (93) | pass |
+| M2-T | right | -12V | J102 (J102) | 71 | 42 | 23 (-3) | 136 (110) | pass |
+| M2-T | right | -12V | J103 (J103) | 87 | 42 | 19 (-2) | 149 (127) | pass |
+| M2-T | right | -12V | J104 (J104) | 103 | 42 | 15 (-2) | 161 (144) | pass |
+| M2-T | right | -12V | J105 (J105) | 120 | 42 | 11 (-1) | 173 (160) | pass |
+| M2-T | right | -12V | J106 (J106) | 136 | 42 | 7 (-1) | 186 (177) | pass |
+| M2-T | right | -12V | J107 (J107) | 36 | 42 | 28 (-3) | 106 (75) | pass |
+| M2-T | right | -12V | J108 (J108) | 56 | 42 | 25 (-3) | 124 (96) | pass |
+| M2-T | right | -12V | J109 (J109) | 73 | 42 | 21 (-2) | 136 (113) | pass |
+| M2-T | right | -12V | J110 (J110) | 89 | 42 | 16 (-2) | 148 (130) | pass |
+| M2-T | right | -12V | J111 (J111) | 105 | 42 | 11 (-1) | 159 (146) | pass |
+| M2-T | right | -12V | J112 (J112) | 122 | 42 | 6 (-1) | 170 (163) | pass |
+| M2-T | right | -12V | equal (J105) | 80 | 42 | 8 (-1) | 130 (123) | pass |
+| M2-T | right | +5V | J101 (J101) | 17 | 7 | 27 (3) | 51 (27) | pass |
+| M2-T | right | +5V | J102 (J102) | 20 | 7 | 23 (3) | 50 (30) | pass |
+| M2-T | right | +5V | J103 (J103) | 24 | 7 | 19 (2) | 50 (33) | pass |
+| M2-T | right | +5V | J104 (J104) | 27 | 7 | 15 (2) | 49 (36) | pass |
+| M2-T | right | +5V | J105 (J105) | 30 | 7 | 11 (1) | 49 (38) | pass |
+| M2-T | right | +5V | J106 (J106) | 34 | 7 | 7 (1) | 48 (41) | pass |
+| M2-T | right | +5V | J107 (J107) | 18 | 7 | 28 (3) | 53 (28) | pass |
+| M2-T | right | +5V | J108 (J108) | 22 | 7 | 25 (3) | 53 (31) | pass |
+| M2-T | right | +5V | J109 (J109) | 25 | 7 | 21 (2) | 53 (34) | pass |
+| M2-T | right | +5V | J110 (J110) | 29 | 7 | 16 (2) | 52 (37) | pass |
+| M2-T | right | +5V | J111 (J111) | 32 | 7 | 11 (1) | 50 (40) | pass |
+| M2-T | right | +5V | J112 (J112) | 36 | 7 | 6 (1) | 48 (43) | pass |
+| M2-T | right | +5V | equal (J109) | 22 | 7 | 13 (1) | 41 (32) | pass |
+
+Worst copper rise per net in K from the IPC-2221 external screen. We evaluate each header individually and equal shares, both inputs. Faults use one rail at a time with its return. These steady-state screens do not predict pulse temperatures or source clearing times.
+
+| Net | M1 (1.2/0.8/0.5 A) | M2 (1.7/1.6/0.3 A) | M2-T (2/1.9/0.4 A) | 3 A fault | 2.1 A fault | 4 A fault |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| +12V in | 0.4 (0.25 mm, 0.20 A) | 0.9 (0.25 mm, 0.29 A) | 1.4 (0.25 mm, 0.34 A) | 3.4 (0.25 mm, 0.50 A) | 1.5 (0.25 mm, 0.35 A) | 6.5 (0.25 mm, 0.67 A) |
+| +12V rail | 1.4 (1.40 mm, 1.20 A) | 3.1 (1.40 mm, 1.70 A) | 4.6 (1.40 mm, 2.00 A) | 11.4 (1.40 mm, 3.00 A) | 5.1 (1.40 mm, 2.10 A) | 22.0 (1.40 mm, 4.00 A) |
+| +5V in | 0.1 (0.25 mm, 0.08 A) | 0.0 (0.25 mm, 0.05 A) | 0.0 (0.25 mm, 0.07 A) | 3.3 (0.25 mm, 0.50 A) | 1.5 (0.25 mm, 0.35 A) | 6.4 (0.25 mm, 0.67 A) |
+| +5V rail | 0.2 (1.40 mm, 0.50 A) | 0.1 (1.40 mm, 0.30 A) | 0.1 (1.40 mm, 0.40 A) | 11.4 (1.40 mm, 3.00 A) | 5.1 (1.40 mm, 2.10 A) | 22.0 (1.40 mm, 4.00 A) |
+| -12V in | 0.0 (0.25 mm, 0.08 A) | 0.2 (0.25 mm, 0.15 A) | 0.3 (0.25 mm, 0.18 A) | 0.9 (0.25 mm, 0.29 A) | 0.4 (0.25 mm, 0.20 A) | 1.8 (0.25 mm, 0.38 A) |
+| -12V rail | 0.6 (0.25 mm, 0.24 A) | 3.1 (0.25 mm, 0.49 A) | 4.6 (0.25 mm, 0.58 A) | 13.1 (0.25 mm, 0.91 A) | 5.8 (0.25 mm, 0.64 A) | 25.2 (0.25 mm, 1.22 A) |
+| GND | 0.7 (0.25 mm, 0.26 A) | 1.7 (0.25 mm, 0.37 A) | 2.5 (0.25 mm, 0.44 A) | 1.1 (0.25 mm, 0.31 A) | 0.5 (0.25 mm, 0.22 A) | 2.2 (0.25 mm, 0.41 A) |
+
+Hottest via per net, assuming 18 µm plating. Cells show current in A, rise in K, coordinates in mm, input and distribution.
+
+| Net | M1 (1.2/0.8/0.5 A) | M2 (1.7/1.6/0.3 A) | M2-T (2/1.9/0.4 A) | 3 A fault | 2.1 A fault | 4 A fault |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| +12V in | – | – | – | – | – | – |
+| +12V rail | 0.40 / 0.3 at (43.72, 20.45) left J107 | 0.56 / 0.8 at (43.72, 20.45) left J107 | 0.66 / 1.1 at (43.72, 20.45) left J107 | 0.99 / 2.8 at (43.72, 20.45) left J107 | 0.69 / 1.2 at (43.72, 20.45) left J107 | 1.32 / 5.3 at (43.72, 20.45) left J107 |
+| +5V in | – | – | – | – | – | – |
+| +5V rail | 0.17 / 0.1 at (68.64, 24.05) left J102 | 0.10 / 0.0 at (68.64, 24.05) left J102 | 0.14 / 0.0 at (68.64, 24.05) left J102 | 1.02 / 2.9 at (68.64, 24.05) left J102 | 0.71 / 1.3 at (68.64, 24.05) left J102 | 1.36 / 5.7 at (68.64, 24.05) left J102 |
+| -12V in | – | – | – | – | – | – |
+| -12V rail | 0.26 / 0.1 at (63.56, 17.95) left J108 | 0.53 / 0.7 at (63.56, 17.95) left J108 | 0.63 / 1.0 at (63.56, 17.95) left J108 | 0.99 / 2.8 at (63.56, 17.95) left J108 | 0.70 / 1.2 at (63.56, 17.95) left J108 | 1.32 / 5.4 at (63.56, 17.95) left J108 |
+| GND | 0.25 / 0.2 at (32.2, 24.75) left J101 | 0.36 / 0.5 at (32.2, 24.75) left J101 | 0.44 / 0.7 at (32.2, 24.75) left J101 | 0.30 / 0.3 at (32.2, 24.75) left J101 | 0.21 / 0.1 at (32.2, 24.75) left J101 | 0.40 / 0.6 at (32.2, 24.75) left J101 |
+
+Chained pair: the second board is fed from the first board's opposite terminals and carries the whole load. The bus column covers both PCBs against the same 200 mV; the link column adds 0.3 m of 18 AWG and two screw clamps per conductor.
+
+| Mode | First board fed at | Rail | First board | Second board | Bus | Link | Total | Bus only | With link |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| M1 | left | +12V | 60 | 98 (J106) | 158 | 64 | 221 | pass | FAIL |
+| M1 | left | -12V | 31 | 79 (J106) | 110 | 57 | 167 | pass | pass |
+| M1 | left | +5V | 37 | 52 (J112) | 89 | 52 | 141 | pass | pass |
+| M1 | right | +12V | 60 | 128 (J106) | 187 | 64 | 251 | pass | FAIL |
+| M1 | right | -12V | 31 | 79 (J106) | 111 | 57 | 168 | pass | pass |
+| M1 | right | +5V | 37 | 56 (J112) | 93 | 52 | 144 | pass | pass |
+| M2 | left | +12V | 85 | 139 (J106) | 224 | 92 | 315 | FAIL | FAIL |
+| M2 | left | -12V | 53 | 149 (J106) | 202 | 90 | 291 | FAIL | FAIL |
+| M2 | left | +5V | 37 | 45 (J112) | 81 | 67 | 149 | pass | pass |
+| M2 | right | +12V | 85 | 181 (J106) | 266 | 92 | 357 | FAIL | FAIL |
+| M2 | right | -12V | 53 | 156 (J106) | 209 | 90 | 299 | FAIL | FAIL |
+| M2 | right | +5V | 37 | 42 (J107) | 79 | 67 | 146 | pass | pass |
+| M2-T | left | +12V | 100 | 164 (J106) | 264 | 109 | 373 | FAIL | FAIL |
+| M2-T | left | -12V | 63 | 177 (J106) | 240 | 107 | 347 | FAIL | FAIL |
+| M2-T | left | +5V | 45 | 56 (J112) | 102 | 81 | 183 | pass | pass |
+| M2-T | right | +12V | 100 | 213 (J106) | 313 | 109 | 422 | FAIL | FAIL |
+| M2-T | right | -12V | 63 | 186 (J106) | 249 | 107 | 356 | FAIL | FAIL |
+| M2-T | right | +5V | 45 | 53 (J108) | 99 | 81 | 180 | pass | pass |
+
+External +5 V delivered at 5.00 V input, 0.5 A, datasheet typical diode curves at 25 C, any PTC at R1max, copper, return as above:
+
+| Input | Nearest | Farthest | Equal shares |
+| --- | ---: | ---: | ---: |
+| left | 4.98 V | 4.95 V | 4.97 V |
+| right | 4.95 V | 4.94 V | 4.96 V |
+
+### Series semiconductor screen
+
+| Rail | Ref | Part | Mode | Ambient | Current | R or rating | Power | Tj / result |
+| --- | --- | --- | --- | ---: | ---: | --- | ---: | --- |
+| +12V | Q1 | AO4407A | M1 | 40 C | 1.20 | 16.5 mOhm | 24 mW | 43 C pass |
+| +12V | Q1 | AO4407A | M1 | 50 C | 1.20 | 16.5 mOhm | 24 mW | 53 C pass |
+| +12V | Q1 | AO4407A | M2 | 40 C | 1.70 | 16.5 mOhm | 48 mW | 46 C pass |
+| +12V | Q1 | AO4407A | M2 | 50 C | 1.70 | 16.5 mOhm | 48 mW | 56 C pass |
+| +12V | Q1 | AO4407A | M2-T | 40 C | 2.00 | 16.5 mOhm | 66 mW | 48 C pass |
+| +12V | Q1 | AO4407A | M2-T | 50 C | 2.00 | 16.5 mOhm | 66 mW | 58 C pass |
+| +12V | Q1 | AO4407A | fault: PD15 per-rail PTC (3 A trip) | 40 C | 3.00 | 16.5 mOhm | 149 mW | 59 C pass |
+| +12V | Q1 | AO4407A | fault: PD20 latched trip (~2.1 A) | 40 C | 2.10 | 16.5 mOhm | 73 mW | 49 C pass |
+| +12V | Q1 | AO4407A | fault: 4 A screen (sources outside M1/M2, or a bus PTC trip at 25 C) | 40 C | 4.00 | 16.5 mOhm | 265 mW | 73 C pass |
+| -12V | Q2 | AO4468 | M1 | 40 C | 0.80 | 22.3 mOhm | 14 mW | 42 C pass |
+| -12V | Q2 | AO4468 | M1 | 50 C | 0.80 | 22.3 mOhm | 14 mW | 52 C pass |
+| -12V | Q2 | AO4468 | M2 | 40 C | 1.60 | 22.3 mOhm | 57 mW | 47 C pass |
+| -12V | Q2 | AO4468 | M2 | 50 C | 1.60 | 22.3 mOhm | 57 mW | 57 C pass |
+| -12V | Q2 | AO4468 | M2-T | 40 C | 1.90 | 22.3 mOhm | 80 mW | 50 C pass |
+| -12V | Q2 | AO4468 | M2-T | 50 C | 1.90 | 22.3 mOhm | 80 mW | 60 C pass |
+| -12V | Q2 | AO4468 | fault: PD15 per-rail PTC (3 A trip) | 40 C | 3.00 | 22.3 mOhm | 200 mW | 65 C pass |
+| -12V | Q2 | AO4468 | fault: PD20 latched trip (~2.1 A) | 40 C | 2.10 | 22.3 mOhm | 98 mW | 52 C pass |
+| -12V | Q2 | AO4468 | fault: 4 A screen (sources outside M1/M2, or a bus PTC trip at 25 C) | 40 C | 4.00 | 22.3 mOhm | 356 mW | 84 C pass |
+| +5V | Q3 | AO4409 | M1 | 40 C | 0.50 | 16.8 mOhm | 4 mW | 41 C pass |
+| +5V | Q3 | AO4409 | M1 | 50 C | 0.50 | 16.8 mOhm | 4 mW | 51 C pass |
+| +5V | Q3 | AO4409 | M2 | 40 C | 0.30 | 16.8 mOhm | 2 mW | 40 C pass |
+| +5V | Q3 | AO4409 | M2 | 50 C | 0.30 | 16.8 mOhm | 2 mW | 50 C pass |
+| +5V | Q3 | AO4409 | M2-T | 40 C | 0.40 | 16.8 mOhm | 3 mW | 40 C pass |
+| +5V | Q3 | AO4409 | M2-T | 50 C | 0.40 | 16.8 mOhm | 3 mW | 50 C pass |
+| +5V | Q3 | AO4409 | fault: PD15 per-rail PTC (3 A trip) | 40 C | 3.00 | 16.8 mOhm | 151 mW | 59 C pass |
+| +5V | Q3 | AO4409 | fault: PD20 latched trip (~2.1 A) | 40 C | 2.10 | 16.8 mOhm | 74 mW | 49 C pass |
+| +5V | Q3 | AO4409 | fault: 4 A screen (sources outside M1/M2, or a bus PTC trip at 25 C) | 40 C | 4.00 | 16.8 mOhm | 269 mW | 74 C pass |
+
+### End-to-end screen, information only (2 oz, left input, M1)
+
+| Rail | Source min | Harness | Bus | Ribbon (equal shares) | Load end | Module min (assumed) | Margin |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| +12V | 11.53 | 44 mV | 59 mV | 7 mV | 11.42 | 11.40 | +20 mV |
+| -12V | 11.74 | 39 mV | 49 mV | 6 mV | 11.65 | 11.40 | +247 mV |
+| +5V | 4.81 | 35 mV | 30 mV | 5 mV | 4.74 | 4.75 | -11 mV |
+
+
+$ /usr/bin/kicad-cli pcb drc --refill-zones --save-board --schematic-parity --format json -o <project>/manufacturing/jlcpcb/2026-12-24-r5/checks/drc.json <project>/manufacturing/jlcpcb/2026-12-24-r5/source/zudo-bus.kicad_pcb
+Found 0 violations
+Found 0 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to /home/user/zudo-bus/manufacturing/jlcpcb/2026-12-24-r5/checks/drc.json
+Saved board
+
+$ /usr/bin/kicad-cli sch erc --format json -o <project>/manufacturing/jlcpcb/2026-12-24-r5/checks/erc.json <project>/manufacturing/jlcpcb/2026-12-24-r5/source/zudo-bus.kicad_sch
+Found 0 violations
+Saved ERC Report to /home/user/zudo-bus/manufacturing/jlcpcb/2026-12-24-r5/checks/erc.json
+
+$ /usr/bin/kicad-cli sch export netlist --format kicadxml -o <project>/manufacturing/jlcpcb/2026-12-24-r5/raw/netlist.xml <project>/manufacturing/jlcpcb/2026-12-24-r5/source/zudo-bus.kicad_sch
+
+$ /usr/bin/kicad-cli pcb export pos --format csv --units mm --use-drill-file-origin --exclude-dnp -o <project>/manufacturing/jlcpcb/2026-12-24-r5/raw/positions.csv <project>/manufacturing/jlcpcb/2026-12-24-r5/source/zudo-bus.kicad_pcb
+Wrote position data to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-24-r5/raw/positions.csv'.
+
+$ /tmp/bin/python3 <project>/scripts/check-alternate-population.py <project>/manufacturing/jlcpcb/2026-12-24-r5
+Alternate split verified: 43 SMD / 14 lines + 16 THT / 2 lines
+
+$ /usr/bin/kicad-cli pcb export gerbers -l F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts,F.Paste,B.Paste --use-drill-file-origin --subtract-soldermask --disable-aperture-macros -o <project>/manufacturing/jlcpcb/2026-12-24-r5/pcb/gerbers <project>/manufacturing/jlcpcb/2026-12-24-r5/source/zudo-bus.kicad_pcb
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-24-r5/pcb/gerbers/zudo-bus-F_Cu.gtl'.
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-24-r5/pcb/gerbers/zudo-bus-B_Cu.gbl'.
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-24-r5/pcb/gerbers/zudo-bus-F_Paste.gtp'.
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-24-r5/pcb/gerbers/zudo-bus-B_Paste.gbp'.
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-24-r5/pcb/gerbers/zudo-bus-F_Silkscreen.gto'.
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-24-r5/pcb/gerbers/zudo-bus-B_Silkscreen.gbo'.
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-24-r5/pcb/gerbers/zudo-bus-F_Mask.gts'.
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-24-r5/pcb/gerbers/zudo-bus-B_Mask.gbs'.
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-24-r5/pcb/gerbers/zudo-bus-Edge_Cuts.gm1'.
+
+$ /usr/bin/kicad-cli pcb export drill --format excellon --drill-origin plot --excellon-units mm --excellon-separate-th --excellon-oval-format route -o <project>/manufacturing/jlcpcb/2026-12-24-r5/pcb/gerbers <project>/manufacturing/jlcpcb/2026-12-24-r5/source/zudo-bus.kicad_pcb
+Created file '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-24-r5/pcb/gerbers/zudo-bus-PTH.drl'
+Created file '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-24-r5/pcb/gerbers/zudo-bus-NPTH.drl'
+Done.
+
+$ /usr/bin/kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet --sketch-pads-on-fab-layers -l F.Cu,F.Fab,F.Silkscreen,Edge.Cuts -o <project>/manufacturing/jlcpcb/2026-12-24-r5/pcb/assembly-top.svg <project>/manufacturing/jlcpcb/2026-12-24-r5/source/zudo-bus.kicad_pcb
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-24-r5/pcb/assembly-top.svg'.
+Done.
+
+$ /usr/bin/kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet --sketch-pads-on-fab-layers -l B.Cu,B.Fab,B.Silkscreen,Edge.Cuts -o <project>/manufacturing/jlcpcb/2026-12-24-r5/pcb/assembly-bottom.svg --mirror <project>/manufacturing/jlcpcb/2026-12-24-r5/source/zudo-bus.kicad_pcb
+Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-24-r5/pcb/assembly-bottom.svg'.
+Done.
+
+$ git rev-parse HEAD
+78e88a863550bcd55703f2ca4d8f0da523f90f45
+
+$ /usr/bin/kicad-cli --version
+10.0.9
+

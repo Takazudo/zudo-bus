@@ -40,25 +40,20 @@ try {
       await page.screenshot({ path: new URL(name + ".png", url).pathname });
   }
   await capture("assembled");
-  await page.check("#cover-toggle");
-  await capture("cover");
   await page.click("[data-mode=exploded]");
   await capture("exploded");
   const geometry = await page.evaluate(() => {
-    const { cover, bodies, copper, models } = window.__preview;
-    const tab = models.get("P3").children[0];
-    tab.geometry.computeBoundingBox();
+    const { bodies, copper, models } = window.__preview;
     return [
-      cover.position.x,
       bodies.position.z,
       models.size,
-      tab.geometry.boundingBox.max.z + tab.position.z,
+      models.get("P7").position.x,
       ...copper.children.map((m) => m.position.z),
     ];
   });
   assert.deepEqual(
     geometry.map((n) => +n.toFixed(3)),
-    [30, 30, 49, 8.89, 0.006, -1.606],
+    [30, 59, 213.8, 0.006, -1.606],
   );
   for (const view of ["front", "side", "back", "overview"]) {
     await page.click("[data-view=" + view + "]");
@@ -85,7 +80,6 @@ try {
   for (const [toggle, object] of [
     ["components", "bodies"],
     ["copper", "copper"],
-    ["cover", "cover"],
   ]) {
     await page.uncheck("#" + toggle + "-toggle");
     assert.equal(

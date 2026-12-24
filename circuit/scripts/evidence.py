@@ -21,7 +21,6 @@ FUNCTIONS = {
     "c25623": "Indicator resistor",
     "c25804": "Gate resistor",
     "c260889": "Gate clamp",
-    "c305825": "FASTON input",
     "c347462": "Five volt polarity protection",
     "c353317": "Twelve volt transient suppressor",
     "c4749189": "Shrouded Eurorack IDC output",
@@ -115,7 +114,7 @@ def main():
     features = json.loads((SKILLS / "component-board-features/record.json").read_text())["placements"]
     audit = BUNDLES / AUDIT / "references"
     write(audit / "inventory.json", generator_specs=[], lines=lines,
-          assertions=dict(orderable_lines=17, fitted_lines=17, dnp_or_hand_fit_lines=0, fitted_placements=49, dnp_placements=0),
+          assertions=dict(orderable_lines=16, fitted_lines=16, dnp_or_hand_fit_lines=0, fitted_placements=59, dnp_placements=0),
           exclusions=[dict(board="zudo-bus", refdes=p["reference"], reason=p["value"]) for p in features])
     write(audit / "direct-routing.json", cases=[dict(line_id=line["line_id"], negative=line["lcsc"] + "X") for line in lines])
 

@@ -25,7 +25,7 @@ A component record answers questions about one part. These rules answer the ones
   | Rule                                                            | Domain                  | Records | Facts | Verdict     |
   | --------------------------------------------------------------- | ----------------------- | ------- | ----- | ----------- |
   | [`rule-idc-supply-polarity`](#rule-idc-supply-polarity)         | IDC supply polarity     | 2       | 2     | NEEDS BENCH |
-  | [`rule-input-selection`](#rule-input-selection)                 | Input selection         | 2       | 2     | NEEDS BENCH |
+  | [`rule-input-selection`](#rule-input-selection)                 | Input selection         | 1       | 1     | NEEDS BENCH |
   | [`rule-five-volt-protection`](#rule-five-volt-protection)       | Five volt protection    | 2       | 2     | NEEDS BENCH |
   | [`rule-bipolar-rail-protection`](#rule-bipolar-rail-protection) | Bipolar rail protection | 4       | 4     | NEEDS BENCH |
 </EvidenceTable>
@@ -42,7 +42,7 @@ A component record answers questions about one part. These rules answer the ones
 
 **This rule refuses to conclude:** A matching housing cannot establish harness continuity or keyed orientation.
 
-**Conditions:** Check pins 1 and 2 against the negative rail and the cable stripe on all eight headers.
+**Conditions:** Check pins 1 and 2 against the negative rail and the cable stripe on all twelve headers.
 
 **Records this rule spans:**
 
@@ -66,18 +66,16 @@ A component record answers questions about one part. These rules answer the ones
 
 **Verdict:** NEEDS BENCH
 
-**This rule refuses to conclude:** Do not connect simultaneous sources or daisy-chain a second board.
+**This rule refuses to conclude:** Do not connect a second source to the other end. A chained second board is a calculated screen only, not a supported load.
 
-**Conditions:** Use one regulated source with individual rail overcurrent protection via one input type.
+**Conditions:** Use one regulated source with individual rail overcurrent protection at one input end only.
 
 **Records this rule spans:**
 
-- [`rec-c305825`](/docs/components/records/c305825/) — 1217754-1
 - [`rec-c8465`](/docs/components/records/c8465/) — WJ500V-5.08-2P
 
 **Facts this rule rests on:** each is published in full on the record page that owns it, at the anchor linked here.
 
-- [`fact-c305825-check-1`](/docs/components/records/c305825/#fact-c305825-check-1) on 1217754-1
 - [`fact-c8465-check-1`](/docs/components/records/c8465/#fact-c8465-check-1) on WJ500V-5.08-2P
 
 **Conditioned calculations:** none are recorded for this rule.

@@ -1,0 +1,16 @@
+# zudo-bus prototype order files
+
+Read ORDER-NOTES.md before checkout. This is an untested prototype package.
+
+Upload to JLCPCB:
+- PCB: pcb/zudo-bus-gerbers.zip
+- Assembly BOM: pcb/bom.csv
+- Assembly placements: pcb/cpl.csv
+
+The outer ZIP is a handoff bundle, not a Gerber upload. Assembly includes all
+59 fitted parts (16 purchasing lines). Review connector soldering, land-pattern
+caveats and every vendor placement preview.
+Stock, order quantities, final material choices and checkout remain unconfirmed.
+
+Checks and previews are included. No electrical/thermal qualification or
+physical case-fit test is claimed. SHA256SUMS covers every packaged file.

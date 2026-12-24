@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression checks for the r3 protected power path.
+"""Regression checks for the protected power path.
 
 Run with any Python 3 that has kicad-cli on PATH:
 
@@ -33,7 +33,10 @@ LEDS = [('LED1', 'R1', 2200 * 0.99, 0.125, 1.9, '-12V rail'),
         ('LED3', 'R3', 1000 * 0.95, 0.125, 2.7, '+5V rail')]
 # F1-F3: bus PTCs dropped in r3 because their 0.1 ohm R1max broke the 0.20 V drop budget
 # while their 2 A hold could never act before the zudo-pd source protection.
-RETIRED_REFS = {'F1', 'F2', 'F3', 'U1', 'JP1', 'F4', 'D2', 'D4', 'D6', 'D7', 'D8', 'C2', 'TP4', 'TP5'}
+# P3-P6: FASTON tabs replaced in r5 by the same screw terminals at both ends.
+RETIRED_REFS = {'P3', 'P4', 'P5', 'P6', 'F1', 'F2', 'F3', 'U1', 'JP1', 'F4', 'D2', 'D4', 'D6', 'D7', 'D8', 'C2', 'TP4', 'TP5'}
+# pin: net, identical at the left (P1/P2) and right (P7/P8) inputs
+INPUTS = {('P1', 'P7'): {'1': 'GND', '2': '-12V in'}, ('P2', 'P8'): {'1': '+5V in', '2': '+12V in'}}
 RETIRED_NETS = {'+5V PSU'}
 
 
@@ -59,8 +62,11 @@ def main():
             failures.append(message)
 
     present = sorted(RETIRED_REFS & set(values))
-    check(not present, 'retired r2 parts are absent' + (': found ' + ', '.join(present) if present else ''))
+    check(not present, 'retired parts are absent' + (': found ' + ', '.join(present) if present else ''))
     check(not RETIRED_NETS & set(members), 'retired local +5 V selector net is absent')
+    for refs, expected in INPUTS.items():
+        for ref in refs:
+            check(pins[ref] == expected, f'{ref} pins carry {expected}')
     for rail, (raw, fet, rgate, tvs, cap, tp) in RAILS.items():
         check({r for r in members[raw] if not r.startswith('P')} == {fet},
               f'{raw} feeds only {fet} (no fuse, TVS, diode or regulator on the raw input)')

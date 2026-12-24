@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise release checks without editing the captured r4 package."""
-import csv
+"""Exercise release checks without editing the captured package."""
 import importlib.util
 import json
 from pathlib import Path
@@ -55,23 +54,23 @@ class CurrentPackageTests(unittest.TestCase):
 
     def test_missing_intermediate_screen(self):
         data = json.loads(self.budget)
-        del data['copper']['2oz']['screens'][current.TRIP]['faston']['J103']
+        del data['copper']['2oz']['screens'][current.TRIP]['right']['J109']
         with self.assertRaisesRegex(ValueError, 'Incomplete'):
             current.check_budget(data, self.geometry)
 
     def test_foreign_geometry(self):
         data = json.loads(self.budget)
-        elements = data['copper']['2oz']['screens']['M1']['screw']['J101']['elements']
+        elements = data['copper']['2oz']['screens']['M1']['left']['J101']['elements']
         next(r for r in elements if r['kind'] == 'via')['branches'][0]['at'] = [0, 0]
         with self.assertRaisesRegex(ValueError, 'Via coordinates differ'):
             current.check_budget(data, self.geometry)
 
-    def test_incorrect_pair_current(self):
-        with (self.release / 'source/manufacturing/r4-via-sharing.tsv').open(newline='') as f:
-            pairs = list(csv.DictReader(f, delimiter='\t'))
-        pairs[0]['via_1_A'] = '1.5'
-        with self.assertRaisesRegex(ValueError, 'Via sharing mismatch'):
-            current.check_sharing(json.loads(self.budget), pairs)
+    def test_unshared_via_current(self):
+        data = json.loads(self.budget)
+        elements = data['copper']['2oz']['screens'][current.TRIP]['left']['J112']['elements']
+        next(r for r in elements if r['kind'] == 'via' and r['net'] == '+12V rail')['branches'][0]['current_a'] = 1.6
+        with self.assertRaisesRegex(ValueError, 'One via carries'):
+            current.check_sharing(data, self.geometry)
 
 
 if __name__ == '__main__':

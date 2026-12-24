@@ -11,6 +11,6 @@ Read [record.json](record.json) before changing this part. It contains source ha
 
 - Place each capacitor beside its rail TVS after the reverse-polarity MOSFET.
 - A generic claim that all 25 V X5R capacitors retain 65% at 12 V is unsupported; use the exact part's bias curve.
-- Board bulk capacitance per rail is 10 uF plus eight 100 nF bypass capacitors on +/-12 V; PD20 B20 is sized for 150/150/100 uF total load capacitance, so module capacitance is the deciding term.
+- Board bulk capacitance per rail is 10 uF plus twelve 100 nF bypass capacitors on +/-12 V; PD20 B20 is sized for 150/150/100 uF total load capacitance, so module capacitance is the deciding term.
 
 For interacting parts, load their component skills named in related_parts. Run the repository component validator after schematic, footprint or BOM changes. Edit components/review-notes.json for maintained research; scripts/components.py generates this bundle for the documentation runtime. Never accept a matching package name or a clean ERC/DRC as proof of physical fit or rated-load performance.

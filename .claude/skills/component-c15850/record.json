@@ -30,7 +30,7 @@
   "design_decisions": [
     "Place each capacitor beside its rail TVS after the reverse-polarity MOSFET.",
     "A generic claim that all 25 V X5R capacitors retain 65% at 12 V is unsupported; use the exact part's bias curve.",
-    "Board bulk capacitance per rail is 10 uF plus eight 100 nF bypass capacitors on +/-12 V; PD20 B20 is sized for 150/150/100 uF total load capacitance, so module capacitance is the deciding term."
+    "Board bulk capacitance per rail is 10 uF plus twelve 100 nF bypass capacitors on +/-12 V; PD20 B20 is sized for 150/150/100 uF total load capacitance, so module capacitance is the deciding term."
   ],
   "open_checks": [
     "Obtain part-specific DC-bias data or measure capacitance at 12 V.",
@@ -56,8 +56,8 @@
           "pin": "1",
           "net": "+12V rail",
           "xy_mm": [
-            31.25,
-            17.35
+            13.6,
+            24.9
           ],
           "size_mm": [
             1.41,
@@ -69,8 +69,8 @@
           "pin": "2",
           "net": "GND",
           "xy_mm": [
-            31.25,
-            15.35
+            11.6,
+            24.9
           ],
           "size_mm": [
             1.41,
@@ -94,8 +94,8 @@
           "pin": "1",
           "net": "-12V rail",
           "xy_mm": [
-            28.2,
-            11.95
+            30.35,
+            13.0
           ],
           "size_mm": [
             1.41,
@@ -107,8 +107,8 @@
           "pin": "2",
           "net": "GND",
           "xy_mm": [
-            26.2,
-            11.95
+            30.35,
+            11.0
           ],
           "size_mm": [
             1.41,
@@ -132,8 +132,8 @@
           "pin": "1",
           "net": "+5V rail",
           "xy_mm": [
-            30.6,
-            24.4
+            31.2,
+            28.8
           ],
           "size_mm": [
             1.41,
@@ -145,8 +145,8 @@
           "pin": "2",
           "net": "GND",
           "xy_mm": [
-            28.6,
-            24.4
+            31.2,
+            30.8
           ],
           "size_mm": [
             1.41,

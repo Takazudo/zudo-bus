@@ -17,20 +17,19 @@ class Preview(unittest.TestCase):
         for path, digest in self.data['inputs'].items():
             self.assertTrue((ROOT / path).resolve().is_relative_to(ROOT))
             self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
-        self.assertEqual(self.data['bounds'], (-3, 0, 200, 39))
+        self.assertEqual(self.data['bounds'], (0, 0, 220, 42))
         self.assertEqual(self.data['thickness'], 1.6)
-        for y in [2, 4, 35, 37]:
-            self.assertIn((190, y), self.data['outline'])
-        self.assertEqual(len(self.data['holes']), 150 + self.data['counts']['via'])
+        self.assertEqual(sorted(set(self.data['outline'])), [(0, 0), (0, 42), (220, 0), (220, 42)])
+        self.assertEqual(len(self.data['holes']), 212 + self.data['counts']['via'])
         self.assertEqual([l['layer'] for l in self.data['copper']], ['F.Cu', 'B.Cu'])
         for layer in self.data['copper']:
             for primitive in ['path', 'circle']:
                 self.assertIn('<'+primitive, layer['svg'])
-        self.assertEqual(sum(l['svg'].count('<polygon') for l in self.data['copper']), 35)
+        self.assertEqual(sum(l['svg'].count('<polygon') for l in self.data['copper']), 66)
 
     def test_model_registration(self):
-        self.assertEqual(len(self.data['parts']), 49)
-        self.assertEqual(sum(p['id']=='C4749189' for p in self.data['parts']), 8)
+        self.assertEqual(len(self.data['parts']), 59)
+        self.assertEqual(sum(p['id']=='C4749189' for p in self.data['parts']), 12)
         for p in self.data['parts']:
             with self.subTest(ref=p['ref']):
                 fp = self.footprints[p['ref']]
@@ -54,16 +53,6 @@ class Preview(unittest.TestCase):
                         self.assertTrue(any(abs(x-pad.x)<max(pad.w,pad.h)/2 and
                                             abs(y+pad.y)<max(pad.w,pad.h)/2 and z<.2
                                             for x,y,z in points))
-                if p['id']=='C305825':
-                    self.assertAlmostEqual(max(z for x,y,z in points), 8.89, delta=.001)
-                    self.assertAlmostEqual(bottom, -3.81, delta=.001)
-
-    def test_cover_registration(self):
-        points=self.data['cover']
-        for i, limits in enumerate([(177.5,202),(-36.6,-2.4),(-3.1,11.9)]):
-            self.assertAlmostEqual(min(points[i::3]),limits[0],delta=.001)
-            self.assertAlmostEqual(max(points[i::3]),limits[1],delta=.001)
-        self.assertEqual(self.data['travel'],30)
 
     def test_unsupported_models(self):
         for source in ['', 'Inline { url "external" }', 'Transform {}']:

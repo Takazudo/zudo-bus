@@ -3,7 +3,7 @@
 	(generator "eeschema")
 	(generator_version "9.0")
 	(uuid "97ba6e37-4f66-4fd6-a244-8dd24aa590e2")
-	(paper "A4")
+	(paper "A3")
 	(lib_symbols
 		(symbol "power:GND"
 			(power)
@@ -8676,6 +8676,3950 @@
 			(project "zudo-bus"
 				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
 					(reference "#PWR019")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 223.52 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "328e1999-7d8e-4097-b74d-c1055b44360f")
+	)
+	(junction
+		(at 261.62 137.16)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b834e7f4-1bc1-4b48-a85e-5c9b0ff7f2af")
+	)
+	(junction
+		(at 223.52 132.08)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "995c8d74-dcac-4645-954d-645fb8e9d7ba")
+	)
+	(junction
+		(at 243.84 137.16)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5c2cfa81-d2ec-4601-8838-e095771e7b01")
+	)
+	(wire
+		(pts
+			(xy 260.35 149.86) (xy 262.89 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13a1f923-ec04-40e1-ba29-13d8cbb3bd32")
+	)
+	(wire
+		(pts
+			(xy 261.62 137.16) (xy 261.62 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b58c5aca-b3e3-418a-978e-ec348d646355")
+	)
+	(wire
+		(pts
+			(xy 260.35 147.32) (xy 262.89 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d2e42392-2003-4ec0-9178-6d484f39bde4")
+	)
+	(wire
+		(pts
+			(xy 245.11 139.7) (xy 243.84 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "df820097-3241-4243-a0c3-d01d0902e598")
+	)
+	(wire
+		(pts
+			(xy 242.57 149.86) (xy 245.11 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1eb92463-5c2b-494a-bc46-01cf9f6a0000")
+	)
+	(wire
+		(pts
+			(xy 243.84 137.16) (xy 245.11 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3adeb88e-a5d9-40e4-8f85-f2616b47e111")
+	)
+	(wire
+		(pts
+			(xy 260.35 134.62) (xy 261.62 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e74ba157-a823-4de4-981d-5711cff86eec")
+	)
+	(wire
+		(pts
+			(xy 218.44 142.24) (xy 223.52 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09c3b2d9-c52f-4e78-9c4b-e4b999695c13")
+	)
+	(wire
+		(pts
+			(xy 260.35 139.7) (xy 261.62 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0ff3fd23-3cd3-4a4e-85db-aecb3becd248")
+	)
+	(wire
+		(pts
+			(xy 260.35 132.08) (xy 262.89 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f31303aa-8948-4b90-b8f3-23c7c5b0d0ad")
+	)
+	(wire
+		(pts
+			(xy 223.52 132.08) (xy 245.11 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b2c33add-0c92-4b6d-afeb-c78514ba5dc9")
+	)
+	(wire
+		(pts
+			(xy 242.57 144.78) (xy 245.11 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2abd430f-5e49-4af0-bbfc-bcf0b6d90172")
+	)
+	(wire
+		(pts
+			(xy 223.52 153.67) (xy 223.52 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c24d3b5f-b983-48d7-9d52-e9628a5b0bb3")
+	)
+	(wire
+		(pts
+			(xy 242.57 137.16) (xy 243.84 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "adc0ed1b-94b9-4fd5-a762-3f0fc19871b2")
+	)
+	(wire
+		(pts
+			(xy 260.35 144.78) (xy 262.89 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "740855cc-761b-443b-945c-6a2af291027d")
+	)
+	(wire
+		(pts
+			(xy 223.52 120.65) (xy 232.41 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2990d7ec-1ded-4419-9f32-0ca31a327a5d")
+	)
+	(wire
+		(pts
+			(xy 242.57 147.32) (xy 245.11 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "980ea126-faff-4d2a-8234-0a79a3b1d465")
+	)
+	(wire
+		(pts
+			(xy 243.84 137.16) (xy 243.84 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1bcb97da-75b4-4b5b-8fb9-773246f3a710")
+	)
+	(wire
+		(pts
+			(xy 261.62 137.16) (xy 262.89 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d08dc5b-06c7-45eb-a7c9-ca5121174cc0")
+	)
+	(wire
+		(pts
+			(xy 262.89 142.24) (xy 260.35 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a47f3199-2304-47d4-9db7-bce79be8e6b2")
+	)
+	(wire
+		(pts
+			(xy 223.52 142.24) (xy 223.52 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c681efb-29ef-4ff4-ad14-a9edbcafbd6a")
+	)
+	(wire
+		(pts
+			(xy 261.62 134.62) (xy 261.62 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf3042d7-0e89-4fa1-adaf-ae8c55f676ad")
+	)
+	(wire
+		(pts
+			(xy 223.52 142.24) (xy 245.11 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b41a762d-2301-4d42-aa88-2f869fe6e2b7")
+	)
+	(wire
+		(pts
+			(xy 232.41 120.65) (xy 232.41 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1a78865-92b7-4564-a0f7-e2aa0de04928")
+	)
+	(wire
+		(pts
+			(xy 243.84 134.62) (xy 243.84 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2edccef5-37f4-4e06-8f45-f8dbeac17037")
+	)
+	(wire
+		(pts
+			(xy 218.44 132.08) (xy 223.52 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "12f6d98d-83a3-499c-96b5-a5b7fe87b182")
+	)
+	(wire
+		(pts
+			(xy 260.35 137.16) (xy 261.62 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9686c57e-a95b-4c58-bf9f-a61911b717ad")
+	)
+	(wire
+		(pts
+			(xy 245.11 134.62) (xy 243.84 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b25e384-a16f-4352-95c4-2e0ba51cb041")
+	)
+	(wire
+		(pts
+			(xy 223.52 130.81) (xy 223.52 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2cd56c8c-66c3-4089-bace-f8eb65943145")
+	)
+	(global_label "CV rail"
+		(shape input)
+		(at 242.57 147.32 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d3cd543b-8752-42ba-b16e-298be5dc76fa")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 233.053 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 262.89 137.16 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2d7214c3-72b3-4cbd-95c4-4b91c4460b46")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 269.746 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "+5V rail"
+		(shape input)
+		(at 242.57 144.78 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "136e6030-acf7-4dfd-8f44-5ce0cd994452")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 231.542 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 242.57 137.16 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "39350fa1-e5d5-443a-b834-20f120f5bf28")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 235.714 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GATE rail"
+		(shape input)
+		(at 262.89 149.86 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f56c1f37-7def-4746-9bcb-cdc10638cb97")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 274.523 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GATE rail"
+		(shape input)
+		(at 242.57 149.86 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "97a19aa0-8ebb-4420-8068-b07a3020f0a4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 230.937 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "+12V rail"
+		(shape input)
+		(at 262.89 142.24 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "047d17e7-4e48-4f47-badc-2c79d7b6b5ac")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 275.128 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "+12V rail"
+		(shape input)
+		(at 218.44 142.24 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9ec02972-5b28-4fba-86c7-0687975847da")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 206.202 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "-12V rail"
+		(shape input)
+		(at 262.89 132.08 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "15393277-99b3-4244-9d1c-45980a03afc5")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 275.128 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "+5V rail"
+		(shape input)
+		(at 262.89 144.78 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ad3e8a09-0353-40b4-b257-bcbfe85a51bd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 273.918 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "CV rail"
+		(shape input)
+		(at 262.89 147.32 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "dcfd4fc1-c6f5-4a4a-a084-5a225bf628fb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 272.407 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "-12V rail"
+		(shape input)
+		(at 218.44 132.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d760619c-1914-419d-9472-8f591fabff85")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 206.202 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "zudo-bus:CC0603KRX7R9BB104")
+		(at 223.52 125.73 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c7819ce5-2ec4-4ac6-bdb3-f02ceac76e57")
+		(property "Reference" "C109"
+			(at 217.932 124.46 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0.1uF"
+			(at 217.932 127 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "easyeda2kicad:C0603"
+			(at 231.14 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html"
+			(at 233.68 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 223.52 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" "C14663"
+			(at 236.22 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ac681f54-10ff-4b37-a873-2603badd5fb3")
+		)
+		(pin "2"
+			(uuid "54eecf97-b66e-467d-98b2-584db6fdea71")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
+					(reference "C109")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "zudo-bus:CC0603KRX7R9BB104")
+		(at 223.52 148.59 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "284717f8-a110-48d0-bf79-26ba58894921")
+		(property "Reference" "C209"
+			(at 217.17 148.59 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "0.1uF"
+			(at 217.17 151.13 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "easyeda2kicad:C0603"
+			(at 215.9 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html"
+			(at 213.36 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 223.52 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" "C14663"
+			(at 210.82 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "54d20ff6-4a71-46b0-9581-1153a1e8065a")
+		)
+		(pin "2"
+			(uuid "c2e9acf8-0db2-4953-a902-04b8db950614")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
+					(reference "C209")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "dealon:DW254P-2X8-L0")
+		(at 252.73 140.97 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "72226246-267b-42a0-a276-6ed1c53bda55")
+		(property "Reference" "J109"
+			(at 252.73 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DW254P-2X8-L0"
+			(at 252.73 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "zudo-bus:DEALON_DW254P-2X8-L0"
+			(at 252.73 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C4749189.pdf"
+			(at 252.73 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 252.73 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" "C4749189"
+			(at 252.73 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "4f54759f-0add-42b7-9381-a82ab4db6302")
+		)
+		(pin "4"
+			(uuid "79584ec3-f9d3-4c0f-8101-4d0bcadcc768")
+		)
+		(pin "6"
+			(uuid "3575ae42-6946-476f-8627-ecd4623f3eef")
+		)
+		(pin "8"
+			(uuid "c36b3f0f-bb85-42f1-990d-81e029c173f3")
+		)
+		(pin "10"
+			(uuid "012cda57-25e8-4e07-a39e-5f63c1627965")
+		)
+		(pin "12"
+			(uuid "eafd4934-772c-41ae-b0f8-ec2d4b560da8")
+		)
+		(pin "14"
+			(uuid "3151c791-0504-4b75-a4b1-3396c083054b")
+		)
+		(pin "16"
+			(uuid "100ecf4a-a4fc-4f97-bfc3-dc5e82b6ee51")
+		)
+		(pin "15"
+			(uuid "24c1db5c-a7ae-4360-86aa-e2e64435b6e9")
+		)
+		(pin "13"
+			(uuid "c63724f2-00f0-47c4-8264-29945c0314c6")
+		)
+		(pin "11"
+			(uuid "abedf1c4-f454-4f51-866f-3e88b2df6aa3")
+		)
+		(pin "9"
+			(uuid "18f907a5-c8ed-4841-8ec4-504a90b45757")
+		)
+		(pin "7"
+			(uuid "f938f6eb-d955-4bba-81ee-87527323ccae")
+		)
+		(pin "5"
+			(uuid "769f1739-373a-4bc3-95b3-1c1e9c700df0")
+		)
+		(pin "3"
+			(uuid "cda3c656-5a83-4f6a-ae5e-efd94046b361")
+		)
+		(pin "1"
+			(uuid "8f07b43d-4d9c-40d0-8d7e-307c0b280203")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
+					(reference "J109")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 223.52 157.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5e5dee58-0b56-41c8-8c0f-7ba7e0ffb1d6")
+		(property "Reference" "#PWR027"
+			(at 223.52 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 223.52 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 223.52 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 223.52 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 223.52 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "624a6075-3bfa-4370-97a8-066d7819d03a")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
+					(reference "#PWR027")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 232.41 123.19 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "af2c08db-a965-4013-a820-b24aa9e98882")
+		(property "Reference" "#PWR028"
+			(at 232.41 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 232.41 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 232.41 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 232.41 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 232.41 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d911e53a-6ed7-4ec0-8807-01d25b0e6642")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
+					(reference "#PWR028")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 317.5 39.37)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4e7633da-23b1-4350-820d-80dfc8e5ec07")
+	)
+	(junction
+		(at 297.18 44.45)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cc6a788d-2c28-4450-898f-d370ceed5865")
+	)
+	(junction
+		(at 335.28 39.37)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "264160bf-81c9-4867-a574-37ce7f7a1609")
+	)
+	(junction
+		(at 297.18 34.29)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f7b2a57e-eb37-4ce9-8e02-b093f726f87b")
+	)
+	(wire
+		(pts
+			(xy 297.18 44.45) (xy 297.18 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b3c41ad4-4369-48e4-8dcd-c538f68a60a1")
+	)
+	(wire
+		(pts
+			(xy 318.77 41.91) (xy 317.5 41.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d67922c6-2f71-4929-92a2-eb6e5f072305")
+	)
+	(wire
+		(pts
+			(xy 318.77 36.83) (xy 317.5 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "828977eb-7b5b-4e07-89ae-3fbdf2024de0")
+	)
+	(wire
+		(pts
+			(xy 317.5 39.37) (xy 318.77 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0fced12a-c2f0-4a49-959d-43e17fb8ea3e")
+	)
+	(wire
+		(pts
+			(xy 297.18 22.86) (xy 306.07 22.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ecffa7c1-d9a6-4c7e-a27b-98a6f8e97fe3")
+	)
+	(wire
+		(pts
+			(xy 317.5 39.37) (xy 317.5 41.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "807f0702-2f9b-4a66-baf9-ef804e7c4dca")
+	)
+	(wire
+		(pts
+			(xy 334.01 52.07) (xy 336.55 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0324973d-987e-4807-9a04-88f89e91fd6d")
+	)
+	(wire
+		(pts
+			(xy 334.01 34.29) (xy 336.55 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1a771df6-9bef-4338-93ab-4b03f98f15e3")
+	)
+	(wire
+		(pts
+			(xy 336.55 44.45) (xy 334.01 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "07cb59d1-9e2d-4c61-b920-0005bce551c6")
+	)
+	(wire
+		(pts
+			(xy 335.28 39.37) (xy 336.55 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "742a8a0b-a5a9-46f7-9630-c54ac839f782")
+	)
+	(wire
+		(pts
+			(xy 292.1 34.29) (xy 297.18 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d65644a2-9bbd-4532-9e67-64f6aaa37e33")
+	)
+	(wire
+		(pts
+			(xy 334.01 36.83) (xy 335.28 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c82454f5-2527-4e7a-8a71-ff378a2204e5")
+	)
+	(wire
+		(pts
+			(xy 292.1 44.45) (xy 297.18 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f79fee9c-6ffe-4bff-b382-8d155cd0e029")
+	)
+	(wire
+		(pts
+			(xy 297.18 55.88) (xy 297.18 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3feb68bf-f5f8-41e8-8be1-93ad96071d38")
+	)
+	(wire
+		(pts
+			(xy 297.18 33.02) (xy 297.18 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "006a13c6-d3eb-454a-8c9b-b0e77b8e65a4")
+	)
+	(wire
+		(pts
+			(xy 334.01 46.99) (xy 336.55 46.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad421945-1e93-4c09-9baa-9230c238206b")
+	)
+	(wire
+		(pts
+			(xy 317.5 36.83) (xy 317.5 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5eeacde1-db59-42e3-829b-3719b8d19c41")
+	)
+	(wire
+		(pts
+			(xy 297.18 44.45) (xy 318.77 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "839d9320-0507-46f4-bc06-840b7f1406dd")
+	)
+	(wire
+		(pts
+			(xy 335.28 36.83) (xy 335.28 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d0b37e4-5a2d-4586-87de-99fea8cb793f")
+	)
+	(wire
+		(pts
+			(xy 334.01 49.53) (xy 336.55 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "111af97d-caea-4d2e-ab18-bafd678a605c")
+	)
+	(wire
+		(pts
+			(xy 297.18 34.29) (xy 318.77 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3f2cb1b2-3c7e-4f26-99f8-0dc00ca75d14")
+	)
+	(wire
+		(pts
+			(xy 316.23 46.99) (xy 318.77 46.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f4c39c5c-1909-449a-b5de-a62d1a281e3f")
+	)
+	(wire
+		(pts
+			(xy 334.01 39.37) (xy 335.28 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06f975eb-34dc-4e6a-a939-5676c6572d36")
+	)
+	(wire
+		(pts
+			(xy 335.28 39.37) (xy 335.28 41.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d18fd52-9806-4b5a-8736-c3f7da436850")
+	)
+	(wire
+		(pts
+			(xy 334.01 41.91) (xy 335.28 41.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f94c167a-89bb-42f9-ae53-737958caacdd")
+	)
+	(wire
+		(pts
+			(xy 316.23 49.53) (xy 318.77 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "08d3f0f2-12db-4ad2-bcb2-73a830506520")
+	)
+	(wire
+		(pts
+			(xy 306.07 22.86) (xy 306.07 25.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c86fd930-0f65-4b44-9e48-81a8e307db8c")
+	)
+	(wire
+		(pts
+			(xy 316.23 39.37) (xy 317.5 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b17fef5-8fd2-482a-9c83-a89472d00438")
+	)
+	(wire
+		(pts
+			(xy 316.23 52.07) (xy 318.77 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a8e59149-29b7-441e-9751-f29bd4aa62ae")
+	)
+	(global_label "GATE rail"
+		(shape input)
+		(at 316.23 52.07 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4348dca3-28c2-4070-8ce6-6660c5df562a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 304.597 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "+12V rail"
+		(shape input)
+		(at 336.55 44.45 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2982836b-b7f6-4301-9a96-2cb9d9f0d149")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 348.788 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "+12V rail"
+		(shape input)
+		(at 292.1 44.45 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c0229a7d-7f9c-49b4-9602-f826f94a9780")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 279.862 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 316.23 39.37 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "90a8e2be-a1f8-4dfc-8720-b6c680bd3a1f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 309.374 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "+5V rail"
+		(shape input)
+		(at 316.23 46.99 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "72d0ff7a-ebbd-402c-80b6-ca15686347d0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 305.202 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "CV rail"
+		(shape input)
+		(at 336.55 49.53 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a22bc984-cfa2-49c1-8c28-9fd253fe298a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 346.067 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GATE rail"
+		(shape input)
+		(at 336.55 52.07 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "463c7e91-58d3-4051-b57a-c35541953de9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 348.183 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "-12V rail"
+		(shape input)
+		(at 292.1 34.29 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1b82fce5-b775-497f-9f5e-201a3e33a70f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 279.862 34.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "-12V rail"
+		(shape input)
+		(at 336.55 34.29 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5cce6154-107b-44a7-a864-092d16e7d3ef")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 348.788 34.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "+5V rail"
+		(shape input)
+		(at 336.55 46.99 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a0907ec9-d52a-4538-8834-e5946eb04cca")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 347.579 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "CV rail"
+		(shape input)
+		(at 316.23 49.53 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "30a45fc4-d48f-4e98-bbe1-aaeb7b702a83")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 306.713 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 336.55 39.37 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a94764ee-538b-447c-97da-72af76649714")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 343.406 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "zudo-bus:CC0603KRX7R9BB104")
+		(at 297.18 27.94 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c65bfd3c-6a0a-4a67-9989-ba208390fd6b")
+		(property "Reference" "C110"
+			(at 291.592 26.67 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0.1uF"
+			(at 291.592 29.21 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "easyeda2kicad:C0603"
+			(at 304.8 27.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html"
+			(at 307.34 27.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 297.18 27.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" "C14663"
+			(at 309.88 27.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "af1eb8ee-1178-4f9c-b05d-b80257ae690d")
+		)
+		(pin "2"
+			(uuid "468cdda7-0206-4306-bf9b-92e3ddcaa16e")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
+					(reference "C110")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 306.07 25.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5ab1bf1c-b13e-48e7-a1f2-d6bd27d6b060")
+		(property "Reference" "#PWR029"
+			(at 306.07 31.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 306.07 30.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 306.07 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 306.07 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 306.07 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0b78e3f8-250f-4f18-8e12-3f1293998fe0")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
+					(reference "#PWR029")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "dealon:DW254P-2X8-L0")
+		(at 326.39 43.18 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "17417f13-cabf-4a7b-8b43-97ed760537f3")
+		(property "Reference" "J110"
+			(at 326.39 29.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DW254P-2X8-L0"
+			(at 326.39 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "zudo-bus:DEALON_DW254P-2X8-L0"
+			(at 326.39 26.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C4749189.pdf"
+			(at 326.39 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 326.39 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" "C4749189"
+			(at 326.39 24.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "5bdea0cd-3057-4947-90d7-2b02881d2a62")
+		)
+		(pin "4"
+			(uuid "0240fce5-b672-4ab8-9161-c2ccab8fce9f")
+		)
+		(pin "6"
+			(uuid "7cbcfb3a-d5a6-42bf-92ba-bad6dfd4a187")
+		)
+		(pin "8"
+			(uuid "88c7844a-49da-46a2-9488-d7d814104f3a")
+		)
+		(pin "10"
+			(uuid "6605c3f8-a516-4e34-83be-f92239968061")
+		)
+		(pin "12"
+			(uuid "4087993e-dbb5-4d36-ae67-c611e6bfdfa1")
+		)
+		(pin "14"
+			(uuid "57273487-4dfc-4cdd-afb1-f153e9d89fc8")
+		)
+		(pin "16"
+			(uuid "5191e0f9-8843-446e-9a5e-e046053c1667")
+		)
+		(pin "15"
+			(uuid "d1207039-11ad-4ef3-b0bd-3c9318be4ccd")
+		)
+		(pin "13"
+			(uuid "5c7a0c24-df6a-42d7-8126-20f8bcde8437")
+		)
+		(pin "11"
+			(uuid "3ef0a105-4aed-4c69-84dd-54e00a50358d")
+		)
+		(pin "9"
+			(uuid "61ac9f25-8fa5-4f4a-8419-9aaaecc341c4")
+		)
+		(pin "7"
+			(uuid "0836054e-fc0a-4a78-a1f5-e5b0fce40cf7")
+		)
+		(pin "5"
+			(uuid "2bf78a69-7c59-4e9f-a5a2-47bcf254cf78")
+		)
+		(pin "3"
+			(uuid "93d1b4e2-683b-4055-8ac5-4a8b90c07e9e")
+		)
+		(pin "1"
+			(uuid "5c3efcc6-40a5-4116-8a07-0e9030177ff1")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
+					(reference "J110")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "zudo-bus:CC0603KRX7R9BB104")
+		(at 297.18 50.8 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8ee09729-cd82-4deb-8fce-adc567972522")
+		(property "Reference" "C210"
+			(at 290.83 50.8 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "0.1uF"
+			(at 290.83 53.34 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "easyeda2kicad:C0603"
+			(at 289.56 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html"
+			(at 287.02 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 297.18 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" "C14663"
+			(at 284.48 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0af80dfb-b82c-4326-9523-a06d5d57f21e")
+		)
+		(pin "2"
+			(uuid "319c3c4f-31dc-4128-ab82-ba34144c0283")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
+					(reference "C210")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 297.18 59.69 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ef8a0bc6-cec0-4f8b-8f84-ebb2ec05bf31")
+		(property "Reference" "#PWR030"
+			(at 297.18 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 297.18 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 297.18 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 297.18 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 297.18 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7e935ca2-8924-4288-99ac-dd8d70d75e38")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
+					(reference "#PWR030")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 297.18 93.98)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9ad85af2-2f66-4106-8442-64c6279aa2a8")
+	)
+	(junction
+		(at 335.28 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "af3bf52c-a9b0-4de6-86fc-bf6fee862019")
+	)
+	(junction
+		(at 297.18 83.82)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "785ac64d-88c5-4e1c-8361-dc73063a8210")
+	)
+	(junction
+		(at 317.5 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8bfbcc9b-8693-4d20-81a7-48bcc3cdd26c")
+	)
+	(wire
+		(pts
+			(xy 334.01 101.6) (xy 336.55 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "89a6af9f-e7b0-4588-9107-ab8b36a3aa3c")
+	)
+	(wire
+		(pts
+			(xy 335.28 88.9) (xy 335.28 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ff377aa3-4997-40d1-8f0a-9a78a55ea19f")
+	)
+	(wire
+		(pts
+			(xy 334.01 99.06) (xy 336.55 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f006fd7c-de2f-4473-bf66-1b33ece46996")
+	)
+	(wire
+		(pts
+			(xy 318.77 91.44) (xy 317.5 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04a284d5-6564-40e6-acea-96cc131517d3")
+	)
+	(wire
+		(pts
+			(xy 316.23 101.6) (xy 318.77 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ab73094-63c8-47c6-bb5a-190a62988070")
+	)
+	(wire
+		(pts
+			(xy 317.5 88.9) (xy 318.77 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7cc74ec8-242f-44ac-9873-4dcf28b2cb30")
+	)
+	(wire
+		(pts
+			(xy 334.01 86.36) (xy 335.28 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d90fe4f-7161-4f7f-9376-8f7994df0527")
+	)
+	(wire
+		(pts
+			(xy 292.1 93.98) (xy 297.18 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "436026c6-6732-453b-9382-f0452357298f")
+	)
+	(wire
+		(pts
+			(xy 334.01 91.44) (xy 335.28 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1fc618fb-56b6-48b2-89bb-8504b986f625")
+	)
+	(wire
+		(pts
+			(xy 334.01 83.82) (xy 336.55 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74b9529d-fae5-4a9d-b26d-5796a2c2c94f")
+	)
+	(wire
+		(pts
+			(xy 297.18 83.82) (xy 318.77 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31fc0d74-3808-4128-8dd1-b98f770706b4")
+	)
+	(wire
+		(pts
+			(xy 316.23 96.52) (xy 318.77 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b0bb55f-25ad-4688-bea0-8c7fd0b6118f")
+	)
+	(wire
+		(pts
+			(xy 297.18 105.41) (xy 297.18 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24091ed8-d4a7-41ac-a25d-110af436a86b")
+	)
+	(wire
+		(pts
+			(xy 316.23 88.9) (xy 317.5 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a58a053d-88bb-4d8c-b877-934c42b95251")
+	)
+	(wire
+		(pts
+			(xy 334.01 96.52) (xy 336.55 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0071bd32-7191-41fd-97a3-53463ecb6df5")
+	)
+	(wire
+		(pts
+			(xy 297.18 72.39) (xy 306.07 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9694242b-254a-41cd-9eda-82566fc95272")
+	)
+	(wire
+		(pts
+			(xy 316.23 99.06) (xy 318.77 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d038570-130d-457f-9019-b9ae99b189e1")
+	)
+	(wire
+		(pts
+			(xy 317.5 88.9) (xy 317.5 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2f70f2ef-9c4e-4179-a1ca-b467378e8897")
+	)
+	(wire
+		(pts
+			(xy 335.28 88.9) (xy 336.55 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b296a0b5-66f1-41a0-9658-3ac2588050d3")
+	)
+	(wire
+		(pts
+			(xy 336.55 93.98) (xy 334.01 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8fedaf26-273e-4601-bb89-2975d6a2ad13")
+	)
+	(wire
+		(pts
+			(xy 297.18 93.98) (xy 297.18 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3511efb4-8211-45ea-ac14-bfc7f12a4996")
+	)
+	(wire
+		(pts
+			(xy 335.28 86.36) (xy 335.28 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24f92b9f-ee16-45f7-bda6-42a2c4babdfb")
+	)
+	(wire
+		(pts
+			(xy 297.18 93.98) (xy 318.77 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1141b846-3ad1-475a-9c29-9a07e338bdb8")
+	)
+	(wire
+		(pts
+			(xy 306.07 72.39) (xy 306.07 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b1609d3e-04c7-41a7-ac5b-0b06b5a3de29")
+	)
+	(wire
+		(pts
+			(xy 317.5 86.36) (xy 317.5 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "547c07ca-d2f6-4d6c-b7a6-6c34b834e92d")
+	)
+	(wire
+		(pts
+			(xy 292.1 83.82) (xy 297.18 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1cedae1f-2225-4561-a0bf-7595d6bd02c0")
+	)
+	(wire
+		(pts
+			(xy 334.01 88.9) (xy 335.28 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14ced32d-0f31-4a10-9a03-905cac2ea207")
+	)
+	(wire
+		(pts
+			(xy 318.77 86.36) (xy 317.5 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5939240c-6398-4b44-960f-239bf2f3e053")
+	)
+	(wire
+		(pts
+			(xy 297.18 82.55) (xy 297.18 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "59e51ad1-765e-4926-bf47-10cc5840722c")
+	)
+	(global_label "CV rail"
+		(shape input)
+		(at 316.23 99.06 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "0f5cfcc8-b483-46a2-9fae-1157b233e1ce")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 306.713 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 336.55 88.9 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "39aab834-2288-44c8-969f-35e1542404e7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 343.406 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "+5V rail"
+		(shape input)
+		(at 316.23 96.52 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "54f92f5d-5aa2-4c16-b732-e9840bbf79f7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 305.202 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 316.23 88.9 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c54eb1f1-0723-4108-82d7-0907f123727e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 309.374 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GATE rail"
+		(shape input)
+		(at 336.55 101.6 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1e4cade3-4384-4dd2-8f03-c1a812725c95")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 348.183 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GATE rail"
+		(shape input)
+		(at 316.23 101.6 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9997dd0b-4424-4f3d-be45-22561171f009")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 304.597 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "+12V rail"
+		(shape input)
+		(at 336.55 93.98 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b2312176-d272-4ce1-8af2-305ea3e346ab")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 348.788 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "+12V rail"
+		(shape input)
+		(at 292.1 93.98 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e024e827-e7ec-4369-91b0-bae7e9fa5d32")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 279.862 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "-12V rail"
+		(shape input)
+		(at 336.55 83.82 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7d4a2052-2702-43aa-af6d-bc2dd7c98805")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 348.788 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "+5V rail"
+		(shape input)
+		(at 336.55 96.52 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "cc30d73e-a85a-47b0-8744-8ac4ba7d8376")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 347.579 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "CV rail"
+		(shape input)
+		(at 336.55 99.06 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f3846ba1-0144-4db6-81a8-bb4e3d14ba83")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 346.067 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "-12V rail"
+		(shape input)
+		(at 292.1 83.82 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b0b998e7-351e-4621-93b8-9cc77222b9e4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 279.862 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "zudo-bus:CC0603KRX7R9BB104")
+		(at 297.18 77.47 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9e7f7513-73b2-4471-8f2b-82fb8fac2edc")
+		(property "Reference" "C111"
+			(at 291.592 76.2 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0.1uF"
+			(at 291.592 78.74 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "easyeda2kicad:C0603"
+			(at 304.8 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html"
+			(at 307.34 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 297.18 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" "C14663"
+			(at 309.88 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d7195f1a-e619-4ad9-a2db-a0cb78310aeb")
+		)
+		(pin "2"
+			(uuid "81287daa-59f9-4c6e-bcec-4c74b8653c37")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
+					(reference "C111")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "zudo-bus:CC0603KRX7R9BB104")
+		(at 297.18 100.33 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7d162798-04b0-4466-b18f-fa80c39a2022")
+		(property "Reference" "C211"
+			(at 290.83 100.33 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "0.1uF"
+			(at 290.83 102.87 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "easyeda2kicad:C0603"
+			(at 289.56 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html"
+			(at 287.02 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 297.18 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" "C14663"
+			(at 284.48 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f73f7373-1efe-416e-8220-c06e9df63782")
+		)
+		(pin "2"
+			(uuid "83367a8d-5dd7-4635-8d7f-ad780e5661a0")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
+					(reference "C211")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "dealon:DW254P-2X8-L0")
+		(at 326.39 92.71 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "48937d54-efcd-476e-8a2e-c70ea8706517")
+		(property "Reference" "J111"
+			(at 326.39 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DW254P-2X8-L0"
+			(at 326.39 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "zudo-bus:DEALON_DW254P-2X8-L0"
+			(at 326.39 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C4749189.pdf"
+			(at 326.39 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 326.39 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" "C4749189"
+			(at 326.39 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "4f064ba3-c6bf-43cb-a76c-64a0448df1d7")
+		)
+		(pin "4"
+			(uuid "bd4aa211-5224-4ee8-b157-9e31c9948866")
+		)
+		(pin "6"
+			(uuid "02277e0f-aaf0-4989-ab64-472252111b7d")
+		)
+		(pin "8"
+			(uuid "1ba12ac9-f6fa-479f-8484-d2fa8af04e97")
+		)
+		(pin "10"
+			(uuid "69809f93-5108-4403-a33e-8fe0e445f24b")
+		)
+		(pin "12"
+			(uuid "b9f2c5fd-e250-436b-8d22-0553e2000eb3")
+		)
+		(pin "14"
+			(uuid "b6bae8fa-5409-4905-ae8a-2b073683b499")
+		)
+		(pin "16"
+			(uuid "0cb2805b-260d-4c78-aa65-cfed8af15171")
+		)
+		(pin "15"
+			(uuid "440baacc-8c7e-4730-b3f6-0ea1cbffbd5e")
+		)
+		(pin "13"
+			(uuid "3263c863-6d6c-46e5-b9a5-9486883452ee")
+		)
+		(pin "11"
+			(uuid "e8dc0ab4-9261-451b-803e-20b79775685e")
+		)
+		(pin "9"
+			(uuid "77d97b8b-93c4-42fc-ab7d-d884c1c23e02")
+		)
+		(pin "7"
+			(uuid "456cb508-2866-4ead-b57e-77bdca9de3a7")
+		)
+		(pin "5"
+			(uuid "2d3d5a2a-311d-4bf0-96c1-7bf6e93e86a1")
+		)
+		(pin "3"
+			(uuid "573ba2fd-e1c8-4f2e-8474-4c62d755d6c3")
+		)
+		(pin "1"
+			(uuid "05827018-4331-40ef-8822-c9f87549fa5a")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
+					(reference "J111")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 297.18 109.22 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d1f84517-dd82-48aa-bee7-8ef4399ecc65")
+		(property "Reference" "#PWR031"
+			(at 297.18 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 297.18 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 297.18 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 297.18 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 297.18 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4ca46db8-8fe7-4d87-aaf4-2c20868465a8")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
+					(reference "#PWR031")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 306.07 74.93 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "012a3ff1-df12-478c-ac7e-ad140193c50d")
+		(property "Reference" "#PWR032"
+			(at 306.07 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 306.07 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 306.07 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 306.07 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 306.07 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "818437b1-9134-47d9-a7ec-161e087d8743")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
+					(reference "#PWR032")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 297.18 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7696d004-8d90-463c-8a23-32e6ce05bc23")
+	)
+	(junction
+		(at 335.28 137.16)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f63369ab-b7e1-48e8-93be-a011cb658c06")
+	)
+	(junction
+		(at 297.18 132.08)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2911e063-b0e6-4a1e-9be6-1a93059af723")
+	)
+	(junction
+		(at 317.5 137.16)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3d42780f-f849-4722-bcf5-742080b645c7")
+	)
+	(wire
+		(pts
+			(xy 334.01 149.86) (xy 336.55 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c2b14cb6-bd98-421c-af09-e579eeb91de2")
+	)
+	(wire
+		(pts
+			(xy 335.28 137.16) (xy 335.28 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "afa44a73-7fbf-45f7-b67e-8e62e84bc281")
+	)
+	(wire
+		(pts
+			(xy 334.01 147.32) (xy 336.55 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "93aeb8d8-1c0d-45a4-8b06-27faa7c8ac46")
+	)
+	(wire
+		(pts
+			(xy 318.77 139.7) (xy 317.5 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ff2350c9-f6a8-487a-a000-303ffa50496d")
+	)
+	(wire
+		(pts
+			(xy 316.23 149.86) (xy 318.77 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "54ce2443-799b-4c37-8b86-030207cd2b40")
+	)
+	(wire
+		(pts
+			(xy 317.5 137.16) (xy 318.77 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e39496be-4ee9-47f4-9e1a-fd487ab7da51")
+	)
+	(wire
+		(pts
+			(xy 334.01 134.62) (xy 335.28 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c846dac5-9c3e-4908-aedc-79eb305e2437")
+	)
+	(wire
+		(pts
+			(xy 292.1 142.24) (xy 297.18 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fbce122f-324b-4119-bdfc-610ac58ec0f4")
+	)
+	(wire
+		(pts
+			(xy 334.01 139.7) (xy 335.28 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "21bbacaa-a4b9-49fa-93d6-6741eb3d698f")
+	)
+	(wire
+		(pts
+			(xy 334.01 132.08) (xy 336.55 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86ef0c6f-0ead-4fdc-b3b8-14443b9a979f")
+	)
+	(wire
+		(pts
+			(xy 297.18 132.08) (xy 318.77 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2e6a1bf9-f9d6-422f-a60c-f78b892736e1")
+	)
+	(wire
+		(pts
+			(xy 316.23 144.78) (xy 318.77 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc238a8f-fa80-4ce9-a317-76d0a7ef30fe")
+	)
+	(wire
+		(pts
+			(xy 297.18 153.67) (xy 297.18 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "215b70a2-4cbb-45a5-9c8e-09a65c12f8f0")
+	)
+	(wire
+		(pts
+			(xy 316.23 137.16) (xy 317.5 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7bf4d3f-ea8b-48ba-a4c7-811bf53e8c80")
+	)
+	(wire
+		(pts
+			(xy 334.01 144.78) (xy 336.55 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e037458c-fdf6-434d-8057-b5e617abc8b8")
+	)
+	(wire
+		(pts
+			(xy 297.18 120.65) (xy 306.07 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7b32d8be-9741-4cd7-a16e-3ce8787073cb")
+	)
+	(wire
+		(pts
+			(xy 316.23 147.32) (xy 318.77 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e2abd72-6b81-4691-9bab-8ace89f939bb")
+	)
+	(wire
+		(pts
+			(xy 317.5 137.16) (xy 317.5 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bf6a17ce-b9a5-4e54-9d58-c93c4e3a6815")
+	)
+	(wire
+		(pts
+			(xy 335.28 137.16) (xy 336.55 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58f08d16-3544-41d5-a8c8-7711f8fb1491")
+	)
+	(wire
+		(pts
+			(xy 336.55 142.24) (xy 334.01 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a8be3a94-ab3c-4cb2-897b-e97e36d6272e")
+	)
+	(wire
+		(pts
+			(xy 297.18 142.24) (xy 297.18 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "124078b9-3f28-4bba-84c1-743569f9a4ae")
+	)
+	(wire
+		(pts
+			(xy 335.28 134.62) (xy 335.28 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d72af48-fe52-4d55-9543-5cabb1e9e125")
+	)
+	(wire
+		(pts
+			(xy 297.18 142.24) (xy 318.77 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15578ee4-b396-4ec7-92a7-9e746f3b1cf4")
+	)
+	(wire
+		(pts
+			(xy 306.07 120.65) (xy 306.07 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e9e34357-ffd3-458f-9301-b2e28dcbe44b")
+	)
+	(wire
+		(pts
+			(xy 317.5 134.62) (xy 317.5 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b006753e-c69e-4821-b64e-710c604a7650")
+	)
+	(wire
+		(pts
+			(xy 292.1 132.08) (xy 297.18 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ff84336-4e31-4395-8944-1238d07df090")
+	)
+	(wire
+		(pts
+			(xy 334.01 137.16) (xy 335.28 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ddce30ce-7c34-47cc-b524-7c449f1494c9")
+	)
+	(wire
+		(pts
+			(xy 318.77 134.62) (xy 317.5 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "480ef6ea-487f-4a65-94d6-4cebb6967b00")
+	)
+	(wire
+		(pts
+			(xy 297.18 130.81) (xy 297.18 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98440790-0e52-40c0-aca4-36a7faf2d643")
+	)
+	(global_label "CV rail"
+		(shape input)
+		(at 316.23 147.32 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e4ceecb8-4117-4b9f-b0b6-a0a02dccd5fe")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 306.713 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 336.55 137.16 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "90c3de1a-2bba-40c0-ab6b-65ae0d3c65fc")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 343.406 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "+5V rail"
+		(shape input)
+		(at 316.23 144.78 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "eaecbf45-fb4b-4b7f-87ab-82cdc25ef31d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 305.202 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape input)
+		(at 316.23 137.16 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1ea463cd-589b-4426-94bd-73e404fd98c6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 309.374 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GATE rail"
+		(shape input)
+		(at 336.55 149.86 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ce7c74a5-a245-4e0f-910e-b36430d4b924")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 348.183 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GATE rail"
+		(shape input)
+		(at 316.23 149.86 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b4848df0-f73c-48ce-ab8b-c4fdb4478970")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 304.597 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "+12V rail"
+		(shape input)
+		(at 336.55 142.24 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f362d8ff-79ba-4215-93e9-f19eb18e1f63")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 348.788 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "+12V rail"
+		(shape input)
+		(at 292.1 142.24 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "dab39d66-d5b7-4630-b8b7-11a7019d6760")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 279.862 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "-12V rail"
+		(shape input)
+		(at 336.55 132.08 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a5767753-4e20-4026-9245-dd71c9501fa1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 348.788 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "+5V rail"
+		(shape input)
+		(at 336.55 144.78 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b1378c51-a00e-4c38-9724-359ef7f31f77")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 347.579 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "CV rail"
+		(shape input)
+		(at 336.55 147.32 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d5a77d44-3b92-4e6d-9690-824007839a69")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 346.067 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "-12V rail"
+		(shape input)
+		(at 292.1 132.08 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2517f47c-4c4d-4e77-9ab2-041987aa0fdf")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 279.862 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "zudo-bus:CC0603KRX7R9BB104")
+		(at 297.18 125.73 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2c475ebf-2100-4867-8dea-d9e942445040")
+		(property "Reference" "C112"
+			(at 291.592 124.46 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0.1uF"
+			(at 291.592 127 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "easyeda2kicad:C0603"
+			(at 304.8 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html"
+			(at 307.34 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 297.18 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" "C14663"
+			(at 309.88 125.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7247bb2e-bb49-44ca-bdc0-bfdc9edfed33")
+		)
+		(pin "2"
+			(uuid "9e6debe3-e856-4e96-ba5b-af4a794f5e80")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
+					(reference "C112")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "zudo-bus:CC0603KRX7R9BB104")
+		(at 297.18 148.59 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bc0abf28-daee-4cd1-b9da-bbb415c9f20b")
+		(property "Reference" "C212"
+			(at 290.83 148.59 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "0.1uF"
+			(at 290.83 151.13 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "easyeda2kicad:C0603"
+			(at 289.56 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html"
+			(at 287.02 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 297.18 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" "C14663"
+			(at 284.48 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bf5b68ea-7f4b-4407-bd34-5d9a0e34e130")
+		)
+		(pin "2"
+			(uuid "01bf76cc-98fb-4be8-a735-adc95f592191")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
+					(reference "C212")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "dealon:DW254P-2X8-L0")
+		(at 326.39 140.97 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "276b8feb-05f7-4afd-8940-5c79467f2c7c")
+		(property "Reference" "J112"
+			(at 326.39 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DW254P-2X8-L0"
+			(at 326.39 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "zudo-bus:DEALON_DW254P-2X8-L0"
+			(at 326.39 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C4749189.pdf"
+			(at 326.39 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 326.39 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" "C4749189"
+			(at 326.39 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "1f5a78e0-350f-4db8-883a-f00b4ef7038e")
+		)
+		(pin "4"
+			(uuid "e5646218-f486-4db7-89dc-12ecd60bbcf2")
+		)
+		(pin "6"
+			(uuid "0665252c-2510-4a1f-9aa1-1258039ce4c0")
+		)
+		(pin "8"
+			(uuid "173cc50b-e016-4082-b903-4ed12efc5069")
+		)
+		(pin "10"
+			(uuid "a7abe39c-99b5-42a9-81ed-36444184f9e6")
+		)
+		(pin "12"
+			(uuid "609b0216-b60a-4c12-91ac-fe338fb3227a")
+		)
+		(pin "14"
+			(uuid "55c403f6-a048-46c3-96eb-b9d29a954ea9")
+		)
+		(pin "16"
+			(uuid "f8bb1adc-71a6-4efa-bd21-f048759ba665")
+		)
+		(pin "15"
+			(uuid "3441a9af-4ef6-4e52-a7ce-5715a5016d9a")
+		)
+		(pin "13"
+			(uuid "dc5eb064-05b4-4780-9b32-f51bd6270715")
+		)
+		(pin "11"
+			(uuid "b07cb7db-b409-4f1f-92d7-faec71958019")
+		)
+		(pin "9"
+			(uuid "24317c33-34e9-425a-b456-e280927551b2")
+		)
+		(pin "7"
+			(uuid "261d2f7a-834d-4b9e-9abd-93734442ac24")
+		)
+		(pin "5"
+			(uuid "1a0a9e3a-f3ec-49e4-a7ff-9cc526eaaaaa")
+		)
+		(pin "3"
+			(uuid "5ccb4bcf-d954-44f3-bc2d-77a95831d811")
+		)
+		(pin "1"
+			(uuid "347bb505-6da0-4bf3-85f3-2abbfbcab414")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
+					(reference "J112")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 297.18 157.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f54597a7-93e1-4517-8ca0-f1f3a3886f51")
+		(property "Reference" "#PWR033"
+			(at 297.18 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 297.18 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 297.18 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 297.18 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 297.18 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b20d274a-f9b9-4214-9745-b591c90428b1")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
+					(reference "#PWR033")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 306.07 123.19 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c3a2361c-c941-4c00-b09c-2358a33ec666")
+		(property "Reference" "#PWR034"
+			(at 306.07 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 306.07 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 306.07 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 306.07 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 306.07 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d10994e8-e914-4bf4-8f6c-a3387902afa2")
+		)
+		(instances
+			(project "zudo-bus"
+				(path "/26efc87e-0264-438c-bf9f-152a5d6f0f11/6ea1d81b-4f8e-4cdc-9aaf-168ae08aa9e5"
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)

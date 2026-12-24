@@ -3,7 +3,6 @@ import csv
 import hashlib
 import json
 import re
-import struct
 from pathlib import Path
 
 from kicad_pcb import _arc_points, outline_loops, read_board, rot
@@ -101,13 +100,10 @@ def read_wrl(source):
     return meshes
 
 
-def register(key, meshes, rotation, params):
+def register(key, meshes, rotation):
     points = [p for mesh in meshes for p in mesh['points']]
     x, y, z = zip(*points)
-    if key == 'C305825':
-        # The WRL datum differs from STEP. Register the tails and top once.
-        offset = [0, -7.02, num(params['terminal_height'] - max(z))]
-    elif key == 'C8465':
+    if key == 'C8465':
         offset = [2.54, 0, 0]  # Local tails are at -5.08 and 0.
     elif key == 'C4749189':
         offset = [0, .006, 0]  # Right angle header referenced to pin rows, not the housing.
@@ -136,22 +132,6 @@ def extract():
     outline, = outline_loops(board.edges)
     low, high = zip(*[(min(c), max(c)) for c in zip(*outline)])
     bounds = low + high
-    cover = ROOT / 'doc/public/models/faston-cover'
-    report = json.loads(read(cover / 'fit-report.json'))
-    stl = read(cover / 'faston-cover-v2.stl')
-    if report['pcb_sha256'] != inputs[pcb.name] or report['meshes']['cover']['sha256'] != hashlib.sha256(stl).hexdigest():
-        raise ValueError('Stale FASTON cover fit report')
-    params = report['parameters']
-    # Invert the 180 degree X rotation and positive-octant normalization in print_orientation.
-    triangles, = struct.unpack_from('<I', stl, 80)
-    if len(stl) != 84 + triangles * 50 or triangles != report['meshes']['cover']['triangles']:
-        raise ValueError('Invalid STL')
-    cover_points = []
-    for i in range(triangles):
-        for j in range(3):
-            x, y, z = struct.unpack_from('<3f', stl, 96 + 50*i + 12*j)
-            cover_points.extend([num(params['outer_x'][0]+x), num(y-(high[1]-params['rail_web_y'][0])),
-                                 num(params['cavity_height'] + params['roof_thickness'] - z)])
     inventory = {}
     for row in csv.DictReader(read(ROOT / 'components/bom.csv').decode().splitlines()):
         for ref in row['Designators'].split(', '):
@@ -183,19 +163,16 @@ def extract():
             else:
                 meshes = read_wrl(read(ROOT / 'footprints/3dshapes' / name).decode())
             models[name] = meshes
-        offset = register(key, models[name], model['rotation'], params)
-        if key == 'C305825' and (fp.y != params['terminal_rows'][ref] or fp.x != params['terminal_origin_x'] or fp.rot != 90):
-            raise ValueError('Check FASTON seating')
+        offset = register(key, models[name], model['rotation'])
         parts.append(dict(ref=ref, value=fp.props['Value'], mpn=row['MPN'], maker=row['Manufacturer'],
                           id=key, x=fp.x, y=fp.y, rotation=fp.rot, name=name, offset=offset,
                           modelRotation=-model['rotation'][2], sourceOffset=model['offset'],
                           fidelity='Generic KiCad package' if name in stock else 'Illustrative project WRL'))
-    if inventory or len(parts) != 49:
+    if inventory or len(parts) != 59:
         raise ValueError('Check fitted component inventory')
     return dict(parts=sorted(parts,key=lambda p:p['ref']), models=models, inputs=inputs,
                 thickness=board.thickness, bounds=bounds, outline=outline, holes=holes,
-                copper=copper_svg(board, bounds), counts=board.counts, cover=cover_points,
-                travel=params['insertion_travel'])
+                copper=copper_svg(board, bounds), counts=board.counts)
 
 
 if __name__ == '__main__':

@@ -12,7 +12,7 @@
         "fact-c4749189-check-1",
         "fact-c14663-check-1"
       ],
-      "conditions": "Check pins 1 and 2 against the negative rail and the cable stripe on all eight headers.",
+      "conditions": "Check pins 1 and 2 against the negative rail and the cable stripe on all twelve headers.",
       "verdict": "NEEDS BENCH",
       "refusal": "A matching housing cannot establish harness continuity or keyed orientation."
     },
@@ -20,16 +20,14 @@
       "rule_id": "rule-input-selection",
       "domain": "Input selection",
       "record_ids": [
-        "rec-c305825",
         "rec-c8465"
       ],
       "fact_ids": [
-        "fact-c305825-check-1",
         "fact-c8465-check-1"
       ],
-      "conditions": "Use one regulated source with individual rail overcurrent protection via one input type.",
+      "conditions": "Use one regulated source with individual rail overcurrent protection at one input end only.",
       "verdict": "NEEDS BENCH",
-      "refusal": "Do not connect simultaneous sources or daisy-chain a second board."
+      "refusal": "Do not connect a second source to the other end. A chained second board is a calculated screen only, not a supported load."
     },
     {
       "rule_id": "rule-five-volt-protection",

@@ -2,7 +2,7 @@
 title: "Power Cable Recommendations"
 ---
 
-Choose one input style for the entire board and check polarity with power disconnected. Connecting another bus or a second source is unsupported.
+Wire the supply to one end of the board and check polarity with power disconnected. Never connect a second source to the other end. A chained second board is only a [calculation](/docs/overview/power-budget/) so far.
 
 ## Recommended Wire Gauge
 
@@ -14,13 +14,9 @@ Label both ends by rail. Wire color alone cannot identify a pin reliably. Use fl
 
 ## Connection Types
 
-### FASTON 250 Terminals
-
-Use compatible insulated female receptacles and the specified crimp tooling. Check the blade thickness and the wire range against the receptacle drawing. The cover leaves the solder tails exposed.
-
 ### Screw Terminals
 
-Confirm strip length, wire preparation and torque against the terminal instructions. Check P1 pins 1 and 2 for GND and −12 V, and P2 pins 1 and 2 for +5 V and +12 V.
+Confirm strip length, wire preparation and torque against the terminal instructions. P1 (left) and P7 (right) carry GND on pin 1 and −12 V on pin 2. P2 (left) and P8 (right) carry +5 V on pin 1 and +12 V on pin 2. The unused end is live, so cover it.
 
 ## Cable Length
 

@@ -3,25 +3,27 @@ title: Bench acceptance
 sidebar_position: 8
 ---
 
-**All physical checks remain pending.** Keep independent results for the r2 prototypes ordered on 2026-09-20, the December r3 design and the r4 candidate in [issue 11](https://github.com/Takazudo/zudo-bus/issues/11). No measurements are recorded here. Record each result with the instrument, supply settings, load, ambient temperature, cable and board serial. Update a component's open checks only when evidence exists.
+**All physical checks remain pending.** Keep independent results for the r2 prototypes ordered on 2026-09-20, the December r3 design and the r5 candidate in [issue 11](https://github.com/Takazudo/zudo-bus/issues/11). No measurements are recorded here. Record each result with the instrument, supply settings, load, ambient temperature, cable and board serial. Update a component's open checks only when evidence exists.
 
 Passing these checks makes a board fit for further prototype use. It does not qualify the design for production: that needs several boards, the intended enclosure and supply, and the supplier's DFM and placement review.
 
-## r4 acceptance remains open
+## r5 acceptance remains open
 
-Use the r3 test points and pin map below for r4. Connect one regulated source through either the screw terminals or the FASTON input, with per-rail overcurrent protection and external +5 V. Leave the unused input isolated and guarded. Use dummy loads throughout. Do not connect modules during fault, sequencing or polarity tests.
+The r5 test points measure the same rails as r3. Connect one regulated source to either the left terminals P1/P2 or the right terminals P7/P8, with per-rail overcurrent protection and external +5 V. **The terminals at the other end are live when the board is fed. Cover them.** Use dummy loads throughout. Do not connect modules during fault, sequencing or polarity tests.
 
-Run rows 1–16 below independently for r4 using the r3 topology, subject to the following controls. Record a separate r4 result for each row. The r2 and r3 columns remain historical work items.
+Run rows 1–16 below independently for r5 using the r3 topology, subject to the following controls. Record a separate r5 result for each row. For r5 the headers nearest the MOSFETs are J101 and J107 and the farthest are J106 and J112. No r4 board was ordered, so r4 has no results to record. The r2 and r3 columns remain historical work items.
 
-| Rows | Additional r4 acceptance evidence | Status |
+| Rows | Additional r5 acceptance evidence | Status |
 | --- | --- | --- |
-| 1–2 | Verify all eight keyed C4749189 headers and both input interfaces. Check each side of the series device independently and account for the MOSFET body diode when interpreting resistance. Inspect Q1–Q3, D9, LEDs, IDC pin 1 and terminal orientations before applying power. | Pending |
+| 1–2 | Verify all twelve keyed C4749189 headers and all four screw terminals. Confirm that P1/P7 and P2/P8 have the same pin order. Check each side of the series device independently and account for the MOSFET body diode when interpreting resistance. Inspect Q1–Q3, D9, LEDs, IDC pin 1 and terminal orientations before applying power. | Pending |
 | 3–5 | Measure leakage and gate-to-source voltage at the source extrema, with each rail alone and all present. Confirm the reverse-polarity result and characterize backfeed with the source disconnected. | Pending |
-| 6–8 | Repeat the full PD15 load at J101 through J108 separately and then equally distributed, on each input type. Measure the rail and GND drops independently with Kelvin sense leads. Require at most 200 mV combined per rail. Record the actual module-end voltage and tolerance separately. | Pending |
+| 6–8 | Repeat the full PD15 load at J101 through J112 separately and then equally distributed, fed from each end. Measure the rail and GND drops independently with Kelvin sense leads. Require at most 200 mV combined per rail. Record the actual module-end voltage and tolerance separately. | Pending |
 | 9–11 | Keep PD20 exploratory. Log each rail, latch status, total effective capacitance, startup order and input overshoot. Include board and cable capacitance in the source limits before selecting additional load. | Pending |
-| 12 | Repeat the thermal survey in the intended enclosure with cover fitted. Check every transition identified in the [power budget](power-budget.md), both terminals, TVS devices at high line and current sharing between parallel paths. Record emissivity and ambient. | Pending |
+| 12 | Repeat the thermal survey in the intended zudo-case. Check the MOSFETs, the via groups at each header, all four terminals, TVS devices at high line and current sharing between parallel paths. Record emissivity and ambient. | Pending |
 | 13–15 | Use a separately reviewed, energy-limited test fixture with independent shutdown. Establish allowable pulse energy, current and stop conditions from fitted-part limits before testing. Capture peak, duration, integrated current squared over time, residual voltage and recovery for each rail. Inspect for damage and repeat continuity and loss measurements. | Pending |
-| 16 | Inspect both faces at all ten fixings after assembly, including mask damage and washer clearance. Verify the FASTON cover, mating connectors and strain relief with the selected resin and hardware. | Pending |
+| 16 | Inspect both faces at all twelve fixings after assembly, including mask damage and washer clearance to the headers. Place the board in both cases with real plugs and wires and compare it with [case fit](case-fit.md). Confirm that it goes in before the rail frame. | Pending |
+
+If a second board is chained, repeat rows 1–8, 10–13 and 16 on the pair at PD15 totals before using it.
 
 Keep destructive or high-energy fault work on hold until the source and fixture limits are established. A PTC trip current alone gives no clearing time. The 20 ms PD20 load step is separate from a short circuit.
 
@@ -67,8 +69,8 @@ For r2 and r3 run each row at the nearest and the farthest header unless the row
 
 - JLCPCB part match, stock and placement preview for every part, including Q1–Q3 pin 1.
 - DEALON solder profile against the 220 °C / 4 s limit.
-- 2 oz (70 µm) finished copper on both outer layers and P1/P2 1.30 mm drill acceptance. Confirm the ordered stackup independently for each revision.
-- FASTON C305825 assembly process and orientation. Verify the supplier’s actual placement preview and any separately documented hand-fit population.
-- JLC3DP resin grade and manufacturing review for the cover.
+- 2 oz (70 µm) finished copper on both outer layers and 1.30 mm drill acceptance at the screw terminals. Confirm the ordered stackup independently for each revision.
+- Screw-terminal and header orientation. Verify the supplier’s actual placement preview and any separately documented hand-fit population.
+- r2 only: JLC3DP resin grade and manufacturing review for the FASTON cover.
 
 Record results in [issue 11](https://github.com/Takazudo/zudo-bus/issues/11), the physical-acceptance tracker.

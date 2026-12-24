@@ -89,16 +89,6 @@
     "retrieved_on": "2026-12-11",
     "identity_source": "https://www.lcsc.com/product-detail/C260889.html"
   },
-  "C305825": {
-    "manufacturer": "TE Connectivity",
-    "mpn": "1217754-1",
-    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588897361498148864",
-    "local_path": "components/sources/C305825.pdf",
-    "sha256": "90a06a32e8a4d28e2f15f2975a0b335a5f10c754b8fb364d29de5b3b1305b5fd",
-    "page_count": 1,
-    "retrieved_on": "2026-09-20",
-    "identity_source": "https://jlcpcb.com/partdetail/C305825"
-  },
   "C347462": {
     "manufacturer": "UMW(Youtai Semiconductor Co., Ltd.)",
     "mpn": "AO4409",

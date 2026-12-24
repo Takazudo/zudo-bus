@@ -78,6 +78,11 @@ jobs:
       - name: M3 fixing-envelope check
         run: /usr/bin/python3 scripts/check-mechanical.py zudo-bus.kicad_pcb
 
+      - name: Case-fit check for both zudo-case versions
+        run: |
+          /usr/bin/python3 scripts/check-case-fit.py
+          /usr/bin/python3 scripts/test-case-fit.py
+
       - name: Every-header electrical screens
         run: |
           /usr/bin/python3 scripts/test-power-budget.py
@@ -110,6 +115,7 @@ jobs:
           "$VERIFY_PY" scripts/test-jlcpcb.py manufacturing/jlcpcb/2026-09-20-r2 --archived
 
           "$VERIFY_PY" scripts/test-jlcpcb.py manufacturing/jlcpcb/2026-12-11-r3 --archived
+          "$VERIFY_PY" scripts/test-jlcpcb.py manufacturing/jlcpcb/2026-12-11-r4 --archived
 
       - name: Export the current design into a temporary folder
         run: |

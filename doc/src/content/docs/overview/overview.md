@@ -9,9 +9,9 @@ For the fitted topology and parts, use the [circuit diagrams](/docs/overview/cir
 ## System Architecture
 
 ```
-From PSU (FASTON or screw terminal)
+From PSU (screw terminals, left or right end)
    +12V in ──► Q1 reverse-polarity MOSFET ──► +12V rail ──┐
-   -12V in ──► Q2 reverse-polarity MOSFET ──► -12V rail ──┼──► 8 × 16-pin IDC headers
+   -12V in ──► Q2 reverse-polarity MOSFET ──► -12V rail ──┼──► 12 × 16-pin IDC headers
    +5V  in ──► Q3 reverse-polarity MOSFET ──► +5V rail ───┤
    GND ───────────────────────────────────────────────────┘
    (TVS, 10 uF, LED and test point on each protected rail)
@@ -21,21 +21,12 @@ Overcurrent protection is the zudo-pd source's per-rail protection; the bus has 
 
 ## Design Rationale
 
-### Dual Input Connectors
+### The Same Screw Terminals at Both Ends
 
-**FASTON terminals:**
-
-- Same connector as zudo-pd PSU output
-- Quick connect/disconnect
-- Industrial reliability
-- Requires one-side FASTON cables
-
-**Screw terminals:**
-
-- Easy to use with bare wire
-- No special cables needed
-- User-friendly for DIY builders
-- Good for permanent installations
+- Wire the supply to whichever end is closer. Feed one end only.
+- Bare wire is enough; no special cables or crimp tools are needed.
+- The FASTON tabs of r2–r4 were removed because they cost too much.
+- The unfed end is live. It can continue to a second board, which is so far only a [calculation](/docs/overview/power-budget/).
 
 ### +5V From the Supply Only
 

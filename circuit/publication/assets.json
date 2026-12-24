@@ -18,10 +18,6 @@
       "reason": "Offline board preview and reviewed assembly views. Geometry is illustrative."
     },
     {
-      "path": "assets/bus-preview/cover.png",
-      "reason": "Offline board preview and reviewed assembly views. Geometry is illustrative."
-    },
-    {
       "path": "assets/bus-preview/exploded.png",
       "reason": "Offline board preview and reviewed assembly views. Geometry is illustrative."
     },
@@ -154,6 +150,34 @@
       "reason": "Existing public site metadata, icon or project illustration retained for URL compatibility."
     },
     {
+      "path": "orders/2026-09-20-r2/ORDER-NOTES.txt",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-09-20-r2/bom.csv",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-09-20-r2/cpl.csv",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-09-20-r2/gerber-bottom.png",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-09-20-r2/gerber-top.png",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-09-20-r2/zudo-bus-gerbers.zip",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-09-20-r2/zudo-bus-order-2026-09-20-r2.zip",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
       "path": "orders/2026-09-20/ORDER-NOTES.txt",
       "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
     },
@@ -183,34 +207,6 @@
     },
     {
       "path": "orders/2026-09-20/zudo-bus-order-2026-09-20.zip",
-      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
-    },
-    {
-      "path": "orders/2026-09-20-r2/ORDER-NOTES.txt",
-      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
-    },
-    {
-      "path": "orders/2026-09-20-r2/bom.csv",
-      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
-    },
-    {
-      "path": "orders/2026-09-20-r2/cpl.csv",
-      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
-    },
-    {
-      "path": "orders/2026-09-20-r2/gerber-bottom.png",
-      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
-    },
-    {
-      "path": "orders/2026-09-20-r2/gerber-top.png",
-      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
-    },
-    {
-      "path": "orders/2026-09-20-r2/zudo-bus-gerbers.zip",
-      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
-    },
-    {
-      "path": "orders/2026-09-20-r2/zudo-bus-order-2026-09-20-r2.zip",
       "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
     },
     {
@@ -267,6 +263,34 @@
     },
     {
       "path": "orders/2026-12-11-r4/zudo-bus-order-2026-12-11-r4.zip",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-24-r5/ORDER-NOTES.txt",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-24-r5/bom.csv",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-24-r5/cpl.csv",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-24-r5/gerber-bottom.png",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-24-r5/gerber-top.png",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-24-r5/zudo-bus-gerbers.zip",
+      "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
+    },
+    {
+      "path": "orders/2026-12-24-r5/zudo-bus-order-2026-12-24-r5.zip",
       "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
     }
   ]

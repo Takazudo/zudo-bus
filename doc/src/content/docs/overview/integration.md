@@ -17,7 +17,7 @@ These findings describe r5 (2026-12-24). The r2 findings (1 A series rectifiers,
 | Both ends are live | The left and right terminals are the same raw input nets. The unfed end carries full rail voltage. | Cover the unused terminals. Check the polarity labels at both ends before wiring. |
 | Chained boards are a calculation | PD15 totals stay inside 200 mV with a 0.3 m link; PD20 totals do not. One source protection covers both boards. | Repeat the voltage-drop, startup and short-circuit rows on the pair. |
 | M3 fixing clearance | No copper lies under the washers. Between headers the plastic body is 4.05 mm from the hole centre against a 4.04 mm washer envelope. | Try the actual washers between fitted headers. |
-| Case clearance is calculated | The tightest gap is 2.5 mm, at one plug in the metal case, with an assumed plug size. | Check a real board and cables in both cases. See [case fit](case-fit.md). |
+| Case clearance is calculated | The tightest gap is 2.4 mm, at one plug in the metal case, with an assumed plug size. | Check a real board and cables in both cases. See [case fit](case-fit.md). |
 | Exact mechanical matches need prototypes                    | D5 follows its drawing; the screw-terminal drills stay 1.30 mm against 1.20 mm.                                                                                                                                                  | Check land fit, drill fit, polarity and solder joints on the first boards.                                                                     |
 
 ## Bench acceptance sequence

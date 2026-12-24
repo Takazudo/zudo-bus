@@ -30,10 +30,13 @@ def bounds(points):
 
 
 def part_points(fp):
-    """Corners of the Fab drawing and the pads, in board millimetres."""
+    """Corners of the body drawing and the pads, in board millimetres.
+
+    Silkscreen counts too: the C8465 footprint draws its body only there.
+    """
     points = []
     for item in fp.GraphicalItems():
-        if item.GetLayer() in (pcb.F_Fab, pcb.B_Fab) and item.GetClass() == 'PCB_SHAPE':
+        if item.GetLayer() in (pcb.F_Fab, pcb.B_Fab, pcb.F_SilkS, pcb.B_SilkS) and item.GetClass() == 'PCB_SHAPE':
             box = item.GetBoundingBox()
             points += [(box.GetLeft(), box.GetTop()), (box.GetRight(), box.GetBottom())]
     for pad in fp.Pads():

@@ -46,7 +46,7 @@ Copper stays 4.15 mm from every hole centre on both faces, outside the 4.04 mm w
 
 ## Check the case before ordering
 
-The board is sized for the 40HP zudo-case in its metal R15 and printed 5 mm versions. `checks/case-fit.json` holds the calculated clearances and `source/doc/src/content/docs/overview/case-fit.md` explains them. The closest case parts are the side walls at 3.2 mm. In the metal case the outer plug at the end furthest from the MOSFETs has only 17.5 mm between header mouth and floor bracket. Fit the board before the rail frame. Neither case has holes for it yet.
+The board is sized for the 40HP zudo-case in its metal R15 and printed 5 mm versions. `checks/case-fit.json` holds the calculated clearances and `source/doc/src/content/docs/overview/case-fit.md` explains them. The closest case parts are the side walls at 3.2 mm. In the metal case the outer plug at the end furthest from the MOSFETs has only 17.4 mm between header mouth and floor bracket. Fit the board before the rail frame. Neither case has holes for it yet.
 
 ## Passing file checks is not hardware qualification
 

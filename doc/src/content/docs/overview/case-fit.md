@@ -31,10 +31,10 @@ Two boards are placed in each case, one per row. Each is also checked turned by 
 | Board edge to side wall | 3.2 mm | 3.2 mm |
 | Screw terminal to side frame above | 6.4 mm | 6.4 mm |
 | Longest leads to case floor | 3.0 mm | 3.0 mm |
-| Closest plug to floor bracket | more than 3.2 mm | 2.5 mm |
+| Closest plug to floor bracket | more than 3.2 mm | 2.4 mm |
 | Between facing plugs of two boards | 79 mm | 23 mm |
 
-**The tightest place is one plug in the metal case.** It is the outward-facing plug nearest the end without MOSFETs: J112 or J106. There are 17.5 mm between its header mouth and the floor bracket. Use a low-profile IDC socket there, move the board towards the case centre, or leave that port empty.
+**The tightest place is one plug in the metal case.** It is the outward-facing plug nearest the end without MOSFETs: J112 or J106. There are 17.4 mm between its header mouth and the floor bracket. Use a low-profile IDC socket there, move the board towards the case centre, or leave that port empty.
 
 The check allows 28 × 15 mm for every plug, measured from the header mouth, and 15 mm for wires in front of each screw terminal. Measure your own cables, especially plugs with a strain relief. Ribbon that leaves upward is not modelled.
 

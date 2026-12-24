@@ -1,21 +1,15 @@
 ---
-title: "Current Status"
+title: 'Current Status'
 ---
 
-**r5 is under engineering review. Hold checkout.** Check the [order notes](/docs/overview/ordering/) for the current package and [physical acceptance issue](https://github.com/Takazudo/zudo-bus/issues/11) for supplier and bench evidence. The design takes regulated external +5 V only and supports twelve IDC outputs. Use one protected source.
+**r5 is the current design. It is under engineering review, so hold checkout.** No r5 order has been placed and no hardware has been bench tested.
 
-## Revision history
+r5 has twelve headers on a 220 × 42 mm board for the 40HP zudo-case, with the same screw terminals at both ends. It takes regulated external +5 V only. Use one protected source at one end.
 
-**2026-12-24: r5 prepared, not ordered.** Twelve headers on a 220 × 42 mm board for the 40HP zudo-case, with the same screw terminals at both ends. The FASTON tabs and their cover are gone.
+## What happens next
 
-**2026-12-11: r4 prepared, not ordered.** Same circuit as r3 with 2 oz copper in the job file and wider routing.
+- **Before an r5 order:** resolve the supplier checks in the [order notes](/docs/overview/ordering/).
+- **When boards arrive:** work through [bench acceptance](/docs/overview/bench-acceptance/) and record the evidence in [issue 11](https://github.com/Takazudo/zudo-bus/issues/11).
+- **r2 boards:** the order placed on 2026-09-20 is awaiting delivery. Read [earlier revisions](/docs/overview/earlier-revisions/) before mounting or powering one.
 
-**2026-12-11: r3 prepared, not ordered.** The power path is redesigned for the regulated zudo-pd outputs: a reverse-polarity MOSFET per rail, TVS and bulk capacitance after it, overcurrent protection left to the zudo-pd source, and no local +5 V mode. The original r3 job file specifies 35 µm copper even though the order notes require 70 µm. Do not order from the r3 archive.
-
-**2026-09-20: r2 JLCPCB order placed; awaiting fabrication and delivery.** Physical inspection and the [bench acceptance](/docs/overview/bench-acceptance/) matrix are next when the boards arrive.
-
-The [component catalog](/docs/components/) covers all 16 purchasing parts and 59 purchased placements. Four test points and twelve mounting holes are tracked as board features.
-
-No hardware has been bench tested. [Integration findings](/docs/overview/integration/) record the outstanding checks. See the [validation report](/docs/overview/validation/) for automated results and reproducible commands.
-
-Historical JLCPCB order snapshots describe older hardware and are not manufacturing files for this revision.
+The [component catalog](/docs/components/) covers all 16 purchasing parts and 59 placements. [Integration findings](/docs/overview/integration/) list the open design questions, and the [validation report](/docs/overview/validation/) gives the automated results.

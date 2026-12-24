@@ -4,7 +4,7 @@ title: Bill of Materials
 
 Generated from the fitted schematic and PCB. Component research, exact pin maps and open checks are in the [component catalog](/docs/components/).
 
-**16 purchasing parts / 59 purchased placements**, plus four fabricated test pads and twelve mounting holes. Hardware remains untested. Historical order snapshots are not manufacturing outputs for this revision.
+**16 purchasing parts / 59 purchased placements**, plus four fabricated test pads and twelve mounting holes. Hardware remains untested.
 
 | LCSC                                             | Manufacturer part | Quantity | References                                                                                                                                     |
 | ------------------------------------------------ | ----------------- | -------: | ---------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -27,11 +27,11 @@ Generated from the fitted schematic and PCB. Component research, exact pin maps 
 
 ## Assembly and additional items
 
-- J101–J112 use DEALON DW254P-2X8-L0 (C4749189), replacing C5383092 and the custom printed shrouds. JLCPCB lists wave-solder assembly; confirm the process against the manufacturer drawing before ordering.
+- J101–J112 use DEALON DW254P-2X8-L0 (C4749189), a shrouded right-angle header. JLCPCB lists wave-solder assembly; confirm the process against the manufacturer drawing before ordering.
 - P1/P2 (left end) and P7/P8 (right end) are the same through-hole screw terminal. Feed one end only. Agree the actual assembly service or hand-assembly scope with the vendor.
 - Cables, screws, standoffs and washers are not counted among fitted purchasing parts. Use insulating washers and verify both faces against the actual hardware.
 - The repository CSV is a purchasing inventory, not a released JLCPCB manufacturing package. Re-export and review Gerbers, drill files, BOM and placement files after resolving the [integration findings](/docs/overview/integration/).
 
-## Power path (r5)
+## Power path
 
-Each rail runs input terminal → reverse-polarity MOSFET (Q1 AO4407A, Q2 AO4468, Q3 AO4409) → protected rail with TVS (D1, D3, D5) and 10 µF (C1, C3, C4). Overcurrent protection is the zudo-pd source (PD15 PTCs, PD20 latched OC); the bus PTCs of the r3 draft, F1–F3, were dropped because their resistance broke the 0.20 V drop budget and their 2 A hold could not act first. The local AMS1117 +5 V mode, JP1, F4, U1, C2, the SM4007PL/SS14 diodes and the r2–r4 FASTON tabs P3–P6 are removed. R1–R2 are 2.2 kohm 0805 (C17520); R3 stays 1 kohm (C25623). No board current rating is inferred from component nominal ratings.
+Each rail runs input terminal → reverse-polarity MOSFET (Q1 AO4407A, Q2 AO4468, Q3 AO4409) → protected rail with TVS (D1, D3, D5) and 10 µF (C1, C3, C4). Overcurrent protection is the zudo-pd source (PD15 PTCs, PD20 latched OC); the bus has no fuse. R1–R2 are 2.2 kohm 0805 (C17520) and R3 is 1 kohm (C25623). No board current rating is inferred from component nominal ratings.

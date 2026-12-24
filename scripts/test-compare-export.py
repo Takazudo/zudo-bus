@@ -39,6 +39,8 @@ def main():
         ('stale-zipped-job', 'pcb/zudo-bus-gerbers.zip', stale_job),
         ('moved-copper', 'pcb/gerbers/zudo-bus-F_Cu.gtl', shift_first_flash),
         ('missing-layer', 'pcb/gerbers/zudo-bus-B_Mask.gbs', lambda d: None),
+        ('missing-document', 'source/doc/src/content/docs/overview/bench-acceptance.md', lambda d: None),
+        ('changed-records', 'source/components/review-notes.json', lambda d: d + b' '),
         ('bom-line', 'pcb/bom.csv', lambda d: d + b'X,Y,Z,C1\r\n'),
     ]
     failed = 0

@@ -29,6 +29,7 @@ GERBER_HEADER = re.compile(r'^(%TF\.(GenerationSoftware|CreationDate),.*|G04 Cre
 JOB_FIELDS = re.compile(r'^\s*"(Version|CreationDate)": .*$')
 NETLIST_HEADER = re.compile(r'^\s*<(source|date|tool)>.*</\1>$')
 TOOLING = re.compile(r'^source/(scripts/[^/]+|manufacturing/(requirements\.txt|README\.md|population\.json))$')
+DOCUMENTATION = re.compile(r'^source/doc/src/content/docs/overview/[^/]+\.md$')
 DOCUMENTED = {
     'checks/commands.log': 'interpreter, kicad-cli and absolute paths of the exporting machine',
     'checks/negative-tests.log': 'written by the negative-test step, not by the exporter',
@@ -65,7 +66,7 @@ def neutral_warnings(value):
 
 def manifest_view(data):
     value = json_without(data, MANIFEST_VOLATILE)
-    value['source_hashes'] = {k: v for k, v in value['source_hashes'].items() if not TOOLING.match('source/' + k)}
+    value['source_hashes'] = {k: v for k, v in value['source_hashes'].items() if not TOOLING.match('source/' + k) and not DOCUMENTATION.match('source/' + k)}
     return value
 
 
@@ -139,9 +140,11 @@ def compare(reference, candidate):
             results[name] = 'verified against loose members in each export' if same else 'MISMATCH: stale Gerber ZIP'
         elif a == b:
             results[name] = 'identical'
+        elif DOCUMENTATION.match(name):
+            results[name] = 'documentation: site page revised after the release, not design data'
         elif name == 'manifest.json':
             same = manifest_view(a) == manifest_view(b)
-            results[name] = 'normalized: git commit, KiCad version, refilled-board hash, tooling hashes' if same else 'MISMATCH'
+            results[name] = 'normalized: git commit, KiCad version, refilled-board hash, tooling and documentation hashes' if same else 'MISMATCH'
         elif name in ('checks/drc.json', 'checks/erc.json'):
             results[name] = 'normalized: date, KiCad version, source path' if report_view(a) == report_view(b) else 'MISMATCH'
         elif name == 'checks/independent-validation.json':

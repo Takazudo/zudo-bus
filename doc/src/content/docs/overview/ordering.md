@@ -1,5 +1,5 @@
 ---
-title: "Prototype order files"
+title: 'Prototype order files'
 ---
 
 **Hold checkout.** The r5 files are ready for a quotation and placement review. No r5 order has been placed.
@@ -12,13 +12,13 @@ Use the viewer to inspect both copper faces, find a reference or separate the pa
 
 [Download the complete r5 order bundle](/orders/2026-12-24-r5/zudo-bus-order-2026-12-24-r5.zip)
 
-## What changed in r5
+## What you are ordering
 
-- **Twelve headers instead of eight**, six facing each long edge.
-- **The same screw terminals at both ends.** The FASTON tabs are gone, and with them the resin cover and the two edge slots.
-- **220 × 42 mm instead of 203 × 39 mm**, sized to lie across the 40HP zudo-case. See [case fit](/docs/overview/case-fit/).
-- The highest modeled PD15 loss on +12 V falls from 109.2 to 59.1 mV at the left end. It is 73.9 mV at the right end.
-- The protection circuit is unchanged. Each rail feeds a reverse-polarity MOSFET, then a TVS and 10 µF capacitor. The supply provides all three regulated rails and overcurrent protection.
+- **Twelve headers**, six facing each long edge.
+- **The same screw terminals at both ends.** Feed one end only.
+- **220 × 42 mm**, sized to lie across the 40HP zudo-case. See [case fit](/docs/overview/case-fit/).
+- Each rail feeds a reverse-polarity MOSFET, then a TVS and 10 µF capacitor. The supply provides all three regulated rails and overcurrent protection.
+- The highest modeled PD15 bus loss is 59.1 mV fed from the left end and 73.9 mV fed from the right end, both on +12 V.
 
 ## Supported configurations
 
@@ -55,8 +55,6 @@ These images are rendered by an independent parser from the actual fabrication Z
 
 The package includes ERC/DRC and parity reports, raw exports, source snapshots, independent checks and SHA-256 checksums. File checks do not replace the vendor's DFM and placement review or the [bench acceptance checks](/docs/overview/bench-acceptance/).
 
-## Earlier packages stay available
+## Do not order an earlier package
 
-The eight-header [r4 package](/orders/2026-12-11-r4/zudo-bus-order-2026-12-11-r4.zip) was never ordered. The [r3 package](/orders/2026-12-11-r3/zudo-bus-order-2026-12-11-r3.zip) specified 35 µm copper in its job file despite the 2 oz order notes, so do not order it. Both use the FASTON tabs and the [resin cover](/docs/overview/faston-cover/).
-
-The September packages are kept unchanged for provenance. [2026-09-20-r2](/orders/2026-09-20-r2/zudo-bus-order-2026-09-20-r2.zip) is the corrected reference for the order placed on 2026-09-20 (U1 exported at 90° after a user-confirmed +180° correction). The original [2026-09-20](/orders/2026-09-20/zudo-bus-order-2026-09-20.zip) package is superseded. Neither should be used for a new order.
+r5 replaces every earlier package. Boards from the September r2 order are covered in [earlier revisions](/docs/overview/earlier-revisions/).

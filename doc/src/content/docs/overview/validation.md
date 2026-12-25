@@ -19,7 +19,7 @@ title: 'Design-file validation'
 | [Power budget](/docs/overview/power-budget/) (`power-budget.py`) | PD15 and PD20 stay within 200 mV of bus loss from either end                                                                                                                               |
 | Header pin map                                                   | All twelve headers: 1–2 −12 V, 3–8 GND, 9–10 +12 V, 11–12 +5 V, 13–14 CV, 15–16 GATE                                                                                                       |
 
-The r6 package was exported with KiCad 10.0.9. Its reports are in [`manufacturing/jlcpcb/2026-12-25-r6/checks`](https://github.com/Takazudo/zudo-bus/tree/main/manufacturing/jlcpcb/2026-12-25-r6/checks).
+The r6 package was exported with KiCad 10.0.9. Its reports are in [`manufacturing/jlcpcb/2026-12-25-r6b/checks`](https://github.com/Takazudo/zudo-bus/tree/main/manufacturing/jlcpcb/2026-12-25-r6b/checks).
 
 ## Repeatable checks
 

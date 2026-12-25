@@ -1,9 +1,10 @@
-# Use 2026-12-25-r6 for new orders
+# Use 2026-12-25-r6b for new orders
 
 Every other package here is a historical record and stays unchanged.
 
 | Package | Do not order because |
 | --- | --- |
+| `2026-12-25-r6` | The same circuit and parts, but the back logo sits at the top centre. The owner chose the right end instead. |
 | `2026-12-24-r5` | The CPL places Q1, Q2 and Q3 90° wrong. The parts would not match their pads. |
 | `2026-12-11-r4` | Same Q1–Q3 placement error. |
 | `2026-12-11-r3` | Same Q1–Q3 placement error. Its job file also specifies 35 µm copper. |

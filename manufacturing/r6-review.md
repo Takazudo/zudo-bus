@@ -10,7 +10,7 @@ Reviewed 2026-12-25 UTC. Two independent reviews of r5 found the netlist, pin ma
 - **Stricter project rules:** 0.16 mm track and gap, 0.254 mm ring, 0.15 mm silkscreen clearance, courtyards required.
 - **Header body corrected.** The drawing's 13.5 mm runs to the outer edge of the rear pin. The plastic therefore starts 3.74 mm from the nearest hole centre, so heads and washers between headers must stay at 6 mm or less.
 - **Silkscreen:** every fitted part and test point is labelled beside itself, clear of pads, holes and screw heads.
-- **Back artwork:** the Takazudo logo and "Takazudo Modular" in one horizontal lockup. Thin strokes are widened to 0.15 mm.
+- **Back artwork:** the Takazudo logo and "Takazudo Modular" stacked at the MOSFET end, centred between the header pads and the P1/P2 lettering. The first package, `2026-12-25-r6`, had them in one line at the top centre. Only this artwork changed in `2026-12-25-r6b`. Thin strokes are widened to 0.15 mm.
 
 ## Protection margins require measurements
 

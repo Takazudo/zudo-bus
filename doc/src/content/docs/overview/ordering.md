@@ -9,13 +9,13 @@ description: 'Every JLCPCB option for an r6 prototype order, on one page.'
 
 ## 1. Download three files
 
-| Upload             | File                                                               |
-| ------------------ | ------------------------------------------------------------------ |
-| PCB fabrication    | [Gerber and drill ZIP](/orders/2026-12-25-r6/zudo-bus-gerbers.zip) |
-| Assembly parts     | [BOM CSV](/orders/2026-12-25-r6/bom.csv)                           |
-| Assembly positions | [CPL CSV](/orders/2026-12-25-r6/cpl.csv)                           |
+| Upload             | File                                                                |
+| ------------------ | ------------------------------------------------------------------- |
+| PCB fabrication    | [Gerber and drill ZIP](/orders/2026-12-25-r6b/zudo-bus-gerbers.zip) |
+| Assembly parts     | [BOM CSV](/orders/2026-12-25-r6b/bom.csv)                           |
+| Assembly positions | [CPL CSV](/orders/2026-12-25-r6b/cpl.csv)                           |
 
-The [complete r6 bundle](/orders/2026-12-25-r6/zudo-bus-order-2026-12-25-r6.zip) adds sources, reports and [order notes](/orders/2026-12-25-r6/ORDER-NOTES.txt). It is for your records. Do not upload it.
+The [complete r6 bundle](/orders/2026-12-25-r6b/zudo-bus-order-2026-12-25-r6b.zip) adds sources, reports and [order notes](/orders/2026-12-25-r6b/ORDER-NOTES.txt). It is for your records. Do not upload it.
 
 ## 2. Choose the PCB options
 
@@ -82,9 +82,9 @@ If it sells out, BOOMELE C9142 is the fallback. Its pinout, pitch, body and key 
 
 An independent parser drew these from the fabrication ZIP.
 
-![Front of the r6 board from the Gerber files](/orders/2026-12-25-r6/gerber-top.png)
+![Front of the r6 board from the Gerber files](/orders/2026-12-25-r6b/gerber-top.png)
 
-![Back of the r6 board from the Gerber files, seen from below](/orders/2026-12-25-r6/gerber-bottom.png)
+![Back of the r6 board from the Gerber files, seen from below](/orders/2026-12-25-r6b/gerber-bottom.png)
 
 ## When the boards arrive
 

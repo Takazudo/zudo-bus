@@ -14,13 +14,13 @@ The board is a plain rectangle of **212 × 46 mm**, 1.6 mm thick. It is mounted 
 
 ![Back of the r7 board, drawn from the Gerber files](/orders/2026-12-25-r7/gerber-bottom.png)
 
-| On the back                                        | Meaning                                    |
-| -------------------------------------------------- | ------------------------------------------ |
-| Solid stripe with "-12V RED" at each header        | The red wire of the ribbon cable goes here |
+| On the back                                          | Meaning                                    |
+| ---------------------------------------------------- | ------------------------------------------ |
+| Solid stripe with "-12V RED" at each header          | The red wire of the ribbon cable goes here |
 | "-12V", "+12V", "+5V" beside the three light cutouts | The rail that the LED shows                |
-| GND, −12V, +5V, +12V at each terminal              | The wire that belongs there                |
-| J101–J112                                          | The header on the other side               |
-| "FEED ONE END ONLY"                                | The terminals at the other end are live    |
+| GND, −12V, +5V, +12V at each terminal                | The wire that belongs there                |
+| J101–J112                                            | The header on the other side               |
+| "FEED ONE END ONLY"                                  | The terminals at the other end are live    |
 
 The front carries the same stripe, voltages and terminal names, and the reference of every fitted part. The front stripe is interrupted by the header body. `-12V` and a triangle mark pin 1. `scripts/check-silkscreen.py` compares both faces with the netlist.
 

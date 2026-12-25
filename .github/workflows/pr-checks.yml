@@ -125,6 +125,7 @@ jobs:
           "$VERIFY_PY" scripts/test-jlcpcb.py manufacturing/jlcpcb/2026-12-11-r3 --archived
           "$VERIFY_PY" scripts/test-jlcpcb.py manufacturing/jlcpcb/2026-12-11-r4 --archived
           "$VERIFY_PY" scripts/test-jlcpcb.py manufacturing/jlcpcb/2026-12-24-r5 --archived
+          "$VERIFY_PY" scripts/test-jlcpcb.py manufacturing/jlcpcb/2026-12-25-r6 --archived
 
       - name: Export the current design into a temporary folder
         run: |

@@ -7,8 +7,8 @@ Run with KiCad's Python (pcbnew 10.x):
 
 Artwork comes from manufacturing/silkscreen/*.svg, taken from the header of takazudomodular.com.
 Every existing back-silkscreen polygon is replaced, so the command can be repeated. Ink thinner
-than the JLCPCB 0.15 mm minimum is thickened where it stands. The wordmark is drawn larger, relative
-to the logo, than on the site so that it stays readable on the board.
+than the JLCPCB 0.15 mm minimum is thickened where it stands. The wordmark is split into two lines
+under the logo and drawn larger, relative to it, than on the site so that it stays readable.
 KiCad rewrites the .kicad_pro next to the board on save: restore that file from git afterwards.
 """
 import argparse
@@ -26,12 +26,15 @@ ART = ROOT / 'manufacturing/silkscreen'
 MIN_INK = 0.15
 MIN_ISLAND = 0.02  # mm2, one 0.15 mm dot
 PIXEL = 0.01
-LOGO_HEIGHT = 9.9
-CAP_HEIGHT = 3.0
+LOGO_HEIGHT = 14.0
+CAP_HEIGHT = 2.6
+CAP_TOP, BASELINE = 583, 2127  # of the wordmark, in its own units
 GROUP = 'Takazudo Modular lockup'
-# Free strip between the top edge and the header pins, in board millimetres.
-CENTRE = (110.0, 3.81)
-GAP = 2.5
+# The free area at the MOSFET end, between the header pads and the P1/P2 lettering. The lockup is centred
+# there, so both side margins are equal. The heights keep all ink off the via holes.
+FREE_X = (11.05, 33.21)
+LOGO_TOP = 9.6
+LINE_TOPS = (24.6, 28.7)
 ERROR = pcb.FromMM(0.005)
 CORNERS = pcb.CORNER_STRATEGY_ROUND_ALL_CORNERS
 
@@ -104,6 +107,17 @@ def read(name):
     paths = [q for e in root.iter() if e.tag.endswith('}path') for q in subpaths(e.attrib['d'])]
     xs, ys = zip(*[p for path in paths for p in path])
     return paths, (min(xs), min(ys), max(xs), max(ys))
+
+
+def two_lines(paths):
+    """Split the wordmark at its widest gap, the space between the two words."""
+    spans = sorted((min(x for x, _ in path), max(x for x, _ in path)) for path in paths)
+    end, widest, cut = spans[0][1], 0, 0
+    for left, right in spans[1:]:
+        if left - end > widest:
+            widest, cut = left - end, (left + end) / 2
+        end = max(end, right)
+    return [[path for path in paths if (path[0][0] < cut) == first] for first in (True, False)]
 
 
 def shape(paths, place):
@@ -214,27 +228,29 @@ def main():
     parser.add_argument('board', type=Path)
     args = parser.parse_args()
     board = pcb.LoadBoard(str(args.board))
-    for group in list(board.Groups()):
-        if group.GetName() == GROUP:
-            board.Delete(group)
-    for item in list(board.GetDrawings()):
-        if item.GetLayer() == pcb.B_SilkS and item.GetClass() == 'PCB_SHAPE' and item.GetShape() == pcb.SHAPE_T_POLY:
-            board.Delete(item)
+    # Keep references to removed items: pcbnew aborts when Python frees them while the board still lives.
+    removed = [i for i in board.GetDrawings() if i.GetLayer() == pcb.B_SilkS
+               and i.GetClass() == 'PCB_SHAPE' and i.GetShape() == pcb.SHAPE_T_POLY]
+    groups = [g for g in board.Groups() if g.GetName() == GROUP]
+    for group in groups:
+        group.RemoveAll()
+    for item in groups + removed:
+        board.Remove(item)
 
     logo, a = read('takazudo-logo.svg')
-    word, w = read('takazudo-modular-wordmark.svg')
-    # The capital M alone gives the cap height: the first letter T is 583-2127 in font units.
-    logo_scale, word_scale = LOGO_HEIGHT / (a[3] - a[1]), CAP_HEIGHT / (2127 - 583)
-    logo_width, word_width = (a[2] - a[0]) * logo_scale, (w[2] - w[0]) * word_scale
-    left = -(logo_width + GAP + word_width) / 2
+    word, _ = read('takazudo-modular-wordmark.svg')
+    logo_scale, word_scale = LOGO_HEIGHT / (a[3] - a[1]), CAP_HEIGHT / (BASELINE - CAP_TOP)
 
     def on_back(u, v):
-        return CENTRE[0] - u, CENTRE[1] + v  # The back is seen mirrored in X.
+        return -u, v  # The back is seen mirrored in X.
 
-    ink = shape(logo, lambda p: on_back(left + (p[0] - a[0]) * logo_scale, (p[1] - (a[1] + a[3]) / 2) * logo_scale))
-    ink = thicken(ink)
-    ink.BooleanAdd(shape(word, lambda p: on_back(left + logo_width + GAP + (p[0] - w[0]) * word_scale,
-                                               (p[1] - (583 + 2127) / 2) * word_scale)))
+    ink = thicken(shape(logo, lambda p: on_back((p[0] - (a[0] + a[2]) / 2) * logo_scale, LOGO_TOP + (p[1] - a[1]) * logo_scale)))
+    for line, top in zip(two_lines(word), LINE_TOPS, strict=True):
+        xs = [x for path in line for x, _ in path]
+        middle = (min(xs) + max(xs)) / 2
+        ink.BooleanAdd(shape(line, lambda p: on_back((p[0] - middle) * word_scale, top + (p[1] - CAP_TOP) * word_scale)))
+    box = ink.BBox()
+    ink.Move(pcb.VECTOR2I(pcb.FromMM(sum(FREE_X) / 2) - (box.GetLeft() + box.GetRight()) // 2, 0))
     group = draw(board, ink)
     box = group.GetBoundingBox()
     pcb.SaveBoard(str(args.board), board)

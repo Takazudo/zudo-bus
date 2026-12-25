@@ -1,6 +1,6 @@
 # r6 is ready to order as a prototype
 
-The r6 package (2026-12-25) is the only one to use for a new order: twelve headers, 220 × 46 mm, the same screw terminals at both ends. Follow the [order notes](ORDER-NOTES.md). The [design and supplier review](r6-review.md) lists what was closed on paper. No r6 order has been placed. Physical evidence is tracked in [issue 11](https://github.com/Takazudo/zudo-bus/issues/11).
+The r6 package `2026-12-25-r6b` is the only one to use for a new order: twelve headers, 220 × 46 mm, the same screw terminals at both ends. Follow the [order notes](ORDER-NOTES.md). The [design and supplier review](r6-review.md) lists what was closed on paper. No r6 order has been placed. Physical evidence is tracked in [issue 11](https://github.com/Takazudo/zudo-bus/issues/11).
 
 ## r3, r4 and r5: do not order
 

@@ -1,7 +1,7 @@
 {
   "description": "Reviewed assembly population for JLCPCB exports. Update 'current' together with components/bom.csv when a reviewed revision changes the fitted parts or board-only features. Archived packages keep the population they were released with. 'reference_package' names the archived package that a clean export of the current design must reproduce (scripts/compare-export.py); set it to null while the design differs from every archived package. 'outline_mm' is the routed board size and 'outline_origin_mm' its upper-left corner in KiCad coordinates, [0, 0] when absent. 'slotted_edge_and_cover' marks the r2-r4 boards with two right-edge slots and a resin FASTON cover. 'handoff_checks' is false for packages released before the 2 oz stackup and bundle-link checks existed. 'cpl_rotations' lists CPL angles that must appear in the export, as an independent regression check on jlcpcb-rotation-corrections.json.",
   "current": {
-    "reference_package": "2026-12-25-r6",
+    "reference_package": "2026-12-25-r6b",
     "fitted_parts": 59,
     "bom_lines": 16,
     "outline_mm": [220, 46],
@@ -61,6 +61,18 @@
       "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "H11", "H12", "TP1", "TP2", "TP3", "TP6"],
       "handoff_sha256": "41ab574306ae07f334c89e2d51d3649fd013ea07b3d2ad7458b5de5260c5830c",
       "board_sha256": "fda7d69d27fcd0296c4f07fe7d148da82c62e2da502958362d9f6b8f2efda321"
+    },
+    "2026-12-25-r6": {
+      "fitted_parts": 59,
+      "bom_lines": 16,
+      "outline_mm": [220, 46],
+      "outline_origin_mm": [0, -2],
+      "slotted_edge_and_cover": false,
+      "handoff_checks": true,
+      "cpl_rotations": { "Q1": 180, "Q2": 0, "Q3": 180 },
+      "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "H11", "H12", "TP1", "TP2", "TP3", "TP6"],
+      "handoff_sha256": "9f668cf88eb9bf929edf6b32d6290d09650aea8cf630812a8facbe6a9b5dae51",
+      "board_sha256": "b2a658bda4bcc34a80b22ba9e40837b081c22ca8724481db71cf5b55a23cb1d0"
     }
   }
 }

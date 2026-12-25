@@ -50,31 +50,31 @@
       "reason": "Open Graph and Twitter social card for the standalone documentation site."
     },
     {
-      "path": "orders/2026-12-25-r6/ORDER-NOTES.txt",
+      "path": "orders/2026-12-25-r6b/ORDER-NOTES.txt",
       "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
     },
     {
-      "path": "orders/2026-12-25-r6/bom.csv",
+      "path": "orders/2026-12-25-r6b/bom.csv",
       "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
     },
     {
-      "path": "orders/2026-12-25-r6/cpl.csv",
+      "path": "orders/2026-12-25-r6b/cpl.csv",
       "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
     },
     {
-      "path": "orders/2026-12-25-r6/gerber-bottom.png",
+      "path": "orders/2026-12-25-r6b/gerber-bottom.png",
       "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
     },
     {
-      "path": "orders/2026-12-25-r6/gerber-top.png",
+      "path": "orders/2026-12-25-r6b/gerber-top.png",
       "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
     },
     {
-      "path": "orders/2026-12-25-r6/zudo-bus-gerbers.zip",
+      "path": "orders/2026-12-25-r6b/zudo-bus-gerbers.zip",
       "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
     },
     {
-      "path": "orders/2026-12-25-r6/zudo-bus-order-2026-12-25-r6.zip",
+      "path": "orders/2026-12-25-r6b/zudo-bus-order-2026-12-25-r6b.zip",
       "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
     }
   ]

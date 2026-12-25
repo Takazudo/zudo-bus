@@ -266,9 +266,9 @@ try {
     "bom.csv",
     "cpl.csv",
     "zudo-bus-gerbers.zip",
-    "zudo-bus-order-2026-12-25-r7.zip",
+    "zudo-bus-order-2026-12-25-r7b.zip",
   ])
-    assert(report.downloads["orders/2026-12-25-r7/" + file], file);
+    assert(report.downloads["orders/2026-12-25-r7b/" + file], file);
   assert.deepEqual(report.errors, []);
   console.log(
     "Passed",

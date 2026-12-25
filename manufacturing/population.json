@@ -1,7 +1,7 @@
 {
   "description": "Reviewed assembly population for JLCPCB exports. Update 'current' together with components/bom.csv when a reviewed revision changes the fitted parts or board-only features. Archived packages keep the population they were released with. 'reference_package' names the archived package that a clean export of the current design must reproduce (scripts/compare-export.py); set it to null while the design differs from every archived package. 'outline_mm' is the routed board size and 'outline_origin_mm' its upper-left corner in KiCad coordinates, [0, 0] when absent. 'slotted_edge_and_cover' marks the r2-r4 boards with two right-edge slots and a resin FASTON cover. 'handoff_checks' is false for packages released before the 2 oz stackup and bundle-link checks existed. 'cpl_rotations' lists CPL angles that must appear in the export, as an independent regression check on jlcpcb-rotation-corrections.json.",
   "current": {
-    "reference_package": "2026-12-25-r7",
+    "reference_package": "2026-12-25-r7b",
     "fitted_parts": 59,
     "bom_lines": 16,
     "outline_mm": [212, 46],
@@ -85,6 +85,18 @@
       "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "H11", "H12", "TP1", "TP2", "TP3", "TP6"],
       "handoff_sha256": "a5738705ef33258d125028c5006a590e318986ea56ab81998e366d88fdb2162c",
       "board_sha256": "9c3f98e231b5497fc867aafbff601b2f04558a0b6cc64e40449e53cc7473f33a"
+    },
+    "2026-12-25-r7": {
+      "fitted_parts": 59,
+      "bom_lines": 16,
+      "outline_mm": [212, 46],
+      "outline_origin_mm": [0, -2],
+      "slotted_edge_and_cover": false,
+      "handoff_checks": true,
+      "cpl_rotations": { "Q1": 180, "Q2": 0, "Q3": 180 },
+      "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "H11", "H12", "TP1", "TP2", "TP3", "TP6"],
+      "handoff_sha256": "8c01732142a27aa799fd6c33d8968844d90c30a94d6c5804e96da532f65c73a4",
+      "board_sha256": "5e1307ab60dea43a95da807ea075c41943d3427f0a2f871c5e2add389264ce0c"
     }
   }
 }

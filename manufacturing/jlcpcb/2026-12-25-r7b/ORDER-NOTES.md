@@ -1,6 +1,6 @@
 # Prototype order notes r7
 
-zudo-bus r7 distributes three regulated rails from a zudo-pd supply to twelve Eurorack headers. This package (`2026-12-25-r7`) is ready for a **prototype order**. No supplier question has to be answered before checkout, but check the placement preview while you order. **No r7 order has been placed and no board has been tested.**
+zudo-bus r7 distributes three regulated rails from a zudo-pd supply to twelve Eurorack headers. This package (`2026-12-25-r7b`) is ready for a **prototype order**. No supplier question has to be answered before checkout, but check the placement preview while you order. **No r7 order has been placed and no board has been tested.**
 
 ## Never order an older package
 

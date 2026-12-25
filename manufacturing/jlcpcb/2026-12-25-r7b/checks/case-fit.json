@@ -1,0 +1,186 @@
+{
+  "board_mm": [
+    212.0,
+    46.0
+  ],
+  "volumes": 152,
+  "cases": {
+    "board alone": {
+      "legs": {
+        "parts": [
+          0.395,
+          "H10 leg pole",
+          "J111"
+        ]
+      }
+    },
+    "printed-5mm": {
+      "y=+76": {
+        "side_parts": [
+          5.7,
+          "H1 leg base",
+          "right wall"
+        ],
+        "floor": [
+          3.8,
+          "P1",
+          "floor"
+        ],
+        "side_frame": [
+          4.4,
+          "H1 screw head",
+          "side frame"
+        ]
+      },
+      "y=-76": {
+        "side_parts": [
+          5.7,
+          "H1 leg base",
+          "right wall"
+        ],
+        "floor": [
+          3.8,
+          "P1",
+          "floor"
+        ],
+        "side_frame": [
+          4.4,
+          "H1 screw head",
+          "side frame"
+        ]
+      },
+      "between boards": {
+        "other_board": [
+          79.41,
+          "J101 plug",
+          "J107 plug"
+        ]
+      },
+      "y=+76 turned": {
+        "side_parts": [
+          5.7,
+          "H1 leg base",
+          "left wall"
+        ],
+        "floor": [
+          3.8,
+          "P1",
+          "floor"
+        ],
+        "side_frame": [
+          4.4,
+          "H1 screw head",
+          "side frame"
+        ]
+      },
+      "y=-76 turned": {
+        "side_parts": [
+          5.7,
+          "H1 leg base",
+          "left wall"
+        ],
+        "floor": [
+          3.8,
+          "P1",
+          "floor"
+        ],
+        "side_frame": [
+          4.4,
+          "H1 screw head",
+          "side frame"
+        ]
+      },
+      "between boards turned": {
+        "other_board": [
+          79.41,
+          "J107 plug",
+          "J101 plug"
+        ]
+      }
+    },
+    "metal-r15": {
+      "y=+48": {
+        "side_parts": [
+          2.705,
+          "J112 plug",
+          "floor bracket (-1x, +1y)"
+        ],
+        "floor": [
+          3.8,
+          "P1",
+          "floor"
+        ],
+        "side_frame": [
+          4.4,
+          "H1 screw head",
+          "side frame"
+        ]
+      },
+      "y=-48": {
+        "side_parts": [
+          2.705,
+          "J106 plug",
+          "floor bracket (-1x, -1y)"
+        ],
+        "floor": [
+          3.8,
+          "P1",
+          "floor"
+        ],
+        "side_frame": [
+          4.4,
+          "H1 screw head",
+          "side frame"
+        ]
+      },
+      "between boards": {
+        "other_board": [
+          23.41,
+          "J101 plug",
+          "J107 plug"
+        ]
+      },
+      "y=+48 turned": {
+        "side_parts": [
+          2.705,
+          "J106 plug",
+          "floor bracket (+1x, +1y)"
+        ],
+        "floor": [
+          3.8,
+          "P1",
+          "floor"
+        ],
+        "side_frame": [
+          4.4,
+          "H1 screw head",
+          "side frame"
+        ]
+      },
+      "y=-48 turned": {
+        "side_parts": [
+          2.705,
+          "J112 plug",
+          "floor bracket (+1x, -1y)"
+        ],
+        "floor": [
+          3.8,
+          "P1",
+          "floor"
+        ],
+        "side_frame": [
+          4.4,
+          "H1 screw head",
+          "side frame"
+        ]
+      },
+      "between boards turned": {
+        "other_board": [
+          23.41,
+          "J107 plug",
+          "J101 plug"
+        ]
+      }
+    }
+  }
+}

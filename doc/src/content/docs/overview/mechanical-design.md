@@ -12,7 +12,7 @@ The board is a plain rectangle of **212 × 46 mm**, 1.6 mm thick. It is mounted 
 
 ## Read the board from the back
 
-![Back of the r7 board, drawn from the Gerber files](/orders/2026-12-25-r7/gerber-bottom.png)
+![Back of the r7 board, drawn from the Gerber files](/orders/2026-12-25-r7b/gerber-bottom.png)
 
 | On the back                                          | Meaning                                    |
 | ---------------------------------------------------- | ------------------------------------------ |

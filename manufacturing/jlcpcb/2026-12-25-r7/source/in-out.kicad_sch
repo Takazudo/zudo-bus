@@ -5,7 +5,7 @@
 	(uuid "5401d079-8f73-4b17-93d8-b595babaf32b")
 	(paper "A4")
 	(lib_symbols
-		(symbol "0805W8J0102T5E_1"
+		(symbol "0805W8F3300T5E_1"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -17,7 +17,7 @@
 					)
 				)
 			)
-			(property "Value" "0805W8J0102T5E"
+			(property "Value" "0805W8F3300T5E"
 				(at 0 -5.08 0)
 				(effects
 					(font
@@ -34,7 +34,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1KR-102-5_C25623.html"
+			(property "Datasheet" "https://www.lcsc.com/product-detail/C17630.html"
 				(at 0 -10.16 0)
 				(effects
 					(font
@@ -52,7 +52,7 @@
 					(hide yes)
 				)
 			)
-			(property "LCSC Part" "C25623"
+			(property "LCSC Part" "C17630"
 				(at 0 -12.7 0)
 				(effects
 					(font
@@ -61,7 +61,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "0805W8J0102T5E_1_0_1"
+			(symbol "0805W8F3300T5E_1_0_1"
 				(rectangle
 					(start -2.54 1.02)
 					(end 2.54 -1.02)
@@ -74,7 +74,7 @@
 					)
 				)
 			)
-			(symbol "0805W8J0102T5E_1_1_1"
+			(symbol "0805W8F3300T5E_1_1_1"
 				(pin passive line
 					(at -5.08 0 0)
 					(length 2.54)
@@ -4333,8 +4333,8 @@
 		)
 	)
 	(symbol
-		(lib_name "0805W8J0102T5E_1")
-		(lib_id "zudo-bus:0805W8J0102T5E")
+		(lib_name "0805W8F3300T5E_1")
+		(lib_id "zudo-bus:0805W8F3300T5E")
 		(at 199.39 58.42 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4351,7 +4351,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "330"
 			(at 199.39 54.61 0)
 			(effects
 				(font
@@ -4368,7 +4368,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1KR-102-5_C25623.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C17630.html"
 			(at 199.39 68.58 0)
 			(effects
 				(font
@@ -4386,7 +4386,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part" "C25623"
+		(property "LCSC Part" "C17630"
 			(at 199.39 71.12 0)
 			(effects
 				(font

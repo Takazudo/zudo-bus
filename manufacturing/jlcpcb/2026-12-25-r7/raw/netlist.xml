@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-25-r7/source/zudo-bus.kicad_sch</source>
-    <date>2026-12-25T18:49:26</date>
+    <date>2026-12-25T19:06:30</date>
     <tool>Eeschema 10.0.9-10.0.9~ubuntu24.04.1</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -560,17 +560,17 @@
       </units>
     </comp>
     <comp ref="R3">
-      <value>1k</value>
+      <value>330</value>
       <footprint>easyeda2kicad:R0805</footprint>
-      <datasheet>https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1KR-102-5_C25623.html</datasheet>
+      <datasheet>https://www.lcsc.com/product-detail/C17630.html</datasheet>
       <fields>
-        <field name="LCSC Part">C25623</field>
+        <field name="LCSC Part">C17630</field>
         <field name="Footprint">easyeda2kicad:R0805</field>
-        <field name="Datasheet">https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1KR-102-5_C25623.html</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C17630.html</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="" part="0805W8J0102T5E_1" description=""/>
-      <property name="LCSC Part" value="C25623"/>
+      <libsource lib="" part="0805W8F3300T5E_1" description=""/>
+      <property name="LCSC Part" value="C17630"/>
       <property name="Sheetname" value="in-out"/>
       <property name="Sheetfile" value="in-out.kicad_sch"/>
       <sheetpath names="/in-out/" tstamps="/fe2b7cfb-b823-4b77-a106-9cc058484f8e/"/>
@@ -1828,15 +1828,15 @@
     </comp>
   </components>
   <libparts>
-    <libpart lib="" part="0805W8J0102T5E_1">
-      <docs>https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1KR-102-5_C25623.html</docs>
+    <libpart lib="" part="0805W8F3300T5E_1">
+      <docs>https://www.lcsc.com/product-detail/C17630.html</docs>
       <fields>
         <field name="Reference">R</field>
-        <field name="Value">0805W8J0102T5E</field>
+        <field name="Value">0805W8F3300T5E</field>
         <field name="Footprint">easyeda2kicad:R0805</field>
-        <field name="Datasheet">https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1KR-102-5_C25623.html</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C17630.html</field>
         <field name="Description"/>
-        <field name="LCSC Part">C25623</field>
+        <field name="LCSC Part">C17630</field>
       </fields>
       <pins>
         <pin num="1" name="1" type="passive"/>

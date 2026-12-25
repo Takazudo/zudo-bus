@@ -55,15 +55,15 @@ View the board from the top with P1 and P2 at the left. Correct a wrong part in 
 | Q1, Q3 | Pin 1 at the **upper right**. Leads point up and down. | Pin 1 in any other corner, or leads pointing left and right |
 | Q2 | Pin 1 at the **lower left**. Leads point up and down. | Pin 1 in any other corner, or leads pointing left and right |
 | D9 | Cathode band on the **left** | Band on the right |
-| LED1, LED2 | Cathode towards the **top** edge, lens down in the slot | Cathode towards the board centre, or lens up |
-| LED3 | Cathode towards the **board centre**, lens down in the slot | Cathode towards the top edge, or lens up |
+| LED1, LED2 | Cathode towards the **top** edge, lens down in the cutout | Cathode towards the board centre, or lens up |
+| LED3 | Cathode towards the **board centre**, lens down in the cutout | Cathode towards the top edge, or lens up |
 | J101–J106 | Open mouth towards the **bottom** edge | Mouth towards the board centre |
 | J107–J112 | Open mouth towards the **top** edge | Mouth towards the board centre |
 | P1, P7 | Wire entries towards the **top** edge | Entries towards the board centre |
 | P2, P8 | Wire entries towards the **bottom** edge | Entries towards the board centre |
 | D1, D3, D5 | Either way round | Off the pads |
 
-The LEDs are reverse-mount parts. Each sits over a 2.0 × 2.5 mm slot without plating and shines through it. If JLCPCB asks about the slots, they are intended.
+The LEDs are reverse-mount parts. Each sits over a 2.0 × 2.5 mm cutout in the board and shines through it. If JLCPCB asks about the three cutouts, they are intended.
 
 Resistors and capacitors have no polarity. Check only that they sit on their pads.
 

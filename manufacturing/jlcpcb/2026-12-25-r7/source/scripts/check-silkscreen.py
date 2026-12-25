@@ -188,11 +188,11 @@ def led_problems(board, parts):
     problems = []
     _, top, _, bottom = edge_box(board)
     for ref in sorted(r for r in parts if r.startswith('LED')):
-        openings = [p for p in parts[ref].Pads() if p.GetAttribute() == pcb.PAD_ATTRIB_NPTH]
-        if len(openings) != 1:
+        cutout = [g.GetBoundingBox() for g in parts[ref].GraphicalItems() if g.GetLayer() == pcb.Edge_Cuts]
+        if not cutout:
             problems.append(f'{ref}: no light opening through the board')
             continue
-        y = pcb.ToMM(openings[0].GetPosition().y)
+        y = pcb.ToMM(min(c.GetTop() for c in cutout) + max(c.GetBottom() for c in cutout)) / 2
         if min(y - top, bottom - y) > LED_EDGE_LIMIT:
             problems.append(f'{ref}: light opening is {min(y - top, bottom - y):.2f} mm from the nearest long edge')
         rail = next(r for r in (rail_of(p.GetNetname()) for p in parts[ref].Pads()) if r in RAILS and r != 'GND')

@@ -15,7 +15,7 @@
       "c15850",
       "c16072",
       "c17520",
-      "c25623",
+      "c17630",
       "c25804",
       "c260889",
       "c347462",
@@ -38,7 +38,7 @@
       "src-c15850",
       "src-c16072",
       "src-c17520",
-      "src-c25623",
+      "src-c17630",
       "src-c25804",
       "src-c260889",
       "src-c347462",
@@ -689,8 +689,8 @@
       "reason": "ABSOLUTE_HTTP_URL"
     },
     {
-      "sourceId": "src-c25623",
-      "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588882091857612800",
+      "sourceId": "src-c17630",
+      "url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17630",
       "decision": "ALLOW",
       "reason": "ABSOLUTE_HTTP_URL"
     },

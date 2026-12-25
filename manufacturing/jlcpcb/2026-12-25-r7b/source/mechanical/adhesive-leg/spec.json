@@ -1,0 +1,18 @@
+{
+  "source": "https://github.com/Takazudo/zudo-pd/tree/ea94388/3dp-files/adhesive-leg",
+  "units": "mm",
+  "origin": "Pole axis at X0 Y0, adhesive face at Z0, PCB seat at Z18",
+  "seat_height_mm": 18.0,
+  "base": { "width_mm": 14.0, "depth_mm": 14.0, "thickness_mm": 2.0, "corner_radius_mm": 2.0 },
+  "pole": { "diameter_mm": 7.0, "root_fillet_radius_mm": 2.0 },
+  "screw_bore": { "reference": "reference-bore.json", "blind_depth_mm": 4.5 },
+  "plate": { "columns": 4, "rows": 3, "pitch_mm": 19.0 },
+  "assembly": {
+    "quantity": 12,
+    "board_thickness_mm": 1.6,
+    "screws": [
+      { "name": "M3 x 5 mm", "length_mm": 5, "washer_mm": 0 },
+      { "name": "M3 x 6 mm with a washer at least 0.5 mm thick", "length_mm": 6, "washer_mm": 0.5 }
+    ]
+  }
+}

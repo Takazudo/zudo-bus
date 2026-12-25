@@ -1,0 +1,40 @@
+{
+  "source": "zudo-case CAD at commit baf58f4, nominal dimensions in mm. Origin at the case centre: X across the 40HP width, Y depth, Z up from the table.",
+  "assumptions": {
+    "plug": "Mated 16-pin IDC socket with folded ribbon: 28 mm wide, 15 mm beyond the header mouth. Not measured on a purchased cable.",
+    "wire": "Straight wire end and bend start: 15 mm beyond the screw-terminal face. Not measured.",
+    "leads": "Through-hole leads reach 3 mm out of the back of the PCB. The drawings give 2.9 mm for C8465 and 1.4 mm for C4749189 through 1.6 mm FR4.",
+    "screw": "Head of the M3 leg screw: 6 mm wide, 3 mm high. This covers pan, button and socket heads.",
+    "tape": "Adhesive tape under the legs: 0 to 1 mm when compressed. Not measured.",
+    "terminal": "C8465 is 14.0 mm high with +0.2 mm tolerance."
+  },
+  "plug_mm": { "width": 28, "reach": 15 },
+  "wire_reach_mm": 15,
+  "lead_above_mm": 3,
+  "screw_head_mm": { "diameter": 6, "height": 3 },
+  "tape_max_mm": 1,
+  "part_height_mm": { "C4749189": 9, "C8465": 14.2 },
+  "default_height_mm": 2,
+  "cases": {
+    "printed-5mm": {
+      "inner_width": 226.4,
+      "floor_top_z": 5,
+      "side_frame_bottom_z": 33,
+      "board_centres_y": [76, -76],
+      "obstacles": [
+        { "name": "inner floor bracket", "min_abs_x": 92.2, "abs_y": [17, 33] },
+        { "name": "outer floor bracket", "min_abs_x": 92.2, "abs_y": [118.5, 134.5] }
+      ]
+    },
+    "metal-r15": {
+      "inner_width": 226.4,
+      "floor_top_z": 1.5,
+      "side_frame_bottom_z": 29.5,
+      "board_centres_y": [48, -48],
+      "obstacles": [
+        { "name": "floor bracket", "min_abs_x": 92.2, "abs_y": [87, 103] },
+        { "name": "centre nut", "min_abs_x": 109.2, "abs_y": [0, 4.6], "z": [13.5, 21.5] }
+      ]
+    }
+  }
+}

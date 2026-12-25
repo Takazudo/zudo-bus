@@ -17,7 +17,7 @@ The board is a plain rectangle of **212 × 46 mm**, 1.6 mm thick. It is mounted 
 | On the back                                        | Meaning                                    |
 | -------------------------------------------------- | ------------------------------------------ |
 | Solid stripe with "-12V RED" at each header        | The red wire of the ribbon cable goes here |
-| "-12V", "+12V", "+5V" beside the three light slots | The rail that the LED shows                |
+| "-12V", "+12V", "+5V" beside the three light cutouts | The rail that the LED shows                |
 | GND, −12V, +5V, +12V at each terminal              | The wire that belongs there                |
 | J101–J112                                          | The header on the other side               |
 | "FEED ONE END ONLY"                                | The terminals at the other end are live    |
@@ -26,9 +26,9 @@ The front carries the same stripe, voltages and terminal names, and the referenc
 
 ## The LEDs shine through the board
 
-LED1 to LED3 are reverse-mount parts from Lite-On, the LTST-C230 series. They are soldered on the component side, and their lenses point into slots of 2.0 × 2.5 mm. The light leaves on the back, 3.6 mm from the board edge. Copper and solder mask are kept away from the slots. How bright the light looks in a lit room has not been tested.
+LED1 to LED3 are reverse-mount parts from Lite-On, the LTST-C230 series. They are soldered on the component side, and their lenses point into milled cutouts of 2.0 × 2.5 mm. The light leaves on the back, 3.6 mm from the board edge. Copper and solder mask are kept away from the cutouts. How bright the light looks in a lit room has not been tested.
 
-KiCad treats a slot as a board edge. `zudo-bus.kicad_dru` therefore allows 0.25 mm of copper clearance at these three slots only. JLCPCB asks for 0.2 mm, and for slots at least 1.0 mm wide.
+The cutouts are part of the board edge. `zudo-bus.kicad_dru` allows 0.25 mm of copper clearance at these three cutouts only. JLCPCB asks for 0.2 mm. The corners have a 0.5 mm radius, so a 1.0 mm router bit can cut them and the lens still clears them by 0.24 mm.
 
 ## What limits the length
 

@@ -18,27 +18,29 @@
     1,
     2,
     3,
+    5,
     6
   ],
   "facts": [
     "Lite-On LTST-C230TBKT: blue (InGaN), clear lens, 130 degree viewing angle, 28-112 mcd at 20 mA.",
-    "Reverse mount: the pads are on the lens side of the 3.2 x 1.6 mm substrate, and the 1.49 x 1.50 mm lens points down into the PCB. Total height is 1.1 mm.",
+    "Reverse mount: the pads are on the lens side of the 3.2 x 1.6 mm substrate, and the 1.50 x 1.60 mm lens points down into the PCB. Total height is 1.1 mm.",
     "20 mA maximum DC forward current, Vf 2.8 V minimum and 3.8 V maximum at 20 mA.",
-    "Electrostatic discharge threshold is 300 V, human body model."
+    "Electrostatic discharge threshold is 300 V, human body model.",
+    "Figure 4: relative intensity is zero near 3 mA, about 0.15 at 6 mA and 1 at 20 mA."
   ],
   "design_decisions": [
     "The board hangs component side down, so a reverse-mount part shines towards the user.",
-    "The project footprint has a 2.0 x 2.5 mm slot without plating and 1.4 x 1.6 mm pads. The datasheet pads are 1.5 x 1.6 mm; they are shortened to keep the copper 0.25 mm from the slot.",
+    "The project footprint has a 2.0 x 2.5 mm milled cutout with 0.5 mm corner radius and 1.4 x 1.6 mm pads. The lens corners clear the cutout by 0.24 mm at nominal size. The datasheet shows a 2.1 x 2.3 mm cutout and 1.5 x 1.6 mm pads; ours are shortened to keep the copper 0.25 mm from the cutout.",
     "Pin 1 is the cathode and pin 2 the anode in symbol, footprint and supplier library. The silkscreen bar marks the cathode end.",
     "LED3 is turned 180 degrees against LED1 and LED2. Its cathode bar faces the board centre."
   ],
   "open_checks": [
-    "Look at the light through the slot with the back up in a lit room and in the case. The visible brightness is an estimate until then.",
+    "Look at the light through the cutout with the back up in a lit room and in the case. The visible brightness is an estimate until then.",
     "Compare the cathode mark with the JLCPCB placement preview. The rotation correction of 0 rests on the supplier library footprint.",
     "Handle the bare board as a static-sensitive part: the blue LED tolerates only 300 V."
   ],
   "related_parts": [
-    "C25623",
+    "C17630",
     "C347462"
   ],
   "hardware_tested": false,

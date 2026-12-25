@@ -62,9 +62,9 @@ The circle in the schematic and the triangle on the PCB mark pin 1.
 | ------------------ | ------------------------------------------- | -------------- |
 | LED1, red          | GND → R1 → LED1 anode → cathode → -12V rail | 2.2 kohm, 0805 |
 | LED2, yellow-green | +12V rail → LED2 anode → cathode → R2 → GND | 2.2 kohm, 0805 |
-| LED3, blue         | +5V rail → LED3 anode → cathode → R3 → GND  | 1 kohm, 0805   |
+| LED3, blue         | +5V rail → LED3 anode → cathode → R3 → GND  | 330 ohm, 0805  |
 
-The LEDs are reverse-mount parts that shine through the board. Pin 1 is the cathode on all three. At the highest supported rail voltage R1/R2 dissipate at most about 54 mW and R3 about 8 mW, against 125 mW ratings (`scripts/check-power-path.py`).
+The LEDs are reverse-mount parts that shine through the board. Pin 1 is the cathode on all three. At the highest supported rail voltage R1/R2 dissipate at most about 54 mW and R3 about 22 mW, against 125 mW ratings (`scripts/check-power-path.py`).
 
 | Test point | Measurement relative to TP6 |
 | ---------- | --------------------------- |

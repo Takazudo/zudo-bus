@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "lcsc": "C17630",
+  "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+  "mpn": "0805W8F3300T5E",
+  "role": "R3 limits current through the +5 V rail indicator LED.",
+  "source": {
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "mpn": "0805W8F3300T5E",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17630",
+    "local_path": "components/sources/C25804.pdf",
+    "sha256": "11cd644d5d8a34a6d12775afb80bf58d8fc11f0c3b700dbd0f7a59942ceaa5ef",
+    "page_count": 9,
+    "retrieved_on": "2026-12-25",
+    "identity_source": "https://www.lcsc.com/product-detail/C17630.html"
+  },
+  "reviewed_page_locators": [
+    1,
+    3,
+    4
+  ],
+  "facts": [
+    "Uniroyal 0805W8F3300T5E: 330 ohm, 1%, 0805, 1/8 W at 70 C with derating."
+  ],
+  "design_decisions": [
+    "The LTST-C230TBKT curve of intensity against current reaches zero near 3 mA, so the former 1 kohm part could leave a healthy +5 V rail looking dead.",
+    "At 5.20 V maximum, an assumed 2.5 V LED voltage at low current and 327 ohm minimum resistance, LED current is at most 8.3 mA and dissipation at most 22 mW. At 5.0 V and 3.1 V typical the current is about 5.8 mA."
+  ],
+  "open_checks": [
+    "Check LED3 brightness at the lowest supported +5 V (4.81 V), where a 3.4 V LED leaves about 4 mA."
+  ],
+  "related_parts": [
+    "C125109"
+  ],
+  "hardware_tested": false,
+  "placements": [
+    {
+      "reference": "R3",
+      "value": "330",
+      "symbol": ":0805W8F3300T5E_1",
+      "footprint": "easyeda2kicad:R0805",
+      "pins": {
+        "1": "Net-(LED3-K)",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "Net-(LED3-K)",
+          "xy_mm": [
+            21.2,
+            17.0
+          ],
+          "size_mm": [
+            1.13,
+            1.38
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            23.2,
+            17.0
+          ],
+          "size_mm": [
+            1.13,
+            1.38
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ]
+}

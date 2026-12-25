@@ -13,7 +13,7 @@ Generated from the fitted schematic and PCB. Component research, exact pin maps 
 | [C15850](/docs/components/records/c15850/)     | CL21A106KAYNNNE   |        3 | C1, C3, C4                                                                                                                                     |
 | [C16072](/docs/components/records/c16072/)     | AO4407A           |        1 | Q1                                                                                                                                             |
 | [C17520](/docs/components/records/c17520/)     | 0805W8F2201T5E    |        2 | R1, R2                                                                                                                                         |
-| [C25623](/docs/components/records/c25623/)     | 0805W8J0102T5E    |        1 | R3                                                                                                                                             |
+| [C17630](/docs/components/records/c17630/)     | 0805W8F3300T5E    |        1 | R3                                                                                                                                             |
 | [C25804](/docs/components/records/c25804/)     | 0603WAF1002T5E    |        3 | R4, R5, R6                                                                                                                                     |
 | [C87410](/docs/components/records/c87410/)     | AO4468            |        1 | Q2                                                                                                                                             |
 | [C125106](/docs/components/records/c125106/)   | LTST-C230KGKT     |        1 | LED2                                                                                                                                           |
@@ -29,10 +29,10 @@ Generated from the fitted schematic and PCB. Component research, exact pin maps 
 
 - J101–J112 use DEALON DW254P-2X8-L0 (C4749189), a shrouded right-angle header. JLCPCB lists wave-solder assembly. Accept that process for a prototype and inspect the housings on arrival.
 - P1/P2 (left end) and P7/P8 (right end) are the same through-hole screw terminal. Feed one end only. JLCPCB Standard assembly fits these through-hole parts together with the SMD parts.
-- LED1–LED3 are reverse-mount LEDs. They sit on the component side and shine through slots in the board.
+- LED1–LED3 are reverse-mount LEDs. They sit on the component side and shine through cutouts in the board.
 - Cables, legs, screws and washers are not counted among fitted purchasing parts. Print twelve [mounting legs](/docs/overview/mounting-legs/) and use twelve M3 × 5 mm screws with heads of 6 mm or less.
 - The repository CSV is a purchasing inventory, not an upload file. Order from the released package on the [order page](/docs/overview/ordering/).
 
 ## Power path
 
-Each rail runs input terminal → reverse-polarity MOSFET (Q1 AO4407A, Q2 AO4468, Q3 AO4409) → protected rail with TVS (D1, D3, D5) and 10 µF (C1, C3, C4). Overcurrent protection is the zudo-pd source (PD15 PTCs, PD20 latched OC); the bus has no fuse. R1–R2 are 2.2 kohm 0805 (C17520) and R3 is 1 kohm (C25623). No board current rating is inferred from component nominal ratings.
+Each rail runs input terminal → reverse-polarity MOSFET (Q1 AO4407A, Q2 AO4468, Q3 AO4409) → protected rail with TVS (D1, D3, D5) and 10 µF (C1, C3, C4). Overcurrent protection is the zudo-pd source (PD15 PTCs, PD20 latched OC); the bus has no fuse. R1–R2 are 2.2 kohm 0805 (C17520) and R3 is 330 ohm (C17630). No board current rating is inferred from component nominal ratings.

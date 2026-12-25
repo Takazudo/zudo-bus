@@ -137,23 +137,22 @@
       "C353317"
     ]
   },
-  "C25623": {
+  "C17630": {
     "role": "R3 limits current through the +5 V rail indicator LED.",
     "pages": [
-      2,
-      4,
-      5
+      1,
+      3,
+      4
     ],
     "facts": [
-      "Uniroyal 0805W8J0102T5E: 1 kilohm, 5%, 0805, 1/8 W rated at 70 C with temperature derating.",
-      "W8 encodes 1/8 W and J encodes 5% tolerance; this is not a YAGEO 0603 resistor."
+      "Uniroyal 0805W8F3300T5E: 330 ohm, 1%, 0805, 1/8 W at 70 C with derating."
     ],
     "decisions": [
-      "Correct the stale 0603 symbol identity in the human BOM while retaining the fitted 0805 footprint and C25623.",
-      "At 5.20 V maximum and an assumed 2.5 V LED voltage at low current the current is at most 2.9 mA and dissipation about 8 mW."
+      "The LTST-C230TBKT curve of intensity against current reaches zero near 3 mA, so the former 1 kohm part could leave a healthy +5 V rail looking dead.",
+      "At 5.20 V maximum, an assumed 2.5 V LED voltage at low current and 327 ohm minimum resistance, LED current is at most 8.3 mA and dissipation at most 22 mW. At 5.0 V and 3.1 V typical the current is about 5.8 mA."
     ],
     "open_checks": [
-      "Check LED3 brightness at the lowest supported +5 V (4.81 V), where the current falls to between 1 and 2 mA."
+      "Check LED3 brightness at the lowest supported +5 V (4.81 V), where a 3.4 V LED leaves about 4 mA."
     ],
     "related": [
       "C125109"
@@ -321,7 +320,7 @@
       "At 12.48 V maximum, an assumed 1.6 V LED voltage at low current and 2.178 kOhm minimum resistance, LED current is at most 5.0 mA and dissipation at most 55 mW."
     ],
     "open_checks": [
-      "Check LED brightness at 4-5 mA through the board slot in the enclosure."
+      "Check LED brightness at 4-5 mA through the board cutout in the enclosure."
     ],
     "related": [
       "C125107",
@@ -338,17 +337,17 @@
     ],
     "facts": [
       "Lite-On LTST-C230KRKT: red (AlInGaP), clear lens, 130 degree viewing angle, 54 mcd typical at 20 mA.",
-      "Reverse mount: the pads are on the lens side of the 3.2 x 1.6 mm substrate, and the 1.49 x 1.50 mm lens points down into the PCB. Total height is 1.1 mm.",
+      "Reverse mount: the pads are on the lens side of the 3.2 x 1.6 mm substrate, and the 1.50 x 1.60 mm lens points down into the PCB. Total height is 1.1 mm.",
       "30 mA maximum DC forward current, 5 V reverse rating, Vf 2.0 V typical and 2.4 V maximum at 20 mA."
     ],
     "decisions": [
       "The board hangs component side down, so a reverse-mount part shines towards the user.",
-      "The project footprint has a 2.0 x 2.5 mm slot without plating and 1.4 x 1.6 mm pads. The datasheet pads are 1.5 x 1.6 mm; they are shortened to keep the copper 0.25 mm from the slot.",
+      "The project footprint has a 2.0 x 2.5 mm milled cutout with 0.5 mm corner radius and 1.4 x 1.6 mm pads. The lens corners clear the cutout by 0.24 mm at nominal size. The datasheet shows a 2.1 x 2.3 mm cutout and 1.5 x 1.6 mm pads; ours are shortened to keep the copper 0.25 mm from the cutout.",
       "Pin 1 is the cathode and pin 2 the anode in symbol, footprint and supplier library. The silkscreen bar marks the cathode end.",
       "On the negative rail the cathode is on -12V and the anode goes through R1 to ground."
     ],
     "open_checks": [
-      "Look at the light through the slot with the back up in a lit room and in the case. The visible brightness is an estimate until then.",
+      "Look at the light through the cutout with the back up in a lit room and in the case. The visible brightness is an estimate until then.",
       "Compare the cathode mark with the JLCPCB placement preview. The rotation correction of 0 rests on the supplier library footprint."
     ],
     "related": [
@@ -365,17 +364,17 @@
     ],
     "facts": [
       "Lite-On LTST-C230KGKT: yellow-green (AlInGaP), clear lens, 130 degree viewing angle, 35 mcd typical at 20 mA.",
-      "Reverse mount: the pads are on the lens side of the 3.2 x 1.6 mm substrate, and the 1.49 x 1.50 mm lens points down into the PCB. Total height is 1.1 mm.",
+      "Reverse mount: the pads are on the lens side of the 3.2 x 1.6 mm substrate, and the 1.50 x 1.60 mm lens points down into the PCB. Total height is 1.1 mm.",
       "30 mA maximum DC forward current, 5 V reverse rating, Vf 2.0 V typical and 2.4 V maximum at 20 mA."
     ],
     "decisions": [
       "The board hangs component side down, so a reverse-mount part shines towards the user.",
-      "The project footprint has a 2.0 x 2.5 mm slot without plating and 1.4 x 1.6 mm pads. The datasheet pads are 1.5 x 1.6 mm; they are shortened to keep the copper 0.25 mm from the slot.",
+      "The project footprint has a 2.0 x 2.5 mm milled cutout with 0.5 mm corner radius and 1.4 x 1.6 mm pads. The lens corners clear the cutout by 0.24 mm at nominal size. The datasheet shows a 2.1 x 2.3 mm cutout and 1.5 x 1.6 mm pads; ours are shortened to keep the copper 0.25 mm from the cutout.",
       "Pin 1 is the cathode and pin 2 the anode in symbol, footprint and supplier library. The silkscreen bar marks the cathode end.",
       "The replaced C19171392 numbered its anode 1. The symbol pins changed with the part, so the electrical direction stays the same."
     ],
     "open_checks": [
-      "Look at the light through the slot with the back up in a lit room and in the case. The visible brightness is an estimate until then.",
+      "Look at the light through the cutout with the back up in a lit room and in the case. The visible brightness is an estimate until then.",
       "Compare the cathode mark with the JLCPCB placement preview. The rotation correction of 0 rests on the supplier library footprint."
     ],
     "related": [
@@ -389,27 +388,29 @@
       1,
       2,
       3,
+      5,
       6
     ],
     "facts": [
       "Lite-On LTST-C230TBKT: blue (InGaN), clear lens, 130 degree viewing angle, 28-112 mcd at 20 mA.",
-      "Reverse mount: the pads are on the lens side of the 3.2 x 1.6 mm substrate, and the 1.49 x 1.50 mm lens points down into the PCB. Total height is 1.1 mm.",
+      "Reverse mount: the pads are on the lens side of the 3.2 x 1.6 mm substrate, and the 1.50 x 1.60 mm lens points down into the PCB. Total height is 1.1 mm.",
       "20 mA maximum DC forward current, Vf 2.8 V minimum and 3.8 V maximum at 20 mA.",
-      "Electrostatic discharge threshold is 300 V, human body model."
+      "Electrostatic discharge threshold is 300 V, human body model.",
+      "Figure 4: relative intensity is zero near 3 mA, about 0.15 at 6 mA and 1 at 20 mA."
     ],
     "decisions": [
       "The board hangs component side down, so a reverse-mount part shines towards the user.",
-      "The project footprint has a 2.0 x 2.5 mm slot without plating and 1.4 x 1.6 mm pads. The datasheet pads are 1.5 x 1.6 mm; they are shortened to keep the copper 0.25 mm from the slot.",
+      "The project footprint has a 2.0 x 2.5 mm milled cutout with 0.5 mm corner radius and 1.4 x 1.6 mm pads. The lens corners clear the cutout by 0.24 mm at nominal size. The datasheet shows a 2.1 x 2.3 mm cutout and 1.5 x 1.6 mm pads; ours are shortened to keep the copper 0.25 mm from the cutout.",
       "Pin 1 is the cathode and pin 2 the anode in symbol, footprint and supplier library. The silkscreen bar marks the cathode end.",
       "LED3 is turned 180 degrees against LED1 and LED2. Its cathode bar faces the board centre."
     ],
     "open_checks": [
-      "Look at the light through the slot with the back up in a lit room and in the case. The visible brightness is an estimate until then.",
+      "Look at the light through the cutout with the back up in a lit room and in the case. The visible brightness is an estimate until then.",
       "Compare the cathode mark with the JLCPCB placement preview. The rotation correction of 0 rests on the supplier library footprint.",
       "Handle the bare board as a static-sensitive part: the blue LED tolerates only 300 V."
     ],
     "related": [
-      "C25623",
+      "C17630",
       "C347462"
     ]
   }

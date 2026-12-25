@@ -26,7 +26,7 @@
     "At 12.48 V maximum, an assumed 1.6 V LED voltage at low current and 2.178 kOhm minimum resistance, LED current is at most 5.0 mA and dissipation at most 55 mW."
   ],
   "open_checks": [
-    "Check LED brightness at 4-5 mA through the board slot in the enclosure."
+    "Check LED brightness at 4-5 mA through the board cutout in the enclosure."
   ],
   "related_parts": [
     "C125107",

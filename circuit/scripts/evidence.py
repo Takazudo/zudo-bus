@@ -19,7 +19,7 @@ FUNCTIONS = {
     "c15850": "Rail bulk capacitor",
     "c16072": "Positive twelve volt polarity protection",
     "c17520": "Indicator resistor",
-    "c25623": "Indicator resistor",
+    "c17630": "Indicator resistor",
     "c25804": "Gate resistor",
     "c260889": "Gate clamp",
     "c347462": "Five volt polarity protection",

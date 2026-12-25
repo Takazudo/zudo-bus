@@ -6,24 +6,27 @@ Reviewed 2026-12-25 UTC. r7 keeps the circuit of r6 and changes the board shape,
 
 - **Outline 212 × 46 mm**, 8 mm shorter. The MOSFET group moved into the empty space beside the left terminals. Everything from J107 and J101 to the right moved left as one block. Three LEDs between P1 and J107 and two MOSFETs between P2 and J101 now set the length.
 - **Mounting: component side down** on twelve [printed legs](https://zudo-bus.zudolab.dev/docs/overview/mounting-legs/), 18 mm high. H2–H11 moved towards the board centre. The header plastic now starts 4.15 mm from the hole centre, so the Ø7 mm pole passes with 0.6 mm to spare. The holes stay 3.2 mm.
-- **LED1–LED3 are reverse-mount parts** at the upper edge, Lite-On LTST-C230 in red, yellow-green and blue. They shine through 2.0 × 2.5 mm slots to the back. The nets are the same. LED2 has its cathode on pin 1, where the r6 part had its anode.
+- **LED1–LED3 are reverse-mount parts** at the upper edge, Lite-On LTST-C230 in red, yellow-green and blue. They shine through 2.0 × 2.5 mm milled cutouts to the back. The nets are the same. LED2 has its cathode on pin 1, where the r6 part had its anode.
+- **R3 is 330 Ω**, was 1 kΩ. The blue LED needs more current than the r6 part to be visible.
 - **−12 V stripes on both faces of all twelve headers**, drawn from the netlist. The back stripe reads "-12V RED".
 - **Back labels:** LED voltages, header numbers, "FEED ONE END ONLY" and the revision. The logo is slightly smaller.
 - **Placement angles:** Q1–Q3 keep the +270° correction from r6. The LEDs have no correction: the footprint in JLCPCB's library has pin 1 and the cathode on the same side as ours at 0°. Neither has been seen in JLCPCB's preview.
 
-## The LED slots need one relaxed rule
+## The LED cutouts need one relaxed rule
 
-KiCad treats an oval hole without plating as a board edge, where the project asks for 0.5 mm of copper clearance. `zudo-bus.kicad_dru` lowers this to 0.25 mm at the LED slots only. [JLCPCB](https://jlcpcb.com/capabilities/pcb-capabilities) asks for 0.2 mm between copper and a routed slot, and for slots without plating at least 1.0 mm wide. The Lite-On drawing suggests pads 1.5 mm long. Ours are 1.4 mm, shortened on the slot side.
+The cutouts are part of the board edge, where the project asks for 0.5 mm of copper clearance. `zudo-bus.kicad_dru` lowers this to 0.25 mm at the LED cutouts only. [JLCPCB](https://jlcpcb.com/capabilities/pcb-capabilities) asks for 0.2 mm between copper and a routed edge. The Lite-On drawing suggests pads 1.5 mm long. Ours are 1.4 mm, shortened on the cutout side.
 
-## LED current is a quarter or less of the rating
+The corners have a 0.5 mm radius, which a 1.0 mm router bit can cut. The 1.50 × 1.60 mm lens clears them by 0.24 mm at nominal size. An oval slot of the same size left only 0.07 mm.
+
+## LED current stays below half of the rating
 
 | LED | Part | Resistor | Highest current | Rating | Brightness at 20 mA |
 | --- | --- | --- | ---: | ---: | --- |
 | LED1, −12 V | [C125107](../components/sources/C125107.pdf) red | 2.2 kΩ | 4.9 mA | 30 mA | 54 mcd typical |
 | LED2, +12 V | [C125106](../components/sources/C125106.pdf) yellow-green | 2.2 kΩ | 5.0 mA | 30 mA | 35 mcd typical |
-| LED3, +5 V | [C125109](../components/sources/C125109.pdf) blue | 1 kΩ | 2.8 mA | 20 mA | 28–112 mcd |
+| LED3, +5 V | [C125109](../components/sources/C125109.pdf) blue | 330 Ω | 8.3 mA | 20 mA | 28–112 mcd |
 
-The visible brightness will be lower than the table and has to be checked on a board.
+The blue LED's datasheet curve reaches zero light near 3 mA and about 0.15 of the table value at 6 mA. R3 therefore sets about 5.8 mA at 5.0 V. The visible brightness of all three will be lower than the table and has to be checked on a board.
 
 ## Protection margins require measurements
 
@@ -64,7 +67,7 @@ Run `python3 scripts/check-alternate-population.py <release-directory>` to recon
 
 ## Stock on 2026-12-25 covers ten boards
 
-Public JLCPCB part pages read at 09:09 UTC (`overseasStockCount`, possibly cached), the three LEDs later the same day. The MPN matches on all sixteen lines. Stock is not reserved. C4749189 is the only scarce line.
+Public JLCPCB part pages read at 09:09 UTC (`overseasStockCount`, possibly cached), the three LEDs and C17630 later the same day. The MPN matches on all sixteen lines. Stock is not reserved. C4749189 is the only scarce line.
 
 | Part | BOM MPN | Per board | Catalog manufacturer | Catalog count |
 | --- | --- | ---: | --- | ---: |
@@ -75,7 +78,7 @@ Public JLCPCB part pages read at 09:09 UTC (`overseasStockCount`, possibly cache
 | [C15850](https://jlcpcb.com/partdetail/C15850) | CL21A106KAYNNNE | 3 | Samsung Electro-Mechanics | 8837979 |
 | [C17520](https://jlcpcb.com/partdetail/C17520) | 0805W8F2201T5E | 2 | UNI-ROYAL(Uniroyal Elec) | 2125790 |
 | [C25804](https://jlcpcb.com/partdetail/C25804) | 0603WAF1002T5E | 3 | UNI-ROYAL(Uniroyal Elec) | 44246532 |
-| [C25623](https://jlcpcb.com/partdetail/C25623) | 0805W8J0102T5E | 1 | UNI-ROYAL(Uniroyal Elec) | 254992 |
+| [C17630](https://jlcpcb.com/partdetail/C17630) | 0805W8F3300T5E | 1 | UNI-ROYAL(Uniroyal Elec) | 1512173 |
 | [C87410](https://jlcpcb.com/partdetail/C87410) | AO4468 | 1 | Alpha & Omega Semicon | 4360 |
 | [C347462](https://jlcpcb.com/partdetail/C347462) | AO4409 | 1 | UMW(Youtai Semiconductor Co., Ltd.) | 6609 |
 | [C353317](https://jlcpcb.com/partdetail/C353317) | SMF12CA | 2 | Shandong Jingdao Microelectronics | 86087 |

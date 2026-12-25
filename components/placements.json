@@ -997,11 +997,11 @@
       ]
     }
   ],
-  "C25623": [
+  "C17630": [
     {
       "reference": "R3",
-      "value": "1k",
-      "symbol": ":0805W8J0102T5E_1",
+      "value": "330",
+      "symbol": ":0805W8F3300T5E_1",
       "footprint": "easyeda2kicad:R0805",
       "pins": {
         "1": "Net-(LED3-K)",

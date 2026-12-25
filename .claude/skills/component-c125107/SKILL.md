@@ -10,7 +10,7 @@ LED1 indicates the negative 12 V rail. Its light leaves through the back of the 
 Read [record.json](record.json) before changing this part. It contains source hashes and page locators, exact fitted pin/net maps, footprint geometry, design decisions, related parts, and unresolved checks. Read the linked manufacturer PDF for ratings or mechanical changes. Treat facts, design decisions and open checks separately; hardware_tested remains false until bench evidence is recorded.
 
 - The board hangs component side down, so a reverse-mount part shines towards the user.
-- The project footprint has a 2.0 x 2.5 mm slot without plating and 1.4 x 1.6 mm pads. The datasheet pads are 1.5 x 1.6 mm; they are shortened to keep the copper 0.25 mm from the slot.
+- The project footprint has a 2.0 x 2.5 mm milled cutout with 0.5 mm corner radius and 1.4 x 1.6 mm pads. The lens corners clear the cutout by 0.24 mm at nominal size. The datasheet shows a 2.1 x 2.3 mm cutout and 1.5 x 1.6 mm pads; ours are shortened to keep the copper 0.25 mm from the cutout.
 - Pin 1 is the cathode and pin 2 the anode in symbol, footprint and supplier library. The silkscreen bar marks the cathode end.
 - On the negative rail the cathode is on -12V and the anode goes through R1 to ground.
 

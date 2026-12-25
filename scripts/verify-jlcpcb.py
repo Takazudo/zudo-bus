@@ -34,19 +34,22 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def slot_ends(ref, at, pad, ox, oy):
-    """End points of the routed centre line and the tool diameter of one oval non-plated slot, in plot coordinates."""
-    drill = only(pad, 'drill')
-    require(drill[1] == 'oval' and list(map(float, only(pad, 'at')[1:3])) == [0, 0], 'Unexpected slot geometry: ' + ref)
-    width, height = map(float, drill[2:4])
+def cutout_points(ref, fp, ox, oy):
+    """End points of every Edge.Cuts line and arc of a footprint, in plot coordinates."""
+    at = only(fp, 'at')
     turn = math.radians(float(at[3]) if len(at) > 3 else 0)
-    half = abs(width - height) / 2
-    along = (half, 0) if width > height else (0, half)
-    # KiCad turns counterclockwise on a Y-down sheet.
-    dx = along[0] * math.cos(turn) + along[1] * math.sin(turn)
-    dy = along[1] * math.cos(turn) - along[0] * math.sin(turn)
-    x, y = float(at[1]) - ox, oy - float(at[2])
-    return (*sorted(((x - dx, y + dy), (x + dx, y - dy))), min(width, height))
+    points = []
+    for shape in [s for s in fp[1:] if isinstance(s, list) and s[0].startswith('fp_')]:
+        layer = nodes(shape, 'layer')
+        if not layer or layer[0][1] != 'Edge.Cuts':
+            continue
+        require(shape[0] in ('fp_line', 'fp_arc'), 'Unexpected cutout geometry: ' + ref)
+        for end in ('start', 'end'):
+            x, y = map(float, only(shape, end)[1:3])
+            # KiCad turns counterclockwise on a Y-down sheet.
+            points.append((float(at[1]) + x * math.cos(turn) + y * math.sin(turn) - ox,
+                           oy - float(at[2]) - y * math.cos(turn) + x * math.sin(turn)))
+    return points
 
 
 def digest(path):
@@ -320,24 +323,19 @@ def verify(release, archived=False, config_path=POPULATION):
     for via in nodes(board, 'via'):
         at = only(via, 'at')
         expected_pth.append((float(at[1]) - ox, oy - float(at[2]), float(only(via, 'drill')[1])))
-    expected_npth, expected_slots = [], []
+    expected_npth, cutouts = [], {}
     for ref, fp in footprints.items():
         at = only(fp, 'at')
         if not ref.startswith('H'):
-            for pad in nodes(fp, 'pad'):
-                if pad[2] == 'np_thru_hole':
-                    expected_slots.append(slot_ends(ref, at, pad, ox, oy))
+            require(all(pad[2] != 'np_thru_hole' for pad in nodes(fp, 'pad')), 'Unexpected non-plated hole: ' + ref)
+            if points := cutout_points(ref, fp, ox, oy):
+                cutouts[ref] = points
             continue
         for pad in nodes(fp, 'pad'):
             require(pad[2] == 'np_thru_hole' and list(map(float, only(pad, 'at')[1:3])) == [0, 0], 'Unexpected mounting-hole geometry')
             expected_npth.append((float(at[1]) - ox, oy - float(at[2]), float(only(pad, 'drill')[1])))
     for drill, expected_hits in [(stack.drill_pth, expected_pth), (stack.drill_npth, expected_npth)]:
-        slots = sorted((*sorted(((o.x1, o.y1), (o.x2, o.y2))), o.aperture.diameter) for o in drill.objects if hasattr(o, 'x1'))
-        wanted_slots = sorted(expected_slots) if drill is stack.drill_npth else []
-        require(len(slots) == len(wanted_slots) and all(
-            math.dist(a[0], e[0]) <= .001 and math.dist(a[1], e[1]) <= .001 and abs(a[2] - e[2]) <= .001
-            for a, e in zip(slots, wanted_slots)), 'Slot positions or sizes differ from PCB')
-        actual_hits = [(o.x, o.y, o.aperture.diameter) for o in drill.objects if not hasattr(o, 'x1')]
+        actual_hits = [(o.x, o.y, o.aperture.diameter) for o in drill.objects]
         require(len(actual_hits) == len(expected_hits), 'Drill count differs from PCB')
         # KiCad's metric Excellon export quantizes positions and tools to 0.001 mm.
         require(all(abs(a - e) <= tolerance for actual, expected_hit in zip(sorted(actual_hits), sorted(expected_hits))
@@ -354,8 +352,14 @@ def verify(release, archived=False, config_path=POPULATION):
     else:
         board_w, board_h = population['outline_mm']
         left, top = population.get('outline_origin_mm', [0, 0])
-        require(len(stack.outline.objects) == 4 and endpoints == {
-            (round(x - ox, 4), round(oy - y, 4)) for x in (left, left + board_w) for y in (top, top + board_h)}, 'Outline is not a plain rectangle')
+        corners = [(x - ox, oy - y) for x in (left, left + board_w) for y in (top, top + board_h)]
+        wanted = corners * 2 + [p for points in cutouts.values() for p in points]
+        actual = [(getattr(o, x), getattr(o, y)) for o in stack.outline.objects for x, y in [('x1', 'y1'), ('x2', 'y2')]]
+        require(len(actual) == len(wanted), 'Outline is not a rectangle with the LED cutouts')
+        for point in wanted:
+            nearest = min(actual, key=lambda p: math.dist(p, point))
+            require(math.dist(nearest, point) <= .001, 'Outline or cutout differs from PCB')
+            actual.remove(nearest)
     for side in ['top', 'bottom']:
         svg = str(stack.to_pretty_svg(side=side))
         (release / f'pcb/gerber-{side}.svg').write_text(svg)
@@ -375,7 +379,7 @@ def verify(release, archived=False, config_path=POPULATION):
               'coordinates_sides_rotations': 'PASS', 'pad_net_mapping': 'PASS', 'gerber_zip_parse': 'PASS',
               **({'edge_slots': 'PASS', 'cover_mesh': 'PASS'} if slotted else {'rectangular_outline': 'PASS'}),
               'separate_plated_nonplated_drills': 'PASS',
-              'drill_positions_and_diameters': 'PASS', 'drill_counts': {'PTH': len(expected_pth), 'NPTH': len(expected_npth), **({'NPTH slots': len(expected_slots)} if expected_slots else {})},
+              'drill_positions_and_diameters': 'PASS', 'drill_counts': {'PTH': len(expected_pth), 'NPTH': len(expected_npth)}, **({'milled_cutouts': sorted(cutouts)} if cutouts else {}),
               'excellon_position_comparison_tolerance_mm': .000501,
               'excellon_tool_comparison_tolerance_mm': .000501,
               'outline_bounds_mm_including_stroke': [width, height], 'population': manifest['population'],

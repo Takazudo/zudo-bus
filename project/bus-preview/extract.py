@@ -116,7 +116,7 @@ def register(key, meshes, rotation):
     elif key == 'C4749189':
         offset = [0, .006, 0]  # Right angle header referenced to pin rows, not the housing.
     elif key in ('C125106', 'C125107', 'C125109'):
-        offset = [0, 0, 0]  # Reverse-mount LED: the lens hangs below the pads into the board slot.
+        offset = [0, 0, 0]  # Reverse-mount LED: the lens hangs below the pads into the board cutout.
     else:
         offset = [0, 0, num(-min(z))]
     if any(abs(a) > .025 for a in ((min(x)+max(x))/2, (min(y)+max(y))/2)) and key not in ('C8465', 'C4749189'):
@@ -152,6 +152,7 @@ def extract():
     stock = json.loads(read(HERE / 'stock/meshes.json'))
     models, parts = {}, []
     holes = [[x, y, d, d, 0] for x, y, _, d, _ in board.vias]
+    cutouts = [loop for fp in board.footprints for loop in outline_loops(fp.edges)]
     for fp in board.footprints:
         for pad in fp.pads:
             if pad.drill:
@@ -185,7 +186,7 @@ def extract():
         raise ValueError('Check fitted component inventory')
     return dict(parts=sorted(parts,key=lambda p:p['ref']), models=models, inputs=inputs,
                 revision=board.revision, silkscreen=silk,
-                thickness=board.thickness, bounds=bounds, outline=outline, holes=holes,
+                thickness=board.thickness, bounds=bounds, outline=outline, holes=holes, cutouts=cutouts,
                 copper=copper_svg(board, bounds), counts=board.counts)
 
 

@@ -919,7 +919,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "0805W8J0102T5E"
+	(symbol "0805W8F3300T5E"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -931,7 +931,7 @@
 				)
 			)
 		)
-		(property "Value" "0805W8J0102T5E"
+		(property "Value" "0805W8F3300T5E"
 			(at 0 -5.08 0)
 			(effects
 				(font
@@ -948,7 +948,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1KR-102-5_C25623.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C17630.html"
 			(at 0 -10.16 0)
 			(effects
 				(font
@@ -966,7 +966,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part" "C25623"
+		(property "LCSC Part" "C17630"
 			(at 0 -12.7 0)
 			(effects
 				(font
@@ -975,7 +975,7 @@
 				(hide yes)
 			)
 		)
-		(symbol "0805W8J0102T5E_0_1"
+		(symbol "0805W8F3300T5E_0_1"
 			(rectangle
 				(start -2.54 1.02)
 				(end 2.54 -1.02)
@@ -988,7 +988,7 @@
 				)
 			)
 		)
-		(symbol "0805W8J0102T5E_1_1"
+		(symbol "0805W8F3300T5E_1_1"
 			(pin passive line
 				(at -5.08 0 0)
 				(length 2.54)

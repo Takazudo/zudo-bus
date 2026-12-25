@@ -68,17 +68,26 @@ class Preview(unittest.TestCase):
                 points = [(dx+x*math.cos(a)-y*math.sin(a), dy+x*math.sin(a)+y*math.cos(a), z+dz)
                           for mesh in self.data['models'][p['name']] for x,y,z in mesh['points']]
                 bottom = min(z for x,y,z in points)
-                if fp.pads[0].drill:
+                slots = [pad for pad in fp.pads if pad.kind == 'np_thru_hole']
+                pads = [pad for pad in fp.pads if pad.kind != 'np_thru_hole']
+                if slots:
+                    # Reverse-mount LED: the pads carry the substrate and the lens reaches into the slot.
+                    self.assertTrue(-1.6 < bottom < -.5)
+                    for x, y, z in points:
+                        if z < -.001:
+                            self.assertLess(max(abs(x), abs(y)), min(slots[0].drill, slots[0].drill_h) / 2)
+                elif pads[0].drill:
                     tips = [(x,y) for x,y,z in points if z < bottom+.03]
-                    for pad in fp.pads:
+                    for pad in pads:
                         near = [(x,y) for x,y in tips if math.hypot(x-pad.x,y+pad.y)<pad.drill/2]
                         self.assertTrue(near)
                         x,y = zip(*near)
                         self.assertAlmostEqual((min(x)+max(x))/2, pad.x, delta=.01)
                         self.assertAlmostEqual((min(y)+max(y))/2, -pad.y, delta=.01)
-                else:
-                    self.assertAlmostEqual(bottom, 0, delta=.001)
-                    for pad in fp.pads:
+                if not pads[0].drill:
+                    if not slots:
+                        self.assertAlmostEqual(bottom, 0, delta=.001)
+                    for pad in pads:
                         self.assertTrue(any(abs(x-pad.x)<max(pad.w,pad.h)/2 and
                                             abs(y+pad.y)<max(pad.w,pad.h)/2 and z<.2
                                             for x,y,z in points))

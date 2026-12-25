@@ -3,7 +3,7 @@ title: Power budget
 sidebar_position: 8
 ---
 
-**r6 meets the PD15 and PD20 bus allocation in the model from either end.** The source and harness can still leave too little voltage at a module. PD20 remains a screen. No board measurements, supplier approvals or fault qualifications have been recorded.
+**r7 meets the PD15 and PD20 bus allocation in the model from either end.** The source and harness can still leave too little voltage at a module. PD20 remains a screen. No board measurements, supplier approvals or fault qualifications have been recorded.
 
 ## Claimed modes and acceptance criteria
 
@@ -23,19 +23,19 @@ The table shows the largest drop in mV across the thirteen load distributions. I
 
 | Mode | Rail  | Fed from left | Fed from right |
 | ---- | ----- | ------------: | -------------: |
-| M1   | +12 V |          57.5 |           66.4 |
-| M1   | −12 V |          47.0 |           47.0 |
-| M1   | +5 V  |          29.0 |           31.9 |
-| M2   | +12 V |          81.7 |           94.1 |
-| M2   | −12 V |          90.1 |           92.8 |
-| M2   | +5 V  |          23.1 |           22.1 |
-| M2-T | +12 V |          96.2 |          110.7 |
-| M2-T | −12 V |         107.0 |          110.2 |
-| M2-T | +5 V  |          29.5 |           28.3 |
+| M1   | +12 V |          54.6 |           63.4 |
+| M1   | −12 V |          46.8 |           47.8 |
+| M1   | +5 V  |          28.0 |           31.7 |
+| M2   | +12 V |          77.4 |           89.9 |
+| M2   | −12 V |          89.9 |           94.4 |
+| M2   | +5 V  |          22.0 |           20.8 |
+| M2-T | +12 V |          91.3 |          105.8 |
+| M2-T | −12 V |         106.9 |          112.1 |
+| M2-T | +5 V  |          28.2 |           27.0 |
 
 The MOSFETs sit at the left end. Current fed from the right first crosses the whole board on the raw input copper. The longer path adds up to 14.5 mV on +12 V in M2-T.
 
-With 1 oz copper the right end reaches 187.6 mV on +12 V in M2-T, which leaves almost no margin. Order 2 oz.
+With 1 oz copper the right end reaches 181.2 mV on −12 V in M2-T, which leaves almost no margin. Order 2 oz.
 
 ### Copper and the MOSFET share the M1 loss
 
@@ -43,12 +43,12 @@ Values are in mV at the worst M1 header. Copper includes the raw input run and t
 
 | Input | Rail  | Header | Copper | MOSFET | Return |
 | ----- | ----- | ------ | -----: | -----: | -----: |
-| left  | +12 V | J106   |   30.5 |   19.9 |    7.1 |
-| left  | −12 V | J106   |   22.1 |   17.8 |    7.1 |
-| left  | +5 V  | J112   |   13.8 |    8.4 |    6.8 |
-| right | +12 V | J106   |   44.4 |   19.9 |    2.1 |
-| right | −12 V | J106   |   27.1 |   17.8 |    2.1 |
-| right | +5 V  | J112   |   22.0 |    8.4 |    1.5 |
+| left  | +12 V | J106   |   28.2 |   19.9 |    6.5 |
+| left  | −12 V | J106   |   22.5 |   17.8 |    6.5 |
+| left  | +5 V  | J112   |   13.4 |    8.4 |    6.2 |
+| right | +12 V | J106   |   41.6 |   19.9 |    2.0 |
+| right | −12 V | J106   |   28.0 |   17.8 |    2.0 |
+| right | +5 V  | J112   |   21.8 |    8.4 |    1.5 |
 
 ## A chained second board passes at PD15 and fails at PD20
 
@@ -56,15 +56,15 @@ The terminals at the unfed end can feed a second board. The screen puts the whol
 
 | Mode | First board fed at | +12 V boards / with link | −12 V boards / with link | +5 V boards / with link |
 | ---- | ------------------ | -----------------------: | -----------------------: | ----------------------: |
-| M1   | left               |                 79 / 143 |                 60 / 117 |                 46 / 98 |
-| M1   | right              |                 88 / 152 |                 60 / 117 |                49 / 101 |
-| M2   | left               |                112 / 204 |                112 / 202 |                40 / 107 |
-| M2   | right              |                125 / 216 |                115 / 204 |                39 / 106 |
-| M2-T | left               |                132 / 241 |                133 / 240 |                50 / 131 |
-| M2-T | right              |                147 / 256 |                136 / 243 |                49 / 130 |
+| M1   | left               |                 75 / 139 |                 60 / 117 |                 44 / 96 |
+| M1   | right              |                 84 / 148 |                 61 / 118 |                48 / 100 |
+| M2   | left               |                106 / 198 |                112 / 202 |                38 / 105 |
+| M2   | right              |                119 / 210 |                117 / 206 |                36 / 104 |
+| M2-T | left               |                126 / 234 |                133 / 240 |                47 / 129 |
+| M2-T | right              |                140 / 249 |                139 / 246 |                46 / 127 |
 
 - **PD15 totals:** the pair stays inside the allocation. The totals cover both boards together; a second board adds ports, not current.
-- **PD20 totals:** the pair exceeds it on ±12 V once the link is included.
+- **PD20 totals:** the pair exceeds it on −12 V, and on +12 V in most cases, once the link is included.
 - Both boards share the one source protection, and startup capacitance doubles. Treat a chain as an unverified experiment until [bench acceptance](bench-acceptance.md) covers it.
 
 ## Copper heating stays low
@@ -74,11 +74,11 @@ The values are the highest steady-state rise estimates in K from IPC-2221 over b
 | Case  | Track or plane | Limiting net | Via |
 | ----- | -------------: | ------------ | --: |
 | M1    |            0.5 | +12V rail    | 0.3 |
-| M2    |            1.1 | −12V rail    | 0.6 |
-| M2-T  |            1.6 | −12V rail    | 0.9 |
-| 3.0 A |            4.4 | −12V rail    | 2.1 |
-| 2.1 A |            2.0 | −12V rail    | 1.0 |
-| 4.0 A |            8.5 | −12V rail    | 4.1 |
+| M2    |            1.9 | −12V rail    | 0.6 |
+| M2-T  |            2.7 | −12V rail    | 0.9 |
+| 3.0 A |            7.7 | −12V rail    | 2.1 |
+| 2.1 A |            3.4 | −12V rail    | 1.0 |
+| 4.0 A |           14.9 | −12V rail    | 4.1 |
 
 Every power drop to a header uses four parallel vias. In the 3 A screen the busiest one carries 0.88 A.
 
@@ -94,11 +94,11 @@ M1 at the left end, 0.3 m of 18 AWG wire and 0.2 m of 28 AWG ribbon at 40 °C. T
 
 | Rail | Source minimum | Harness |   Bus | Ribbon | Load end | Assumed minimum |  Margin |
 | ---- | -------------: | ------: | ----: | -----: | -------: | --------------: | ------: |
-| +12V |        11.53 V |   44 mV | 58 mV |   7 mV |  11.42 V |         11.40 V |  +22 mV |
+| +12V |        11.53 V |   44 mV | 55 mV |   7 mV |  11.42 V |         11.40 V |  +25 mV |
 | -12V |        11.74 V |   39 mV | 47 mV |   6 mV |  11.65 V |         11.40 V | +248 mV |
-| +5V  |         4.81 V |   35 mV | 29 mV |   5 mV |   4.74 V |          4.75 V |   -9 mV |
+| +5V  |         4.81 V |   35 mV | 28 mV |   5 mV |   4.74 V |          4.75 V |   -8 mV |
 
-**+5 V falls 9 mV short in this worst case.**
+**+5 V falls 8 mV short in this worst case.**
 
 ## Unsupported configurations
 
@@ -123,5 +123,5 @@ Run these commands in the repository with KiCad 10 Python and NumPy. The JSON in
 
 ```sh
 python3 scripts/test-power-budget.py
-python3 scripts/power-budget.py --profile revised --json r6.json > r6.md
+python3 scripts/power-budget.py --profile revised --json r7.json > r7.md
 ```

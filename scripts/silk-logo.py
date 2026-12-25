@@ -6,7 +6,7 @@ Run with KiCad's Python (pcbnew 10.x):
     /usr/bin/python3 scripts/silk-logo.py zudo-bus.kicad_pcb
 
 Artwork comes from manufacturing/silkscreen/*.svg, taken from the header of takazudomodular.com.
-Every existing back-silkscreen polygon is replaced, so the command can be repeated. Ink thinner
+The previous lockup is replaced, so the command can be repeated. Ink thinner
 than the JLCPCB 0.15 mm minimum is thickened where it stands. The wordmark is split into two lines
 under the logo and drawn larger, relative to it, than on the site so that it stays readable.
 KiCad rewrites the .kicad_pro next to the board on save: restore that file from git afterwards.
@@ -26,15 +26,15 @@ ART = ROOT / 'manufacturing/silkscreen'
 MIN_INK = 0.15
 MIN_ISLAND = 0.02  # mm2, one 0.15 mm dot
 PIXEL = 0.01
-LOGO_HEIGHT = 14.0
-CAP_HEIGHT = 2.6
+LOGO_HEIGHT = 9.6
+CAP_HEIGHT = 1.8
 CAP_TOP, BASELINE = 583, 2127  # of the wordmark, in its own units
 GROUP = 'Takazudo Modular lockup'
-# The free area at the MOSFET end, between the header pads and the P1/P2 lettering. The lockup is centred
+# The free area at the MOSFET end, between the header pads and the P2 lettering. The lockup is centred
 # there, so both side margins are equal. The heights keep all ink off the via holes.
-FREE_X = (11.05, 33.21)
-LOGO_TOP = 9.6
-LINE_TOPS = (24.6, 28.7)
+FREE_X = (11.05, 25.21)
+LOGO_TOP = 28.2
+LINE_TOPS = (38.5, 41.3)
 ERROR = pcb.FromMM(0.005)
 CORNERS = pcb.CORNER_STRATEGY_ROUND_ALL_CORNERS
 
@@ -229,9 +229,8 @@ def main():
     args = parser.parse_args()
     board = pcb.LoadBoard(str(args.board))
     # Keep references to removed items: pcbnew aborts when Python frees them while the board still lives.
-    removed = [i for i in board.GetDrawings() if i.GetLayer() == pcb.B_SilkS
-               and i.GetClass() == 'PCB_SHAPE' and i.GetShape() == pcb.SHAPE_T_POLY]
     groups = [g for g in board.Groups() if g.GetName() == GROUP]
+    removed = [i for g in groups for i in g.GetItems()]
     for group in groups:
         group.RemoveAll()
     for item in groups + removed:

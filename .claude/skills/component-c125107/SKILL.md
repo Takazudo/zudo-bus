@@ -1,15 +1,17 @@
 ---
-name: component-c19171392
-description: Review YLED0603YG C19171392 in zudo-bus for selection, schematic pin mapping, PCB footprint, ratings, substitution, and unresolved integration checks.
+name: component-c125107
+description: Review LTST-C230KRKT C125107 in zudo-bus for selection, schematic pin mapping, PCB footprint, ratings, substitution, and unresolved integration checks.
 ---
 
-# YLED0603YG (C19171392)
+# LTST-C230KRKT (C125107)
 
-LED2 indicates the positive 12 V rail.
+LED1 indicates the negative 12 V rail. Its light leaves through the back of the board.
 
 Read [record.json](record.json) before changing this part. It contains source hashes and page locators, exact fitted pin/net maps, footprint geometry, design decisions, related parts, and unresolved checks. Read the linked manufacturer PDF for ratings or mechanical changes. Treat facts, design decisions and open checks separately; hardware_tested remains false until bench evidence is recorded.
 
-- This LED's numbering is 1=anode, 2=cathode. Do not apply the red LED's pin-number convention to it.
-- Use LED0603-FD and preserve the supplier-specific polarity mapping.
+- The board hangs component side down, so a reverse-mount part shines towards the user.
+- The project footprint has a 2.0 x 2.5 mm slot without plating and 1.4 x 1.6 mm pads. The datasheet pads are 1.5 x 1.6 mm; they are shortened to keep the copper 0.25 mm from the slot.
+- Pin 1 is the cathode and pin 2 the anode in symbol, footprint and supplier library. The silkscreen bar marks the cathode end.
+- On the negative rail the cathode is on -12V and the anode goes through R1 to ground.
 
 For interacting parts, load their component skills named in related_parts. Run the repository component validator after schematic, footprint or BOM changes. Edit components/review-notes.json for maintained research; scripts/components.py generates this bundle for the documentation runtime. Never accept a matching package name or a clean ERC/DRC as proof of physical fit or rated-load performance.

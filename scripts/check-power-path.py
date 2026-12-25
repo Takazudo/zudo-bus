@@ -27,10 +27,11 @@ RAILS = {
     '-12V rail': ('-12V in', 'Q2', 'R5', 'D3', 'C3', 'TP2'),
     '+5V rail': ('+5V in', 'Q3', 'R6', 'D5', 'C4', 'TP3'),
 }
-# LED, resistor, minimum resistance (ohm), rating (W), minimum LED Vf, rail
-LEDS = [('LED1', 'R1', 2200 * 0.99, 0.125, 1.9, '-12V rail'),
-        ('LED2', 'R2', 2200 * 0.99, 0.125, 1.8, '+12V rail'),
-        ('LED3', 'R3', 1000 * 0.95, 0.125, 2.7, '+5V rail')]
+# LED, resistor, minimum resistance (ohm), rating (W), LED Vf at low current, rail.
+# The Vf values are assumptions below the datasheet figures at 20 mA, so they overstate the current.
+LEDS = [('LED1', 'R1', 2200 * 0.99, 0.125, 1.6, '-12V rail'),
+        ('LED2', 'R2', 2200 * 0.99, 0.125, 1.6, '+12V rail'),
+        ('LED3', 'R3', 1000 * 0.95, 0.125, 2.5, '+5V rail')]
 # F1-F3: bus PTCs dropped in r3 because their 0.1 ohm R1max broke the 0.20 V drop budget
 # while their 2 A hold could never act before the zudo-pd source protection.
 # P3-P6: FASTON tabs replaced in r5 by the same screw terminals at both ends.
@@ -78,6 +79,9 @@ def main():
         check(set(pins[cap].values()) == {rail, 'GND'}, f'{cap} is on the protected {rail}')
         check(set(pins[tp].values()) == {rail}, f'{tp} measures the protected {rail}')
     check(set(pins['D9'].values()) == {pins['Q2'].get('4'), '-12V rail'}, 'D9 clamps Q2 gate to source')
+    for led, pin, rail in (('LED1', '1', '-12V rail'), ('LED2', '2', '+12V rail'), ('LED3', '2', '+5V rail')):
+        check(pins[led].get(pin) == rail and list(pins[led].values()).count(rail) == 1,
+              f"{led} {'cathode' if pin == '1' else 'anode'} (pin {pin}) is on {rail}")
     for led, res, rmin, rating, vf, rail in LEDS:
         current = (RAIL_MAX_V[rail] - vf) / rmin
         power = current ** 2 * rmin

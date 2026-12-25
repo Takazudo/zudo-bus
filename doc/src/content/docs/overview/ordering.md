@@ -1,21 +1,21 @@
 ---
 title: 'Order the boards'
-description: 'Every JLCPCB option for an r6 prototype order, on one page.'
+description: 'Every JLCPCB option for an r7 prototype order, on one page.'
 ---
 
-**r6 is ready for a prototype order at JLCPCB.** Follow this page from top to bottom. No r6 order has been placed and no board has been tested.
+**r7 is ready for a prototype order at JLCPCB.** Follow this page from top to bottom. No r7 order has been placed and no board has been tested.
 
-[![Assembled r6 board with twelve shrouded headers and screw terminals at both ends](/assets/bus-preview/assembled.png)](/assets/bus-preview/bus-3d.html)
+[![Assembled r7 board with twelve shrouded headers and screw terminals at both ends](/assets/bus-preview/assembled.png)](/assets/bus-preview/bus-3d.html)
 
 ## 1. Download three files
 
-| Upload             | File                                                                |
-| ------------------ | ------------------------------------------------------------------- |
-| PCB fabrication    | [Gerber and drill ZIP](/orders/2026-12-25-r6b/zudo-bus-gerbers.zip) |
-| Assembly parts     | [BOM CSV](/orders/2026-12-25-r6b/bom.csv)                           |
-| Assembly positions | [CPL CSV](/orders/2026-12-25-r6b/cpl.csv)                           |
+| Upload             | File                                                               |
+| ------------------ | ------------------------------------------------------------------ |
+| PCB fabrication    | [Gerber and drill ZIP](/orders/2026-12-25-r7/zudo-bus-gerbers.zip) |
+| Assembly parts     | [BOM CSV](/orders/2026-12-25-r7/bom.csv)                           |
+| Assembly positions | [CPL CSV](/orders/2026-12-25-r7/cpl.csv)                           |
 
-The [complete r6 bundle](/orders/2026-12-25-r6b/zudo-bus-order-2026-12-25-r6b.zip) adds sources, reports and [order notes](/orders/2026-12-25-r6b/ORDER-NOTES.txt). It is for your records. Do not upload it.
+The [complete r7 bundle](/orders/2026-12-25-r7/zudo-bus-order-2026-12-25-r7.zip) adds sources, reports and [order notes](/orders/2026-12-25-r7/ORDER-NOTES.txt). It is for your records. Do not upload it.
 
 ## 2. Choose the PCB options
 
@@ -25,7 +25,7 @@ Upload the Gerber ZIP and set these. Leave every other option at its default.
 | ----------------------- | ------------------------------------------ |
 | Base material           | FR-4                                       |
 | Layers                  | 2                                          |
-| Dimensions              | 220 × 46 mm                                |
+| Dimensions              | 212 × 46 mm                                |
 | PCB quantity            | 5                                          |
 | Delivery format         | Single PCB                                 |
 | PCB thickness           | 1.6 mm                                     |
@@ -49,7 +49,7 @@ Turn on PCB assembly.
 | Confirm parts placement  | Yes                                                                            |
 | Depanelization           | Free. Boards arrive with the rails attached. JLCPCB can remove them for a fee. |
 
-**Accept the size change to 220 × 70 mm.** The quote form makes it when JLCPCB adds the rails, and it updates the price. Two 12 mm rails go on the 220 mm edges. In the production file, check that the board between them is still 220 × 46 mm.
+**Accept the size change to 212 × 70 mm.** The quote form makes it when JLCPCB adds the rails, and it updates the price. Two 12 mm rails go on the 212 mm edges. In the production file, check that the board between them is still 212 × 46 mm.
 
 Then upload the BOM and the CPL. Select all 16 lines: 59 parts, 43 SMD and 16 through-hole. Accept no substitution.
 
@@ -57,24 +57,24 @@ Then upload the BOM and the CPL. Select all 16 lines: 59 parts, 43 SMD and 16 th
 
 View the board from the top with P1 and P2 at the left. **Correct a wrong part in the preview, and stop the order if you cannot.**
 
-| Part       | Right                                                  | Wrong                                                       |
-| ---------- | ------------------------------------------------------ | ----------------------------------------------------------- |
-| Q1, Q3     | Pin 1 at the **upper right**. Leads point up and down. | Pin 1 in any other corner, or leads pointing left and right |
-| Q2         | Pin 1 at the **lower left**. Leads point up and down.  | Pin 1 in any other corner, or leads pointing left and right |
-| D9         | Cathode band on the **left**                           | Band on the right                                           |
-| LED1, LED3 | Cathode on the **right**                               | Cathode on the left                                         |
-| LED2       | Cathode on the **left**. Its pin 1 is the anode.       | Cathode on the right                                        |
-| J101–J106  | Open mouth towards the **bottom** edge                 | Mouth towards the board centre                              |
-| J107–J112  | Open mouth towards the **top** edge                    | Mouth towards the board centre                              |
-| P1, P7     | Wire entries towards the **top** edge                  | Entries towards the board centre                            |
-| P2, P8     | Wire entries towards the **bottom** edge               | Entries towards the board centre                            |
-| D1, D3, D5 | Either way round                                       | Off the pads                                                |
+| Part       | Right                                                       | Wrong                                                       |
+| ---------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
+| Q1, Q3     | Pin 1 at the **upper right**. Leads point up and down.      | Pin 1 in any other corner, or leads pointing left and right |
+| Q2         | Pin 1 at the **lower left**. Leads point up and down.       | Pin 1 in any other corner, or leads pointing left and right |
+| D9         | Cathode band on the **left**                                | Band on the right                                           |
+| LED1, LED2 | Cathode towards the **top** edge, lens down in the slot     | Cathode towards the board centre, or lens up                |
+| LED3       | Cathode towards the **board centre**, lens down in the slot | Cathode towards the top edge, or lens up                    |
+| J101–J106  | Open mouth towards the **bottom** edge                      | Mouth towards the board centre                              |
+| J107–J112  | Open mouth towards the **top** edge                         | Mouth towards the board centre                              |
+| P1, P7     | Wire entries towards the **top** edge                       | Entries towards the board centre                            |
+| P2, P8     | Wire entries towards the **bottom** edge                    | Entries towards the board centre                            |
+| D1, D3, D5 | Either way round                                            | Off the pads                                                |
 
-Q1–Q3 already include JLCPCB's +270° offset in the CPL. The value comes from two published rotation tables and has not been seen in the preview yet, so look at these three first. If they are right, change nothing.
+Q1–Q3 already include JLCPCB's +270° offset in the CPL. The value comes from two published rotation tables and has not been seen in the preview yet, so look at these three first. If they are right, change nothing. The LEDs need no offset: JLCPCB's own library footprint has pin 1, the cathode, on the same side as ours. This has not been seen in the preview either.
 
 ## Stock was enough on 2026-12-25
 
-The twelve-per-board header C4749189 is the scarce part. JLCPCB listed **272**. Five boards need 60 and ten need 120. Every other line has more than 4,000.
+The twelve-per-board header C4749189 is the scarce part. JLCPCB listed **272**. Five boards need 60 and ten need 120. Every other line has more than 4,000. For the three LEDs it listed 24,521 (red), 9,094 (green) and 7,819 (blue).
 
 If it sells out, BOOMELE C9142 is the fallback. Its pinout, pitch, body and key match by drawing. Its mouth sits 0.4 mm further out, and its JLCPCB rotation is not verified.
 
@@ -82,9 +82,9 @@ If it sells out, BOOMELE C9142 is the fallback. Its pinout, pitch, body and key 
 
 An independent parser drew these from the fabrication ZIP.
 
-![Front of the r6 board from the Gerber files](/orders/2026-12-25-r6b/gerber-top.png)
+![Front of the r7 board from the Gerber files](/orders/2026-12-25-r7/gerber-top.png)
 
-![Back of the r6 board from the Gerber files, seen from below](/orders/2026-12-25-r6b/gerber-bottom.png)
+![Back of the r7 board from the Gerber files, seen from below](/orders/2026-12-25-r7/gerber-bottom.png)
 
 ## When the boards arrive
 
@@ -92,11 +92,11 @@ An independent parser drew these from the fabrication ZIP.
 1. Inspect the header housings for heat damage. JLCPCB's wave soldering usually runs at 240–260 °C, and the header drawing allows 220 °C for 4 seconds.
 1. Compare Q1–Q3, D9 and the LEDs with the table above.
 1. **Check the supply wires with a meter before connecting modules.** The board does not stop [+5 V and +12 V swapped, or GND swapped with any other wire](/docs/overview/circuit-diagrams/).
-1. Mount with screw heads and washers of 6 mm or less between the headers. See [mechanical design](/docs/overview/mechanical-design/).
 1. Follow [bench acceptance](/docs/overview/bench-acceptance/) with a current-limited supply.
+1. Mount the board component side down on the twelve [printed legs](/docs/overview/mounting-legs/). They are not part of this order.
 
 Use one PD15 supply at one end. PD20 and chained boards are [calculations only](/docs/overview/power-budget/).
 
 ## Do not order an earlier package
 
-r3, r4 and r5 place Q1–Q3 a quarter turn wrong. See [earlier revisions](/docs/overview/earlier-revisions/).
+r3, r4 and r5 place Q1–Q3 a quarter turn wrong. r6 has the correct angles but is the older, longer board. See [earlier revisions](/docs/overview/earlier-revisions/).

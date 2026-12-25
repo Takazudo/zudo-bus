@@ -1,0 +1,8 @@
+(version 1)
+
+# The slots under the reverse-mount LEDs are milled, so KiCad treats them as board edge and asks for 0.5 mm.
+# Lite-On draws the pads touching the cut-out. 0.25 mm equals this project's copper-to-hole rule.
+(rule "Reverse-mount LED slot to copper"
+	(condition "A.Pad_Type == 'NPTH, mechanical' && A.memberOfFootprint('LED*')")
+	(constraint edge_clearance (min 0.25mm))
+)

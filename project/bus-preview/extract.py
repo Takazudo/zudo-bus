@@ -115,6 +115,8 @@ def register(key, meshes, rotation):
         offset = [2.54, 0, 0]  # Local tails are at -5.08 and 0.
     elif key == 'C4749189':
         offset = [0, .006, 0]  # Right angle header referenced to pin rows, not the housing.
+    elif key in ('C125106', 'C125107', 'C125109'):
+        offset = [0, 0, 0]  # Reverse-mount LED: the lens hangs below the pads into the board slot.
     else:
         offset = [0, 0, num(-min(z))]
     if any(abs(a) > .025 for a in ((min(x)+max(x))/2, (min(y)+max(y))/2)) and key not in ('C8465', 'C4749189'):

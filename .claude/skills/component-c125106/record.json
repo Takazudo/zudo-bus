@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "lcsc": "C125106",
+  "manufacturer": "Lite-On",
+  "mpn": "LTST-C230KGKT",
+  "role": "LED2 indicates the positive 12 V rail. Its light leaves through the back of the board.",
+  "source": {
+    "manufacturer": "Lite-On",
+    "mpn": "LTST-C230KGKT",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/88d5f1a1f00912c67227d2d1bd0572f4.pdf?productCode=C125106",
+    "local_path": "components/sources/C125106.pdf",
+    "sha256": "834818e21233a84249699621e5c7b8653ee0a74fa8824c24838b0e33b912cea8",
+    "page_count": 6,
+    "retrieved_on": "2026-12-25",
+    "identity_source": "https://www.lcsc.com/product-detail/C125106.html"
+  },
+  "reviewed_page_locators": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "facts": [
+    "Lite-On LTST-C230KGKT: yellow-green (AlInGaP), clear lens, 130 degree viewing angle, 35 mcd typical at 20 mA.",
+    "Reverse mount: the pads are on the lens side of the 3.2 x 1.6 mm substrate, and the 1.49 x 1.50 mm lens points down into the PCB. Total height is 1.1 mm.",
+    "30 mA maximum DC forward current, 5 V reverse rating, Vf 2.0 V typical and 2.4 V maximum at 20 mA."
+  ],
+  "design_decisions": [
+    "The board hangs component side down, so a reverse-mount part shines towards the user.",
+    "The project footprint has a 2.0 x 2.5 mm slot without plating and 1.4 x 1.6 mm pads. The datasheet pads are 1.5 x 1.6 mm; they are shortened to keep the copper 0.25 mm from the slot.",
+    "Pin 1 is the cathode and pin 2 the anode in symbol, footprint and supplier library. The silkscreen bar marks the cathode end.",
+    "The replaced C19171392 numbered its anode 1. The symbol pins changed with the part, so the electrical direction stays the same."
+  ],
+  "open_checks": [
+    "Look at the light through the slot with the back up in a lit room and in the case. The visible brightness is an estimate until then.",
+    "Compare the cathode mark with the JLCPCB placement preview. The rotation correction of 0 rests on the supplier library footprint."
+  ],
+  "related_parts": [
+    "C17520",
+    "C125107"
+  ],
+  "hardware_tested": false,
+  "placements": [
+    {
+      "reference": "LED2",
+      "value": "Green",
+      "symbol": "zudo-bus:LTST-C230KGKT",
+      "footprint": "zudo-bus:LED_LTST-C230_ReverseMount",
+      "pins": {
+        "1": "Net-(LED2-K)",
+        "2": "+12V rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "Net-(LED2-K)",
+          "xy_mm": [
+            16.129999,
+            -0.35
+          ],
+          "size_mm": [
+            1.4,
+            1.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "+12V rail",
+          "xy_mm": [
+            16.129999,
+            3.55
+          ],
+          "size_mm": [
+            1.4,
+            1.6
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ]
+}

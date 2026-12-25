@@ -2,12 +2,37 @@
 title: 'Mechanical Design'
 ---
 
-The board is a plain rectangle of **220 × 46 mm**, 1.6 mm thick. It is sized to lie flat across the 40HP zudo-case. The [case fit](/docs/overview/case-fit/) page has the dimensions and clearances.
+The board is a plain rectangle of **212 × 46 mm**, 1.6 mm thick. It is mounted **component side down** on twelve [printed legs](/docs/overview/mounting-legs/), so the back is the face you see. The [case fit](/docs/overview/case-fit/) page has the clearances in the 40HP zudo-case.
 
 - **Headers:** J101–J106 face the lower long edge and J107–J112 the upper one, at 30 mm pitch.
-- **Screw terminals:** P1/P2 at the left end and P7/P8 at the right end. P1 and P7 take wires from the upper long edge, P2 and P8 from the lower one. No wire leaves over the short edges, where only 3.2 mm remain to the case wall.
-- **Fixings:** twelve M3 holes. H1 and H12 are 5.5 mm from the short edges on the centre line. H2–H11 sit in pairs between the headers.
+- **Screw terminals:** P1/P2 at the left end and P7/P8 at the right end, seen from the component side. P1 and P7 take wires from the upper long edge, P2 and P8 from the lower one. Their screws face the case floor once the board is mounted.
+- **LEDs:** LED1 to LED3 sit side by side at the upper edge, next to P1.
+- **Fixings:** twelve 3.2 mm holes for M3. H1 and H12 are 5.5 mm from the short edges on the centre line. H2–H11 sit in pairs between the headers.
 - **Test points:** TP1–TP3 sit on the protected rails beside their MOSFETs. TP6 is ground.
+
+## Read the board from the back
+
+![Back of the r7 board, drawn from the Gerber files](/orders/2026-12-25-r7/gerber-bottom.png)
+
+| On the back                                        | Meaning                                    |
+| -------------------------------------------------- | ------------------------------------------ |
+| Solid stripe with "-12V RED" at each header        | The red wire of the ribbon cable goes here |
+| "-12V", "+12V", "+5V" beside the three light slots | The rail that the LED shows                |
+| GND, −12V, +5V, +12V at each terminal              | The wire that belongs there                |
+| J101–J112                                          | The header on the other side               |
+| "FEED ONE END ONLY"                                | The terminals at the other end are live    |
+
+The front carries the same stripe, voltages and terminal names, and the reference of every fitted part. The front stripe is interrupted by the header body. `-12V` and a triangle mark pin 1. `scripts/check-silkscreen.py` compares both faces with the netlist.
+
+## The LEDs shine through the board
+
+LED1 to LED3 are reverse-mount parts from Lite-On, the LTST-C230 series. They are soldered on the component side, and their lenses point into slots of 2.0 × 2.5 mm. The light leaves on the back, 3.6 mm from the board edge. Copper and solder mask are kept away from the slots. How bright the light looks in a lit room has not been tested.
+
+KiCad treats a slot as a board edge. `zudo-bus.kicad_dru` therefore allows 0.25 mm of copper clearance at these three slots only. JLCPCB asks for 0.2 mm, and for slots at least 1.0 mm wide.
+
+## What limits the length
+
+The terminals, the three LEDs and the MOSFETs of the reverse-polarity protection share the space before the first header. The LEDs fill the gap between P1 and J107 at the edge, and Q1 and Q3 fill the gap between P2 and J101. A shorter board would need fewer ports or a smaller terminal.
 
 ## Shrouded connector layout
 
@@ -15,29 +40,26 @@ The DEALON DW254P-2X8-L0 header has a molded shroud. The header mouths stay 1.8 
 
 The manufacturer drawing gives a 27.94 mm nominal body length for 16 pins, 2.54 mm row and pin pitch, 0.64 mm square pins and 1.02 mm PCB holes. The STEP model is a visual aid. The [drawing and component record](/docs/components/records/c4749189/) control dimensions.
 
-## Read the board without a schematic
-
-Every fitted part has its reference printed beside it. The rail names stand next to their terminals, LEDs and test points on the front. The back repeats the terminal names and carries the Takazudo Modular logo. `-12V` and a triangle mark pin 1 of each header, clear of the screw heads. `scripts/check-silkscreen.py` checks these labels.
-
 ## M3 hardware clears the copper
 
-`scripts/check-mechanical.py` checks all twelve holes on both faces against generic M3 hardware. Each keep-out radius includes hole, screw and bore tolerances.
+`scripts/check-mechanical.py` checks all twelve holes on both faces. Each keep-out radius includes hole and screw tolerances.
 
-| Hardware                          | Diameter | Keep-out radius |
-| --------------------------------- | -------: | --------------: |
-| Screw head                        |  6.00 mm |         3.29 mm |
-| Hex standoff, 5.5 mm across flats |  6.35 mm |         3.46 mm |
-| ISO 7092 washer, small            |  6.00 mm |         3.54 mm |
-| ISO 7089 washer, H1 and H12 only  |  7.00 mm |         4.04 mm |
+| Hardware                         | Diameter | Keep-out radius |
+| -------------------------------- | -------: | --------------: |
+| Screw head                       |  6.00 mm |         3.29 mm |
+| ISO 7092 washer, small           |  6.00 mm |         3.54 mm |
+| Pole of the printed leg          |  7.00 mm |         3.79 mm |
+| ISO 7089 washer, H1 and H12 only |  7.00 mm |         4.04 mm |
 
-**No copper lies inside these envelopes.** Between headers the plastic body starts 3.74 mm from the hole centre. **Use screw heads and washers of 6 mm or less at H2–H11.** A 7 mm washer fits only at H1 and H12. Its keep-out is also free of copper everywhere.
+**No copper lies under the legs, screw heads or small washers.** Between headers the plastic body starts 4.15 mm from the hole centre, against a pole radius of 3.5 mm.
 
 ## Physical verification still required
 
-- Mate a real keyed IDC cable. Check that the red stripe is at −12 V and that the plug seats fully.
-- Check cable bend radius, enclosure walls and mounting hardware at both edges.
+- Print one leg and try it with a screw and a fitted board before printing twelve.
+- Look at the LEDs from the back in a lit room and in the case.
+- Mate a real keyed IDC cable. Check that its red wire lies on the stripe and that the plug seats fully.
+- Check cable bend radius, enclosure walls and legs at both edges.
 - Inspect the header housings for heat damage. JLCPCB's wave soldering usually runs hotter than DEALON's limit of 220 °C for 4 seconds.
 - Check drill fit and solder joints on a prototype. Header holes are 1.02 mm against a 0.905 mm pin diagonal. Screw-terminal holes are 1.30 mm against the drawing's 1.20 mm.
-- Try 6 mm M3 washers between fitted headers.
 
 Automated PCB checks establish geometry and connectivity. They do not establish fit with a real case or cable.

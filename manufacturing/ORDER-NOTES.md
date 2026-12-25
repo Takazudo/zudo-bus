@@ -1,10 +1,10 @@
-# Prototype order notes r6
+# Prototype order notes r7
 
-zudo-bus r6 distributes three regulated rails from a zudo-pd supply to twelve Eurorack headers. This package (`2026-12-25-r6b`) is ready for a **prototype order**. No supplier question has to be answered before checkout, but check the placement preview while you order. **No r6 order has been placed and no board has been tested.**
+zudo-bus r7 distributes three regulated rails from a zudo-pd supply to twelve Eurorack headers. This package (`2026-12-25-r7`) is ready for a **prototype order**. No supplier question has to be answered before checkout, but check the placement preview while you order. **No r7 order has been placed and no board has been tested.**
 
-## Never order r3, r4 or r5
+## Never order an older package
 
-Their placement files put Q1, Q2 and Q3 a quarter turn wrong. r6 corrects that with +270° on those three parts. The correction is already in `pcb/cpl.csv`, so do not apply it again.
+The placement files of r3, r4 and r5 put Q1, Q2 and Q3 a quarter turn wrong. r7 corrects that with +270° on those three parts. The correction is already in `pcb/cpl.csv`, so do not apply it again. r6 has the correct angles but is the older, longer board.
 
 ## 1. Upload the Gerbers and choose the PCB options
 
@@ -14,7 +14,7 @@ Upload `pcb/zudo-bus-gerbers.zip`. Do not upload the outer handoff ZIP.
 | --- | --- |
 | Base material | FR-4 |
 | Layers | 2 |
-| Dimensions | 220 × 46 mm |
+| Dimensions | 212 × 46 mm |
 | PCB quantity | 5 |
 | Delivery format | Single PCB |
 | PCB thickness | 1.6 mm |
@@ -38,7 +38,7 @@ The board is specified with **2 oz (70 µm) finished outer copper**. The voltage
 | Confirm parts placement | Yes |
 | Depanelization | Free. Boards arrive with the rails attached. JLCPCB can remove them for a fee. |
 
-**Accept the size change to 220 × 70 mm.** The quote form makes it when JLCPCB adds the rails, and it updates the price. Two 12 mm rails go on the 220 mm edges. In the production file, check that the board between them is still 220 × 46 mm. No part reaches past the board edge. The tall parts stay at least 1.8 mm inside it.
+**Accept the size change to 212 × 70 mm.** The quote form makes it when JLCPCB adds the rails, and it updates the price. Two 12 mm rails go on the 212 mm edges. In the production file, check that the board between them is still 212 × 46 mm. No part reaches past the board edge. The tall parts stay at least 1.8 mm inside it.
 
 ## 3. Upload the BOM and the placement file
 
@@ -55,13 +55,15 @@ View the board from the top with P1 and P2 at the left. Correct a wrong part in 
 | Q1, Q3 | Pin 1 at the **upper right**. Leads point up and down. | Pin 1 in any other corner, or leads pointing left and right |
 | Q2 | Pin 1 at the **lower left**. Leads point up and down. | Pin 1 in any other corner, or leads pointing left and right |
 | D9 | Cathode band on the **left** | Band on the right |
-| LED1, LED3 | Cathode on the **right** | Cathode on the left |
-| LED2 | Cathode on the **left**. Its pin 1 is the anode. | Cathode on the right |
+| LED1, LED2 | Cathode towards the **top** edge, lens down in the slot | Cathode towards the board centre, or lens up |
+| LED3 | Cathode towards the **board centre**, lens down in the slot | Cathode towards the top edge, or lens up |
 | J101–J106 | Open mouth towards the **bottom** edge | Mouth towards the board centre |
 | J107–J112 | Open mouth towards the **top** edge | Mouth towards the board centre |
 | P1, P7 | Wire entries towards the **top** edge | Entries towards the board centre |
 | P2, P8 | Wire entries towards the **bottom** edge | Entries towards the board centre |
 | D1, D3, D5 | Either way round | Off the pads |
+
+The LEDs are reverse-mount parts. Each sits over a 2.0 × 2.5 mm slot without plating and shines through it. If JLCPCB asks about the slots, they are intended.
 
 Resistors and capacitors have no polarity. Check only that they sit on their pads.
 
@@ -79,11 +81,11 @@ Resistors and capacitors have no polarity. Check only that they sit on their pad
 
 The voltage rises until the TVS conducts and the source trips. Modules may be damaged before that.
 
-## Mount the board with small hardware
+## Mount the board component side down
 
-Use screw heads and washers of **6 mm or less** at H2–H11, between the headers. The plastic starts 3.74 mm from the hole centre. A 7 mm washer fits only at H1 and H12. No copper lies under either size. Screws, washers, standoffs and cables are not part of this order.
+Print twelve legs from <https://zudo-bus.zudolab.dev/docs/overview/mounting-legs/> and use twelve M3 × 5 mm screws with heads of **6 mm or less**. Legs, screws, tape and cables are not part of this order. Print and try one leg first.
 
-The board fits the 40HP zudo-case in its metal and printed 5 mm versions by calculation. Fit it before the rail frame. See `source/doc/src/content/docs/overview/case-fit.md`.
+The board fits the 40HP zudo-case in its metal and printed 5 mm versions by calculation. The terminal screws face the case floor, so finish the wiring and tests first. Fit it before the rail frame. See `source/doc/src/content/docs/overview/case-fit.md`.
 
 ## Supported use
 
@@ -94,4 +96,4 @@ The board fits the 40HP zudo-case in its metal and printed 5 mm versions by calc
 
 ## What this package contains
 
-It holds the fabrication files, source snapshots, ERC and DRC reports, case and power calculations, previews rendered from the Gerbers, and file hashes. Read the design and supplier review in `source/manufacturing/r6-review.md`. File checks do not qualify hardware: this stays an untested prototype until the bench results exist.
+It holds the fabrication files, source snapshots, ERC and DRC reports, case and power calculations, previews rendered from the Gerbers, and file hashes. Read the design and supplier review in `source/manufacturing/r7-review.md`. File checks do not qualify hardware: this stays an untested prototype until the bench results exist.

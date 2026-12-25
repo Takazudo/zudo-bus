@@ -1,15 +1,17 @@
 ---
-name: component-c2286
-description: Review KT-0603R C2286 in zudo-bus for selection, schematic pin mapping, PCB footprint, ratings, substitution, and unresolved integration checks.
+name: component-c125109
+description: Review LTST-C230TBKT C125109 in zudo-bus for selection, schematic pin mapping, PCB footprint, ratings, substitution, and unresolved integration checks.
 ---
 
-# KT-0603R (C2286)
+# LTST-C230TBKT (C125109)
 
-LED1 indicates the negative 12 V rail.
+LED3 indicates the protected +5 V rail. Its light leaves through the back of the board.
 
 Read [record.json](record.json) before changing this part. It contains source hashes and page locators, exact fitted pin/net maps, footprint geometry, design decisions, related parts, and unresolved checks. Read the linked manufacturer PDF for ratings or mechanical changes. Treat facts, design decisions and open checks separately; hardware_tested remains false until bench evidence is recorded.
 
-- The cathode faces the negative supply path and the anode faces ground through the circuit's series path; use the exported pin map to check the actual nets.
-- Preserve LED1 as the electrical reference; descriptive rail text must not replace the reference with LED1/-12V.
+- The board hangs component side down, so a reverse-mount part shines towards the user.
+- The project footprint has a 2.0 x 2.5 mm slot without plating and 1.4 x 1.6 mm pads. The datasheet pads are 1.5 x 1.6 mm; they are shortened to keep the copper 0.25 mm from the slot.
+- Pin 1 is the cathode and pin 2 the anode in symbol, footprint and supplier library. The silkscreen bar marks the cathode end.
+- LED3 is turned 180 degrees against LED1 and LED2. Its cathode bar faces the board centre.
 
 For interacting parts, load their component skills named in related_parts. Run the repository component validator after schematic, footprint or BOM changes. Edit components/review-notes.json for maintained research; scripts/components.py generates this bundle for the documentation runtime. Never accept a matching package name or a clean ERC/DRC as proof of physical fit or rated-load performance.

@@ -48,7 +48,7 @@ class ComponentAuditTests(unittest.TestCase):
         groups=audit.inventory()
         path=self.root/'components/sources.json'
         sources=json.loads(path.read_text())
-        sources['C2286']['sha256']='0'*64
+        sources['C125107']['sha256']='0'*64
         path.write_text(json.dumps(sources))
         with self.assertRaisesRegex(AssertionError,'source hash mismatch'):
             audit.outputs(groups)

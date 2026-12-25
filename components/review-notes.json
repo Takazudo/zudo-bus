@@ -14,7 +14,7 @@
       "Use the manufacturer hole size and a project footprint with full pin-and-body courtyard. Circular pads retain routing clearance; the silkscreen triangle identifies pin 1.",
       "New pin n occupies old pad 17-n. Both schematic pin numbers and board pad assignments were changed, preserving the physical rail locations.",
       "Pins 1-2: -12V; 3-8: GND; 9-10: +12V; 11-12: +5V; 13-14: CV; 15-16: GATE.",
-      "r6 places six headers per long edge at 30 mm pitch, mouths facing outward (J101-J106 bottom edge, J107-J112 top edge). The mouths stay 1.8 mm inside the 46 mm deep outline.",
+      "The board has six headers per long edge at 30 mm pitch, mouths facing outward (J101-J106 bottom edge, J107-J112 top edge). The mouths stay 1.8 mm inside the 46 mm deep outline.",
       "Fallback if stock runs out: BOOMELE C9142. Pinout, pitch, body and key match by drawing; its mouth sits 0.4 mm further out and its JLCPCB rotation is unverified."
     ],
     "open_checks": [
@@ -150,80 +150,13 @@
     ],
     "decisions": [
       "Correct the stale 0603 symbol identity in the human BOM while retaining the fitted 0805 footprint and C25623.",
-      "At 5.20 V maximum and 2.7 V minimum LED Vf the current is about 2.6 mA and dissipation about 7 mW; R1 and R2 moved to 2.2 kOhm C17520."
+      "At 5.20 V maximum and an assumed 2.5 V LED voltage at low current the current is at most 2.9 mA and dissipation about 8 mW."
     ],
     "open_checks": [
-      "Check LED3 brightness at the lowest supported +5 V (4.81 V) where current falls to about 1.4 mA."
+      "Check LED3 brightness at the lowest supported +5 V (4.81 V), where the current falls to between 1 and 2 mA."
     ],
     "related": [
-      "C5382145"
-    ]
-  },
-  "C2286": {
-    "role": "LED1 indicates the negative 12 V rail.",
-    "pages": [
-      2,
-      3
-    ],
-    "facts": [
-      "KENTO KT-0603R: red 0603 LED, 20 mA maximum forward current, 5 V reverse rating.",
-      "The retrieved manufacturer's electrical table gives Vf 1.9-2.2 V at 20 mA and dominant wavelength 615-630 nm."
-    ],
-    "decisions": [
-      "The cathode faces the negative supply path and the anode faces ground through the circuit's series path; use the exported pin map to check the actual nets.",
-      "Preserve LED1 as the electrical reference; descriptive rail text must not replace the reference with LED1/-12V."
-    ],
-    "open_checks": [
-      "Confirm package cathode marking against reel samples and measure current/brightness at the actual rail voltage."
-    ],
-    "related": [
-      "C17520"
-    ]
-  },
-  "C19171392": {
-    "role": "LED2 indicates the positive 12 V rail.",
-    "pages": [
-      1,
-      2
-    ],
-    "facts": [
-      "YONGYUTAI YLED0603YG: yellow-green, 1.6 by 0.8 by 0.6 mm package, 30 mA maximum forward current, 5 V reverse rating.",
-      "Drawing explicitly labels pin 1 positive and pin 2 negative; Vf range 1.8-2.4 V at 20 mA."
-    ],
-    "decisions": [
-      "This LED's numbering is 1=anode, 2=cathode. Do not apply the red LED's pin-number convention to it.",
-      "Use LED0603-FD and preserve the supplier-specific polarity mapping."
-    ],
-    "open_checks": [
-      "Check reel polarity and actual brightness/current with the 2.2 kOhm resistor."
-    ],
-    "related": [
-      "C17520",
-      "C2286"
-    ]
-  },
-  "C5382145": {
-    "role": "LED3 indicates the selected 5 V distribution rail.",
-    "pages": [
-      2,
-      3,
-      4
-    ],
-    "facts": [
-      "NationStar NCD1608A1 is an ice-blue 0603 LED; the datasheet release is 2022-12-05.",
-      "Maximum forward current is 25 mA and reverse voltage is 5 V; package drawing includes the cathode mark.",
-      "Forward voltage is 2.7-3.3 V, 3.0 V typical, at the datasheet's 10 mA test current."
-    ],
-    "decisions": [
-      "The indicator sees the protected +5 V rail after Q3.",
-      "Use the device drawing's cathode marking rather than a generic blue-LED footprint assumption."
-    ],
-    "open_checks": [
-      "Confirm polarity on reel samples and useful brightness at the lowest delivered 5 V rail voltage."
-    ],
-    "related": [
-      "C25623",
-      "C347462"
+      "C125109"
     ]
   },
   "C8465": {
@@ -385,14 +318,99 @@
       "Uniroyal 0805W8F2201T5E: 2.2 kOhm, 1%, 0805, 1/8 W at 70 C with derating."
     ],
     "decisions": [
-      "Replaces the 1 kOhm C25623 on the 12 V rails: at 12.48 V maximum, 1.8 V minimum LED Vf and 2.178 kOhm minimum resistance, LED current is at most 4.9 mA and dissipation at most 53 mW, against about 120 mW with 1 kOhm."
+      "At 12.48 V maximum, an assumed 1.6 V LED voltage at low current and 2.178 kOhm minimum resistance, LED current is at most 5.0 mA and dissipation at most 55 mW."
     ],
     "open_checks": [
-      "Check LED brightness at 4-5 mA in the enclosure."
+      "Check LED brightness at 4-5 mA through the board slot in the enclosure."
     ],
     "related": [
-      "C2286",
-      "C19171392"
+      "C125107",
+      "C125106"
+    ]
+  },
+  "C125107": {
+    "role": "LED1 indicates the negative 12 V rail. Its light leaves through the back of the board.",
+    "pages": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "facts": [
+      "Lite-On LTST-C230KRKT: red (AlInGaP), clear lens, 130 degree viewing angle, 54 mcd typical at 20 mA.",
+      "Reverse mount: the pads are on the lens side of the 3.2 x 1.6 mm substrate, and the 1.49 x 1.50 mm lens points down into the PCB. Total height is 1.1 mm.",
+      "30 mA maximum DC forward current, 5 V reverse rating, Vf 2.0 V typical and 2.4 V maximum at 20 mA."
+    ],
+    "decisions": [
+      "The board hangs component side down, so a reverse-mount part shines towards the user.",
+      "The project footprint has a 2.0 x 2.5 mm slot without plating and 1.4 x 1.6 mm pads. The datasheet pads are 1.5 x 1.6 mm; they are shortened to keep the copper 0.25 mm from the slot.",
+      "Pin 1 is the cathode and pin 2 the anode in symbol, footprint and supplier library. The silkscreen bar marks the cathode end.",
+      "On the negative rail the cathode is on -12V and the anode goes through R1 to ground."
+    ],
+    "open_checks": [
+      "Look at the light through the slot with the back up in a lit room and in the case. The visible brightness is an estimate until then.",
+      "Compare the cathode mark with the JLCPCB placement preview. The rotation correction of 0 rests on the supplier library footprint."
+    ],
+    "related": [
+      "C17520"
+    ]
+  },
+  "C125106": {
+    "role": "LED2 indicates the positive 12 V rail. Its light leaves through the back of the board.",
+    "pages": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "facts": [
+      "Lite-On LTST-C230KGKT: yellow-green (AlInGaP), clear lens, 130 degree viewing angle, 35 mcd typical at 20 mA.",
+      "Reverse mount: the pads are on the lens side of the 3.2 x 1.6 mm substrate, and the 1.49 x 1.50 mm lens points down into the PCB. Total height is 1.1 mm.",
+      "30 mA maximum DC forward current, 5 V reverse rating, Vf 2.0 V typical and 2.4 V maximum at 20 mA."
+    ],
+    "decisions": [
+      "The board hangs component side down, so a reverse-mount part shines towards the user.",
+      "The project footprint has a 2.0 x 2.5 mm slot without plating and 1.4 x 1.6 mm pads. The datasheet pads are 1.5 x 1.6 mm; they are shortened to keep the copper 0.25 mm from the slot.",
+      "Pin 1 is the cathode and pin 2 the anode in symbol, footprint and supplier library. The silkscreen bar marks the cathode end.",
+      "The replaced C19171392 numbered its anode 1. The symbol pins changed with the part, so the electrical direction stays the same."
+    ],
+    "open_checks": [
+      "Look at the light through the slot with the back up in a lit room and in the case. The visible brightness is an estimate until then.",
+      "Compare the cathode mark with the JLCPCB placement preview. The rotation correction of 0 rests on the supplier library footprint."
+    ],
+    "related": [
+      "C17520",
+      "C125107"
+    ]
+  },
+  "C125109": {
+    "role": "LED3 indicates the protected +5 V rail. Its light leaves through the back of the board.",
+    "pages": [
+      1,
+      2,
+      3,
+      6
+    ],
+    "facts": [
+      "Lite-On LTST-C230TBKT: blue (InGaN), clear lens, 130 degree viewing angle, 28-112 mcd at 20 mA.",
+      "Reverse mount: the pads are on the lens side of the 3.2 x 1.6 mm substrate, and the 1.49 x 1.50 mm lens points down into the PCB. Total height is 1.1 mm.",
+      "20 mA maximum DC forward current, Vf 2.8 V minimum and 3.8 V maximum at 20 mA.",
+      "Electrostatic discharge threshold is 300 V, human body model."
+    ],
+    "decisions": [
+      "The board hangs component side down, so a reverse-mount part shines towards the user.",
+      "The project footprint has a 2.0 x 2.5 mm slot without plating and 1.4 x 1.6 mm pads. The datasheet pads are 1.5 x 1.6 mm; they are shortened to keep the copper 0.25 mm from the slot.",
+      "Pin 1 is the cathode and pin 2 the anode in symbol, footprint and supplier library. The silkscreen bar marks the cathode end.",
+      "LED3 is turned 180 degrees against LED1 and LED2. Its cathode bar faces the board centre."
+    ],
+    "open_checks": [
+      "Look at the light through the slot with the back up in a lit room and in the case. The visible brightness is an estimate until then.",
+      "Compare the cathode mark with the JLCPCB placement preview. The rotation correction of 0 rests on the supplier library footprint.",
+      "Handle the bare board as a static-sensitive part: the blue LED tolerates only 300 V."
+    ],
+    "related": [
+      "C25623",
+      "C347462"
     ]
   }
 }

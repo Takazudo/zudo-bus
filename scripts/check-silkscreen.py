@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Check that people can read the silkscreen: every part labelled, nothing hidden under screws or on holes.
+"""Check that people can read the silkscreen on both faces of a board that is mounted component side down.
+
+Every part is labelled, nothing is hidden under screws or on holes, every header has its -12 V stripe on both
+faces, and the LEDs stand at a long edge with their voltage on both faces.
 
 Run with KiCad's Python (pcbnew 10.x):
 
@@ -21,10 +24,13 @@ MIN_HEIGHT = 1.0
 FIXING_RADIUS = 4.04  # keep-out of a 7 mm washer with its tolerances, as in scripts/check-mechanical.py
 SAME_TYPE_MARGIN = 0.15  # how much nearer a designator must be to its part than to any part of the same letter, in mm
 PART_EDGE_TOLERANCE = 0.1  # ink that only grazes a part's edge stays readable, in mm
+LED_EDGE_LIMIT = 4.0  # farthest the light opening of an LED may sit from the board edge, in mm
+STRIPE_MIN_WIDTH = 2.5  # the red wire side of a 1.27 mm pitch ribbon stays recognisable at this width, in mm
+STRIPE_EDGE_LIMIT = 1.0  # the stripe must run out to the board edge, in mm
+STRIPE_FILL = {pcb.F_SilkS: 0.95, pcb.B_SilkS: 0.6}  # inked share between the plastic or pads and the edge; the back carries text
 TERMINAL_HEIGHT = 1.5  # rail names and P references at the screw terminals
 RAILS = ('GND', '+12V', '-12V', '+5V')
 OWN_PART_LIMIT = 3.0  # farthest a designator may sit from its own part, in mm; the rail names come first at P1-P8
-VIA_EXCEPTIONS = {'C4'}  # The only free spot beside C4; two tented 0.3 mm vias touch the tops of its letters.
 
 
 def rect(item):
@@ -74,6 +80,8 @@ def rail_targets(parts, outlines, layer):
             yield from ((f'{ref} pin {number}', box, rail) for number, box, rail in pads)
         elif layer == pcb.F_SilkS and ref.startswith('J'):
             yield from ((f'{ref} pin 1', box, rail) for number, box, rail in pads if number == '1')
+        elif layer == pcb.B_SilkS and ref.startswith('LED'):
+            yield from ((ref, outlines[ref], rail) for number, _, rail in pads if rail in RAILS and rail != 'GND')
         elif layer == pcb.F_SilkS and ref.startswith(('LED', 'TP')):
             # The rail name continues the designator, so both count as the target.
             box = union(outlines[ref], rect(fp.Reference()))
@@ -111,6 +119,91 @@ def rail_problems(board, parts, outlines):
     return problems
 
 
+def edge_box(board):
+    stroke = max(d.GetWidth() for d in board.GetDrawings() if d.GetLayer() == pcb.Edge_Cuts) / 2
+    box = board.GetBoardEdgesBoundingBox()
+    return tuple(pcb.ToMM(v) for v in (box.GetLeft() + stroke, box.GetTop() + stroke, box.GetRight() - stroke, box.GetBottom() - stroke))
+
+
+def filled_ink(board, layer):
+    ink = pcb.SHAPE_POLY_SET()
+    for d in board.GetDrawings():
+        if d.GetClass() == 'PCB_SHAPE' and d.GetLayer() == layer and d.IsSolidFill():
+            d.TransformShapeToPolygon(ink, layer, 0, pcb.FromMM(0.005), pcb.ERROR_INSIDE)
+    ink.Simplify()
+    return ink
+
+
+def box_poly(x0, y0, x1, y1):
+    poly = pcb.SHAPE_POLY_SET()
+    poly.NewOutline()
+    for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+        poly.Append(pcb.FromMM(x), pcb.FromMM(y))
+    return poly
+
+
+def inked_share(ink, *corners):
+    window = box_poly(*corners)
+    whole = window.Area()
+    window.BooleanIntersection(ink)
+    return window.Area() / whole
+
+
+def stripe_problems(board, parts):
+    """The stripe shows the red wire of the ribbon: over both -12 V pads and out to the edge, and over no other pad."""
+    problems = []
+    _, top, _, bottom = edge_box(board)
+    for layer in SILK:
+        ink = filled_ink(board, layer)
+        for ref in sorted(r for r in parts if r.startswith('J')):
+            fp = parts[ref]
+            place = f'{ref} on {board.GetLayerName(layer)}'
+            centres = [(p, pcb.ToMM(p.GetPosition().x), pcb.ToMM(p.GetPosition().y)) for p in fp.Pads()]
+            minus = [(x, y) for p, x, y in centres if rail_of(p.GetNetname()) == '-12V']
+            x = minus[0][0]
+            ys = [y for _, y in minus]
+            upper = sum(ys) / len(ys) < (top + bottom) / 2
+            half = STRIPE_MIN_WIDTH / 2
+            # The outer pad's own opening ends 1 mm from its centre; on the front the plastic hides the rest.
+            band = (x - half, min(ys) - 1.3, x + half, max(ys) + 1.3)
+            if inked_share(ink, *band) < 0.25:
+                problems.append(f'{place}: no -12 V stripe over pins 1 and 2')
+                continue
+            if layer == pcb.B_SilkS:
+                window = (x - half, top + STRIPE_EDGE_LIMIT, x + half, min(ys) - 1.3) if upper else \
+                         (x - half, max(ys) + 1.3, x + half, bottom - STRIPE_EDGE_LIMIT)
+            else:
+                window = (x - half, top + STRIPE_EDGE_LIMIT, x + half, top + STRIPE_EDGE_LIMIT + 0.5) if upper else \
+                         (x - half, bottom - STRIPE_EDGE_LIMIT - 0.5, x + half, bottom - STRIPE_EDGE_LIMIT)
+            if inked_share(ink, *window) < STRIPE_FILL[layer]:
+                problems.append(f'{place}: the -12 V stripe does not run out to the board edge')
+            for p, px, py in centres:
+                if rail_of(p.GetNetname()) != '-12V' and inked_share(ink, px - 1, py - 1.2, px + 1, py + 1.2) > 0:
+                    problems.append(f'{place}: the -12 V stripe touches pad {p.GetNumber()}')
+    return problems
+
+
+def led_problems(board, parts):
+    """The board hangs face down, so an LED must shine through its opening at a long edge and be named on both faces."""
+    problems = []
+    _, top, _, bottom = edge_box(board)
+    for ref in sorted(r for r in parts if r.startswith('LED')):
+        openings = [p for p in parts[ref].Pads() if p.GetAttribute() == pcb.PAD_ATTRIB_NPTH]
+        if len(openings) != 1:
+            problems.append(f'{ref}: no light opening through the board')
+            continue
+        y = pcb.ToMM(openings[0].GetPosition().y)
+        if min(y - top, bottom - y) > LED_EDGE_LIMIT:
+            problems.append(f'{ref}: light opening is {min(y - top, bottom - y):.2f} mm from the nearest long edge')
+        rail = next(r for r in (rail_of(p.GetNetname()) for p in parts[ref].Pads()) if r in RAILS and r != 'GND')
+        box = outline(parts[ref])
+        for layer in SILK:
+            names = [rect(d) for d in board.GetDrawings() if d.GetClass() == 'PCB_TEXT' and d.GetLayer() == layer and d.GetText() == rail]
+            if min((gap(box, n) for n in names), default=math.inf) > OWN_PART_LIMIT:
+                problems.append(f'{ref}: no {rail} name beside it on {board.GetLayerName(layer)}')
+    return problems
+
+
 def check(board):
     problems = []
     holes = [fp for fp in board.GetFootprints() if fp.GetReference().startswith('H')]
@@ -144,7 +237,7 @@ def check(board):
         if text.GetLayer() == pcb.F_SilkS:
             problems += [f'{name}: text lies on {other}' for other, fp in parts.items()
                          if other != name and lies_on(text, fp)]
-    problems += rail_problems(board, parts, outlines)
+    problems += rail_problems(board, parts, outlines) + stripe_problems(board, parts) + led_problems(board, parts)
     for name, text in texts:
         if text.GetTextHeight() < pcb.FromMM(MIN_HEIGHT) or text.GetTextThickness() < pcb.FromMM(MIN_STROKE):
             problems.append(f'{name}: text is too small or too thin')
@@ -156,7 +249,7 @@ def check(board):
             if touches(shape, hole.GetPosition(), pcb.FromMM(FIXING_RADIUS)):
                 problems.append(f'{name}: within {FIXING_RADIUS} mm of the centre of {hole.GetReference()}')
         for via in board.GetTracks():
-            if name not in VIA_EXCEPTIONS and via.GetClass() == 'PCB_VIA' and touches(shape, via.GetPosition(), via.GetDrillValue() // 2):
+            if via.GetClass() == 'PCB_VIA' and touches(shape, via.GetPosition(), via.GetDrillValue() // 2):
                 p = via.GetPosition()
                 problems.append(f'{name}: ink over the via hole at {pcb.ToMM(p.x):.2f}, {pcb.ToMM(p.y):.2f}')
     return problems
@@ -170,7 +263,8 @@ def main():
     for problem in problems:
         print('FAIL', problem)
     if not problems:
-        print('PASS every part has a readable designator beside it; no text or pin-1 mark under a screw or on a via hole')
+        print('PASS every part has a readable designator beside it, no text or pin-1 mark under a screw or on a via hole, '
+              'and -12 V stripes and LED voltages on both faces')
     sys.exit(1 if problems else 0)
 
 

@@ -34,6 +34,21 @@ def require(ok, message):
         raise ValueError(message)
 
 
+def slot_ends(ref, at, pad, ox, oy):
+    """End points of the routed centre line and the tool diameter of one oval non-plated slot, in plot coordinates."""
+    drill = only(pad, 'drill')
+    require(drill[1] == 'oval' and list(map(float, only(pad, 'at')[1:3])) == [0, 0], 'Unexpected slot geometry: ' + ref)
+    width, height = map(float, drill[2:4])
+    turn = math.radians(float(at[3]) if len(at) > 3 else 0)
+    half = abs(width - height) / 2
+    along = (half, 0) if width > height else (0, half)
+    # KiCad turns counterclockwise on a Y-down sheet.
+    dx = along[0] * math.cos(turn) + along[1] * math.sin(turn)
+    dy = along[1] * math.cos(turn) - along[0] * math.sin(turn)
+    x, y = float(at[1]) - ox, oy - float(at[2])
+    return (*sorted(((x - dx, y + dy), (x + dx, y - dy))), min(width, height))
+
+
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -254,7 +269,7 @@ def verify(release, archived=False, config_path=POPULATION):
             rotation = (rotation + correction['offset_degrees']) % 360
         require(math.isclose(float(row['Rotation']), rotation, abs_tol=.0001), 'Wrong rotation: ' + ref)
         require(row['Layer'] == side, 'Wrong side: ' + ref)
-        mounting = 'THT' if any(nodes(p, 'drill') for p in nodes(fp, 'pad')) else 'SMD'
+        mounting = 'THT' if any(p[2] == 'thru_hole' for p in nodes(fp, 'pad')) else 'SMD'
         technology[mounting] += 1
         if mounting == 'THT':
             tht[ref] = bom[ref]
@@ -305,16 +320,24 @@ def verify(release, archived=False, config_path=POPULATION):
     for via in nodes(board, 'via'):
         at = only(via, 'at')
         expected_pth.append((float(at[1]) - ox, oy - float(at[2]), float(only(via, 'drill')[1])))
-    expected_npth = []
+    expected_npth, expected_slots = [], []
     for ref, fp in footprints.items():
-        if not ref.startswith('H'):
-            continue
         at = only(fp, 'at')
+        if not ref.startswith('H'):
+            for pad in nodes(fp, 'pad'):
+                if pad[2] == 'np_thru_hole':
+                    expected_slots.append(slot_ends(ref, at, pad, ox, oy))
+            continue
         for pad in nodes(fp, 'pad'):
             require(pad[2] == 'np_thru_hole' and list(map(float, only(pad, 'at')[1:3])) == [0, 0], 'Unexpected mounting-hole geometry')
             expected_npth.append((float(at[1]) - ox, oy - float(at[2]), float(only(pad, 'drill')[1])))
     for drill, expected_hits in [(stack.drill_pth, expected_pth), (stack.drill_npth, expected_npth)]:
-        actual_hits = [(o.x, o.y, o.aperture.diameter) for o in drill.objects]
+        slots = sorted((*sorted(((o.x1, o.y1), (o.x2, o.y2))), o.aperture.diameter) for o in drill.objects if hasattr(o, 'x1'))
+        wanted_slots = sorted(expected_slots) if drill is stack.drill_npth else []
+        require(len(slots) == len(wanted_slots) and all(
+            math.dist(a[0], e[0]) <= .001 and math.dist(a[1], e[1]) <= .001 and abs(a[2] - e[2]) <= .001
+            for a, e in zip(slots, wanted_slots)), 'Slot positions or sizes differ from PCB')
+        actual_hits = [(o.x, o.y, o.aperture.diameter) for o in drill.objects if not hasattr(o, 'x1')]
         require(len(actual_hits) == len(expected_hits), 'Drill count differs from PCB')
         # KiCad's metric Excellon export quantizes positions and tools to 0.001 mm.
         require(all(abs(a - e) <= tolerance for actual, expected_hit in zip(sorted(actual_hits), sorted(expected_hits))
@@ -352,7 +375,7 @@ def verify(release, archived=False, config_path=POPULATION):
               'coordinates_sides_rotations': 'PASS', 'pad_net_mapping': 'PASS', 'gerber_zip_parse': 'PASS',
               **({'edge_slots': 'PASS', 'cover_mesh': 'PASS'} if slotted else {'rectangular_outline': 'PASS'}),
               'separate_plated_nonplated_drills': 'PASS',
-              'drill_positions_and_diameters': 'PASS', 'drill_counts': {'PTH': len(expected_pth), 'NPTH': len(expected_npth)},
+              'drill_positions_and_diameters': 'PASS', 'drill_counts': {'PTH': len(expected_pth), 'NPTH': len(expected_npth), **({'NPTH slots': len(expected_slots)} if expected_slots else {})},
               'excellon_position_comparison_tolerance_mm': .000501,
               'excellon_tool_comparison_tolerance_mm': .000501,
               'outline_bounds_mm_including_stroke': [width, height], 'population': manifest['population'],

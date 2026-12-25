@@ -40,7 +40,7 @@ COPPER_RISE_LIMIT_K = 20.0
 MOSFET_TJ_LIMIT_C = 100.0
 PTC_HOLD_FRACTION = 0.80
 
-HEADERS = [f'J{n}' for n in range(101, 113)]          # r6; archived boards stop at J108
+HEADERS = [f'J{n}' for n in range(101, 113)]          # current board; archived boards stop at J108
 ARCHIVED_HEADERS = HEADERS[:8]
 RAIL_PINS = {'+12V': ['9', '10'], '-12V': ['1', '2'], '+5V': ['11', '12']}
 GND_PINS = ['3', '4', '5', '6', '7', '8']
@@ -213,10 +213,10 @@ PROFILES = {
         'rails': _base_rails({}),
         'ground': {'net': 'GND', 'input': {'screw': ['P1.1'], 'faston': ['P4.*']}},
     },
-    # Current board (r6): input -> reverse-polarity MOSFET -> rail, the same screw terminals at both ends.
+    # Current board: input -> reverse-polarity MOSFET -> rail, the same screw terminals at both ends.
     'revised': {
         'board': 'zudo-bus.kicad_pcb',
-        'description': 'r6, twelve headers: AO4407A / AO4468 / AO4409 reverse-polarity MOSFET per rail, no bus PTC; screw terminals P1/P2 (left) and P7/P8 (right).',
+        'description': 'r7, twelve headers: AO4407A / AO4468 / AO4409 reverse-polarity MOSFET per rail, no bus PTC; screw terminals P1/P2 (left) and P7/P8 (right).',
         'rails': _revised_rails({'+12V': 'P8.2', '-12V': 'P7.2', '+5V': 'P8.1'}),
         'ground': {'net': 'GND', 'input': {'left': ['P1.1'], 'right': ['P7.1']}},
         'headers': HEADERS,

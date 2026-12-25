@@ -6,7 +6,7 @@ Run with KiCad's Python (pcbnew 10.x):
     /usr/bin/python3 scripts/check-mechanical.py [BOARD.kicad_pcb] [--json OUT] [--strict-covered]
 
 For every mounting hole (default: references H1-H12) and every hardware envelope
-(screw head, hex standoff, plain washer) the script measures, on the front and the
+(screw head, hex standoff, plain washer, pole of the printed leg) the script measures, on the front and the
 back face, the shortest distance from the hole centre to:
 
 * exposed copper (pads with a mask opening on that face, untented vias) -> VIOLATION
@@ -61,6 +61,12 @@ ENVELOPES = {
         "tolerance": HOLE_POSITION_TOL + SCREW_FLOAT + WASHER_FLOAT,
         "source": "ISO 7092 M3 small washer d2 6.00 mm; bore float as for ISO 7089. The largest washer allowed "
         "between headers",
+    },
+    "leg_pole": {
+        "diameter": 7.0,
+        "tolerance": HOLE_POSITION_TOL + SCREW_FLOAT,
+        "source": "Pole of the printed leg, mechanical/adhesive-leg/spec.json; it seats on the component side between "
+        "the headers. Print tolerance is not included",
     },
     "wide_washer": {
         "diameter": 7.0,

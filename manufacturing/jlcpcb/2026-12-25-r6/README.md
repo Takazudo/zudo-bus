@@ -10,7 +10,7 @@ Upload to JLCPCB:
 The outer ZIP is a handoff bundle, not a Gerber upload. Assembly includes all
 59 fitted parts (16 purchasing lines). Review connector soldering, land-pattern
 caveats and every vendor placement preview.
-Stock, order quantities, final material choices and checkout remain unconfirmed.
+Ready for a prototype order with the options in ORDER-NOTES.md. No order has been placed.
 
 Q1 includes the vendor-table +270-degree JLCPCB correction (native 270 to
 CPL 180 degrees). Do not rotate Q1 another 270 degrees after uploading this CPL.

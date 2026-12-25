@@ -34,7 +34,7 @@ See [Jingdao SMF12CA](../components/sources/C353317.pdf) and [FUXINSEMI SMF5.0CA
 | --- | --- |
 | Copper | [JLCPCB](https://jlcpcb.com/capabilities/pcb-capabilities) offers 2 oz finished outer copper on two-layer FR-4. The model already derates 70 µm to 63 µm. |
 | Service | 2 oz needs [Standard assembly](https://jlcpcb.com/capabilities/pcb-assembly-capabilities), 70 × 70 to 460 × 500 mm for a single board. Reflow and wave soldering are combined in one order. |
-| Size | [Edge rails](https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order) of at least 5 mm on both long edges take the panel to at least 56 mm, below JLCPCB's 70 mm for V-cut. Its [assembly terms](https://jlcpcb.com/help/article/terms-and-conditions-of-jlcpcb-assembly-service) cover this: for boards under 70 × 70 mm JLCPCB chooses the rail method itself, for example wider rails or mouse bites. |
+| Size | Standard assembly needs 70 × 70 mm with rails. When the rails are "Added by JLCPCB", the quote form changes 220 × 46 mm to 220 × 70 mm, which is two 12 mm rails, and updates the price. The board inside stays 220 × 46 mm. |
 | V-cut | [JLCPCB](https://jlcpcb.com/blog/v-cut-panelization-standards) requires 0.4 mm to parts and recommends 1.0 mm, or 2.0 mm for tall ones. The terminals have 2.0 mm and the header mouths 1.8 mm. Header pins sit more than 9 mm from the cut. |
 | Drills | Screw terminals use 1.30 mm against the drawing's 1.20 mm, and headers 1.02 mm as drawn. Both are accepted. |
 | Header soldering | JLCPCB lists C4749189 for wave soldering, usually 240–260 °C. The drawing allows 220 °C for 4 s. Accept the listed process and inspect the housings on arrival. |

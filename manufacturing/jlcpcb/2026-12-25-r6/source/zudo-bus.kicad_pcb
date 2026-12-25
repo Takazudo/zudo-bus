@@ -6861,7 +6861,7 @@
 		(uuid "591010b0-4a48-44ec-a3db-b29e3da31218")
 		(at 31.2 29.8 -90)
 		(property "Reference" "C4"
-			(at 2.87 0 0)
+			(at 2.859999 0 0)
 			(layer "F.SilkS")
 			(uuid "7267be05-ac75-495e-a02c-abc1d4972b36")
 			(effects
@@ -7827,7 +7827,7 @@
 		(descr "SOD-323")
 		(tags "SOD-323")
 		(property "Reference" "D9"
-			(at 0.78 -1.68 0)
+			(at 2.4 1.4 0)
 			(layer "F.SilkS")
 			(uuid "5a89430f-bec4-41b2-8f80-19d6c008f190")
 			(effects
@@ -17467,7 +17467,7 @@
 		(uuid "f2f45a9d-9809-4be6-a689-e9b2c55954fa")
 		(at 11.9 18.6 180)
 		(property "Reference" "R2"
-			(at 2.9 1.3 0)
+			(at 2.9 1.11 0)
 			(layer "F.SilkS")
 			(uuid "5da3ee11-4c3f-4b2b-8788-e4ff94bcfe50")
 			(effects

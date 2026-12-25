@@ -22,6 +22,7 @@ Upload `pcb/zudo-bus-gerbers.zip`. Do not upload the outer handoff ZIP.
 | Surface finish | Free. Lead-free HASL or ENIG is suggested. |
 | Outer copper weight | **2 oz** |
 | Board outline tolerance | Regular |
+| Mark on PCB | Remove Mark |
 | Confirm production file | Yes |
 
 The board is specified with **2 oz (70 µm) finished outer copper**. The voltage budget in `source/doc/src/content/docs/overview/power-budget.md` assumes it. Leave every other option at its default.
@@ -37,7 +38,7 @@ The board is specified with **2 oz (70 µm) finished outer copper**. The voltage
 | Confirm parts placement | Yes |
 | Depanelization | Free. Boards arrive with the rails attached. JLCPCB can remove them for a fee. |
 
-Rails belong on the two 220 mm edges. The board is narrower than JLCPCB's 70 mm minimum for V-cut, so JLCPCB picks the rail width and method, V-cut or mouse bites. Either is fine. In the production file, check that the board itself is still 220 × 46 mm. No part reaches past the board edge. The tall parts stay at least 1.8 mm inside it.
+**Accept the size change to 220 × 70 mm.** The quote form makes it when JLCPCB adds the rails, and it updates the price. Two 12 mm rails go on the 220 mm edges. In the production file, check that the board between them is still 220 × 46 mm. No part reaches past the board edge. The tall parts stay at least 1.8 mm inside it.
 
 ## 3. Upload the BOM and the placement file
 
@@ -66,14 +67,17 @@ Resistors and capacitors have no polarity. Check only that they sit on their pad
 
 ## 5. Check the boards when they arrive
 
+- Break off the two edge rails if they are attached. Support the board along the cut.
 - Look at the twelve header housings for heat damage. JLCPCB lists C4749189 for wave soldering, usually at 240–260 °C. The part drawing allows 220 °C for 4 seconds. Accept JLCPCB's listed process and inspect the result.
 - Compare Q1–Q3, D9 and the LEDs with the table above.
 - Follow `source/doc/src/content/docs/overview/bench-acceptance.md` with a current-limited supply before connecting any module.
 
-**Check the wiring with a meter before connecting modules.** The board does not protect against these two mistakes:
+**Check the wiring with a meter before connecting modules.** The board blocks a reversed rail, but not these mistakes:
 
-- **+5 V and +12 V swapped on P2 or P8** puts +12 V on the +5 V rail.
-- **GND and −12 V swapped on P1 or P7** moves the board's ground to −12 V. The +12 V rail then carries about 24 V and the +5 V rail about 17 V.
+- **+5 V and +12 V swapped** drives the +5 V rail towards +12 V.
+- **GND swapped with any other wire** shifts the ground of the whole board. With −12 V, the +12 V rail is driven towards 24 V and the +5 V rail towards 17 V. With +12 V, the −12 V rail is driven towards −24 V. With +5 V, it is driven towards −17 V.
+
+The voltage rises until the TVS conducts and the source trips. Modules may be damaged before that.
 
 ## Mount the board with small hardware
 

@@ -383,6 +383,10 @@ CPL {(c['expected_native_degrees'] + c['offset_degrees']) % 360:g} degrees). Do 
 
 ''' if (release / 'jlc3dp').exists() else '')
     claim = 'physical cover fit test' if cover else 'physical case-fit test'
+    # Packages before r6 keep their released README wording byte-for-byte.
+    readiness = ('Ready for a prototype order with the options in ORDER-NOTES.md. No order has been placed.'
+                 if manifest.get('order_ready') else
+                 'Stock, order quantities, final material choices and checkout remain unconfirmed.')
     (release / 'README.md').write_text(f'''# zudo-bus prototype order files
 
 Read ORDER-NOTES.md before checkout. This is an untested prototype package.
@@ -394,7 +398,7 @@ Upload to JLCPCB:
 
 {cover}The outer ZIP is a handoff bundle, not a Gerber upload. Assembly includes all
 {counts['parts']} fitted parts ({counts['bom_lines']} purchasing lines). {caveats}
-Stock, order quantities, final material choices and checkout remain unconfirmed.
+{readiness}
 
 {corrections}Checks and previews are included. No electrical/thermal qualification or
 {claim} is claimed. SHA256SUMS covers every packaged file.

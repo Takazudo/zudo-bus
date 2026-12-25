@@ -10,7 +10,16 @@ const viewport = $("#viewport");
 const scene = new THREE.Scene();
 const camera = new THREE.OrthographicCamera(-100, 100, 50, -50, 0.1, 1000);
 const copper = new THREE.Group(),
+  silkscreen = new THREE.Group(),
   bodies = new THREE.Group();
+const outputs = data.parts.filter((p) => p.id === "C4749189").length;
+const size = `${data.bounds[2] - data.bounds[0]} × ${data.bounds[3] - data.bounds[1]} mm`;
+$("#product-subtitle").textContent =
+  data.revision + " · Eurorack power distribution";
+$("#board-facts").textContent = `${size} · ${outputs} keyed outputs`;
+$("#stat-parts").textContent = data.parts.length;
+$("#stat-layers").textContent = data.copper.length;
+$("#stat-thickness").textContent = data.thickness;
 let selected = null,
   view = "overview",
   mode = "assembled",
@@ -80,6 +89,21 @@ function holePath(hole) {
   return path;
 }
 
+function silkGeometry(shapes) {
+  const path = (points, target) => {
+    for (let i = 0; i < points.length; i += 2)
+      target[i ? "lineTo" : "moveTo"](points[i], -points[i + 1]);
+    return target;
+  };
+  return new THREE.ShapeGeometry(
+    shapes.map(([outer, ...holes]) => {
+      const shape = path(outer, new THREE.Shape());
+      shape.holes = holes.map((hole) => path(hole, new THREE.Path()));
+      return shape;
+    }),
+  );
+}
+
 function mapSurfaceUVs(geometry, board) {
   const positions = geometry.attributes.position;
   const uv = geometry.attributes.uv;
@@ -134,7 +158,7 @@ async function init() {
     0x205348,
   );
   board.position.z = -data.thickness;
-  scene.add(board, copper, bodies);
+  scene.add(board, copper, silkscreen, bodies);
   for (const [index, { layer, svg }] of data.copper.entries()) {
     const image = new Image();
     image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
@@ -162,6 +186,16 @@ async function init() {
     };
     label.append(input, layer);
     $("#layer-controls").append(label);
+  }
+  for (const [index, { layer, shapes }] of data.silkscreen.entries()) {
+    // Unlit triangles keep the ink white and sharp at any zoom, above the copper artwork.
+    const ink = new THREE.Mesh(
+      silkGeometry(shapes),
+      new THREE.MeshBasicMaterial({ color: 0xf4f5f0, side: THREE.DoubleSide }),
+    );
+    ink.name = layer;
+    ink.position.z = index ? -data.thickness - 0.012 : 0.012;
+    silkscreen.add(ink);
   }
   for (const part of data.parts) makePart(part);
   const highlight = new THREE.Box3Helper(new THREE.Box3(), 0xffcd53);
@@ -206,6 +240,7 @@ async function init() {
   function refresh() {
     bodies.visible = $("#components-toggle").checked;
     copper.visible = $("#copper-toggle").checked;
+    silkscreen.visible = $("#silkscreen-toggle").checked;
     bodies.position.z = lift;
     for (const item of [
       board,
@@ -398,6 +433,7 @@ async function init() {
     board,
     bodies,
     copper,
+    silkscreen,
     camera,
     controls,
     models,
@@ -408,7 +444,7 @@ function fallback(error) {
   $("#loading .loader").hidden = true;
   $("#loading-message").textContent =
     error.message +
-    " Twelve keyed outputs with screw terminals at both ends.";
+    ` ${outputs} keyed outputs with screw terminals at both ends.`;
   const link = document.createElement("a");
   link.href = "https://zudo-bus.zudolab.dev/docs/assembly/";
   link.textContent = "Read the board documentation";

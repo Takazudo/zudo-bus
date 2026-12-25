@@ -42,18 +42,29 @@ try {
   await capture("assembled");
   await page.click("[data-mode=exploded]");
   await capture("exploded");
+  const data = JSON.parse(await page.textContent("#preview-data"));
+  assert((await page.textContent("#product-subtitle")).includes(data.revision));
   const geometry = await page.evaluate(() => {
-    const { bodies, copper, models } = window.__preview;
+    const { bodies, copper, silkscreen, models } = window.__preview;
     return [
       bodies.position.z,
       models.size,
       models.get("P7").position.x,
       ...copper.children.map((m) => m.position.z),
+      ...silkscreen.children.map((m) => m.position.z),
     ];
   });
   assert.deepEqual(
     geometry.map((n) => +n.toFixed(3)),
-    [30, 59, 213.8, 0.006, -1.606],
+    [
+      30,
+      data.parts.length,
+      data.parts.find((p) => p.ref === "P7").x,
+      0.006,
+      -data.thickness - 0.006,
+      0.012,
+      -data.thickness - 0.012,
+    ].map((n) => +n.toFixed(3)),
   );
   for (const view of ["front", "side", "back", "overview"]) {
     await page.click("[data-view=" + view + "]");
@@ -80,6 +91,7 @@ try {
   for (const [toggle, object] of [
     ["components", "bodies"],
     ["copper", "copper"],
+    ["silkscreen", "silkscreen"],
   ]) {
     await page.uncheck("#" + toggle + "-toggle");
     assert.equal(
@@ -88,6 +100,38 @@ try {
     );
   }
   await page.click("#reset");
+  // With bodies and copper hidden, toggling by keyboard must add white ink to both faces.
+  const ink = async () => {
+    const png = await page.locator("#viewport canvas").screenshot();
+    return page.evaluate(async (base64) => {
+      const image = new Image();
+      image.src = "data:image/png;base64," + base64;
+      await image.decode();
+      const canvas = new OffscreenCanvas(image.width, image.height),
+        context = canvas.getContext("2d");
+      context.drawImage(image, 0, 0);
+      const { data } = context.getImageData(0, 0, image.width, image.height);
+      let white = 0;
+      for (let i = 0; i < data.length; i += 4)
+        if (Math.min(data[i], data[i + 1], data[i + 2]) > 200) white += 1;
+      return white;
+    }, png.toString("base64"));
+  };
+  await page.uncheck("#components-toggle");
+  await page.uncheck("#copper-toggle");
+  for (const view of ["front", "back"]) {
+    await page.click("[data-view=" + view + "]");
+    if (process.argv.includes("--capture"))
+      await page.screenshot({ path: "/tmp/bus-silk-" + view + ".png" });
+    const shown = await ink();
+    await page.focus("#silkscreen-toggle");
+    await page.keyboard.press("Space");
+    const hidden = await ink();
+    assert(shown > hidden + 100, view + " silkscreen: " + shown + " " + hidden);
+    await page.keyboard.press("Space");
+  }
+  await page.click("#reset");
+  assert(await page.evaluate(() => window.__preview.silkscreen.visible));
   for (const width of [1051, 1050, 761, 760, 375]) {
     await page.setViewportSize({ width, height: 812 });
     if (width === 375 && process.argv.includes("--capture"))
@@ -160,7 +204,7 @@ try {
   assert.match(await page.textContent("#loading-message"), /WebGL2/);
   assert.deepEqual(errors, []);
   console.log(
-    "PASS offline assembly, modes, camera framing, registration, visibility, search, focus, history, WebGL2 fallback",
+    "PASS offline assembly, modes, camera framing, registration, silkscreen, visibility, search, focus, history, WebGL2 fallback",
   );
 } finally {
   await browser.close();

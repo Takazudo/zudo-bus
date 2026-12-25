@@ -1,6 +1,13 @@
 # Offline assembly preview
 
-Run `pnpm previews:3d:generate` after updating the PCB, BOM or models.
+After any change to `zudo-bus.kicad_pcb`, refresh the silkscreen artwork and the page:
+
+```sh
+/usr/bin/python3 project/bus-preview/silkscreen.py  # Python with KiCad 10's pcbnew
+pnpm previews:3d:generate
+```
+
+After a BOM or model change alone, only the second command is needed.
 Run `pnpm previews:3d:check` to rebuild in memory and compare the full page byte for byte.
 The extractor uses Python 3 standard libraries. Run `pnpm test:bus-preview:browser`
 with Playwright Chromium installed. Add `--capture` to regenerate the two screenshots in
@@ -12,9 +19,19 @@ The assembly uses the native board in millimetres, with the top surface at Z = 0
 X right and KiCad Y negated. Copper artwork follows the stored filled polygons, tracks,
 vias and pads. The 0.006 mm rendering offset separates each textured face from its
 substrate to avoid depth conflicts. It does not represent copper thickness.
-The viewer omits silkscreen, plating barrels, solder and mask openings. The color
+Silkscreen from both faces sits 0.012 mm off the substrate. Plating barrels, solder and
+mask openings are not shown. The color
 scheme highlights the conductors. This view cannot establish polarity, clearance,
 electrical performance or physical fit.
+
+`silkscreen.py` writes `stock/silkscreen.json`: text, reference fields, graphics and logo
+polygons as outlines on a 0.01 mm grid, clipped at solder-mask openings, drills and the
+board edge. The cache holds the PCB's SHA-256, and the extractor refuses a cache made from
+another board. The page build therefore needs no KiCad. `silkscreen.py --check` redraws the
+artwork and compares it; the KiCad job of the PR checks runs it.
+
+The page reads the board size, thickness, part count and revision from the source. The
+revision label is the `rev` field in the PCB title block.
 
 ## Registration and provenance
 

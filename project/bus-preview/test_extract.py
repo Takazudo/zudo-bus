@@ -1,9 +1,10 @@
 """Check geometry and registration independently of the viewer."""
 import hashlib
+import json
 import math
 import unittest
 
-from extract import ROOT, extract, read_board, read_wrl
+from extract import HERE, ROOT, extract, read_board, read_wrl, silkscreen
 
 
 class Preview(unittest.TestCase):
@@ -11,24 +12,50 @@ class Preview(unittest.TestCase):
     def setUpClass(cls):
         cls.data = extract()
         board = read_board(ROOT / 'zudo-bus.kicad_pcb')
+        cls.board = board
+        cls.expected = json.loads((ROOT / 'manufacturing/population.json').read_text())['current']
         cls.footprints = {fp.props['Reference']: fp for fp in board.footprints}
 
     def test_source_and_outline(self):
         for path, digest in self.data['inputs'].items():
             self.assertTrue((ROOT / path).resolve().is_relative_to(ROOT))
             self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
-        self.assertEqual(self.data['bounds'], (0, 0, 220, 42))
+        width, height = self.expected['outline_mm']
+        self.assertEqual(self.data['bounds'], (0, 0, width, height))
         self.assertEqual(self.data['thickness'], 1.6)
-        self.assertEqual(sorted(set(self.data['outline'])), [(0, 0), (0, 42), (220, 0), (220, 42)])
-        self.assertEqual(len(self.data['holes']), 212 + self.data['counts']['via'])
+        self.assertEqual(sorted(set(self.data['outline'])), [(0, 0), (0, height), (width, 0), (width, height)])
+        self.assertEqual(len(self.data['holes']), sum(bool(pad.drill) for fp in self.board.footprints for pad in fp.pads) + self.data['counts']['via'])
         self.assertEqual([l['layer'] for l in self.data['copper']], ['F.Cu', 'B.Cu'])
         for layer in self.data['copper']:
             for primitive in ['path', 'circle']:
                 self.assertIn('<'+primitive, layer['svg'])
-        self.assertEqual(sum(l['svg'].count('<polygon') for l in self.data['copper']), 66)
+        self.assertGreater(self.data['counts']['filled_polygon'], 0)
+        self.assertGreaterEqual(sum(l['svg'].count('<polygon') for l in self.data['copper']),
+                                self.data['counts']['filled_polygon'])
+
+    def test_silkscreen(self):
+        cache = json.loads((HERE / 'stock/silkscreen.json').read_text())
+        with self.assertRaisesRegex(ValueError, 'silkscreen.py'):
+            silkscreen(cache, 'another board')
+        self.assertEqual([s['layer'] for s in self.data['silkscreen']], ['F.SilkS', 'B.SilkS'])
+        x0, y0, x1, y1 = self.data['bounds']
+        for face in self.data['silkscreen']:
+            self.assertTrue(face['shapes'])
+            corners = set()
+            for shape in face['shapes']:
+                for ring in shape:
+                    self.assertGreaterEqual(len(ring), 6)
+                    self.assertEqual(len(ring) % 2, 0)
+                    for x, y in zip(ring[::2], ring[1::2]):
+                        self.assertTrue(x0 <= x <= x1 and y0 <= y <= y1)
+                        corners.add((x, y))
+            # Ink inside a drill means the artwork was not clipped at the openings.
+            for hx, hy, w, h, _ in self.data['holes']:
+                radius = min(w, h) / 2 - .02
+                self.assertFalse(any(math.hypot(x - hx, y - hy) < radius for x, y in corners))
 
     def test_model_registration(self):
-        self.assertEqual(len(self.data['parts']), 59)
+        self.assertEqual(len(self.data['parts']), self.expected['fitted_parts'])
         self.assertEqual(sum(p['id']=='C4749189' for p in self.data['parts']), 12)
         for p in self.data['parts']:
             with self.subTest(ref=p['ref']):

@@ -1,0 +1,88 @@
+{
+  "bom_cpl_identity": "PASS",
+  "source_and_snapshot_hashes": "PASS",
+  "snapshot_geometry_preserved": "PASS",
+  "coordinates_sides_rotations": "PASS",
+  "pad_net_mapping": "PASS",
+  "gerber_zip_parse": "PASS",
+  "rectangular_outline": "PASS",
+  "separate_plated_nonplated_drills": "PASS",
+  "drill_positions_and_diameters": "PASS",
+  "drill_counts": {
+    "PTH": 422,
+    "NPTH": 12,
+    "NPTH slots": 3
+  },
+  "excellon_position_comparison_tolerance_mm": 0.000501,
+  "excellon_tool_comparison_tolerance_mm": 0.000501,
+  "outline_bounds_mm_including_stroke": [
+    212.05,
+    46.05
+  ],
+  "population": {
+    "parts": 59,
+    "bom_lines": 16,
+    "excluded_pcb_features": 16,
+    "sides": {
+      "Top": 59
+    },
+    "technology": {
+      "SMD": 43,
+      "THT": 16
+    }
+  },
+  "erc_findings": 0,
+  "drc_findings": 0,
+  "schematic_parity": 0,
+  "unconnected": 0,
+  "parser_warnings": [
+    "zudo-bus-NPTH.drl:14 \"G90\": G90 header statement found after end of header",
+    "zudo-bus-PTH.drl:18 \"G90\": G90 header statement found after end of header"
+  ],
+  "vendor_placement_preview_reviewed": false,
+  "user_confirmed_rotation_corrections": {},
+  "vendor_table_rotation_corrections": {
+    "Q1": {
+      "lcsc": "C16072",
+      "footprint": "zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm",
+      "side": "Top",
+      "expected_native_degrees": 270,
+      "offset_degrees": 270,
+      "basis": "vendor-library-table",
+      "recorded_on": "2026-12-25",
+      "evidence": "Fabrication-Toolkit and JLCKicadTools rotation tables both list the stock KiCad SOIC-8 land pattern (^SOIC-) at 270 degrees. The ^SOT-223 entry of the same tables is the 180 degrees that r2 needed. Not yet seen in the JLCPCB placement preview for this part.",
+      "expected_orientation": "Pin 1 upper right in the top view.",
+      "scope": "JLCPCB CPL only. Keep the PCB footprint unchanged; apply once to native KiCad rotation, yielding 180 degrees."
+    },
+    "Q2": {
+      "lcsc": "C87410",
+      "footprint": "zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm",
+      "side": "Top",
+      "expected_native_degrees": 90,
+      "offset_degrees": 270,
+      "basis": "vendor-library-table",
+      "recorded_on": "2026-12-25",
+      "evidence": "Fabrication-Toolkit and JLCKicadTools rotation tables both list the stock KiCad SOIC-8 land pattern (^SOIC-) at 270 degrees. The ^SOT-223 entry of the same tables is the 180 degrees that r2 needed. Not yet seen in the JLCPCB placement preview for this part.",
+      "expected_orientation": "Pin 1 lower left in the top view.",
+      "scope": "JLCPCB CPL only. Keep the PCB footprint unchanged; apply once to native KiCad rotation, yielding 0 degrees."
+    },
+    "Q3": {
+      "lcsc": "C347462",
+      "footprint": "zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm",
+      "side": "Top",
+      "expected_native_degrees": 270,
+      "offset_degrees": 270,
+      "basis": "vendor-library-table",
+      "recorded_on": "2026-12-25",
+      "evidence": "Fabrication-Toolkit and JLCKicadTools rotation tables both list the stock KiCad SOIC-8 land pattern (^SOIC-) at 270 degrees. The ^SOT-223 entry of the same tables is the 180 degrees that r2 needed. Not yet seen in the JLCPCB placement preview for this part.",
+      "expected_orientation": "Pin 1 upper right in the top view.",
+      "scope": "JLCPCB CPL only. Keep the PCB footprint unchanged; apply once to native KiCad rotation, yielding 180 degrees."
+    }
+  },
+  "physical_hardware_tested": false,
+  "finished_copper_mm": {
+    "F.Cu": 0.07,
+    "B.Cu": 0.07
+  },
+  "bundle_references": "PASS"
+}

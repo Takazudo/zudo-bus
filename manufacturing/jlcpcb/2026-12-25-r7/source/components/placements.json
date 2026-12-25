@@ -1,0 +1,5062 @@
+{
+  "C15850": [
+    {
+      "reference": "C1",
+      "value": "10uF",
+      "symbol": "samsung-caps:CL21A106KAYNNNE",
+      "footprint": "samsung-caps:C0805",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            16.55,
+            24.2
+          ],
+          "size_mm": [
+            1.41,
+            1.35
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            18.55,
+            24.2
+          ],
+          "size_mm": [
+            1.41,
+            1.35
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C3",
+      "value": "10uF",
+      "symbol": "samsung-caps:CL21A106KAYNNNE",
+      "footprint": "samsung-caps:C0805",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            23.06,
+            12.1
+          ],
+          "size_mm": [
+            1.41,
+            1.35
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            23.06,
+            10.1
+          ],
+          "size_mm": [
+            1.41,
+            1.35
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C4",
+      "value": "10uF",
+      "symbol": "samsung-caps:CL21A106KAYNNNE",
+      "footprint": "samsung-caps:C0805",
+      "pins": {
+        "1": "+5V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+5V rail",
+          "xy_mm": [
+            21.65,
+            30.0
+          ],
+          "size_mm": [
+            1.41,
+            1.35
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            23.65,
+            30.0
+          ],
+          "size_mm": [
+            1.41,
+            1.35
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "C353317": [
+    {
+      "reference": "D1",
+      "value": "SMF12CA_C353317",
+      "symbol": "zudo-bus-new-protection:SMF12CA_C353317",
+      "footprint": "zudo-bus:SOD-123FL_L2.8-W1.8-LS3.7-BI",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            14.0,
+            22.15
+          ],
+          "size_mm": [
+            1.2,
+            1.4
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            10.6,
+            22.15
+          ],
+          "size_mm": [
+            1.2,
+            1.4
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "D3",
+      "value": "SMF12CA_C353317",
+      "symbol": "zudo-bus-new-protection:SMF12CA_C353317",
+      "footprint": "zudo-bus:SOD-123FL_L2.8-W1.8-LS3.7-BI",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            20.8,
+            13.6
+          ],
+          "size_mm": [
+            1.2,
+            1.4
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            20.8,
+            10.2
+          ],
+          "size_mm": [
+            1.2,
+            1.4
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "C908214": [
+    {
+      "reference": "D5",
+      "value": "SMF5.0CA_C908214",
+      "symbol": "zudo-bus-protection:SMF5.0CA_C908214",
+      "footprint": "zudo-bus:D_SOD-123",
+      "pins": {
+        "1": "+5V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+5V rail",
+          "xy_mm": [
+            20.05,
+            27.2
+          ],
+          "size_mm": [
+            0.9,
+            1.2
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            23.35,
+            27.2
+          ],
+          "size_mm": [
+            0.9,
+            1.2
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "C260889": [
+    {
+      "reference": "D9",
+      "value": "BZT52C15S-7-F",
+      "symbol": "zudo-bus-power-path:BZT52C15S-7-F",
+      "footprint": "zudo-bus:D_SOD-323",
+      "pins": {
+        "1": "/in-out/Q2_G",
+        "2": "-12V rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "/in-out/Q2_G",
+          "xy_mm": [
+            17.65,
+            15.4
+          ],
+          "size_mm": [
+            0.6,
+            0.45
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "-12V rail",
+          "xy_mm": [
+            19.75,
+            15.4
+          ],
+          "size_mm": [
+            0.6,
+            0.45
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "C125107": [
+    {
+      "reference": "LED1",
+      "value": "Red",
+      "symbol": "zudo-bus:LTST-C230KRKT",
+      "footprint": "zudo-bus:LED_LTST-C230_ReverseMount",
+      "pins": {
+        "1": "-12V rail",
+        "2": "Net-(LED1-A)"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            12.81,
+            -0.35
+          ],
+          "size_mm": [
+            1.4,
+            1.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "Net-(LED1-A)",
+          "xy_mm": [
+            12.81,
+            3.55
+          ],
+          "size_mm": [
+            1.4,
+            1.6
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "C125106": [
+    {
+      "reference": "LED2",
+      "value": "Green",
+      "symbol": "zudo-bus:LTST-C230KGKT",
+      "footprint": "zudo-bus:LED_LTST-C230_ReverseMount",
+      "pins": {
+        "1": "Net-(LED2-K)",
+        "2": "+12V rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "Net-(LED2-K)",
+          "xy_mm": [
+            16.129999,
+            -0.35
+          ],
+          "size_mm": [
+            1.4,
+            1.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "+12V rail",
+          "xy_mm": [
+            16.129999,
+            3.55
+          ],
+          "size_mm": [
+            1.4,
+            1.6
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "C125109": [
+    {
+      "reference": "LED3",
+      "value": "Blue",
+      "symbol": "zudo-bus:LTST-C230TBKT",
+      "footprint": "zudo-bus:LED_LTST-C230_ReverseMount",
+      "pins": {
+        "1": "Net-(LED3-K)",
+        "2": "+5V rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "Net-(LED3-K)",
+          "xy_mm": [
+            19.44,
+            3.55
+          ],
+          "size_mm": [
+            1.4,
+            1.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "+5V rail",
+          "xy_mm": [
+            19.44,
+            -0.35
+          ],
+          "size_mm": [
+            1.4,
+            1.6
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "C8465": [
+    {
+      "reference": "P1",
+      "value": "WJ500V-5.08-2P-14-00A",
+      "symbol": "zudo-bus:WJ500V-5.08-2P-14-00A",
+      "footprint": "easyeda2kicad:CONN-TH_2P-P5.00_WJ500V-5.08-2P",
+      "pins": {
+        "1": "GND",
+        "2": "-12V in"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "GND",
+          "xy_mm": [
+            3.66,
+            5.7
+          ],
+          "size_mm": [
+            2.0,
+            2.0
+          ],
+          "drill_mm": 1.300023
+        },
+        {
+          "pin": "2",
+          "net": "-12V in",
+          "xy_mm": [
+            8.74,
+            5.7
+          ],
+          "size_mm": [
+            2.0,
+            2.0
+          ],
+          "drill_mm": 1.300023
+        }
+      ]
+    },
+    {
+      "reference": "P2",
+      "value": "WJ500V-5.08-2P-14-00A",
+      "symbol": "zudo-bus:WJ500V-5.08-2P-14-00A",
+      "footprint": "easyeda2kicad:CONN-TH_2P-P5.00_WJ500V-5.08-2P",
+      "pins": {
+        "1": "+5V in",
+        "2": "+12V in"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+5V in",
+          "xy_mm": [
+            8.74,
+            36.3
+          ],
+          "size_mm": [
+            2.0,
+            2.0
+          ],
+          "drill_mm": 1.300023
+        },
+        {
+          "pin": "2",
+          "net": "+12V in",
+          "xy_mm": [
+            3.66,
+            36.3
+          ],
+          "size_mm": [
+            2.0,
+            2.0
+          ],
+          "drill_mm": 1.300023
+        }
+      ]
+    },
+    {
+      "reference": "P7",
+      "value": "WJ500V-5.08-2P-14-00A",
+      "symbol": "zudo-bus:WJ500V-5.08-2P-14-00A",
+      "footprint": "easyeda2kicad:CONN-TH_2P-P5.00_WJ500V-5.08-2P",
+      "pins": {
+        "1": "GND",
+        "2": "-12V in"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "GND",
+          "xy_mm": [
+            203.26,
+            5.7
+          ],
+          "size_mm": [
+            2.0,
+            2.0
+          ],
+          "drill_mm": 1.300023
+        },
+        {
+          "pin": "2",
+          "net": "-12V in",
+          "xy_mm": [
+            208.34,
+            5.7
+          ],
+          "size_mm": [
+            2.0,
+            2.0
+          ],
+          "drill_mm": 1.300023
+        }
+      ]
+    },
+    {
+      "reference": "P8",
+      "value": "WJ500V-5.08-2P-14-00A",
+      "symbol": "zudo-bus:WJ500V-5.08-2P-14-00A",
+      "footprint": "easyeda2kicad:CONN-TH_2P-P5.00_WJ500V-5.08-2P",
+      "pins": {
+        "1": "+5V in",
+        "2": "+12V in"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+5V in",
+          "xy_mm": [
+            208.34,
+            36.3
+          ],
+          "size_mm": [
+            2.0,
+            2.0
+          ],
+          "drill_mm": 1.300023
+        },
+        {
+          "pin": "2",
+          "net": "+12V in",
+          "xy_mm": [
+            203.26,
+            36.3
+          ],
+          "size_mm": [
+            2.0,
+            2.0
+          ],
+          "drill_mm": 1.300023
+        }
+      ]
+    }
+  ],
+  "C16072": [
+    {
+      "reference": "Q1",
+      "value": "AO4407A",
+      "symbol": "zudo-bus-power-path:AO4407A",
+      "footprint": "zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm",
+      "pins": {
+        "1": "+12V rail",
+        "2": "+12V rail",
+        "3": "+12V rail",
+        "4": "/in-out/Q1_G",
+        "5": "+12V in",
+        "6": "+12V in",
+        "7": "+12V in",
+        "8": "+12V in"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            14.255,
+            25.325
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "+12V rail",
+          "xy_mm": [
+            12.985,
+            25.325
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "3",
+          "net": "+12V rail",
+          "xy_mm": [
+            11.715,
+            25.325
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "4",
+          "net": "/in-out/Q1_G",
+          "xy_mm": [
+            10.445,
+            25.325
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "5",
+          "net": "+12V in",
+          "xy_mm": [
+            10.445,
+            30.275
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "6",
+          "net": "+12V in",
+          "xy_mm": [
+            11.715,
+            30.275
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "7",
+          "net": "+12V in",
+          "xy_mm": [
+            12.985,
+            30.275
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "8",
+          "net": "+12V in",
+          "xy_mm": [
+            14.255,
+            30.275
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "C87410": [
+    {
+      "reference": "Q2",
+      "value": "AO4468",
+      "symbol": "zudo-bus-power-path:AO4468",
+      "footprint": "zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm",
+      "pins": {
+        "1": "-12V rail",
+        "2": "-12V rail",
+        "3": "-12V rail",
+        "4": "/in-out/Q2_G",
+        "5": "-12V in",
+        "6": "-12V in",
+        "7": "-12V in",
+        "8": "-12V in"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            12.395,
+            13.975
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "-12V rail",
+          "xy_mm": [
+            13.665,
+            13.975
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "3",
+          "net": "-12V rail",
+          "xy_mm": [
+            14.935,
+            13.975
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "4",
+          "net": "/in-out/Q2_G",
+          "xy_mm": [
+            16.205,
+            13.975
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "5",
+          "net": "-12V in",
+          "xy_mm": [
+            16.205,
+            9.025
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "6",
+          "net": "-12V in",
+          "xy_mm": [
+            14.935,
+            9.025
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "7",
+          "net": "-12V in",
+          "xy_mm": [
+            13.665,
+            9.025
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "8",
+          "net": "-12V in",
+          "xy_mm": [
+            12.395,
+            9.025
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "C347462": [
+    {
+      "reference": "Q3",
+      "value": "AO4409",
+      "symbol": "zudo-bus-power-path:AO4409",
+      "footprint": "zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm",
+      "pins": {
+        "1": "+5V rail",
+        "2": "+5V rail",
+        "3": "+5V rail",
+        "4": "/in-out/Q3_G",
+        "5": "+5V in",
+        "6": "+5V in",
+        "7": "+5V in",
+        "8": "+5V in"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+5V rail",
+          "xy_mm": [
+            19.605,
+            31.425
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "+5V rail",
+          "xy_mm": [
+            18.335,
+            31.425
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "3",
+          "net": "+5V rail",
+          "xy_mm": [
+            17.065,
+            31.425
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "4",
+          "net": "/in-out/Q3_G",
+          "xy_mm": [
+            15.795,
+            31.425
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "5",
+          "net": "+5V in",
+          "xy_mm": [
+            15.795,
+            36.375
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "6",
+          "net": "+5V in",
+          "xy_mm": [
+            17.065,
+            36.375
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "7",
+          "net": "+5V in",
+          "xy_mm": [
+            18.335,
+            36.375
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "8",
+          "net": "+5V in",
+          "xy_mm": [
+            19.605,
+            36.375
+          ],
+          "size_mm": [
+            1.95,
+            0.6
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "C17520": [
+    {
+      "reference": "R1",
+      "value": "2.2k",
+      "symbol": "zudo-bus-power-path:0805W8F2201T5E",
+      "footprint": "easyeda2kicad:R0805",
+      "pins": {
+        "1": "Net-(LED1-A)",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "Net-(LED1-A)",
+          "xy_mm": [
+            12.9,
+            16.25
+          ],
+          "size_mm": [
+            1.13,
+            1.38
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            10.9,
+            16.25
+          ],
+          "size_mm": [
+            1.13,
+            1.38
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "R2",
+      "value": "2.2k",
+      "symbol": "zudo-bus-power-path:0805W8F2201T5E",
+      "footprint": "easyeda2kicad:R0805",
+      "pins": {
+        "1": "Net-(LED2-K)",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "Net-(LED2-K)",
+          "xy_mm": [
+            12.9,
+            18.4
+          ],
+          "size_mm": [
+            1.13,
+            1.38
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            10.9,
+            18.4
+          ],
+          "size_mm": [
+            1.13,
+            1.38
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "C25623": [
+    {
+      "reference": "R3",
+      "value": "1k",
+      "symbol": ":0805W8J0102T5E_1",
+      "footprint": "easyeda2kicad:R0805",
+      "pins": {
+        "1": "Net-(LED3-K)",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "Net-(LED3-K)",
+          "xy_mm": [
+            21.2,
+            17.0
+          ],
+          "size_mm": [
+            1.13,
+            1.38
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            23.2,
+            17.0
+          ],
+          "size_mm": [
+            1.13,
+            1.38
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "C25804": [
+    {
+      "reference": "R4",
+      "value": "10k",
+      "symbol": "zudo-bus-power-path:0603WAF1002T5E",
+      "footprint": "easyeda2kicad:R0603",
+      "pins": {
+        "1": "/in-out/Q1_G",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "/in-out/Q1_G",
+          "xy_mm": [
+            8.6,
+            25.95
+          ],
+          "size_mm": [
+            0.81,
+            0.86
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            8.6,
+            27.45
+          ],
+          "size_mm": [
+            0.81,
+            0.86
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "R5",
+      "value": "10k",
+      "symbol": "zudo-bus-power-path:0603WAF1002T5E",
+      "footprint": "easyeda2kicad:R0603",
+      "pins": {
+        "1": "/in-out/Q2_G",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "/in-out/Q2_G",
+          "xy_mm": [
+            17.9,
+            12.15
+          ],
+          "size_mm": [
+            0.81,
+            0.86
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            17.9,
+            10.65
+          ],
+          "size_mm": [
+            0.81,
+            0.86
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "R6",
+      "value": "10k",
+      "symbol": "zudo-bus-power-path:0603WAF1002T5E",
+      "footprint": "easyeda2kicad:R0603",
+      "pins": {
+        "1": "/in-out/Q3_G",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "/in-out/Q3_G",
+          "xy_mm": [
+            15.9,
+            29.4
+          ],
+          "size_mm": [
+            0.81,
+            0.86
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            15.9,
+            27.9
+          ],
+          "size_mm": [
+            0.81,
+            0.86
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "board-features": [
+    {
+      "reference": "H1",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H2",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H3",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H4",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H5",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H6",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H7",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H8",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H9",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H10",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H11",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "H12",
+      "value": "MountingHole_3.2mm_M3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "pads": []
+    },
+    {
+      "reference": "TP1",
+      "value": "TestPoint +12V Rail",
+      "symbol": "Connector:TestPoint",
+      "footprint": "zudo-bus:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "+12V rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            22.0,
+            21.0
+          ],
+          "size_mm": [
+            1.5,
+            1.5
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "TP2",
+      "value": "TestPoint -12V Rail",
+      "symbol": "Connector:TestPoint",
+      "footprint": "zudo-bus:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "-12V rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            17.9,
+            18.9
+          ],
+          "size_mm": [
+            1.5,
+            1.5
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "TP3",
+      "value": "TestPoint +5V Rail",
+      "symbol": "Connector:TestPoint",
+      "footprint": "zudo-bus:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "+5V rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+5V rail",
+          "xy_mm": [
+            22.0,
+            23.6
+          ],
+          "size_mm": [
+            1.5,
+            1.5
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "TP6",
+      "value": "TestPoint GND",
+      "symbol": "Connector:TestPoint",
+      "footprint": "zudo-bus:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "GND",
+          "xy_mm": [
+            9.4,
+            14.2
+          ],
+          "size_mm": [
+            1.5,
+            1.5
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "C14663": [
+    {
+      "reference": "C101",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            43.32,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            41.92,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C102",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            73.32,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            71.92,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C103",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            103.32,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            101.92,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C104",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            133.32,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            131.92,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C105",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            163.32,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            161.92,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C106",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            193.32,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            191.92,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C107",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            26.68,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            28.08,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C108",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            56.679999,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            58.079999,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C109",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            86.68,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            88.08,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C110",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            116.68,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            118.08,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C111",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            146.68,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            148.08,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C112",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "-12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            176.68,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            178.08,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C201",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            34.3,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            35.7,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C202",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            64.3,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            65.7,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C203",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            94.3,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            95.7,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C204",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            124.3,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            125.7,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C205",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            154.3,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            155.7,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C206",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            184.3,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            185.7,
+            26.9
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C207",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            35.7,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            34.3,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C208",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            65.7,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            64.3,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C209",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            95.7,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            94.3,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C210",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            125.7,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            124.3,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C211",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            155.7,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            154.3,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "C212",
+      "value": "0.1uF",
+      "symbol": "zudo-bus:CC0603KRX7R9BB104",
+      "footprint": "easyeda2kicad:C0603",
+      "pins": {
+        "1": "+12V rail",
+        "2": "GND"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "+12V rail",
+          "xy_mm": [
+            185.7,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "xy_mm": [
+            184.3,
+            15.1
+          ],
+          "size_mm": [
+            0.8,
+            0.9
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ],
+  "C4749189": [
+    {
+      "reference": "J101",
+      "value": "DW254P-2X8-L0",
+      "symbol": "dealon:DW254P-2X8-L0",
+      "footprint": "zudo-bus:DEALON_DW254P-2X8-L0",
+      "pins": {
+        "1": "-12V rail",
+        "2": "-12V rail",
+        "3": "GND",
+        "4": "GND",
+        "5": "GND",
+        "6": "GND",
+        "7": "GND",
+        "8": "GND",
+        "9": "+12V rail",
+        "10": "+12V rail",
+        "11": "+5V rail",
+        "12": "+5V rail",
+        "13": "CV rail",
+        "14": "CV rail",
+        "15": "GATE rail",
+        "16": "GATE rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            43.89,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "2",
+          "net": "-12V rail",
+          "xy_mm": [
+            43.89,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "3",
+          "net": "GND",
+          "xy_mm": [
+            41.35,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "4",
+          "net": "GND",
+          "xy_mm": [
+            41.35,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "5",
+          "net": "GND",
+          "xy_mm": [
+            38.81,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "6",
+          "net": "GND",
+          "xy_mm": [
+            38.81,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "7",
+          "net": "GND",
+          "xy_mm": [
+            36.27,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "8",
+          "net": "GND",
+          "xy_mm": [
+            36.27,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "9",
+          "net": "+12V rail",
+          "xy_mm": [
+            33.73,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "10",
+          "net": "+12V rail",
+          "xy_mm": [
+            33.73,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "11",
+          "net": "+5V rail",
+          "xy_mm": [
+            31.19,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "12",
+          "net": "+5V rail",
+          "xy_mm": [
+            31.19,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "13",
+          "net": "CV rail",
+          "xy_mm": [
+            28.65,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "14",
+          "net": "CV rail",
+          "xy_mm": [
+            28.65,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "15",
+          "net": "GATE rail",
+          "xy_mm": [
+            26.11,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "16",
+          "net": "GATE rail",
+          "xy_mm": [
+            26.11,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        }
+      ]
+    },
+    {
+      "reference": "J102",
+      "value": "DW254P-2X8-L0",
+      "symbol": "dealon:DW254P-2X8-L0",
+      "footprint": "zudo-bus:DEALON_DW254P-2X8-L0",
+      "pins": {
+        "1": "-12V rail",
+        "2": "-12V rail",
+        "3": "GND",
+        "4": "GND",
+        "5": "GND",
+        "6": "GND",
+        "7": "GND",
+        "8": "GND",
+        "9": "+12V rail",
+        "10": "+12V rail",
+        "11": "+5V rail",
+        "12": "+5V rail",
+        "13": "CV rail",
+        "14": "CV rail",
+        "15": "GATE rail",
+        "16": "GATE rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            73.89,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "2",
+          "net": "-12V rail",
+          "xy_mm": [
+            73.89,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "3",
+          "net": "GND",
+          "xy_mm": [
+            71.35,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "4",
+          "net": "GND",
+          "xy_mm": [
+            71.35,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "5",
+          "net": "GND",
+          "xy_mm": [
+            68.81,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "6",
+          "net": "GND",
+          "xy_mm": [
+            68.81,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "7",
+          "net": "GND",
+          "xy_mm": [
+            66.27,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "8",
+          "net": "GND",
+          "xy_mm": [
+            66.27,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "9",
+          "net": "+12V rail",
+          "xy_mm": [
+            63.73,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "10",
+          "net": "+12V rail",
+          "xy_mm": [
+            63.73,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "11",
+          "net": "+5V rail",
+          "xy_mm": [
+            61.19,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "12",
+          "net": "+5V rail",
+          "xy_mm": [
+            61.19,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "13",
+          "net": "CV rail",
+          "xy_mm": [
+            58.65,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "14",
+          "net": "CV rail",
+          "xy_mm": [
+            58.65,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "15",
+          "net": "GATE rail",
+          "xy_mm": [
+            56.11,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "16",
+          "net": "GATE rail",
+          "xy_mm": [
+            56.11,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        }
+      ]
+    },
+    {
+      "reference": "J103",
+      "value": "DW254P-2X8-L0",
+      "symbol": "dealon:DW254P-2X8-L0",
+      "footprint": "zudo-bus:DEALON_DW254P-2X8-L0",
+      "pins": {
+        "1": "-12V rail",
+        "2": "-12V rail",
+        "3": "GND",
+        "4": "GND",
+        "5": "GND",
+        "6": "GND",
+        "7": "GND",
+        "8": "GND",
+        "9": "+12V rail",
+        "10": "+12V rail",
+        "11": "+5V rail",
+        "12": "+5V rail",
+        "13": "CV rail",
+        "14": "CV rail",
+        "15": "GATE rail",
+        "16": "GATE rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            103.89,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "2",
+          "net": "-12V rail",
+          "xy_mm": [
+            103.89,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "3",
+          "net": "GND",
+          "xy_mm": [
+            101.35,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "4",
+          "net": "GND",
+          "xy_mm": [
+            101.35,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "5",
+          "net": "GND",
+          "xy_mm": [
+            98.81,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "6",
+          "net": "GND",
+          "xy_mm": [
+            98.81,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "7",
+          "net": "GND",
+          "xy_mm": [
+            96.27,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "8",
+          "net": "GND",
+          "xy_mm": [
+            96.27,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "9",
+          "net": "+12V rail",
+          "xy_mm": [
+            93.73,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "10",
+          "net": "+12V rail",
+          "xy_mm": [
+            93.73,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "11",
+          "net": "+5V rail",
+          "xy_mm": [
+            91.19,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "12",
+          "net": "+5V rail",
+          "xy_mm": [
+            91.19,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "13",
+          "net": "CV rail",
+          "xy_mm": [
+            88.65,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "14",
+          "net": "CV rail",
+          "xy_mm": [
+            88.65,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "15",
+          "net": "GATE rail",
+          "xy_mm": [
+            86.11,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "16",
+          "net": "GATE rail",
+          "xy_mm": [
+            86.11,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        }
+      ]
+    },
+    {
+      "reference": "J104",
+      "value": "DW254P-2X8-L0",
+      "symbol": "dealon:DW254P-2X8-L0",
+      "footprint": "zudo-bus:DEALON_DW254P-2X8-L0",
+      "pins": {
+        "1": "-12V rail",
+        "2": "-12V rail",
+        "3": "GND",
+        "4": "GND",
+        "5": "GND",
+        "6": "GND",
+        "7": "GND",
+        "8": "GND",
+        "9": "+12V rail",
+        "10": "+12V rail",
+        "11": "+5V rail",
+        "12": "+5V rail",
+        "13": "CV rail",
+        "14": "CV rail",
+        "15": "GATE rail",
+        "16": "GATE rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            133.89,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "2",
+          "net": "-12V rail",
+          "xy_mm": [
+            133.89,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "3",
+          "net": "GND",
+          "xy_mm": [
+            131.35,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "4",
+          "net": "GND",
+          "xy_mm": [
+            131.35,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "5",
+          "net": "GND",
+          "xy_mm": [
+            128.81,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "6",
+          "net": "GND",
+          "xy_mm": [
+            128.81,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "7",
+          "net": "GND",
+          "xy_mm": [
+            126.27,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "8",
+          "net": "GND",
+          "xy_mm": [
+            126.27,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "9",
+          "net": "+12V rail",
+          "xy_mm": [
+            123.73,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "10",
+          "net": "+12V rail",
+          "xy_mm": [
+            123.73,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "11",
+          "net": "+5V rail",
+          "xy_mm": [
+            121.19,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "12",
+          "net": "+5V rail",
+          "xy_mm": [
+            121.19,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "13",
+          "net": "CV rail",
+          "xy_mm": [
+            118.65,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "14",
+          "net": "CV rail",
+          "xy_mm": [
+            118.65,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "15",
+          "net": "GATE rail",
+          "xy_mm": [
+            116.11,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "16",
+          "net": "GATE rail",
+          "xy_mm": [
+            116.11,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        }
+      ]
+    },
+    {
+      "reference": "J105",
+      "value": "DW254P-2X8-L0",
+      "symbol": "dealon:DW254P-2X8-L0",
+      "footprint": "zudo-bus:DEALON_DW254P-2X8-L0",
+      "pins": {
+        "1": "-12V rail",
+        "2": "-12V rail",
+        "3": "GND",
+        "4": "GND",
+        "5": "GND",
+        "6": "GND",
+        "7": "GND",
+        "8": "GND",
+        "9": "+12V rail",
+        "10": "+12V rail",
+        "11": "+5V rail",
+        "12": "+5V rail",
+        "13": "CV rail",
+        "14": "CV rail",
+        "15": "GATE rail",
+        "16": "GATE rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            163.89,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "2",
+          "net": "-12V rail",
+          "xy_mm": [
+            163.89,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "3",
+          "net": "GND",
+          "xy_mm": [
+            161.35,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "4",
+          "net": "GND",
+          "xy_mm": [
+            161.35,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "5",
+          "net": "GND",
+          "xy_mm": [
+            158.81,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "6",
+          "net": "GND",
+          "xy_mm": [
+            158.81,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "7",
+          "net": "GND",
+          "xy_mm": [
+            156.27,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "8",
+          "net": "GND",
+          "xy_mm": [
+            156.27,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "9",
+          "net": "+12V rail",
+          "xy_mm": [
+            153.73,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "10",
+          "net": "+12V rail",
+          "xy_mm": [
+            153.73,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "11",
+          "net": "+5V rail",
+          "xy_mm": [
+            151.19,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "12",
+          "net": "+5V rail",
+          "xy_mm": [
+            151.19,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "13",
+          "net": "CV rail",
+          "xy_mm": [
+            148.65,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "14",
+          "net": "CV rail",
+          "xy_mm": [
+            148.65,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "15",
+          "net": "GATE rail",
+          "xy_mm": [
+            146.11,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "16",
+          "net": "GATE rail",
+          "xy_mm": [
+            146.11,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        }
+      ]
+    },
+    {
+      "reference": "J106",
+      "value": "DW254P-2X8-L0",
+      "symbol": "dealon:DW254P-2X8-L0",
+      "footprint": "zudo-bus:DEALON_DW254P-2X8-L0",
+      "pins": {
+        "1": "-12V rail",
+        "2": "-12V rail",
+        "3": "GND",
+        "4": "GND",
+        "5": "GND",
+        "6": "GND",
+        "7": "GND",
+        "8": "GND",
+        "9": "+12V rail",
+        "10": "+12V rail",
+        "11": "+5V rail",
+        "12": "+5V rail",
+        "13": "CV rail",
+        "14": "CV rail",
+        "15": "GATE rail",
+        "16": "GATE rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            193.89,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "2",
+          "net": "-12V rail",
+          "xy_mm": [
+            193.89,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "3",
+          "net": "GND",
+          "xy_mm": [
+            191.35,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "4",
+          "net": "GND",
+          "xy_mm": [
+            191.35,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "5",
+          "net": "GND",
+          "xy_mm": [
+            188.81,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "6",
+          "net": "GND",
+          "xy_mm": [
+            188.81,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "7",
+          "net": "GND",
+          "xy_mm": [
+            186.27,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "8",
+          "net": "GND",
+          "xy_mm": [
+            186.27,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "9",
+          "net": "+12V rail",
+          "xy_mm": [
+            183.73,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "10",
+          "net": "+12V rail",
+          "xy_mm": [
+            183.73,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "11",
+          "net": "+5V rail",
+          "xy_mm": [
+            181.19,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "12",
+          "net": "+5V rail",
+          "xy_mm": [
+            181.19,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "13",
+          "net": "CV rail",
+          "xy_mm": [
+            178.65,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "14",
+          "net": "CV rail",
+          "xy_mm": [
+            178.65,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "15",
+          "net": "GATE rail",
+          "xy_mm": [
+            176.11,
+            28.94
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "16",
+          "net": "GATE rail",
+          "xy_mm": [
+            176.11,
+            31.48
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        }
+      ]
+    },
+    {
+      "reference": "J107",
+      "value": "DW254P-2X8-L0",
+      "symbol": "dealon:DW254P-2X8-L0",
+      "footprint": "zudo-bus:DEALON_DW254P-2X8-L0",
+      "pins": {
+        "1": "-12V rail",
+        "2": "-12V rail",
+        "3": "GND",
+        "4": "GND",
+        "5": "GND",
+        "6": "GND",
+        "7": "GND",
+        "8": "GND",
+        "9": "+12V rail",
+        "10": "+12V rail",
+        "11": "+5V rail",
+        "12": "+5V rail",
+        "13": "CV rail",
+        "14": "CV rail",
+        "15": "GATE rail",
+        "16": "GATE rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            26.11,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "2",
+          "net": "-12V rail",
+          "xy_mm": [
+            26.11,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "3",
+          "net": "GND",
+          "xy_mm": [
+            28.65,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "4",
+          "net": "GND",
+          "xy_mm": [
+            28.65,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "5",
+          "net": "GND",
+          "xy_mm": [
+            31.19,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "6",
+          "net": "GND",
+          "xy_mm": [
+            31.19,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "7",
+          "net": "GND",
+          "xy_mm": [
+            33.73,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "8",
+          "net": "GND",
+          "xy_mm": [
+            33.73,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "9",
+          "net": "+12V rail",
+          "xy_mm": [
+            36.27,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "10",
+          "net": "+12V rail",
+          "xy_mm": [
+            36.27,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "11",
+          "net": "+5V rail",
+          "xy_mm": [
+            38.81,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "12",
+          "net": "+5V rail",
+          "xy_mm": [
+            38.81,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "13",
+          "net": "CV rail",
+          "xy_mm": [
+            41.35,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "14",
+          "net": "CV rail",
+          "xy_mm": [
+            41.35,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "15",
+          "net": "GATE rail",
+          "xy_mm": [
+            43.89,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "16",
+          "net": "GATE rail",
+          "xy_mm": [
+            43.89,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        }
+      ]
+    },
+    {
+      "reference": "J108",
+      "value": "DW254P-2X8-L0",
+      "symbol": "dealon:DW254P-2X8-L0",
+      "footprint": "zudo-bus:DEALON_DW254P-2X8-L0",
+      "pins": {
+        "1": "-12V rail",
+        "2": "-12V rail",
+        "3": "GND",
+        "4": "GND",
+        "5": "GND",
+        "6": "GND",
+        "7": "GND",
+        "8": "GND",
+        "9": "+12V rail",
+        "10": "+12V rail",
+        "11": "+5V rail",
+        "12": "+5V rail",
+        "13": "CV rail",
+        "14": "CV rail",
+        "15": "GATE rail",
+        "16": "GATE rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            56.11,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "2",
+          "net": "-12V rail",
+          "xy_mm": [
+            56.11,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "3",
+          "net": "GND",
+          "xy_mm": [
+            58.65,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "4",
+          "net": "GND",
+          "xy_mm": [
+            58.65,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "5",
+          "net": "GND",
+          "xy_mm": [
+            61.19,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "6",
+          "net": "GND",
+          "xy_mm": [
+            61.19,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "7",
+          "net": "GND",
+          "xy_mm": [
+            63.73,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "8",
+          "net": "GND",
+          "xy_mm": [
+            63.73,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "9",
+          "net": "+12V rail",
+          "xy_mm": [
+            66.27,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "10",
+          "net": "+12V rail",
+          "xy_mm": [
+            66.27,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "11",
+          "net": "+5V rail",
+          "xy_mm": [
+            68.81,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "12",
+          "net": "+5V rail",
+          "xy_mm": [
+            68.81,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "13",
+          "net": "CV rail",
+          "xy_mm": [
+            71.35,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "14",
+          "net": "CV rail",
+          "xy_mm": [
+            71.35,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "15",
+          "net": "GATE rail",
+          "xy_mm": [
+            73.89,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "16",
+          "net": "GATE rail",
+          "xy_mm": [
+            73.89,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        }
+      ]
+    },
+    {
+      "reference": "J109",
+      "value": "DW254P-2X8-L0",
+      "symbol": "dealon:DW254P-2X8-L0",
+      "footprint": "zudo-bus:DEALON_DW254P-2X8-L0",
+      "pins": {
+        "1": "-12V rail",
+        "2": "-12V rail",
+        "3": "GND",
+        "4": "GND",
+        "5": "GND",
+        "6": "GND",
+        "7": "GND",
+        "8": "GND",
+        "9": "+12V rail",
+        "10": "+12V rail",
+        "11": "+5V rail",
+        "12": "+5V rail",
+        "13": "CV rail",
+        "14": "CV rail",
+        "15": "GATE rail",
+        "16": "GATE rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            86.11,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "2",
+          "net": "-12V rail",
+          "xy_mm": [
+            86.11,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "3",
+          "net": "GND",
+          "xy_mm": [
+            88.65,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "4",
+          "net": "GND",
+          "xy_mm": [
+            88.65,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "5",
+          "net": "GND",
+          "xy_mm": [
+            91.19,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "6",
+          "net": "GND",
+          "xy_mm": [
+            91.19,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "7",
+          "net": "GND",
+          "xy_mm": [
+            93.73,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "8",
+          "net": "GND",
+          "xy_mm": [
+            93.73,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "9",
+          "net": "+12V rail",
+          "xy_mm": [
+            96.27,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "10",
+          "net": "+12V rail",
+          "xy_mm": [
+            96.27,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "11",
+          "net": "+5V rail",
+          "xy_mm": [
+            98.81,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "12",
+          "net": "+5V rail",
+          "xy_mm": [
+            98.81,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "13",
+          "net": "CV rail",
+          "xy_mm": [
+            101.35,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "14",
+          "net": "CV rail",
+          "xy_mm": [
+            101.35,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "15",
+          "net": "GATE rail",
+          "xy_mm": [
+            103.89,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "16",
+          "net": "GATE rail",
+          "xy_mm": [
+            103.89,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        }
+      ]
+    },
+    {
+      "reference": "J110",
+      "value": "DW254P-2X8-L0",
+      "symbol": "dealon:DW254P-2X8-L0",
+      "footprint": "zudo-bus:DEALON_DW254P-2X8-L0",
+      "pins": {
+        "1": "-12V rail",
+        "2": "-12V rail",
+        "3": "GND",
+        "4": "GND",
+        "5": "GND",
+        "6": "GND",
+        "7": "GND",
+        "8": "GND",
+        "9": "+12V rail",
+        "10": "+12V rail",
+        "11": "+5V rail",
+        "12": "+5V rail",
+        "13": "CV rail",
+        "14": "CV rail",
+        "15": "GATE rail",
+        "16": "GATE rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            116.11,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "2",
+          "net": "-12V rail",
+          "xy_mm": [
+            116.11,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "3",
+          "net": "GND",
+          "xy_mm": [
+            118.65,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "4",
+          "net": "GND",
+          "xy_mm": [
+            118.65,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "5",
+          "net": "GND",
+          "xy_mm": [
+            121.19,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "6",
+          "net": "GND",
+          "xy_mm": [
+            121.19,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "7",
+          "net": "GND",
+          "xy_mm": [
+            123.73,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "8",
+          "net": "GND",
+          "xy_mm": [
+            123.73,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "9",
+          "net": "+12V rail",
+          "xy_mm": [
+            126.27,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "10",
+          "net": "+12V rail",
+          "xy_mm": [
+            126.27,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "11",
+          "net": "+5V rail",
+          "xy_mm": [
+            128.81,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "12",
+          "net": "+5V rail",
+          "xy_mm": [
+            128.81,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "13",
+          "net": "CV rail",
+          "xy_mm": [
+            131.35,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "14",
+          "net": "CV rail",
+          "xy_mm": [
+            131.35,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "15",
+          "net": "GATE rail",
+          "xy_mm": [
+            133.89,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "16",
+          "net": "GATE rail",
+          "xy_mm": [
+            133.89,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        }
+      ]
+    },
+    {
+      "reference": "J111",
+      "value": "DW254P-2X8-L0",
+      "symbol": "dealon:DW254P-2X8-L0",
+      "footprint": "zudo-bus:DEALON_DW254P-2X8-L0",
+      "pins": {
+        "1": "-12V rail",
+        "2": "-12V rail",
+        "3": "GND",
+        "4": "GND",
+        "5": "GND",
+        "6": "GND",
+        "7": "GND",
+        "8": "GND",
+        "9": "+12V rail",
+        "10": "+12V rail",
+        "11": "+5V rail",
+        "12": "+5V rail",
+        "13": "CV rail",
+        "14": "CV rail",
+        "15": "GATE rail",
+        "16": "GATE rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            146.11,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "2",
+          "net": "-12V rail",
+          "xy_mm": [
+            146.11,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "3",
+          "net": "GND",
+          "xy_mm": [
+            148.65,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "4",
+          "net": "GND",
+          "xy_mm": [
+            148.65,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "5",
+          "net": "GND",
+          "xy_mm": [
+            151.19,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "6",
+          "net": "GND",
+          "xy_mm": [
+            151.19,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "7",
+          "net": "GND",
+          "xy_mm": [
+            153.73,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "8",
+          "net": "GND",
+          "xy_mm": [
+            153.73,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "9",
+          "net": "+12V rail",
+          "xy_mm": [
+            156.27,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "10",
+          "net": "+12V rail",
+          "xy_mm": [
+            156.27,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "11",
+          "net": "+5V rail",
+          "xy_mm": [
+            158.81,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "12",
+          "net": "+5V rail",
+          "xy_mm": [
+            158.81,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "13",
+          "net": "CV rail",
+          "xy_mm": [
+            161.35,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "14",
+          "net": "CV rail",
+          "xy_mm": [
+            161.35,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "15",
+          "net": "GATE rail",
+          "xy_mm": [
+            163.89,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "16",
+          "net": "GATE rail",
+          "xy_mm": [
+            163.89,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        }
+      ]
+    },
+    {
+      "reference": "J112",
+      "value": "DW254P-2X8-L0",
+      "symbol": "dealon:DW254P-2X8-L0",
+      "footprint": "zudo-bus:DEALON_DW254P-2X8-L0",
+      "pins": {
+        "1": "-12V rail",
+        "2": "-12V rail",
+        "3": "GND",
+        "4": "GND",
+        "5": "GND",
+        "6": "GND",
+        "7": "GND",
+        "8": "GND",
+        "9": "+12V rail",
+        "10": "+12V rail",
+        "11": "+5V rail",
+        "12": "+5V rail",
+        "13": "CV rail",
+        "14": "CV rail",
+        "15": "GATE rail",
+        "16": "GATE rail"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            176.11,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "2",
+          "net": "-12V rail",
+          "xy_mm": [
+            176.11,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "3",
+          "net": "GND",
+          "xy_mm": [
+            178.65,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "4",
+          "net": "GND",
+          "xy_mm": [
+            178.65,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "5",
+          "net": "GND",
+          "xy_mm": [
+            181.19,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "6",
+          "net": "GND",
+          "xy_mm": [
+            181.19,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "7",
+          "net": "GND",
+          "xy_mm": [
+            183.73,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "8",
+          "net": "GND",
+          "xy_mm": [
+            183.73,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "9",
+          "net": "+12V rail",
+          "xy_mm": [
+            186.27,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "10",
+          "net": "+12V rail",
+          "xy_mm": [
+            186.27,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "11",
+          "net": "+5V rail",
+          "xy_mm": [
+            188.81,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "12",
+          "net": "+5V rail",
+          "xy_mm": [
+            188.81,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "13",
+          "net": "CV rail",
+          "xy_mm": [
+            191.35,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "14",
+          "net": "CV rail",
+          "xy_mm": [
+            191.35,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "15",
+          "net": "GATE rail",
+          "xy_mm": [
+            193.89,
+            13.06
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        },
+        {
+          "pin": "16",
+          "net": "GATE rail",
+          "xy_mm": [
+            193.89,
+            10.52
+          ],
+          "size_mm": [
+            1.8,
+            1.8
+          ],
+          "drill_mm": 1.02
+        }
+      ]
+    }
+  ]
+}

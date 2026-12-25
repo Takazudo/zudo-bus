@@ -36,6 +36,9 @@ def rewrite_sums(release):
     if not sums.exists():
         return
     names = [line.split('  ', 1)[1] for line in sums.read_text().splitlines()]
+    # A forger would also list any file they added, so the content check itself must catch it.
+    names += sorted(p.relative_to(release).as_posix() for p in release.rglob('*')
+                    if p.is_file() and p != sums and p.relative_to(release).as_posix() not in names)
     sums.write_text(''.join(hashlib.sha256((release / n).read_bytes()).hexdigest() + '  ' + n + '\n'
                             for n in names if (release / n).exists()))
 

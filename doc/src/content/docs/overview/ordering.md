@@ -31,7 +31,7 @@ Upload the Gerber ZIP and set these. Leave every other option at its default.
 | PCB thickness           | 1.6 mm                                     |
 | PCB colour              | Free. Green is suggested.                  |
 | Surface finish          | Free. Lead-free HASL or ENIG is suggested. |
-| Outer copper weight     | **2 oz**                                   |
+| Outer copper weight     | **2 oz** (70 µm)                           |
 | Board outline tolerance | Regular                                    |
 | Confirm production file | Yes                                        |
 

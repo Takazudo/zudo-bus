@@ -1,61 +1,97 @@
-# Prototype order package r5 — review before checkout
+# Prototype order notes r6
 
-This package captures the wide December 2026 revision (r5) of zudo-bus for the regulated zudo-pd outputs. It has twelve headers and the same screw terminals at both ends. The FASTON tabs, their resin cover and the edge slots of r2–r4 are gone. Each rail runs input terminal → reverse-polarity MOSFET → protected rail, with the TVS and 10 µF capacitor after the MOSFET. Overcurrent protection is the zudo-pd source (PD15 PTCs, PD20 latched trip); the bus has no fuse of its own. Only external regulated +5 V is supported. It is an untested prototype, not a qualified production design. **No r5 order has been placed.** The order disposition in the repository is a recommendation; purchasing is the owner's decision.
+zudo-bus r6 distributes three regulated rails from a zudo-pd supply to twelve Eurorack headers. This package is ready for a **prototype order**. No supplier question has to be answered before checkout, but check the placement preview while you order. **No r6 order has been placed and no board has been tested.**
 
-**Hold checkout.** Review the component and supplier assessment in `source/manufacturing/r5-review.md`. Confirm panel handling for the 220 × 42 mm board, guaranteed copper and barrel plating, stock of twelve C4749189 headers per board, and actual placement matches. The 70 µm nominal stack uses a 63 µm calculation allowance. See `checks/power-budget.json` for every header.
+## Never order r3, r4 or r5
 
-## Upload the three PCB files separately
+Their placement files put Q1, Q2 and Q3 a quarter turn wrong. r6 corrects that with +270° on those three parts. The correction is already in `pcb/cpl.csv`, so do not apply it again.
 
-1. Upload `pcb/zudo-bus-gerbers.zip` for PCB fabrication. Do not upload the outer handoff ZIP as Gerbers.
-2. For assembly, upload `pcb/bom.csv` and `pcb/cpl.csv`.
-3. Request all 59 fitted components (43 SMD and 16 through-hole) across 16 purchasing lines. `pcb/through-hole-review.csv` lists the through-hole parts. Four test pads (TP1, TP2, TP3, TP6) and twelve mounting holes are fabricated features, excluded from both BOM and CPL.
-4. Review every part match, stock, position, rotation, pin 1 and polarity in JLCPCB's viewer. Do not accept substitutions or drop unmatched parts. No vendor rotation correction is recorded for r5; every row carries its native KiCad rotation. The September U1 correction does not apply because U1 no longer exists.
+## 1. Upload the Gerbers and choose the PCB options
 
-Check these new placements first in the preview:
+Upload `pcb/zudo-bus-gerbers.zip`. Do not upload the outer handoff ZIP.
 
-- Q1 and Q3 (SOIC-8, native 270°): pin 1 is at the upper-right corner in the top view. Pins 1–4 face the board centre and the drain pins 5–8 face the bottom edge.
-- Q2 (SOIC-8, native 90°): pin 1 is at the lower-left corner. Pins 1–4 face the board centre and the drain pins 5–8 face the top edge.
-- On all three, pins 1–3 are the source (protected rail) and pin 4 is the gate.
-- D9 (SOD-323, native 0°): cathode (pin 1) on the left.
-- P1 and P7 wire entries face the top edge; P2 and P8 wire entries face the bottom edge.
-- D1, D3 and D5 are bidirectional TVS diodes; their orientation is electrically free.
-- LED1–LED3 polarity as in the earlier packages: LED1 cathode on −12 V, LED2 pin 1 (anode) on +12 V, LED3 anode on +5 V.
+| JLCPCB option | Choose |
+| --- | --- |
+| Base material | FR-4 |
+| Layers | 2 |
+| Dimensions | 220 × 46 mm |
+| PCB quantity | 5 |
+| Delivery format | Single PCB |
+| PCB thickness | 1.6 mm |
+| PCB colour | Free. Green is suggested. |
+| Surface finish | Free. Lead-free HASL or ENIG is suggested. |
+| Outer copper weight | **2 oz** |
+| Board outline tolerance | Regular |
+| Mark on PCB | Remove Mark |
+| Confirm production file | Yes |
 
-The board is **two copper layers, 220 × 42 mm, 1.6 mm thick**. Order **2 oz (70 µm) finished outer copper**: the voltage-drop and copper-rise budget in `source/doc/src/content/docs/overview/power-budget.md` assumes it. The outline is a plain rectangle without slots. All components mount on the top side. Use the same origin for all uploads; CPL Y is already Cartesian Y-up and must not be negated again.
+The board is specified with **2 oz (70 µm) finished outer copper**. The voltage budget in `source/doc/src/content/docs/overview/power-budget.md` assumes it. Leave every other option at its default.
 
-Quantity, soldermask colour, surface finish, panelization and shipping are owner choices. Do not infer a tested load rating from the copper weight.
+## 2. Add assembly
 
-## Resolve these items with the assembler
+| JLCPCB option | Choose |
+| --- | --- |
+| PCBA type | **Standard**. Economic does not offer 2 oz. |
+| Assembly side | Top |
+| PCBA quantity | 5, or 2 if you only want two assembled |
+| Edge rails and fiducials | Added by JLCPCB |
+| Confirm parts placement | Yes |
+| Depanelization | Free. Boards arrive with the rails attached. JLCPCB can remove them for a fee. |
 
-- J101–J112: DEALON DW254P-2X8-L0, C4749189. Confirm the solder process against the drawing's **220 °C, 4 seconds maximum** specification. Pin pairs 1–2 are −12 V; check key orientation and the red-stripe end with an actual cable.
-- P1, P2, P7 and P8: confirm through-hole assembly scope and orientation. Their holes stay 1.30 mm against the drawing's 1.20 mm recommendation; obtain acceptance.
-- Panel rails: the header mouths overhang both long edges by about 0.5 mm.
-- Stock, price and part-specific assembly availability are not verified by this offline export.
+**Accept the size change to 220 × 70 mm.** The quote form makes it when JLCPCB adds the rails, and it updates the price. Two 12 mm rails go on the 220 mm edges. In the production file, check that the board between them is still 220 × 46 mm. No part reaches past the board edge. The tall parts stay at least 1.8 mm inside it.
 
-## Check the mounting hardware
+## 3. Upload the BOM and the placement file
 
-Copper stays 4.15 mm from every hole centre on both faces, outside the 4.04 mm washer envelope in `source/scripts/check-mechanical.py`. Between headers the plastic body is only 4.05 mm from the centre, so a 7 mm washer has almost no margin there. Use insulating washers and check the actual fasteners, tolerances and alignment.
+Upload `pcb/bom.csv` and `pcb/cpl.csv`. Select all 16 lines: 59 parts, of which 43 are SMD and 16 through-hole. Accept no substitution and drop no line. Test pads and mounting holes are not in either file. `pcb/through-hole-review.csv` lists the through-hole parts.
 
-## Supported configurations are limited
+C4749189, the twelve-per-board header, is the scarce part. JLCPCB listed 272 on 2026-12-25. Five boards need 60 and ten need 120.
 
-- Supported for prototype testing: PD15 (P15 + Board B) on the left terminals P1/P2 or the right terminals P7/P8, one end only, with native external +5 V, at the claimed currents in the power budget.
-- At low regulator limits, harness and board loss can put the module outside its allowed range. Verify at the loaded connector.
-- Screened only: PD20 (Board P r3 + B20) on either end, continuous and 20 ms. OSC-specific sequencing is not claimed.
-- A second board chained from the opposite terminals is a calculation only. At PD15 totals it stays inside 200 mV including a 0.3 m link; at PD20 totals it does not. Both boards then share one source protection.
-- Not supported: chaining at PD20 loads, 1 oz copper, sources without their own overcurrent protection, the retired local +5 V mode, hot-plugging the bus input, an open GND conductor, a second source on the other end, and PD20 with total module capacitance above 180 µF per rail.
+## 4. Check the placement preview
 
-## Check the case before ordering
+View the board from the top with P1 and P2 at the left. Correct a wrong part in the preview, and stop the order if you cannot.
 
-The board is sized for the 40HP zudo-case in its metal R15 and printed 5 mm versions. `checks/case-fit.json` holds the calculated clearances and `source/doc/src/content/docs/overview/case-fit.md` explains them. The closest case parts are the side walls at 3.2 mm. In the metal case the outer plug at the end furthest from the MOSFETs has only 17.4 mm between header mouth and floor bracket. Fit the board before the rail frame. Neither case has holes for it yet.
+| Part | Right | Wrong |
+| --- | --- | --- |
+| Q1, Q3 | Pin 1 at the **upper right**. Leads point up and down. | Pin 1 in any other corner, or leads pointing left and right |
+| Q2 | Pin 1 at the **lower left**. Leads point up and down. | Pin 1 in any other corner, or leads pointing left and right |
+| D9 | Cathode band on the **left** | Band on the right |
+| LED1, LED3 | Cathode on the **right** | Cathode on the left |
+| LED2 | Cathode on the **left**. Its pin 1 is the anode. | Cathode on the right |
+| J101–J106 | Open mouth towards the **bottom** edge | Mouth towards the board centre |
+| J107–J112 | Open mouth towards the **top** edge | Mouth towards the board centre |
+| P1, P7 | Wire entries towards the **top** edge | Entries towards the board centre |
+| P2, P8 | Wire entries towards the **bottom** edge | Entries towards the board centre |
+| D1, D3, D5 | Either way round | Off the pads |
 
-## Passing file checks is not hardware qualification
+Resistors and capacitors have no polarity. Check only that they sit on their pads.
 
-Follow `source/doc/src/content/docs/overview/bench-acceptance.md` before connecting modules. It lists the individual connector test matrix for continuity, isolation, backfeed, load steps, startup and shutdown, thermal rise and controlled faults. Every physical and supplier check is pending. This package supports prototype fabrication only; production qualification needs the bench evidence first.
+## 5. Check the boards when they arrive
 
-Start with a current-limited supply and no valuable modules. Cables, screws, washers and standoffs are not supplied by this BOM.
+- Break off the two edge rails if they are attached. Support the board along the cut.
+- Look at the twelve header housings for heat damage. JLCPCB lists C4749189 for wave soldering, usually at 240–260 °C. The part drawing allows 220 °C for 4 seconds. Accept JLCPCB's listed process and inspect the result.
+- Compare Q1–Q3, D9 and the LEDs with the table above.
+- Follow `source/doc/src/content/docs/overview/bench-acceptance.md` with a current-limited supply before connecting any module.
 
-## Provenance and format references
+**Check the wiring with a meter before connecting modules.** The board blocks a reversed rail, but not these mistakes:
 
-The release contains source snapshots, raw KiCad exports, ERC/DRC reports, independently parsed Gerber previews and file hashes. The working schematic and PCB are not modified by exporting; zones are refilled only in the snapshot. PCB 3D model files are omitted from the source snapshot because fabrication does not require them.
+- **+5 V and +12 V swapped** drives the +5 V rail towards +12 V.
+- **GND swapped with any other wire** shifts the ground of the whole board. With −12 V, the +12 V rail is driven towards 24 V and the +5 V rail towards 17 V. With +12 V, the −12 V rail is driven towards −24 V. With +5 V, it is driven towards −17 V.
 
-Formats follow JLCPCB's [KiCad 10 BOM/CPL guide](https://jlcpcb.com/help/article/how-to-generate-the-bom-and-centroid-file-from-kicad) and [Gerber/drill guide](https://jlcpcb.com/help/article/how-to-generate-gerber-and-drill-files-in-kicad-7), as checked for the September packages. JLCPCB describes [mixed SMT/through-hole assembly](https://jlcpcb.com/capabilities/pcb-assembly-capabilities), but the exact quoted service and each connector's solder profile still require confirmation.
+The voltage rises until the TVS conducts and the source trips. Modules may be damaged before that.
+
+## Mount the board with small hardware
+
+Use screw heads and washers of **6 mm or less** at H2–H11, between the headers. The plastic starts 3.74 mm from the hole centre. A 7 mm washer fits only at H1 and H12. No copper lies under either size. Screws, washers, standoffs and cables are not part of this order.
+
+The board fits the 40HP zudo-case in its metal and printed 5 mm versions by calculation. Fit it before the rail frame. See `source/doc/src/content/docs/overview/case-fit.md`.
+
+## Supported use
+
+- Prototype testing with PD15 (P15 + Board B) on the left terminals P1/P2 or the right terminals P7/P8, one end only.
+- The supply must provide all three regulated rails, including +5 V, and overcurrent protection on each. The bus has no fuse.
+- PD20 and a second chained board are calculations only.
+- Not supported: 1 oz copper, two sources, hot-plugging, an open GND conductor, and more than 180 µF of module capacitance per rail on PD20.
+
+## What this package contains
+
+It holds the fabrication files, source snapshots, ERC and DRC reports, case and power calculations, previews rendered from the Gerbers, and file hashes. Read the design and supplier review in `source/manufacturing/r6-review.md`. File checks do not qualify hardware: this stays an untested prototype until the bench results exist.

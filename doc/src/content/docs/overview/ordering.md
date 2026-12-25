@@ -1,60 +1,102 @@
 ---
-title: 'Prototype order files'
+title: 'Order the boards'
+description: 'Every JLCPCB option for an r6 prototype order, on one page.'
 ---
 
-**Hold checkout.** The r5 files are ready for a quotation and placement review. No r5 order has been placed.
+**r6 is ready for a prototype order at JLCPCB.** Follow this page from top to bottom. No r6 order has been placed and no board has been tested.
 
-[Open the interactive assembly](/assets/bus-preview/bus-3d.html)
+[![Assembled r6 board with twelve shrouded headers and screw terminals at both ends](/assets/bus-preview/assembled.png)](/assets/bus-preview/bus-3d.html)
 
-[![Assembled r5 board with twelve shrouded headers and screw terminals at both ends](/assets/bus-preview/assembled.png)](/assets/bus-preview/bus-3d.html)
-
-Use the viewer to inspect both copper faces, find a reference or separate the parts. The models illustrate placement. Verify physical clearance on a sample.
-
-[Download the complete r5 order bundle](/orders/2026-12-24-r5/zudo-bus-order-2026-12-24-r5.zip)
-
-## What you are ordering
-
-- **Twelve headers**, six facing each long edge.
-- **The same screw terminals at both ends.** Feed one end only.
-- **220 × 42 mm**, sized to lie across the 40HP zudo-case. See [case fit](/docs/overview/case-fit/).
-- Each rail feeds a reverse-polarity MOSFET, then a TVS and 10 µF capacitor. The supply provides all three regulated rails and overcurrent protection.
-- The highest modeled PD15 bus loss is 59.1 mV fed from the left end and 73.9 mV fed from the right end, both on +12 V.
-
-## Supported configurations
-
-- PD15 (P15 + Board B) on the left or the right terminals, one end only, with native external +5 V and 2 oz copper. Source tolerance and harness drop can still put the load outside its specification.
-- PD20 is a calculation only, from either end.
-- A second board chained from the unfed end is a calculation only. It passes at PD15 totals and fails at PD20 totals.
-- Not supported: 1 oz copper, sources without per-rail overcurrent protection, two sources, hot-plugging. See the [power budget](/docs/overview/power-budget/).
-
-## Upload to JLCPCB
+## 1. Download three files
 
 | Upload             | File                                                               |
 | ------------------ | ------------------------------------------------------------------ |
-| PCB fabrication    | [Gerber and drill ZIP](/orders/2026-12-24-r5/zudo-bus-gerbers.zip) |
-| Assembly parts     | [BOM CSV](/orders/2026-12-24-r5/bom.csv)                           |
-| Assembly positions | [CPL CSV](/orders/2026-12-24-r5/cpl.csv)                           |
+| PCB fabrication    | [Gerber and drill ZIP](/orders/2026-12-25-r6/zudo-bus-gerbers.zip) |
+| Assembly parts     | [BOM CSV](/orders/2026-12-25-r6/bom.csv)                           |
+| Assembly positions | [CPL CSV](/orders/2026-12-25-r6/cpl.csv)                           |
 
-Upload these three files separately, not the complete handoff bundle. The board is **220 × 42 mm, two layers, 1.6 mm thick, 2 oz (70 µm) outer copper**, with all 59 fitted parts requested for top-side assembly: 43 SMD and 16 through-hole components across 16 purchasing lines. Four test pads and twelve mounting holes are excluded from purchasing.
+The [complete r6 bundle](/orders/2026-12-25-r6/zudo-bus-order-2026-12-25-r6.zip) adds sources, reports and [order notes](/orders/2026-12-25-r6/ORDER-NOTES.txt). It is for your records. Do not upload it.
 
-Read the [full order notes](/orders/2026-12-24-r5/ORDER-NOTES.txt) before checkout. In particular:
+## 2. Choose the PCB options
 
-- No vendor rotation correction is recorded for r5. Check pin 1 of Q1 and Q3 (upper right in the top view), pin 1 of Q2 (lower left) and every other placement in the JLCPCB preview.
-- Confirm the through-hole assembly process, including the DEALON connector drawing's 220 °C / 4-second maximum soldering specification.
-- Confirm screw-terminal drill acceptance, copper thickness and panel handling for the 220 × 42 mm board. Use insulating hardware.
-- Check stock of the C4749189 header first. Each board needs twelve, and the JLCPCB page listed only 272 on 2026-12-11.
-- Choose quantity, finish, colour and shipping. Catalog counts do not reserve stock.
+Upload the Gerber ZIP and set these. Leave every other option at its default.
 
-## Review the exported Gerbers
+| JLCPCB option           | Choose                                     |
+| ----------------------- | ------------------------------------------ |
+| Base material           | FR-4                                       |
+| Layers                  | 2                                          |
+| Dimensions              | 220 × 46 mm                                |
+| PCB quantity            | 5                                          |
+| Delivery format         | Single PCB                                 |
+| PCB thickness           | 1.6 mm                                     |
+| PCB colour              | Free. Green is suggested.                  |
+| Surface finish          | Free. Lead-free HASL or ENIG is suggested. |
+| Outer copper weight     | **2 oz** (70 µm)                           |
+| Board outline tolerance | Regular                                    |
+| Mark on PCB             | Remove Mark                                |
+| Confirm production file | Yes                                        |
 
-These images are rendered by an independent parser from the actual fabrication ZIP, not from the PCB editor.
+## 3. Choose the assembly options
 
-![Top fabrication preview](/orders/2026-12-24-r5/gerber-top.png)
+Turn on PCB assembly.
 
-![Bottom fabrication preview, viewed from below](/orders/2026-12-24-r5/gerber-bottom.png)
+| JLCPCB option            | Choose                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------ |
+| PCBA type                | **Standard**. Economic does not offer 2 oz.                                    |
+| Assembly side            | Top                                                                            |
+| PCBA quantity            | 5, or 2 if you only want two assembled                                         |
+| Edge rails and fiducials | Added by JLCPCB                                                                |
+| Confirm parts placement  | Yes                                                                            |
+| Depanelization           | Free. Boards arrive with the rails attached. JLCPCB can remove them for a fee. |
 
-The package includes ERC/DRC and parity reports, raw exports, source snapshots, independent checks and SHA-256 checksums. File checks do not replace the vendor's DFM and placement review or the [bench acceptance checks](/docs/overview/bench-acceptance/).
+**Accept the size change to 220 × 70 mm.** The quote form makes it when JLCPCB adds the rails, and it updates the price. Two 12 mm rails go on the 220 mm edges. In the production file, check that the board between them is still 220 × 46 mm.
+
+Then upload the BOM and the CPL. Select all 16 lines: 59 parts, 43 SMD and 16 through-hole. Accept no substitution.
+
+## 4. Check the placement preview
+
+View the board from the top with P1 and P2 at the left. **Correct a wrong part in the preview, and stop the order if you cannot.**
+
+| Part       | Right                                                  | Wrong                                                       |
+| ---------- | ------------------------------------------------------ | ----------------------------------------------------------- |
+| Q1, Q3     | Pin 1 at the **upper right**. Leads point up and down. | Pin 1 in any other corner, or leads pointing left and right |
+| Q2         | Pin 1 at the **lower left**. Leads point up and down.  | Pin 1 in any other corner, or leads pointing left and right |
+| D9         | Cathode band on the **left**                           | Band on the right                                           |
+| LED1, LED3 | Cathode on the **right**                               | Cathode on the left                                         |
+| LED2       | Cathode on the **left**. Its pin 1 is the anode.       | Cathode on the right                                        |
+| J101–J106  | Open mouth towards the **bottom** edge                 | Mouth towards the board centre                              |
+| J107–J112  | Open mouth towards the **top** edge                    | Mouth towards the board centre                              |
+| P1, P7     | Wire entries towards the **top** edge                  | Entries towards the board centre                            |
+| P2, P8     | Wire entries towards the **bottom** edge               | Entries towards the board centre                            |
+| D1, D3, D5 | Either way round                                       | Off the pads                                                |
+
+Q1–Q3 already include JLCPCB's +270° offset in the CPL. The value comes from two published rotation tables and has not been seen in the preview yet, so look at these three first. If they are right, change nothing.
+
+## Stock was enough on 2026-12-25
+
+The twelve-per-board header C4749189 is the scarce part. JLCPCB listed **272**. Five boards need 60 and ten need 120. Every other line has more than 4,000.
+
+If it sells out, BOOMELE C9142 is the fallback. Its pinout, pitch, body and key match by drawing. Its mouth sits 0.4 mm further out, and its JLCPCB rotation is not verified.
+
+## Compare your upload with these renders
+
+An independent parser drew these from the fabrication ZIP.
+
+![Front of the r6 board from the Gerber files](/orders/2026-12-25-r6/gerber-top.png)
+
+![Back of the r6 board from the Gerber files, seen from below](/orders/2026-12-25-r6/gerber-bottom.png)
+
+## When the boards arrive
+
+1. Break off the two edge rails if they are attached. Support the board along the cut.
+1. Inspect the header housings for heat damage. JLCPCB's wave soldering usually runs at 240–260 °C, and the header drawing allows 220 °C for 4 seconds.
+1. Compare Q1–Q3, D9 and the LEDs with the table above.
+1. **Check the supply wires with a meter before connecting modules.** The board does not stop [+5 V and +12 V swapped, or GND swapped with any other wire](/docs/overview/circuit-diagrams/).
+1. Mount with screw heads and washers of 6 mm or less between the headers. See [mechanical design](/docs/overview/mechanical-design/).
+1. Follow [bench acceptance](/docs/overview/bench-acceptance/) with a current-limited supply.
+
+Use one PD15 supply at one end. PD20 and chained boards are [calculations only](/docs/overview/power-budget/).
 
 ## Do not order an earlier package
 
-r5 replaces every earlier package. Boards from the September r2 order are covered in [earlier revisions](/docs/overview/earlier-revisions/).
+r3, r4 and r5 place Q1–Q3 a quarter turn wrong. See [earlier revisions](/docs/overview/earlier-revisions/).

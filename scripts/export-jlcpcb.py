@@ -104,8 +104,9 @@ def main():
                  'components/bom.csv', 'components/placements.json', 'components/sources.json', 'components/review-notes.json',
                  'doc/src/content/docs/overview/integration.md', 'doc/src/content/docs/overview/power-budget.md',
                  'doc/src/content/docs/overview/bench-acceptance.md', 'manufacturing/ORDER-NOTES.md',
-                 'manufacturing/r5-review.md', 'doc/src/content/docs/overview/case-fit.md', 'mechanical/case-fit.json',
+                 'manufacturing/r6-review.md', 'doc/src/content/docs/overview/case-fit.md', 'mechanical/case-fit.json',
                  'scripts/check-case-fit.py', 'scripts/jlcpcb_sexpr.py', 'scripts/check-mechanical.py',
+                 'scripts/check-silkscreen.py', 'scripts/silk-logo.py', 'manufacturing/silkscreen/silk-fixer-policy.json',
                  'scripts/power-budget.py', 'scripts/test-power-budget.py', 'scripts/components.py', 'scripts/check-alternate-population.py',
                  'scripts/export-jlcpcb.py', 'scripts/verify-jlcpcb.py',
                  'scripts/test-jlcpcb.py', 'manufacturing/requirements.txt', 'manufacturing/README.md',
@@ -119,6 +120,7 @@ def main():
     schematic = dest / 'source/zudo-bus.kicad_sch'
     check_stackup(board_path)
     run([sys.executable, ROOT / 'scripts/check-case-fit.py', board_path, '--json', dest / 'checks/case-fit.json'])
+    run([sys.executable, ROOT / 'scripts/check-silkscreen.py', board_path])
     run([sys.executable, ROOT / 'scripts/power-budget.py', '--profile', 'revised', '--json', dest / 'checks/power-budget.json'])
     shutil.copyfile(board_path, dest / 'raw/zudo-bus-before-refill.kicad_pcb')
     run([cli, 'pcb', 'drc', '--refill-zones', '--save-board', '--schematic-parity', '--format', 'json',
@@ -217,7 +219,7 @@ def main():
     shutil.copyfile(ROOT / 'manufacturing/ORDER-NOTES.md', dest / 'ORDER-NOTES.md')
     require('2 oz (70 µm) finished outer copper' in (dest / 'ORDER-NOTES.md').read_text(), 'Missing 2 oz order specification')
     bounds = board.GetBoardEdgesBoundingBox()
-    manifest = {'status': 'prototype quotation and placement review; not production-qualified',
+    manifest = {'status': 'ready for a prototype order; not production-qualified', 'order_ready': True,
                 'created_from': 'current working tree, including uncommitted changes',
                 'git_commit': run(['git', 'rev-parse', 'HEAD']), 'kicad_version': run([cli, '--version']),
                 'source_hashes': original_hashes, 'export_board_sha256': digest(board_path),

@@ -1,8 +1,10 @@
 # Manufacturing exports
 
-Use `jlcpcb/2026-12-24-r5/` for the current design (twelve headers, screw terminals at both ends, 220 × 42 mm). The r4 package is the archived eight-header board with FASTON tabs. Hold checkout pending supplier review. The archived December r3 job specified only 35 µm on both faces, inconsistent with the order notes. The September packages stay immutable: `2026-09-20-r2` is the corrected reference for the order placed on 2026-09-20, and the original `2026-09-20` package is superseded because U1 required a 180° vendor placement correction. Historical files under `jlcpcb-order-snapshots/` are not current. Read the package's `ORDER-NOTES.md` before checkout.
+Use `jlcpcb/2026-12-25-r6/` for the current design (twelve headers, screw terminals at both ends, 220 × 46 mm). It is ready for a prototype order: follow its `ORDER-NOTES.md`. **Do not order r3, r4 or r5.** Their CPL places Q1–Q3 90° wrong; [SUPERSEDED.md](https://github.com/Takazudo/zudo-bus/blob/main/manufacturing/jlcpcb/SUPERSEDED.md) lists every older package. All of them stay immutable. Historical files under `jlcpcb-order-snapshots/` are not current.
 
-`jlcpcb-rotation-corrections.json` records confirmed vendor rotation corrections, guarded by part number, footprint, side and native angle. It is empty for r4 and r5: U1, the only corrected part, was removed. The r2 package keeps its own copy (U1 native 270° → CPL 90°). Never apply an offset to an already-corrected CPL.
+`jlcpcb-rotation-corrections.json` records vendor rotation corrections, guarded by part number, footprint, side and native angle. `basis` says where a value comes from: `user-confirmed` in the vendor preview, or `vendor-library-table` from published tables. r6 records +270° for Q1–Q3 from tables. `population.json` repeats the resulting CPL angles as an independent check. Change the basis once the preview confirms them. Never apply an offset to an already-corrected CPL.
+
+Panel artwork: `scripts/silk-logo.py` draws the back logo from `silkscreen/*.svg`, and `scripts/check-silkscreen.py` checks labels. `silkscreen/silk-fixer-policy.json` holds the labels that [zudo-pcb-silk-fixer](https://github.com/Takazudo/zudo-pcb-silk-fixer) must leave in place; use it with `--gap 0.15 --body-gap 0.1`.
 
 The reference workflow informed the dated snapshot, independent verification, preview and checksum structure. All data is generated from this repository's working tree. Uncommitted PCB changes are included and identified by hashes; the working design is not rewritten.
 
@@ -36,7 +38,7 @@ python -m venv .venv && .venv/bin/pip install -r manufacturing/requirements.txt
 .venv/bin/python scripts/test-jlcpcb.py manufacturing/jlcpcb/NEW-RELEASE
 ```
 
-The exporter refuses to overwrite an existing folder. Independent verification checks source/snapshot hashes, fitted identities, coordinates, rotations, pad nets, exclusions, population, ERC/DRC, ZIP contents, Gerber parsing, the board outline and, for r2–r4, the edge slots and cover mesh. The exporter also runs the [case-fit screen](https://zudo-bus.zudolab.dev/docs/overview/case-fit/). Verification renders the actual Gerbers before creating the handoff ZIP and SHA256SUMS. ZIP members carry a fixed timestamp so repackaging is byte-reproducible. Review both rendered sides before ordering. Current configured DRC checks do not establish full vendor DFM acceptance.
+The exporter refuses to overwrite an existing folder. Independent verification checks source/snapshot hashes, fitted identities, coordinates, rotations, pad nets, exclusions, population, ERC/DRC, ZIP contents, Gerber parsing, the board outline and, for r2–r4, the edge slots and cover mesh. The exporter also runs the silkscreen check and the [case-fit screen](https://zudo-bus.zudolab.dev/docs/overview/case-fit/). Verification renders the actual Gerbers before creating the handoff ZIP and SHA256SUMS. ZIP members carry a fixed timestamp so repackaging is byte-reproducible. Review both rendered sides before ordering. Current configured DRC checks do not establish full vendor DFM acceptance.
 
 ## Archived packages stay immutable
 

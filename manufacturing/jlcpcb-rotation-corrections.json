@@ -1,1 +1,38 @@
-{}
+{
+  "Q1": {
+    "lcsc": "C16072",
+    "footprint": "zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm",
+    "side": "Top",
+    "expected_native_degrees": 270,
+    "offset_degrees": 270,
+    "basis": "vendor-library-table",
+    "recorded_on": "2026-12-25",
+    "evidence": "Fabrication-Toolkit and JLCKicadTools rotation tables both list the stock KiCad SOIC-8 land pattern (^SOIC-) at 270 degrees. The ^SOT-223 entry of the same tables is the 180 degrees that r2 needed. Not yet seen in the JLCPCB placement preview for this part.",
+    "expected_orientation": "Pin 1 upper right in the top view.",
+    "scope": "JLCPCB CPL only. Keep the PCB footprint unchanged; apply once to native KiCad rotation, yielding 180 degrees."
+  },
+  "Q2": {
+    "lcsc": "C87410",
+    "footprint": "zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm",
+    "side": "Top",
+    "expected_native_degrees": 90,
+    "offset_degrees": 270,
+    "basis": "vendor-library-table",
+    "recorded_on": "2026-12-25",
+    "evidence": "Fabrication-Toolkit and JLCKicadTools rotation tables both list the stock KiCad SOIC-8 land pattern (^SOIC-) at 270 degrees. The ^SOT-223 entry of the same tables is the 180 degrees that r2 needed. Not yet seen in the JLCPCB placement preview for this part.",
+    "expected_orientation": "Pin 1 lower left in the top view.",
+    "scope": "JLCPCB CPL only. Keep the PCB footprint unchanged; apply once to native KiCad rotation, yielding 0 degrees."
+  },
+  "Q3": {
+    "lcsc": "C347462",
+    "footprint": "zudo-bus:SOIC-8_3.9x4.9mm_P1.27mm",
+    "side": "Top",
+    "expected_native_degrees": 270,
+    "offset_degrees": 270,
+    "basis": "vendor-library-table",
+    "recorded_on": "2026-12-25",
+    "evidence": "Fabrication-Toolkit and JLCKicadTools rotation tables both list the stock KiCad SOIC-8 land pattern (^SOIC-) at 270 degrees. The ^SOT-223 entry of the same tables is the 180 degrees that r2 needed. Not yet seen in the JLCPCB placement preview for this part.",
+    "expected_orientation": "Pin 1 upper right in the top view.",
+    "scope": "JLCPCB CPL only. Keep the PCB footprint unchanged; apply once to native KiCad rotation, yielding 180 degrees."
+  }
+}

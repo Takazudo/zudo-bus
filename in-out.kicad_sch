@@ -4055,7 +4055,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "zudo-bus:TestPoint_Pad_D1.5mm"
 			(at 40.64 58.42 0)
 			(effects
 				(font
@@ -5848,7 +5848,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "zudo-bus:TestPoint_Pad_D1.5mm"
 			(at 160.02 95.25 0)
 			(effects
 				(font
@@ -5914,7 +5914,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "zudo-bus:TestPoint_Pad_D1.5mm"
 			(at 160.02 128.27 0)
 			(effects
 				(font
@@ -5980,7 +5980,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "zudo-bus:TestPoint_Pad_D1.5mm"
 			(at 160.02 161.29 0)
 			(effects
 				(font

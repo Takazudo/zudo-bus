@@ -21,9 +21,11 @@ class Preview(unittest.TestCase):
             self.assertTrue((ROOT / path).resolve().is_relative_to(ROOT))
             self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
         width, height = self.expected['outline_mm']
-        self.assertEqual(self.data['bounds'], (0, 0, width, height))
+        left, top = self.expected['outline_origin_mm']
+        right, bottom = left + width, top + height
+        self.assertEqual(self.data['bounds'], (left, top, right, bottom))
         self.assertEqual(self.data['thickness'], 1.6)
-        self.assertEqual(sorted(set(self.data['outline'])), [(0, 0), (0, height), (width, 0), (width, height)])
+        self.assertEqual(sorted(set(self.data['outline'])), [(left, top), (left, bottom), (right, top), (right, bottom)])
         self.assertEqual(len(self.data['holes']), sum(bool(pad.drill) for fp in self.board.footprints for pad in fp.pads) + self.data['counts']['via'])
         self.assertEqual([l['layer'] for l in self.data['copper']], ['F.Cu', 'B.Cu'])
         for layer in self.data['copper']:

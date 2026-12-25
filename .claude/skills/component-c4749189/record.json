@@ -21,17 +21,18 @@
     "DEALON drawing DW2.54-2X1-L0, 2015-05-04: the 16P row gives A=27.94 mm, B=17.78 mm, C=25.64 mm.",
     "Two rows on 2.54 mm pitch; 0.64 mm square pins; recommended PCB holes diameter 1.02 mm; nominal tail length 3.0 mm.",
     "3 A per contact, contact resistance at most 20 milliohms, PBT with 30% glass fibre; soldering specification is 220 C for 4 seconds maximum.",
-    "Housing depth is 8.85 mm with 9.0 mm outer feature; side dimension to rear pin centre is 13.5 mm. The imported EasyEDA STEP is a visualization aid, not dimensional authority."
+    "Housing depth is 8.85 mm with a 9.0 mm outer feature; the 13.5 mm side dimension runs from the mouth to the outer edge of the rear pin, so the body spans 3.06-11.91 mm from the front pin row. The imported EasyEDA STEP is a visualization aid, not dimensional authority."
   ],
   "design_decisions": [
     "Use the manufacturer hole size and a project footprint with full pin-and-body courtyard. Circular pads retain routing clearance; the silkscreen triangle identifies pin 1.",
     "New pin n occupies old pad 17-n. Both schematic pin numbers and board pad assignments were changed, preserving the physical rail locations.",
     "Pins 1-2: -12V; 3-8: GND; 9-10: +12V; 11-12: +5V; 13-14: CV; 15-16: GATE.",
-    "r5 places six headers per long edge at 30 mm pitch, mouths facing outward (J101-J106 bottom edge, J107-J112 top edge). The outline is a plain rectangle without slots."
+    "r6 places six headers per long edge at 30 mm pitch, mouths facing outward (J101-J106 bottom edge, J107-J112 top edge). The mouths stay 1.8 mm inside the 46 mm deep outline.",
+    "Fallback if stock runs out: BOOMELE C9142. Pinout, pitch, body and key match by drawing; its mouth sits 0.4 mm further out and its JLCPCB rotation is unverified."
   ],
   "open_checks": [
     "Check a physical keyed IDC cable: red stripe at -12V, full seating, latch/key orientation, and clearance with the case. Housing polarity cannot validate cable assembly wiring.",
-    "Confirm the assembly vendor can satisfy the drawing's solder-temperature limit; catalog wave-solder availability does not approve an arbitrary solder profile.",
+    "Inspect the housings on arrival: JLCPCB's listed wave-solder process usually runs at 240-260 C, above the drawing's 220 C for 4 s. The listed process is accepted for prototypes only.",
     "Validate retention, mating cycles and aggregate cable/contact current under actual module load."
   ],
   "related_parts": [

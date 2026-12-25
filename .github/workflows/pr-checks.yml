@@ -81,6 +81,11 @@ jobs:
       - name: M3 fixing-envelope check
         run: /usr/bin/python3 scripts/check-mechanical.py zudo-bus.kicad_pcb
 
+      - name: Every fitted part has a readable designator clear of pads, holes and screws
+        run: |
+          /usr/bin/python3 scripts/check-silkscreen.py zudo-bus.kicad_pcb
+          /usr/bin/python3 scripts/test-silkscreen.py
+
       - name: Case-fit check for both zudo-case versions
         run: |
           /usr/bin/python3 scripts/check-case-fit.py
@@ -119,6 +124,7 @@ jobs:
 
           "$VERIFY_PY" scripts/test-jlcpcb.py manufacturing/jlcpcb/2026-12-11-r3 --archived
           "$VERIFY_PY" scripts/test-jlcpcb.py manufacturing/jlcpcb/2026-12-11-r4 --archived
+          "$VERIFY_PY" scripts/test-jlcpcb.py manufacturing/jlcpcb/2026-12-24-r5 --archived
 
       - name: Export the current design into a temporary folder
         run: |

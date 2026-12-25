@@ -1242,7 +1242,7 @@
       "reference": "TP1",
       "value": "TestPoint +12V Rail",
       "symbol": "Connector:TestPoint",
-      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "footprint": "zudo-bus:TestPoint_Pad_D1.5mm",
       "pins": {
         "1": "+12V rail"
       },
@@ -1266,7 +1266,7 @@
       "reference": "TP2",
       "value": "TestPoint -12V Rail",
       "symbol": "Connector:TestPoint",
-      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "footprint": "zudo-bus:TestPoint_Pad_D1.5mm",
       "pins": {
         "1": "-12V rail"
       },
@@ -1290,7 +1290,7 @@
       "reference": "TP3",
       "value": "TestPoint +5V Rail",
       "symbol": "Connector:TestPoint",
-      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "footprint": "zudo-bus:TestPoint_Pad_D1.5mm",
       "pins": {
         "1": "+5V rail"
       },
@@ -1314,7 +1314,7 @@
       "reference": "TP6",
       "value": "TestPoint GND",
       "symbol": "Connector:TestPoint",
-      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "footprint": "zudo-bus:TestPoint_Pad_D1.5mm",
       "pins": {
         "1": "GND"
       },

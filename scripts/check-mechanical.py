@@ -57,9 +57,17 @@ ENVELOPES = {
         "diameter is across corners; any rotation assumed",
     },
     "washer": {
+        "diameter": 6.0,
+        "tolerance": HOLE_POSITION_TOL + SCREW_FLOAT + WASHER_FLOAT,
+        "source": "ISO 7092 M3 small washer d2 6.00 mm; bore float as for ISO 7089. The largest washer allowed "
+        "between headers",
+    },
+    "wide_washer": {
         "diameter": 7.0,
         "tolerance": HOLE_POSITION_TOL + SCREW_FLOAT + WASHER_FLOAT,
-        "source": "ISO 7089 M3 plain washer d2 7.00 mm nominal/max, d1 max 3.38 mm (Westfield ISO 7089 table)",
+        "holes": ["H1", "H12"],
+        "source": "ISO 7089 M3 plain washer d2 7.00 mm nominal/max, d1 max 3.38 mm (Westfield ISO 7089 table). "
+        "Only at the board ends: it would touch a header housing elsewhere",
     },
 }
 
@@ -255,6 +263,8 @@ def check(board_path: Path, hole_pattern: str, refill: bool, strict_covered: boo
                 if d < nearest.get(key, (math.inf,))[0]:
                     nearest[key] = (d, label, net)
                 for env_name, env in ENVELOPES.items():
+                    if kind == "component body" and hole.GetReference() not in env.get("holes", [hole.GetReference()]):
+                        continue
                     limit = env["diameter"] / 2 + env["tolerance"]
                     if d >= limit:
                         continue

@@ -1,7 +1,7 @@
 {
   "status": "prototype quotation and placement review; not production-qualified",
   "created_from": "current working tree, including uncommitted changes",
-  "git_commit": "ff75420b78165cddfd36aeb261d93a7902b3786b",
+  "git_commit": "2218c5f38680ad84e9c94bd64f14c7bdf4faaf15",
   "kicad_version": "10.0.9",
   "source_hashes": {
     "zudo-bus.kicad_pcb": "f1a828b76108046786af0fa5f8e89005d01ce62ce251a9321b3827c6e40232fe",
@@ -34,7 +34,7 @@
     "scripts/check-alternate-population.py": "f2655484956084a4c5c2906fae343b35d88fb79ab903374681cead29e1c0fcbd",
     "scripts/export-jlcpcb.py": "1985648360c3e72d8286eada5946b1e043230c841044df0030079370f9ef7bfa",
     "scripts/verify-jlcpcb.py": "a9bb28f59e8a03e70b5ef4413d5815b8a80628d8413261321d01cdc770defc33",
-    "scripts/test-jlcpcb.py": "00bb83c9f072c15047cb31debd79bd24723be489e57604567df3302149de3e70",
+    "scripts/test-jlcpcb.py": "1cea4788baabef5406d682dac8d6518db3a7a8cb451cef9f76ba8667dc22298f",
     "manufacturing/requirements.txt": "3026aa3eda0cd530ba069611a9c313873cbe8328732a9b0e1793135f00e921b8",
     "manufacturing/README.md": "4ef40be1e2df98bb2dd38d572f8ad12c0d2691744bd96839150b3fc16d7a8780",
     "manufacturing/jlcpcb-rotation-corrections.json": "c8985c2662534eced0a01c62f3e535741f809e7414e0485122520d9a203e2e8a",

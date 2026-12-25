@@ -735,7 +735,7 @@ Plotted to '/home/user/zudo-bus/manufacturing/jlcpcb/2026-12-25-r6/pcb/assembly-
 Done.
 
 $ git rev-parse HEAD
-ff75420b78165cddfd36aeb261d93a7902b3786b
+2218c5f38680ad84e9c94bd64f14c7bdf4faaf15
 
 $ /usr/bin/kicad-cli --version
 10.0.9

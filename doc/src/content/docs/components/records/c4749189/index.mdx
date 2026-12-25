@@ -79,7 +79,7 @@ Coverage is stated one domain at a time and is never rolled up. A domain marked 
 
 **Coverage ID:** `cov-c4749189` · **Status:** OPEN
 
-**Reason:** Supplier-hosted evidence requires primary confirmation. Check a physical keyed IDC cable: red stripe at -12V, full seating, latch/key orientation, and clearance with the case. Housing polarity cannot validate cable assembly wiring. Confirm the assembly vendor can satisfy the drawing's solder-temperature limit; catalog wave-solder availability does not approve an arbitrary solder profile. Validate retention, mating cycles and aggregate cable/contact current under actual module load.
+**Reason:** Supplier-hosted evidence requires primary confirmation. Check a physical keyed IDC cable: red stripe at -12V, full seating, latch/key orientation, and clearance with the case. Housing polarity cannot validate cable assembly wiring. Inspect the housings on arrival: JLCPCB's listed wave-solder process usually runs at 240-260 C, above the drawing's 220 C for 4 s. The listed process is accepted for prototypes only. Validate retention, mating cycles and aggregate cable/contact current under actual module load.
 
 **Facts in this domain:**
 
@@ -92,6 +92,7 @@ Coverage is stated one domain at a time and is never rolled up. A domain marked 
 - [`fact-c4749189-decision-2`](#fact-c4749189-decision-2)
 - [`fact-c4749189-decision-3`](#fact-c4749189-decision-3)
 - [`fact-c4749189-decision-4`](#fact-c4749189-decision-4)
+- [`fact-c4749189-decision-5`](#fact-c4749189-decision-5)
 - [`fact-c4749189-check-1`](#fact-c4749189-check-1)
 - [`fact-c4749189-check-2`](#fact-c4749189-check-2)
 - [`fact-c4749189-check-3`](#fact-c4749189-check-3)
@@ -107,6 +108,7 @@ Coverage is stated one domain at a time and is never rolled up. A domain marked 
 - [`fact-c4749189-decision-2`](#fact-c4749189-decision-2)
 - [`fact-c4749189-decision-3`](#fact-c4749189-decision-3)
 - [`fact-c4749189-decision-4`](#fact-c4749189-decision-4)
+- [`fact-c4749189-decision-5`](#fact-c4749189-decision-5)
 - [`fact-c4749189-check-1`](#fact-c4749189-check-1)
 - [`fact-c4749189-check-2`](#fact-c4749189-check-2)
 - [`fact-c4749189-check-3`](#fact-c4749189-check-3)
@@ -180,7 +182,7 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Fact:** `fact-c4749189-review-4`
 
-  **Value:** Housing depth is 8.85 mm with 9.0 mm outer feature; side dimension to rear pin centre is 13.5 mm. The imported EasyEDA STEP is a visualization aid, not dimensional authority. · **Unit:** `NONE`
+  **Value:** Housing depth is 8.85 mm with a 9.0 mm outer feature; the 13.5 mm side dimension runs from the mouth to the outer edge of the rear pin, so the body spans 3.06-11.91 mm from the front pin row. The imported EasyEDA STEP is a visualization aid, not dimensional authority. · **Unit:** `NONE`
 
   **Conditions:** Supplier mirror. Independent primary confirmation pending.
 
@@ -236,7 +238,21 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Fact:** `fact-c4749189-decision-4`
 
-  **Value:** r5 places six headers per long edge at 30 mm pitch, mouths facing outward (J101-J106 bottom edge, J107-J112 top edge). The outline is a plain rectangle without slots. · **Unit:** `NONE`
+  **Value:** r6 places six headers per long edge at 30 mm pitch, mouths facing outward (J101-J106 bottom edge, J107-J112 top edge). The mouths stay 1.8 mm inside the 46 mm deep outline. · **Unit:** `NONE`
+
+  **Conditions:** Board integration pending acceptance
+
+  **Verdict:** NEEDS BENCH · **Provenance:** PROJECT-CHOICE
+
+  **Evidence:** [`src-c4749189`](#src-c4749189) — Specification sections on PDF pages 1
+</EvidenceFact>
+
+<EvidenceFact>
+  <EvidenceAnchor id="fact-c4749189-decision-5" />
+
+  **Fact:** `fact-c4749189-decision-5`
+
+  **Value:** Fallback if stock runs out: BOOMELE C9142. Pinout, pitch, body and key match by drawing; its mouth sits 0.4 mm further out and its JLCPCB rotation is unverified. · **Unit:** `NONE`
 
   **Conditions:** Board integration pending acceptance
 
@@ -264,7 +280,7 @@ A value this project recorded about how the part is used here — a chosen opera
 
   **Fact:** `fact-c4749189-check-2`
 
-  **Value:** Confirm the assembly vendor can satisfy the drawing's solder-temperature limit; catalog wave-solder availability does not approve an arbitrary solder profile. · **Unit:** `NONE`
+  **Value:** Inspect the housings on arrival: JLCPCB's listed wave-solder process usually runs at 240-260 C, above the drawing's 220 C for 4 s. The listed process is accepted for prototypes only. · **Unit:** `NONE`
 
   **Conditions:** Board integration pending acceptance
 

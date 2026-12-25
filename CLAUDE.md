@@ -23,7 +23,7 @@ and ZFB, uses the zudo-doc default theme, and deploys on pushes to `main` via
   - `learning/` - Design learning notes
   - `how-to/` - How-to guides
   - `inbox/` - Current status and project notes
-  - `overview/earlier-revisions.md` - The only page for r2–r4. Every other page describes the current revision
+  - `overview/earlier-revisions.md` - The only page for r2–r5. Every other page describes the current revision
 - `/doc/public/` - **Documentation assets** (images, PDFs, SVGs)
 - `/__inbox/` - **Temporary files** (gitignored, use for working files)
 
@@ -33,7 +33,7 @@ and ZFB, uses the zudo-doc default theme, and deploys on pushes to `main` via
 
 Load `.claude/skills/component-cNNN/SKILL.md` for the exact LCSC part being changed. Each bundle contains source evidence, fitted pin maps, design decisions and unresolved checks. Load related component records when changing a shared protection or regulator path. `components/review-notes.json` is maintained research; `scripts/components.py --write` generates skills, fitted data and the purchasing BOM. Run `pnpm circuit:generate` for public component pages. Run `--check` with KiCad's Python after changes, plus ERC and PCB DRC with zone refill and schematic parity. See `doc/src/content/docs/overview/validation.md` for commands.
 
-Current schematic/netlist and source-backed records supersede historical planning notes. The board remains untested. In particular, TVS diodes follow the reverse-polarity MOSFETs, external regulated +5 V and per-rail source protection are required, and the C4749189 connector maps pins 1–2 to -12 V. The 220 × 42 mm outline is limited by the 40HP zudo-case: run `scripts/check-case-fit.py` after moving parts or the outline. Do not infer a board current rating or ceramic-capacitor stability from nominal part ratings.
+Current schematic/netlist and source-backed records supersede historical planning notes. The board remains untested. In particular, TVS diodes follow the reverse-polarity MOSFETs, external regulated +5 V and per-rail source protection are required, and the C4749189 connector maps pins 1–2 to -12 V. The 220 × 46 mm outline is limited by the 40HP zudo-case: run `scripts/check-case-fit.py` after moving parts or the outline, and `scripts/check-silkscreen.py` after touching labels. Do not infer a board current rating or ceramic-capacitor stability from nominal part ratings.
 
 The bus board provides:
 
@@ -54,7 +54,7 @@ The bus board provides:
 
 ## Key Design Features
 
-- **JLCPCB compatibility**: 43 SMD and 16 through-hole parts, pending supplier confirmation
+- **JLCPCB compatibility**: 43 SMD and 16 through-hole parts, Standard assembly, 2 oz copper. `manufacturing/jlcpcb-rotation-corrections.json` holds the CPL offsets for Q1-Q3
 - **Screw terminal input**: Easy connection to USB-PD power supply
 - **Multiple module support**: twelve module connections per board
 - **Status LEDs**: Visual confirmation of power status

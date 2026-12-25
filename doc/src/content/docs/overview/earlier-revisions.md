@@ -1,16 +1,19 @@
 ---
 title: 'Earlier revisions'
-description: 'What is still needed for the r2 boards ordered in September 2026.'
+description: 'What is still needed for the r2 boards ordered in September 2026, and why r3 to r5 must not be ordered.'
 sidebar_position: 10
 ---
 
-**Use r5 for any new order.** Only r2 was ever ordered. This page keeps what is needed to inspect and test those boards. Every other page describes r5.
+**Use r6 for any new order.** Only r2 was ever ordered. This page keeps what is needed to inspect and test those boards. Every other page describes r6.
 
-| Revision       | Status                                                                | Files                                                                                        |
-| -------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| r2, 2026-09-20 | Order placed. Awaiting boards.                                        | [Package](https://github.com/Takazudo/zudo-bus/tree/main/manufacturing/jlcpcb/2026-09-20-r2) |
-| r3, 2026-12-11 | Not ordered. Its job file specifies 35 µm copper, so do not order it. | [Package](https://github.com/Takazudo/zudo-bus/tree/main/manufacturing/jlcpcb/2026-12-11-r3) |
-| r4, 2026-12-11 | Not ordered. Replaced by r5.                                          | [Package](https://github.com/Takazudo/zudo-bus/tree/main/manufacturing/jlcpcb/2026-12-11-r4) |
+**Do not order r3, r4 or r5.** Their placement files turn Q1, Q2 and Q3 a quarter turn wrong, so the parts would not match their pads.
+
+| Revision       | Status                                                                                                 | Files                                                                                        |
+| -------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| r2, 2026-09-20 | Order placed. Awaiting boards.                                                                         | [Package](https://github.com/Takazudo/zudo-bus/tree/main/manufacturing/jlcpcb/2026-09-20-r2) |
+| r3, 2026-12-11 | Do not order. Wrong Q1–Q3 angle, and the job file specifies 35 µm copper.                              | [Package](https://github.com/Takazudo/zudo-bus/tree/main/manufacturing/jlcpcb/2026-12-11-r3) |
+| r4, 2026-12-11 | Do not order. Wrong Q1–Q3 angle.                                                                       | [Package](https://github.com/Takazudo/zudo-bus/tree/main/manufacturing/jlcpcb/2026-12-11-r4) |
+| r5, 2026-12-24 | Do not order. Wrong Q1–Q3 angle. r6 is the same circuit on a 220 × 46 mm board instead of 220 × 42 mm. | [Package](https://github.com/Takazudo/zudo-bus/tree/main/manufacturing/jlcpcb/2026-12-24-r5) |
 
 The original 2026-09-20 package is superseded by r2, which exports U1 with the confirmed 180° placement correction. Do not apply that correction twice.
 
@@ -18,7 +21,7 @@ The original 2026-09-20 package is superseded by r2, which exports U1 with the c
 
 **These two fixings reach exposed live copper.** A metal screw head or standoff at H1 touches D8 on the external +5 V input. A metal washer or standoff at H4 reaches D2 on the +12 V rail. Leave both holes empty or use nylon hardware. Copper under the other fixings is covered only by solder mask, so use insulating washers there too.
 
-## How r2 differs from r5
+## How r2 differs from r6
 
 | Item        | r2                                                                                                                                                                                    |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

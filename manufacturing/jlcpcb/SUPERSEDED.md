@@ -1,5 +1,15 @@
-# Use 2026-09-20-r2 for new orders
+# Use 2026-12-25-r6 for new orders
 
-The original `2026-09-20` release and its ZIP are retained as historical records. Their CPL has U1 at 270° and must not be used unchanged. The user confirmed that JLCPCB requires a further 180° rotation, resulting in 90°.
+Every other package here is a historical record and stays unchanged.
 
-The `2026-09-20-r2` release includes that correction automatically. PCB geometry and electrical design are unchanged. Do not apply the correction a second time when uploading r2.
+| Package | Do not order because |
+| --- | --- |
+| `2026-12-24-r5` | The CPL places Q1, Q2 and Q3 90° wrong. The parts would not match their pads. |
+| `2026-12-11-r4` | Same Q1–Q3 placement error. |
+| `2026-12-11-r3` | Same Q1–Q3 placement error. Its job file also specifies 35 µm copper. |
+| `2026-09-20-r2` | Ordered in September. The design is replaced. |
+| `2026-09-20` | The CPL places U1 180° wrong. |
+
+The Q1–Q3 footprint is KiCad's stock SOIC-8. JLCPCB's library draws that package in another orientation, so the CPL needs +270°. r6 applies it: Q1 180°, Q2 0°, Q3 180°.
+
+r2 applies the user-confirmed 180° correction to U1. Do not apply either correction a second time when uploading.

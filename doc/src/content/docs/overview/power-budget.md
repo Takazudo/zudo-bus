@@ -3,11 +3,11 @@ title: Power budget
 sidebar_position: 8
 ---
 
-**r5 meets the PD15 and PD20 bus allocation in the model from either end.** The source and harness can still leave too little voltage at a module. PD20 remains a screen. No board measurements, supplier approvals or fault qualifications have been recorded.
+**r6 meets the PD15 and PD20 bus allocation in the model from either end.** The source and harness can still leave too little voltage at a module. PD20 remains a screen. No board measurements, supplier approvals or fault qualifications have been recorded.
 
 ## Claimed modes and acceptance criteria
 
-Use one regulated supply with per-rail overcurrent protection. The targets in [issue #4](https://github.com/Takazudo/zudo-bus/issues/4) apply to the whole supply, including other loads. Wire J6.1 GND to P1.1, J6.2 −12 V to P1.2, J7.1 +5 V to P2.1 and J7.2 +12 V to P2.2 at the left end. P7 and P8 at the right end have the same pins and are the alternative. Feed one end only.
+Use one regulated supply with per-rail overcurrent protection. The targets in [issue #4](https://github.com/Takazudo/zudo-bus/issues/4) apply to the whole supply, including other loads. Wire J6.1 GND to P1.1, J6.2 −12 V to P1.2, J7.1 +5 V to P2.1 and J7.2 +12 V to P2.2 at the left end. P7 and P8 at the right end have the same pins and are the alternative. Feed one end only. Check the wires with a meter first: the protection does not stop [two wiring mistakes](https://zudo-bus.zudolab.dev/docs/overview/circuit-diagrams/).
 
 | Mode | Source                                   | +12 V | −12 V |  +5 V |
 | ---- | ---------------------------------------- | ----: | ----: | ----: |
@@ -23,19 +23,19 @@ The table shows the largest drop in mV across the thirteen load distributions. I
 
 | Mode | Rail  | Fed from left | Fed from right |
 | ---- | ----- | ------------: | -------------: |
-| M1   | +12 V |          59.1 |           73.9 |
-| M1   | −12 V |          48.6 |           48.7 |
-| M1   | +5 V  |          30.5 |           32.4 |
-| M2   | +12 V |          83.9 |          104.8 |
-| M2   | −12 V |          92.5 |           96.2 |
-| M2   | +5 V  |          24.9 |           23.7 |
-| M2-T | +12 V |          98.9 |          123.3 |
-| M2-T | −12 V |         110.0 |          114.3 |
-| M2-T | +5 V  |          31.7 |           30.1 |
+| M1   | +12 V |          57.5 |           66.4 |
+| M1   | −12 V |          47.0 |           47.0 |
+| M1   | +5 V  |          29.0 |           31.9 |
+| M2   | +12 V |          81.7 |           94.1 |
+| M2   | −12 V |          90.1 |           92.8 |
+| M2   | +5 V  |          23.1 |           22.1 |
+| M2-T | +12 V |          96.2 |          110.7 |
+| M2-T | −12 V |         107.0 |          110.2 |
+| M2-T | +5 V  |          29.5 |           28.3 |
 
-The MOSFETs sit at the left end. Current fed from the right first crosses the whole board on the raw input copper. The longer path adds up to 24.4 mV on +12 V in M2-T.
+The MOSFETs sit at the left end. Current fed from the right first crosses the whole board on the raw input copper. The longer path adds up to 14.5 mV on +12 V in M2-T.
 
-With 1 oz copper the right end exceeds the allocation on +12 V in M2-T at 212.7 mV. Order 2 oz.
+With 1 oz copper the right end reaches 187.6 mV on +12 V in M2-T, which leaves almost no margin. Order 2 oz.
 
 ### Copper and the MOSFET share the M1 loss
 
@@ -43,12 +43,12 @@ Values are in mV at the worst M1 header. Copper includes the raw input run and t
 
 | Input | Rail  | Header | Copper | MOSFET | Return |
 | ----- | ----- | ------ | -----: | -----: | -----: |
-| left  | +12 V | J106   |   30.9 |   19.9 |    8.3 |
-| left  | −12 V | J106   |   22.5 |   17.8 |    8.3 |
-| left  | +5 V  | J112   |   14.1 |    8.4 |    7.9 |
-| right | +12 V | J106   |   51.9 |   19.9 |    2.1 |
-| right | −12 V | J106   |   28.8 |   17.8 |    2.1 |
-| right | +5 V  | J112   |   22.3 |    8.4 |    1.7 |
+| left  | +12 V | J106   |   30.5 |   19.9 |    7.1 |
+| left  | −12 V | J106   |   22.1 |   17.8 |    7.1 |
+| left  | +5 V  | J112   |   13.8 |    8.4 |    6.8 |
+| right | +12 V | J106   |   44.4 |   19.9 |    2.1 |
+| right | −12 V | J106   |   27.1 |   17.8 |    2.1 |
+| right | +5 V  | J112   |   22.0 |    8.4 |    1.5 |
 
 ## A chained second board passes at PD15 and fails at PD20
 
@@ -56,12 +56,12 @@ The terminals at the unfed end can feed a second board. The screen puts the whol
 
 | Mode | First board fed at | +12 V boards / with link | −12 V boards / with link | +5 V boards / with link |
 | ---- | ------------------ | -----------------------: | -----------------------: | ----------------------: |
-| M1   | left               |                 89 / 153 |                 64 / 121 |                49 / 101 |
-| M1   | right              |                104 / 168 |                 64 / 121 |                51 / 102 |
-| M2   | left               |                126 / 218 |                119 / 209 |                43 / 111 |
-| M2   | right              |                147 / 239 |                123 / 213 |                42 / 109 |
-| M2-T | left               |                149 / 258 |                142 / 249 |                54 / 136 |
-| M2-T | right              |                174 / 282 |                146 / 253 |                53 / 134 |
+| M1   | left               |                 79 / 143 |                 60 / 117 |                 46 / 98 |
+| M1   | right              |                 88 / 152 |                 60 / 117 |                49 / 101 |
+| M2   | left               |                112 / 204 |                112 / 202 |                40 / 107 |
+| M2   | right              |                125 / 216 |                115 / 204 |                39 / 106 |
+| M2-T | left               |                132 / 241 |                133 / 240 |                50 / 131 |
+| M2-T | right              |                147 / 256 |                136 / 243 |                49 / 130 |
 
 - **PD15 totals:** the pair stays inside the allocation. The totals cover both boards together; a second board adds ports, not current.
 - **PD20 totals:** the pair exceeds it on ±12 V once the link is included.
@@ -76,11 +76,11 @@ The values are the highest steady-state rise estimates in K from IPC-2221 over b
 | M1    |            0.5 | +12V rail    | 0.3 |
 | M2    |            1.1 | −12V rail    | 0.6 |
 | M2-T  |            1.6 | −12V rail    | 0.9 |
-| 3.0 A |            4.4 | −12V rail    | 2.2 |
+| 3.0 A |            4.4 | −12V rail    | 2.1 |
 | 2.1 A |            2.0 | −12V rail    | 1.0 |
-| 4.0 A |            8.5 | −12V rail    | 4.3 |
+| 4.0 A |            8.5 | −12V rail    | 4.1 |
 
-Every power drop to a header uses four parallel vias. In the 3 A screen the busiest one carries 0.90 A.
+Every power drop to a header uses four parallel vias. In the 3 A screen the busiest one carries 0.88 A.
 
 ### Protection timing remains a bench question
 
@@ -94,11 +94,11 @@ M1 at the left end, 0.3 m of 18 AWG wire and 0.2 m of 28 AWG ribbon at 40 °C. T
 
 | Rail | Source minimum | Harness |   Bus | Ribbon | Load end | Assumed minimum |  Margin |
 | ---- | -------------: | ------: | ----: | -----: | -------: | --------------: | ------: |
-| +12V |        11.53 V |   44 mV | 59 mV |   7 mV |  11.42 V |         11.40 V |  +20 mV |
-| -12V |        11.74 V |   39 mV | 49 mV |   6 mV |  11.65 V |         11.40 V | +247 mV |
-| +5V  |         4.81 V |   35 mV | 30 mV |   5 mV |   4.74 V |          4.75 V |  -11 mV |
+| +12V |        11.53 V |   44 mV | 58 mV |   7 mV |  11.42 V |         11.40 V |  +22 mV |
+| -12V |        11.74 V |   39 mV | 47 mV |   6 mV |  11.65 V |         11.40 V | +248 mV |
+| +5V  |         4.81 V |   35 mV | 29 mV |   5 mV |   4.74 V |          4.75 V |   -9 mV |
 
-**+5 V falls 11 mV short in this worst case.**
+**+5 V falls 9 mV short in this worst case.**
 
 ## Unsupported configurations
 
@@ -123,5 +123,5 @@ Run these commands in the repository with KiCad 10 Python and NumPy. The JSON in
 
 ```sh
 python3 scripts/test-power-budget.py
-python3 scripts/power-budget.py --profile revised --json r5.json > r5.md
+python3 scripts/power-budget.py --profile revised --json r6.json > r6.md
 ```

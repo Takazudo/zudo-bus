@@ -24,7 +24,7 @@ Bus board for distributing power from zudo-pd USB-PD power supply to Eurorack mo
 
 - **Input**: The same screw terminals at both ends (+12V, -12V, +5V, GND); feed one end only
 - **Output**: Multiple 16-pin IDC headers (Eurorack standard)
-- **Size**: 220 × 42 mm, lies flat across the 40HP [zudo-case](https://github.com/Takazudo/zudo-case)
+- **Size**: 220 × 46 mm, lies flat across the 40HP [zudo-case](https://github.com/Takazudo/zudo-case)
 - **Capacity**: 12 module connections; electrical load limits remain subject to validation
 - **Indicators**: LED status for each power rail
 

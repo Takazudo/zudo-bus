@@ -110,6 +110,9 @@ def main():
         native = f"{c['expected_native_degrees']:g}"
         content_cases.append((ref.lower() + '-missing-or-double-correction', 'pcb/cpl.csv',
                               lambda d, ref=ref, native=native: csv_change(d, 'Rotation', native, ref), 'Wrong rotation: ' + ref))
+    if population.get('cpl_rotations'):
+        content_cases.append(('dropped-correction-record', 'source/manufacturing/jlcpcb-rotation-corrections.json',
+                              lambda d: b'{}\n', 'Source snapshot changed'))
     legacy = not population['handoff_checks']
     if not legacy:
         content_cases += [
@@ -130,6 +133,8 @@ def main():
          'Exclusions differ from manufacturing/population.json'),
         ('population-outline', population_change('outline_mm', lambda v: [v[0] - 1, v[1]]), 'Wrong outline size'),
     ]
+    if population.get('cpl_rotations'):
+        config_cases.append(('population-rotation', population_change('cpl_rotations', lambda v: {**v, 'Q1': 270}), 'Wrong rotation: Q1'))
     failures = []
 
     def expect(name, result, expected):

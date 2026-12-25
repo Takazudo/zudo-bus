@@ -2,7 +2,7 @@
 title: 'Circuit Diagrams'
 ---
 
-This describes the KiCad netlist of r5. Detailed per-pin connections are in the [component catalog](/docs/components/). The hardware remains untested; see the [integration findings](/docs/overview/integration/).
+This describes the KiCad netlist of r6. Detailed per-pin connections are in the [component catalog](/docs/components/). The hardware remains untested; see the [integration findings](/docs/overview/integration/).
 
 ## Input and protection
 
@@ -19,6 +19,15 @@ flowchart LR
 Each MOSFET is a reverse-polarity switch. Q1 and Q3 have drain on the raw input, source on the rail and gate to GND through 10 kohm (R4, R6). Q2 has drain on the raw −12 V input, source on the −12 V rail, gate to GND through R5, and D9 (BZT52C15S) clamps its gate to source. With correct polarity the body diode conducts first and the gate voltage then turns the channel fully on. With reversed polarity the gate is off and the body diode is reverse biased.
 
 The channel conducts in both directions once on. A source with active output discharge (zudo-pd PD20) can discharge the bus, and the board does not block current from a second source on a daisy-chained bus. Two sources on one bus are not supported.
+
+### Two wiring mistakes get past this protection
+
+The MOSFETs block a reversed rail. They cannot tell one positive supply from another. **Check the wires with a meter before connecting modules.**
+
+| Mistake | Result |
+| --- | --- |
+| +5 V and +12 V swapped on P2 or P8 | The +5 V rail carries +12 V. D5 conducts hard until the source cuts out. |
+| GND and −12 V swapped on P1 or P7 | The board's ground sits at −12 V. The +12 V rail is driven towards 24 V and the +5 V rail towards 17 V. D1 and D5 conduct hard until the source cuts out. |
 
 **D1, D3 and D5 sit on the protected rails after the MOSFETs**, so a reversed input cannot forward-bias them. The bus has no fuse: overcurrent and a shorted TVS are cleared by the zudo-pd source (PD15 per-rail PTCs, PD20 latched trip). Use only a source with its own per-rail overcurrent protection.
 

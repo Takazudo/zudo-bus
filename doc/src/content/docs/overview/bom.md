@@ -27,10 +27,10 @@ Generated from the fitted schematic and PCB. Component research, exact pin maps 
 
 ## Assembly and additional items
 
-- J101–J112 use DEALON DW254P-2X8-L0 (C4749189), a shrouded right-angle header. JLCPCB lists wave-solder assembly; confirm the process against the manufacturer drawing before ordering.
-- P1/P2 (left end) and P7/P8 (right end) are the same through-hole screw terminal. Feed one end only. Agree the actual assembly service or hand-assembly scope with the vendor.
-- Cables, screws, standoffs and washers are not counted among fitted purchasing parts. Use insulating washers and verify both faces against the actual hardware.
-- The repository CSV is a purchasing inventory, not a released JLCPCB manufacturing package. Re-export and review Gerbers, drill files, BOM and placement files after resolving the [integration findings](/docs/overview/integration/).
+- J101–J112 use DEALON DW254P-2X8-L0 (C4749189), a shrouded right-angle header. JLCPCB lists wave-solder assembly. Accept that process for a prototype and inspect the housings on arrival.
+- P1/P2 (left end) and P7/P8 (right end) are the same through-hole screw terminal. Feed one end only. JLCPCB Standard assembly fits these through-hole parts together with the SMD parts.
+- Cables, screws, standoffs and washers are not counted among fitted purchasing parts. Use screw heads and washers of 6 mm or less between the headers. 7 mm washers fit only at H1 and H12.
+- The repository CSV is a purchasing inventory, not an upload file. Order from the released package on the [order page](/docs/overview/ordering/).
 
 ## Power path
 

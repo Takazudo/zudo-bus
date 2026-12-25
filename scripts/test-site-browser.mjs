@@ -70,7 +70,7 @@ const routes = {
   ordering: ["docs/overview/ordering/", "70 µm"],
   budget: ["docs/overview/power-budget/", "PD15"],
   bench: ["docs/overview/bench-acceptance/", "PD15"],
-  earlier: ["docs/overview/earlier-revisions/", "Use r5 for any new order"],
+  earlier: ["docs/overview/earlier-revisions/", "Use r6 for any new order"],
   casefit: ["docs/overview/case-fit/", "226.4"],
 };
 let browser;
@@ -266,9 +266,9 @@ try {
     "bom.csv",
     "cpl.csv",
     "zudo-bus-gerbers.zip",
-    "zudo-bus-order-2026-12-24-r5.zip",
+    "zudo-bus-order-2026-12-25-r6.zip",
   ])
-    assert(report.downloads["orders/2026-12-24-r5/" + file], file);
+    assert(report.downloads["orders/2026-12-25-r6/" + file], file);
   assert.deepEqual(report.errors, []);
   console.log(
     "Passed",

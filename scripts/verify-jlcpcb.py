@@ -144,6 +144,19 @@ def check_stackup(manifest, before, board, archive):
             'Gerber job board dimensions differ')
 
 
+def user_confirmed(correction):
+    # Records made before 'basis' existed were all confirmed by the user in the vendor preview.
+    return correction.get('basis', 'user-confirmed') == 'user-confirmed'
+
+
+def correction_report(corrections):
+    confirmed = {ref: c for ref, c in corrections.items() if user_confirmed(c)}
+    report = {'user_confirmed_rotation_corrections': confirmed}
+    if confirmed != corrections:
+        report['vendor_table_rotation_corrections'] = {ref: c for ref, c in corrections.items() if ref not in confirmed}
+    return report
+
+
 def verify(release, archived=False, config_path=POPULATION):
     population = expected_population(release, config_path)
     if archived:
@@ -211,8 +224,11 @@ def verify(release, archived=False, config_path=POPULATION):
         for node in net.findall('node'):
             expected_nets[node.get('ref')][node.get('pin')] = net.get('name')
     net_names = {n[1]: n[2] for n in nodes(board, 'net')}
-    if not legacy:
-        require(not corrections, 'Native rotations required')
+    expected_rotations = population.get('cpl_rotations', {})
+    require(set(expected_rotations) == set(corrections) or 'cpl_rotations' not in population,
+            'Rotation corrections differ from manufacturing/population.json')
+    for ref, angle in expected_rotations.items():
+        require(math.isclose(float(cpl[ref]['Rotation']), angle, abs_tol=.0001), 'Wrong rotation: ' + ref)
     tht = {}
     technology = collections.Counter()
     for ref, row in cpl.items():
@@ -314,8 +330,9 @@ def verify(release, archived=False, config_path=POPULATION):
             require((round(x - ox, 4), round(oy - y, 4)) in endpoints, 'Missing slot vertex in exported outline')
     else:
         board_w, board_h = population['outline_mm']
+        left, top = population.get('outline_origin_mm', [0, 0])
         require(len(stack.outline.objects) == 4 and endpoints == {
-            (round(x - ox, 4), round(oy - y, 4)) for x in (0, board_w) for y in (0, board_h)}, 'Outline is not a plain rectangle')
+            (round(x - ox, 4), round(oy - y, 4)) for x in (left, left + board_w) for y in (top, top + board_h)}, 'Outline is not a plain rectangle')
     for side in ['top', 'bottom']:
         svg = str(stack.to_pretty_svg(side=side))
         (release / f'pcb/gerber-{side}.svg').write_text(svg)
@@ -341,7 +358,7 @@ def verify(release, archived=False, config_path=POPULATION):
               'outline_bounds_mm_including_stroke': [width, height], 'population': manifest['population'],
               'erc_findings': 0, 'drc_findings': 0, 'schematic_parity': 0, 'unconnected': 0,
               'parser_warnings': parser_warnings, 'vendor_placement_preview_reviewed': False,
-              'user_confirmed_rotation_corrections': corrections,
+              **correction_report(corrections),
               'physical_hardware_tested': False}
     if not legacy:
         result.update(finished_copper_mm=manifest['board']['finished_copper_mm'], bundle_references='PASS')
@@ -353,7 +370,7 @@ def package(release):
     manifest = json.loads((release / 'manifest.json').read_text())
     counts = manifest['population']
     corrections = ''.join(
-        f'''{ref} includes the user-confirmed +{c['offset_degrees']:g}-degree JLCPCB correction (native {c['expected_native_degrees']:g} to
+        f'''{ref} includes the {'user-confirmed' if user_confirmed(c) else 'vendor-table'} +{c['offset_degrees']:g}-degree JLCPCB correction (native {c['expected_native_degrees']:g} to
 CPL {(c['expected_native_degrees'] + c['offset_degrees']) % 360:g} degrees). Do not rotate {ref} another {c['offset_degrees']:g} degrees after uploading this CPL.
 
 ''' for ref, c in sorted(manifest.get('rotation_corrections', {}).items()))

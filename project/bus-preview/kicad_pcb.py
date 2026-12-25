@@ -116,6 +116,7 @@ class Board:
     path: str
     copper: list
     thickness: float
+    revision: str = ''
     footprints: list = field(default_factory=list)
     segments: dict = field(default_factory=dict)   # layer -> list[(x1,y1,x2,y2,w)]
     arcs: dict = field(default_factory=dict)       # layer -> list[(x1,y1,xm,ym,x2,y2,w)]
@@ -274,6 +275,8 @@ def read_board(path: Path) -> Board:
     order = ['F.Cu'] + inner + ['B.Cu']
     th = re.search(rb'\(thickness ' + NUM + rb'\)', data[:max(head_end, 0)])
     board = Board(str(path), order, float(th.group(1)) if th else 1.6)
+    rev = re.search(rb'\n\t\t\(rev "([^"]+)"\)', data[:max(head_end, 0)])
+    board.revision = rev.group(1).decode() if rev else ''
     board.segments = {n: [] for n in order}
     board.arcs = {n: [] for n in order}
     board.zones = {n: [] for n in order}

@@ -29,7 +29,7 @@
   <header>
     <div class="brand">
       <div class="brandline"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><div><div class="eyebrow">Takazudo Modular / Assembly study</div><h1 id="product-title">zudo-bus</h1></div></div>
-      <p class="subtitle" id="product-subtitle">r5 · Eurorack power distribution</p>
+      <p class="subtitle" id="product-subtitle">Eurorack power distribution</p>
     </div>
     <div class="header-actions">
       <button id="reset">Reset view</button>
@@ -48,6 +48,7 @@
       <h2 class="section-label">Display</h2>
       <label class="checkbox-row"><input id="components-toggle" type="checkbox" checked>Component bodies</label>
       <label class="checkbox-row"><input id="copper-toggle" type="checkbox" checked>Copper layers</label>
+      <label class="checkbox-row"><input id="silkscreen-toggle" type="checkbox" checked>Silkscreen</label>
       <details class="layer-options"><summary>Choose copper layers</summary><div id="layer-controls"></div></details>
     </section>
     <section class="section">
@@ -56,7 +57,7 @@
       <div id="search-results" aria-live="polite"></div>
       <p class="search-help">Or click a component in the model.</p>
     </section>
-    <p class="panel-foot">220 × 42 mm · Twelve keyed outputs<br>Illustrative models. Physical fit unverified.</p>
+    <p class="panel-foot"><span id="board-facts"></span><br>Illustrative models. Physical fit unverified.</p>
   </aside>
   <aside id="details" class="panel" aria-label="Selected component" hidden>
     <button type="button" class="close-button" id="close-details" aria-label="Close component details">×</button>
@@ -65,11 +66,11 @@
     <dl class="detail-list" id="part-facts"></dl>
     <p class="detail-note" id="part-note"></p>
   </aside>
-  <div id="scene-caption"><p class="caption-title" id="assembly-title"></p><p class="caption-subtitle" id="assembly-caption">Current PCB source · retained component models</p><div class="stats"><div class="stat"><strong id="stat-parts">59</strong>Fitted parts</div><div class="stat"><strong id="stat-layers">2</strong>Cu layers</div><div class="stat"><strong>1.6<span style="font-size:10px"> mm</span></strong>Nominal PCB</div></div></div>
+  <div id="scene-caption"><p class="caption-title" id="assembly-title"></p><p class="caption-subtitle" id="assembly-caption">Current PCB source · retained component models</p><div class="stats"><div class="stat"><strong id="stat-parts"></strong>Fitted parts</div><div class="stat"><strong id="stat-layers"></strong>Cu layers</div><div class="stat"><strong><span id="stat-thickness"></span><span style="font-size:10px"> mm</span></strong>Nominal PCB</div></div></div>
   <footer><span id="status"><i class="status-dot"></i><span id="status-text">Loading geometry…</span></span><span class="instructions"><span><b>Drag</b> orbit</span><span class="zoom"><b>Scroll</b> zoom</span><span class="pan"><b>Right-drag</b> pan</span></span><button id="about-open" type="button">Sources &amp; preview notes</button></footer>
   <div id="hover-label" hidden></div>
   <div id="loading" role="status"><div class="loader"></div><strong>zudo-bus · 3D assembly</strong><span id="loading-message">Building the assembly…</span></div>
-  <dialog id="about"><button type="button" class="close-button" id="about-close" aria-label="Close sources and preview notes">×</button><h2>About this assembly</h2><p>The board outline, drills, filled zones and tracks come from the KiCad source. Copper is shown in gold for clarity. Colors and package models are illustrative. Confirm polarity, fit and clearances against drawings and physical samples.</p><p>Component lift is illustrative and does not simulate assembly.</p><h3>Input files · SHA-256</h3><pre id="source-list"></pre><details><summary>Third-party licenses</summary><pre>@@LICENSES@@</pre></details></dialog>
+  <dialog id="about"><button type="button" class="close-button" id="about-close" aria-label="Close sources and preview notes">×</button><h2>About this assembly</h2><p>The board outline, drills, filled zones, tracks and silkscreen come from the KiCad source. The silkscreen is clipped at solder-mask openings, drills and the board edge. Copper is shown in bronze so that the white ink stays readable. Plating, solder and mask openings are not shown. Colors and package models are illustrative. Confirm polarity, fit and clearances against drawings and physical samples.</p><p>Component lift is illustrative and does not simulate assembly.</p><h3>Input files · SHA-256</h3><pre id="source-list"></pre><details><summary>Third-party licenses</summary><pre>@@LICENSES@@</pre></details></dialog>
   <noscript><div style="position:fixed;inset:0;z-index:10;background:#0b1219;padding:40px;color:#e9efef">JavaScript is required to display the interactive 3D assembly. The source PCB files and project documentation are available at <a href="https://github.com/Takazudo/zudo-bus">Takazudo/zudo-bus</a>.</div></noscript>
   <script id="preview-data" type="application/json">@@DATA@@</script>
   <script>@@APP@@</script>

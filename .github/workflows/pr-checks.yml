@@ -75,6 +75,9 @@ jobs:
       - name: Power-path regression checks
         run: python3 scripts/check-power-path.py
 
+      - name: Silkscreen artwork of the 3D preview is current
+        run: /usr/bin/python3 project/bus-preview/silkscreen.py --check
+
       - name: M3 fixing-envelope check
         run: /usr/bin/python3 scripts/check-mechanical.py zudo-bus.kicad_pcb
 

@@ -70,7 +70,7 @@ def copper_svg(board, bounds):
     return [{'layer': layer, 'svg':
              f'<svg xmlns="http://www.w3.org/2000/svg" width="{fmt((x1-x0)*16)}" height="{fmt((y1-y0)*16)}" '
              f'viewBox="{fmt(x0)} {fmt(y0)} {fmt(x1-x0)} {fmt(y1-y0)}">'
-             '<g fill="#d9b46b" stroke="#d9b46b" stroke-width="0" stroke-linecap="round" stroke-linejoin="round">'
+             '<g fill="#94702f" stroke="#94702f" stroke-width="0" stroke-linecap="round" stroke-linejoin="round">'
              + ''.join(out[layer]) + '</g></svg>'} for layer in board.copper]
 
 
@@ -98,6 +98,14 @@ def read_wrl(source):
     if not meshes:
         raise ValueError('Empty model')
     return meshes
+
+
+def silkscreen(cache, digest):
+    """Artwork polygons from silkscreen.py, which needs KiCad; refuse one made from another board."""
+    if cache['pcb_sha256'] != digest:
+        raise ValueError('Silkscreen artwork does not match zudo-bus.kicad_pcb. '
+                         'Run /usr/bin/python3 project/bus-preview/silkscreen.py with KiCad 10 installed.')
+    return [dict(layer=layer, shapes=cache['faces'][layer]) for layer in ('F.SilkS', 'B.SilkS')]
 
 
 def register(key, meshes, rotation):
@@ -129,6 +137,9 @@ def extract():
     pcb = ROOT / 'zudo-bus.kicad_pcb'
     read(pcb)
     board = read_board(pcb)
+    if not board.revision:
+        raise ValueError('Set the revision in the PCB title block')
+    silk = silkscreen(json.loads(read(HERE / 'stock/silkscreen.json')), inputs[pcb.name])
     outline, = outline_loops(board.edges)
     low, high = zip(*[(min(c), max(c)) for c in zip(*outline)])
     bounds = low + high
@@ -168,9 +179,10 @@ def extract():
                           id=key, x=fp.x, y=fp.y, rotation=fp.rot, name=name, offset=offset,
                           modelRotation=-model['rotation'][2], sourceOffset=model['offset'],
                           fidelity='Generic KiCad package' if name in stock else 'Illustrative project WRL'))
-    if inventory or len(parts) != 59:
+    if inventory:
         raise ValueError('Check fitted component inventory')
     return dict(parts=sorted(parts,key=lambda p:p['ref']), models=models, inputs=inputs,
+                revision=board.revision, silkscreen=silk,
                 thickness=board.thickness, bounds=bounds, outline=outline, holes=holes,
                 copper=copper_svg(board, bounds), counts=board.counts)
 

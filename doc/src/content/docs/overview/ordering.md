@@ -51,24 +51,26 @@ Turn on PCB assembly.
 
 **Accept the size change to 212 × 70 mm.** The quote form makes it when JLCPCB adds the rails, and it updates the price. Two 12 mm rails go on the 212 mm edges. In the production file, check that the board between them is still 212 × 46 mm.
 
+**Check the three LED windows.** JLCPCB's Gerber viewer and the production file must show them as open cutouts beside P1, each 2.0 × 2.5 mm. If a window is closed, stop the order. About 0.8 mm of board remains between neighbouring windows. If JLCPCB asks about that, the windows are intended and must stay.
+
 Then upload the BOM and the CPL. Select all 16 lines: 59 parts, 43 SMD and 16 through-hole. Accept no substitution.
 
 ## 4. Check the placement preview
 
 View the board from the top with P1 and P2 at the left. **Correct a wrong part in the preview, and stop the order if you cannot.**
 
-| Part       | Right                                                       | Wrong                                                       |
-| ---------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
-| Q1, Q3     | Pin 1 at the **upper right**. Leads point up and down.      | Pin 1 in any other corner, or leads pointing left and right |
-| Q2         | Pin 1 at the **lower left**. Leads point up and down.       | Pin 1 in any other corner, or leads pointing left and right |
-| D9         | Cathode band on the **left**                                | Band on the right                                           |
+| Part       | Right                                                         | Wrong                                                       |
+| ---------- | ------------------------------------------------------------- | ----------------------------------------------------------- |
+| Q1, Q3     | Pin 1 at the **upper right**. Leads point up and down.        | Pin 1 in any other corner, or leads pointing left and right |
+| Q2         | Pin 1 at the **lower left**. Leads point up and down.         | Pin 1 in any other corner, or leads pointing left and right |
+| D9         | Cathode band on the **left**                                  | Band on the right                                           |
 | LED1, LED2 | Cathode towards the **top** edge, lens down in the cutout     | Cathode towards the board centre, or lens up                |
 | LED3       | Cathode towards the **board centre**, lens down in the cutout | Cathode towards the top edge, or lens up                    |
-| J101–J106  | Open mouth towards the **bottom** edge                      | Mouth towards the board centre                              |
-| J107–J112  | Open mouth towards the **top** edge                         | Mouth towards the board centre                              |
-| P1, P7     | Wire entries towards the **top** edge                       | Entries towards the board centre                            |
-| P2, P8     | Wire entries towards the **bottom** edge                    | Entries towards the board centre                            |
-| D1, D3, D5 | Either way round                                            | Off the pads                                                |
+| J101–J106  | Open mouth towards the **bottom** edge                        | Mouth towards the board centre                              |
+| J107–J112  | Open mouth towards the **top** edge                           | Mouth towards the board centre                              |
+| P1, P7     | Wire entries towards the **top** edge                         | Entries towards the board centre                            |
+| P2, P8     | Wire entries towards the **bottom** edge                      | Entries towards the board centre                            |
+| D1, D3, D5 | Either way round                                              | Off the pads                                                |
 
 Q1–Q3 already include JLCPCB's +270° offset in the CPL. The value comes from two published rotation tables and has not been seen in the preview yet, so look at these three first. If they are right, change nothing. The LEDs need no offset: JLCPCB's own library footprint has pin 1, the cathode, on the same side as ours. This has not been seen in the preview either.
 
@@ -80,7 +82,7 @@ If it sells out, BOOMELE C9142 is the fallback. Its pinout, pitch, body and key 
 
 ## Compare your upload with these renders
 
-An independent parser drew these from the fabrication ZIP.
+An independent parser drew these from the fabrication ZIP. It draws the LED windows as outlines, not as open holes.
 
 ![Front of the r7 board from the Gerber files](/orders/2026-12-25-r7/gerber-top.png)
 

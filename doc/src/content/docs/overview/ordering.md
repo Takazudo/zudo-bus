@@ -11,11 +11,11 @@ description: 'Every JLCPCB option for an r7 prototype order, on one page.'
 
 | Upload             | File                                                               |
 | ------------------ | ------------------------------------------------------------------ |
-| PCB fabrication    | [Gerber and drill ZIP](/orders/2026-12-25-r7/zudo-bus-gerbers.zip) |
-| Assembly parts     | [BOM CSV](/orders/2026-12-25-r7/bom.csv)                           |
-| Assembly positions | [CPL CSV](/orders/2026-12-25-r7/cpl.csv)                           |
+| PCB fabrication    | [Gerber and drill ZIP](/orders/2026-12-25-r7b/zudo-bus-gerbers.zip) |
+| Assembly parts     | [BOM CSV](/orders/2026-12-25-r7b/bom.csv)                           |
+| Assembly positions | [CPL CSV](/orders/2026-12-25-r7b/cpl.csv)                           |
 
-The [complete r7 bundle](/orders/2026-12-25-r7/zudo-bus-order-2026-12-25-r7.zip) adds sources, reports and [order notes](/orders/2026-12-25-r7/ORDER-NOTES.txt). It is for your records. Do not upload it.
+The [complete r7 bundle](/orders/2026-12-25-r7b/zudo-bus-order-2026-12-25-r7b.zip) adds sources, reports and [order notes](/orders/2026-12-25-r7b/ORDER-NOTES.txt). It is for your records. Do not upload it.
 
 ## 2. Choose the PCB options
 
@@ -84,9 +84,9 @@ If it sells out, BOOMELE C9142 is the fallback. Its pinout, pitch, body and key 
 
 An independent parser drew these from the fabrication ZIP. It draws the LED windows as outlines, not as open holes.
 
-![Front of the r7 board from the Gerber files](/orders/2026-12-25-r7/gerber-top.png)
+![Front of the r7 board from the Gerber files](/orders/2026-12-25-r7b/gerber-top.png)
 
-![Back of the r7 board from the Gerber files, seen from below](/orders/2026-12-25-r7/gerber-bottom.png)
+![Back of the r7 board from the Gerber files, seen from below](/orders/2026-12-25-r7b/gerber-bottom.png)
 
 ## When the boards arrive
 

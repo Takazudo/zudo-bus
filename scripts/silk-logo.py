@@ -31,10 +31,10 @@ CAP_HEIGHT = 1.8
 CAP_TOP, BASELINE = 583, 2127  # of the wordmark, in its own units
 GROUP = 'Takazudo Modular lockup'
 # The free area at the MOSFET end, between the header pads and the P2 lettering. The lockup is centred
-# there, so both side margins are equal. The heights keep all ink off the via holes.
+# there both ways. It spans from the last LED track down to the edge of the copper.
 FREE_X = (11.05, 25.21)
-LOGO_TOP = 28.2
-LINE_TOPS = (38.5, 41.3)
+FREE_Y = (24.05, 43.5)
+LINE_TOPS = (10.3, 13.1)  # below the top of the logo
 ERROR = pcb.FromMM(0.005)
 CORNERS = pcb.CORNER_STRATEGY_ROUND_ALL_CORNERS
 
@@ -243,13 +243,14 @@ def main():
     def on_back(u, v):
         return -u, v  # The back is seen mirrored in X.
 
-    ink = thicken(shape(logo, lambda p: on_back((p[0] - (a[0] + a[2]) / 2) * logo_scale, LOGO_TOP + (p[1] - a[1]) * logo_scale)))
+    ink = thicken(shape(logo, lambda p: on_back((p[0] - (a[0] + a[2]) / 2) * logo_scale, (p[1] - a[1]) * logo_scale)))
     for line, top in zip(two_lines(word), LINE_TOPS, strict=True):
         xs = [x for path in line for x, _ in path]
         middle = (min(xs) + max(xs)) / 2
         ink.BooleanAdd(shape(line, lambda p: on_back((p[0] - middle) * word_scale, top + (p[1] - CAP_TOP) * word_scale)))
     box = ink.BBox()
-    ink.Move(pcb.VECTOR2I(pcb.FromMM(sum(FREE_X) / 2) - (box.GetLeft() + box.GetRight()) // 2, 0))
+    ink.Move(pcb.VECTOR2I(pcb.FromMM(sum(FREE_X) / 2) - (box.GetLeft() + box.GetRight()) // 2,
+                          pcb.FromMM(sum(FREE_Y) / 2) - (box.GetTop() + box.GetBottom()) // 2))
     group = draw(board, ink)
     box = group.GetBoundingBox()
     pcb.SaveBoard(str(args.board), board)

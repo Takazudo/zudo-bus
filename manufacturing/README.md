@@ -1,6 +1,6 @@
 # Manufacturing exports
 
-Use `jlcpcb/2026-12-25-r7/` for the current design (twelve headers, screw terminals at both ends, 212 × 46 mm). It is ready for a prototype order: follow its `ORDER-NOTES.md`. **Do not order an older package.** The CPL of r3, r4 and r5 places Q1–Q3 90° wrong; [SUPERSEDED.md](https://github.com/Takazudo/zudo-bus/blob/main/manufacturing/jlcpcb/SUPERSEDED.md) lists every older package. All of them stay immutable. Historical files under `jlcpcb-order-snapshots/` are not current.
+Use `jlcpcb/2026-12-25-r7b/` for the current design (twelve headers, screw terminals at both ends, 212 × 46 mm). It is ready for a prototype order: follow its `ORDER-NOTES.md`. **Do not order an older package.** The CPL of r3, r4 and r5 places Q1–Q3 90° wrong; [SUPERSEDED.md](https://github.com/Takazudo/zudo-bus/blob/main/manufacturing/jlcpcb/SUPERSEDED.md) lists every older package. All of them stay immutable. Historical files under `jlcpcb-order-snapshots/` are not current.
 
 `jlcpcb-rotation-corrections.json` records vendor rotation corrections, guarded by part number, footprint, side and native angle. `basis` says where a value comes from: `user-confirmed` in the vendor preview, or `vendor-library-table` from published tables. r6 and r7 record +270° for Q1–Q3 from tables. `population.json` repeats the resulting CPL angles as an independent check. Change the basis once the preview confirms them. Never apply an offset to an already-corrected CPL.
 

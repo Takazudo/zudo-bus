@@ -9,7 +9,7 @@ Reviewed 2026-12-25 UTC. r7 keeps the circuit of r6 and changes the board shape,
 - **LED1–LED3 are reverse-mount parts** at the upper edge, Lite-On LTST-C230 in red, yellow-green and blue. They shine through 2.0 × 2.5 mm milled cutouts to the back. The nets are the same. LED2 has its cathode on pin 1, where the r6 part had its anode.
 - **R3 is 330 Ω**, was 1 kΩ. The blue LED needs more current than the r6 part to be visible.
 - **−12 V stripes on both faces of all twelve headers**, drawn from the netlist. The back stripe reads "-12V RED".
-- **Back labels:** LED voltages, header numbers, "FEED ONE END ONLY" and the revision. The logo is slightly smaller.
+- **Back labels:** LED voltages, header numbers, "FEED ONE END ONLY" and the revision. The logo is slightly smaller and centred in the free area beside J101. The first package, `2026-12-25-r7`, had it 0.9 mm from the board edge. In `2026-12-25-r7b` the gap is 2.5 mm, and nothing else on the board differs.
 - **Placement angles:** Q1–Q3 keep the +270° correction from r6. The LEDs have no correction: the footprint in JLCPCB's library has pin 1 and the cathode on the same side as ours at 0°. Neither has been seen in JLCPCB's preview.
 
 ## The LED cutouts need one relaxed rule

@@ -1,9 +1,10 @@
-# Use 2026-12-25-r7 for new orders
+# Use 2026-12-25-r7b for new orders
 
 Every other package here is a historical record and stays unchanged.
 
 | Package | Do not order because |
 | --- | --- |
+| `2026-12-25-r7` | Same board, but the back logo sits too close to the edge. |
 | `2026-12-25-r6b` | The older, 220 mm long board. Its LEDs and labels are not made for mounting with the back up. |
 | `2026-12-25-r6` | As r6b, with the back logo at the top centre. |
 | `2026-12-24-r5` | The CPL places Q1, Q2 and Q3 90° wrong. The parts would not match their pads. |

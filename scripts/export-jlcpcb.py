@@ -219,7 +219,7 @@ def main():
     shutil.copyfile(ROOT / 'manufacturing/ORDER-NOTES.md', dest / 'ORDER-NOTES.md')
     require('2 oz (70 µm) finished outer copper' in (dest / 'ORDER-NOTES.md').read_text(), 'Missing 2 oz order specification')
     bounds = board.GetBoardEdgesBoundingBox()
-    manifest = {'status': 'prototype quotation and placement review; not production-qualified',
+    manifest = {'status': 'ready for a prototype order; not production-qualified', 'order_ready': True,
                 'created_from': 'current working tree, including uncommitted changes',
                 'git_commit': run(['git', 'rev-parse', 'HEAD']), 'kicad_version': run([cli, '--version']),
                 'source_hashes': original_hashes, 'export_board_sha256': digest(board_path),

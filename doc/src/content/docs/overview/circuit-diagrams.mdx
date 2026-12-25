@@ -20,14 +20,16 @@ Each MOSFET is a reverse-polarity switch. Q1 and Q3 have drain on the raw input,
 
 The channel conducts in both directions once on. A source with active output discharge (zudo-pd PD20) can discharge the bus, and the board does not block current from a second source on a daisy-chained bus. Two sources on one bus are not supported.
 
-### Two wiring mistakes get past this protection
+### Some wiring mistakes get past this protection
 
-The MOSFETs block a reversed rail. They cannot tell one positive supply from another. **Check the wires with a meter before connecting modules.**
+The MOSFETs block a reversed rail. They do not stop **+5 V and +12 V swapped, or GND swapped with any other wire**. Check the wires with a meter before connecting modules.
 
-| Mistake | Result |
+| Swapped wires | Driven towards, until the TVS conducts and the source trips |
 | --- | --- |
-| +5 V and +12 V swapped on P2 or P8 | The +5 V rail carries +12 V. D5 conducts hard until the source cuts out. |
-| GND and −12 V swapped on P1 or P7 | The board's ground sits at −12 V. The +12 V rail is driven towards 24 V and the +5 V rail towards 17 V. D1 and D5 conduct hard until the source cuts out. |
+| +5 V and +12 V | +5 V rail: +12 V |
+| GND and −12 V | +12 V rail: +24 V. +5 V rail: +17 V. |
+| GND and +12 V | −12 V rail: −24 V |
+| GND and +5 V | −12 V rail: −17 V. The +12 V rail gets only about 7 V. |
 
 **D1, D3 and D5 sit on the protected rails after the MOSFETs**, so a reversed input cannot forward-bias them. The bus has no fuse: overcurrent and a shorted TVS are cleared by the zudo-pd source (PD15 per-rail PTCs, PD20 latched trip). Use only a source with its own per-rail overcurrent protection.
 

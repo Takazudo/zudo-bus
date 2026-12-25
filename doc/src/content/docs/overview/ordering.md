@@ -33,6 +33,7 @@ Upload the Gerber ZIP and set these. Leave every other option at its default.
 | Surface finish          | Free. Lead-free HASL or ENIG is suggested. |
 | Outer copper weight     | **2 oz** (70 µm)                           |
 | Board outline tolerance | Regular                                    |
+| Mark on PCB             | Remove Mark                                |
 | Confirm production file | Yes                                        |
 
 ## 3. Choose the assembly options
@@ -48,7 +49,7 @@ Turn on PCB assembly.
 | Confirm parts placement  | Yes                                                                            |
 | Depanelization           | Free. Boards arrive with the rails attached. JLCPCB can remove them for a fee. |
 
-Rails belong on the two 220 mm edges. The board is narrower than JLCPCB's 70 mm minimum for V-cut, so JLCPCB picks the rail width and method, V-cut or mouse bites. Either is fine. In the production file, check that the board itself is still 220 × 46 mm.
+**Accept the size change to 220 × 70 mm.** The quote form makes it when JLCPCB adds the rails, and it updates the price. Two 12 mm rails go on the 220 mm edges. In the production file, check that the board between them is still 220 × 46 mm.
 
 Then upload the BOM and the CPL. Select all 16 lines: 59 parts, 43 SMD and 16 through-hole. Accept no substitution.
 
@@ -87,11 +88,12 @@ An independent parser drew these from the fabrication ZIP.
 
 ## When the boards arrive
 
+1. Break off the two edge rails if they are attached. Support the board along the cut.
 1. Inspect the header housings for heat damage. JLCPCB's wave soldering usually runs at 240–260 °C, and the header drawing allows 220 °C for 4 seconds.
-2. Compare Q1–Q3, D9 and the LEDs with the table above.
-3. **Check the supply wires with a meter before connecting modules.** The board does not stop [two wiring mistakes](/docs/overview/circuit-diagrams/).
-4. Mount with screw heads and washers of 6 mm or less between the headers. See [mechanical design](/docs/overview/mechanical-design/).
-5. Follow [bench acceptance](/docs/overview/bench-acceptance/) with a current-limited supply.
+1. Compare Q1–Q3, D9 and the LEDs with the table above.
+1. **Check the supply wires with a meter before connecting modules.** The board does not stop [+5 V and +12 V swapped, or GND swapped with any other wire](/docs/overview/circuit-diagrams/).
+1. Mount with screw heads and washers of 6 mm or less between the headers. See [mechanical design](/docs/overview/mechanical-design/).
+1. Follow [bench acceptance](/docs/overview/bench-acceptance/) with a current-limited supply.
 
 Use one PD15 supply at one end. PD20 and chained boards are [calculations only](/docs/overview/power-budget/).
 

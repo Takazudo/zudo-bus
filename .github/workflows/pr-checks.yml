@@ -82,7 +82,9 @@ jobs:
         run: /usr/bin/python3 scripts/check-mechanical.py zudo-bus.kicad_pcb
 
       - name: Every fitted part has a readable designator clear of pads, holes and screws
-        run: /usr/bin/python3 scripts/check-silkscreen.py zudo-bus.kicad_pcb
+        run: |
+          /usr/bin/python3 scripts/check-silkscreen.py zudo-bus.kicad_pcb
+          /usr/bin/python3 scripts/test-silkscreen.py
 
       - name: Case-fit check for both zudo-case versions
         run: |

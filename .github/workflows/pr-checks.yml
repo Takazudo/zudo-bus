@@ -91,6 +91,9 @@ jobs:
           /usr/bin/python3 scripts/check-case-fit.py
           /usr/bin/python3 scripts/test-case-fit.py
 
+      - name: Printed mounting leg matches its drawing, tested screw bore and site downloads
+        run: pipx run uv run mechanical/adhesive-leg/verify.py
+
       - name: Every-header electrical screens
         run: |
           /usr/bin/python3 scripts/test-power-budget.py
@@ -106,7 +109,7 @@ jobs:
           # Run on a copy so the refill never rewrites the checked-out board.
           board="$RUNNER_TEMP/drc"
           mkdir -p "$board"
-          cp -r zudo-bus.kicad_pcb zudo-bus.kicad_pro zudo-bus.kicad_sch rail.kicad_sch in-out.kicad_sch \
+          cp -r zudo-bus.kicad_pcb zudo-bus.kicad_pro zudo-bus.kicad_dru zudo-bus.kicad_sch rail.kicad_sch in-out.kicad_sch \
             fp-lib-table sym-lib-table symbols footprints "$board/"
           kicad-cli pcb drc --refill-zones --schematic-parity --exit-code-violations --format json \
             -o "$RUNNER_TEMP/checks/drc.json" "$board/zudo-bus.kicad_pcb"
@@ -126,6 +129,7 @@ jobs:
           "$VERIFY_PY" scripts/test-jlcpcb.py manufacturing/jlcpcb/2026-12-11-r4 --archived
           "$VERIFY_PY" scripts/test-jlcpcb.py manufacturing/jlcpcb/2026-12-24-r5 --archived
           "$VERIFY_PY" scripts/test-jlcpcb.py manufacturing/jlcpcb/2026-12-25-r6 --archived
+          "$VERIFY_PY" scripts/test-jlcpcb.py manufacturing/jlcpcb/2026-12-25-r6b --archived
 
       - name: Export the current design into a temporary folder
         run: |

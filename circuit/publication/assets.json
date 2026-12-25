@@ -10,6 +10,26 @@
       "reason": "Existing public site metadata, icon or project illustration retained for URL compatibility."
     },
     {
+      "path": "assets/adhesive-leg/adhesive-leg-18mm-m3-12x.stl",
+      "reason": "Printable mounting leg and its pictures, copied from mechanical/adhesive-leg/generated."
+    },
+    {
+      "path": "assets/adhesive-leg/adhesive-leg-18mm-m3.step",
+      "reason": "Printable mounting leg and its pictures, copied from mechanical/adhesive-leg/generated."
+    },
+    {
+      "path": "assets/adhesive-leg/adhesive-leg-18mm-m3.stl",
+      "reason": "Printable mounting leg and its pictures, copied from mechanical/adhesive-leg/generated."
+    },
+    {
+      "path": "assets/adhesive-leg/plate.png",
+      "reason": "Printable mounting leg and its pictures, copied from mechanical/adhesive-leg/generated."
+    },
+    {
+      "path": "assets/adhesive-leg/section.png",
+      "reason": "Printable mounting leg and its pictures, copied from mechanical/adhesive-leg/generated."
+    },
+    {
       "path": "assets/bus-preview/assembled.png",
       "reason": "Offline board preview and reviewed assembly views. Geometry is illustrative."
     },
@@ -50,31 +70,31 @@
       "reason": "Open Graph and Twitter social card for the standalone documentation site."
     },
     {
-      "path": "orders/2026-12-25-r6b/ORDER-NOTES.txt",
+      "path": "orders/2026-12-25-r7/ORDER-NOTES.txt",
       "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
     },
     {
-      "path": "orders/2026-12-25-r6b/bom.csv",
+      "path": "orders/2026-12-25-r7/bom.csv",
       "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
     },
     {
-      "path": "orders/2026-12-25-r6b/cpl.csv",
+      "path": "orders/2026-12-25-r7/cpl.csv",
       "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
     },
     {
-      "path": "orders/2026-12-25-r6b/gerber-bottom.png",
+      "path": "orders/2026-12-25-r7/gerber-bottom.png",
       "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
     },
     {
-      "path": "orders/2026-12-25-r6b/gerber-top.png",
+      "path": "orders/2026-12-25-r7/gerber-top.png",
       "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
     },
     {
-      "path": "orders/2026-12-25-r6b/zudo-bus-gerbers.zip",
+      "path": "orders/2026-12-25-r7/zudo-bus-gerbers.zip",
       "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
     },
     {
-      "path": "orders/2026-12-25-r6b/zudo-bus-order-2026-12-25-r6b.zip",
+      "path": "orders/2026-12-25-r7/zudo-bus-order-2026-12-25-r7.zip",
       "reason": "Versioned public fabrication handoff for reproducible download. Historical revisions are retained."
     }
   ]

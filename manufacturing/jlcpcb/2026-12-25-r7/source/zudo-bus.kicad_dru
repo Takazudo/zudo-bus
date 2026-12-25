@@ -1,0 +1,8 @@
+(version 1)
+
+# The lens cutouts of the reverse-mount LEDs are milled board edges, where the project asks for 0.5 mm.
+# Lite-On draws the pads touching the cutout. 0.25 mm equals this project's copper-to-hole rule.
+(rule "Reverse-mount LED cutout to copper"
+	(condition "A.Layer == 'Edge.Cuts' && A.memberOfFootprint('LED*')")
+	(constraint edge_clearance (min 0.25mm))
+)

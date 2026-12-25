@@ -5,7 +5,7 @@
 	(uuid "5401d079-8f73-4b17-93d8-b595babaf32b")
 	(paper "A4")
 	(lib_symbols
-		(symbol "0805W8J0102T5E_1"
+		(symbol "0805W8F3300T5E_1"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -17,7 +17,7 @@
 					)
 				)
 			)
-			(property "Value" "0805W8J0102T5E"
+			(property "Value" "0805W8F3300T5E"
 				(at 0 -5.08 0)
 				(effects
 					(font
@@ -34,7 +34,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1KR-102-5_C25623.html"
+			(property "Datasheet" "https://www.lcsc.com/product-detail/C17630.html"
 				(at 0 -10.16 0)
 				(effects
 					(font
@@ -52,7 +52,7 @@
 					(hide yes)
 				)
 			)
-			(property "LCSC Part" "C25623"
+			(property "LCSC Part" "C17630"
 				(at 0 -12.7 0)
 				(effects
 					(font
@@ -61,7 +61,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "0805W8J0102T5E_1_0_1"
+			(symbol "0805W8F3300T5E_1_0_1"
 				(rectangle
 					(start -2.54 1.02)
 					(end 2.54 -1.02)
@@ -74,7 +74,7 @@
 					)
 				)
 			)
-			(symbol "0805W8J0102T5E_1_1_1"
+			(symbol "0805W8F3300T5E_1_1_1"
 				(pin passive line
 					(at -5.08 0 0)
 					(length 2.54)
@@ -867,7 +867,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "zudo-bus:KT-0603R"
+		(symbol "zudo-bus:LTST-C230KRKT"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -879,7 +879,7 @@
 					)
 				)
 			)
-			(property "Value" "KT-0603R"
+			(property "Value" "LTST-C230KRKT"
 				(at 0 -5.08 0)
 				(effects
 					(font
@@ -887,7 +887,7 @@
 					)
 				)
 			)
-			(property "Footprint" "easyeda2kicad:LED0603-RD"
+			(property "Footprint" "zudo-bus:LED_LTST-C230_ReverseMount"
 				(at 0 -7.62 0)
 				(effects
 					(font
@@ -896,7 +896,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "https://lcsc.com/product-detail/Light-Emitting-Diodes-LED_Red-LED-0603_C2286.html"
+			(property "Datasheet" "https://www.lcsc.com/product-detail/C125107.html"
 				(at 0 -10.16 0)
 				(effects
 					(font
@@ -914,7 +914,7 @@
 					(hide yes)
 				)
 			)
-			(property "LCSC Part" "C2286"
+			(property "LCSC Part" "C125107"
 				(at 0 -12.7 0)
 				(effects
 					(font
@@ -923,7 +923,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "KT-0603R_0_1"
+			(symbol "LTST-C230KRKT_0_1"
 				(polyline
 					(pts
 						(xy -3.81 3.3) (xy -2.79 2.79) (xy -3.3 2.29) (xy -3.81 3.3)
@@ -1035,11 +1035,11 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "zudo-bus:NCD1608A1"
+		(symbol "zudo-bus:LTST-C230TBKT"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "U"
+			(property "Reference" "LED"
 				(at 0 5.08 0)
 				(effects
 					(font
@@ -1047,7 +1047,7 @@
 					)
 				)
 			)
-			(property "Value" "NCD1608A1"
+			(property "Value" "LTST-C230TBKT"
 				(at 0 -5.08 0)
 				(effects
 					(font
@@ -1055,7 +1055,7 @@
 					)
 				)
 			)
-			(property "Footprint" "easyeda2kicad:LED0603-RD"
+			(property "Footprint" "zudo-bus:LED_LTST-C230_ReverseMount"
 				(at 0 -7.62 0)
 				(effects
 					(font
@@ -1064,8 +1064,8 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" ""
-				(at 0 0 0)
+			(property "Datasheet" "https://www.lcsc.com/product-detail/C125109.html"
+				(at 0 -10.16 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1082,8 +1082,8 @@
 					(hide yes)
 				)
 			)
-			(property "LCSC Part" "C5382145"
-				(at 0 -10.16 0)
+			(property "LCSC Part" "C125109"
+				(at 0 -12.7 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1091,10 +1091,10 @@
 					(hide yes)
 				)
 			)
-			(symbol "NCD1608A1_0_1"
+			(symbol "LTST-C230TBKT_0_1"
 				(polyline
 					(pts
-						(xy -4.06 3.3) (xy -3.05 2.79) (xy -3.56 2.29) (xy -4.06 3.3)
+						(xy -3.81 3.3) (xy -2.79 2.79) (xy -3.3 2.29) (xy -3.81 3.3)
 					)
 					(stroke
 						(width 0)
@@ -1106,7 +1106,7 @@
 				)
 				(polyline
 					(pts
-						(xy -3.05 4.32) (xy -2.03 3.81) (xy -2.54 3.3) (xy -3.05 4.32)
+						(xy -2.79 4.32) (xy -1.78 3.81) (xy -2.29 3.3) (xy -2.79 4.32)
 					)
 					(stroke
 						(width 0)
@@ -1118,31 +1118,7 @@
 				)
 				(polyline
 					(pts
-						(xy -2.29 1.52) (xy -3.3 2.54) (xy -2.29 1.52)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 2.54) (xy -2.29 3.56) (xy -1.27 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 1.78) (xy -1.27 -1.78)
+						(xy -2.03 1.52) (xy -3.81 3.3)
 					)
 					(stroke
 						(width 0)
@@ -1154,7 +1130,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.27 0) (xy -2.54 0)
+						(xy -1.27 2.03) (xy -1.27 -2.03)
 					)
 					(stroke
 						(width 0)
@@ -1166,7 +1142,19 @@
 				)
 				(polyline
 					(pts
-						(xy 1.27 1.78) (xy -1.27 0) (xy 1.27 -1.78) (xy 1.27 1.78)
+						(xy -1.02 2.54) (xy -2.79 4.32)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.52) (xy -1.27 0) (xy 1.27 1.78) (xy 1.27 -1.52)
 					)
 					(stroke
 						(width 0)
@@ -1174,24 +1162,12 @@
 					)
 					(fill
 						(type background)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 0) (xy 1.27 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
 					)
 				)
 				(pin passive line
 					(at -5.08 0 0)
-					(length 2.54)
-					(name "-"
+					(length 3.81)
+					(name "K"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1208,8 +1184,8 @@
 				)
 				(pin passive line
 					(at 5.08 0 180)
-					(length 2.54)
-					(name "+"
+					(length 3.81)
+					(name "A"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1334,11 +1310,11 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "zudo-bus:YLED0603YG"
+		(symbol "zudo-bus:LTST-C230KGKT"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
-			(property "Reference" "U"
+			(property "Reference" "LED"
 				(at 0 5.08 0)
 				(effects
 					(font
@@ -1346,7 +1322,7 @@
 					)
 				)
 			)
-			(property "Value" "YLED0603YG"
+			(property "Value" "LTST-C230KGKT"
 				(at 0 -5.08 0)
 				(effects
 					(font
@@ -1354,7 +1330,7 @@
 					)
 				)
 			)
-			(property "Footprint" "easyeda2kicad:LED0603-FD"
+			(property "Footprint" "zudo-bus:LED_LTST-C230_ReverseMount"
 				(at 0 -7.62 0)
 				(effects
 					(font
@@ -1363,8 +1339,8 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" ""
-				(at 0 0 0)
+			(property "Datasheet" "https://www.lcsc.com/product-detail/C125106.html"
+				(at 0 -10.16 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1381,8 +1357,8 @@
 					(hide yes)
 				)
 			)
-			(property "LCSC Part" "C19171392"
-				(at 0 -10.16 0)
+			(property "LCSC Part" "C125106"
+				(at 0 -12.7 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1390,10 +1366,10 @@
 					(hide yes)
 				)
 			)
-			(symbol "YLED0603YG_0_1"
+			(symbol "LTST-C230KGKT_0_1"
 				(polyline
 					(pts
-						(xy -4.06 3.3) (xy -3.05 2.79) (xy -3.56 2.29) (xy -4.06 3.3)
+						(xy -3.81 3.3) (xy -2.79 2.79) (xy -3.3 2.29) (xy -3.81 3.3)
 					)
 					(stroke
 						(width 0)
@@ -1405,7 +1381,7 @@
 				)
 				(polyline
 					(pts
-						(xy -3.05 4.32) (xy -2.03 3.81) (xy -2.54 3.3) (xy -3.05 4.32)
+						(xy -2.79 4.32) (xy -1.78 3.81) (xy -2.29 3.3) (xy -2.79 4.32)
 					)
 					(stroke
 						(width 0)
@@ -1417,31 +1393,7 @@
 				)
 				(polyline
 					(pts
-						(xy -2.29 1.52) (xy -3.3 2.54) (xy -2.29 1.52)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 2.54) (xy -2.29 3.56) (xy -1.27 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 1.78) (xy -1.27 -1.78)
+						(xy -2.03 1.52) (xy -3.81 3.3)
 					)
 					(stroke
 						(width 0)
@@ -1453,7 +1405,7 @@
 				)
 				(polyline
 					(pts
-						(xy -1.27 0) (xy -2.54 0)
+						(xy -1.27 2.03) (xy -1.27 -2.03)
 					)
 					(stroke
 						(width 0)
@@ -1465,7 +1417,19 @@
 				)
 				(polyline
 					(pts
-						(xy 1.27 1.78) (xy -1.27 0) (xy 1.27 -1.78) (xy 1.27 1.78)
+						(xy -1.02 2.54) (xy -2.79 4.32)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.52) (xy -1.27 0) (xy 1.27 1.78) (xy 1.27 -1.52)
 					)
 					(stroke
 						(width 0)
@@ -1473,23 +1437,11 @@
 					)
 					(fill
 						(type background)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 0) (xy 2.54 0) (xy 1.27 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
 					)
 				)
 				(pin passive line
 					(at -5.08 0 0)
-					(length 2.54)
+					(length 3.81)
 					(name "K"
 						(effects
 							(font
@@ -1497,7 +1449,7 @@
 							)
 						)
 					)
-					(number "2"
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1507,7 +1459,7 @@
 				)
 				(pin passive line
 					(at 5.08 0 180)
-					(length 2.54)
+					(length 3.81)
 					(name "A"
 						(effects
 							(font
@@ -1515,7 +1467,7 @@
 							)
 						)
 					)
-					(number "1"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3952,7 +3904,7 @@
 		)
 	)
 	(symbol
-		(lib_id "zudo-bus:NCD1608A1")
+		(lib_id "zudo-bus:LTST-C230TBKT")
 		(at 185.42 58.42 180)
 		(unit 1)
 		(exclude_from_sim no)
@@ -3977,7 +3929,7 @@
 				)
 			)
 		)
-		(property "Footprint" "easyeda2kicad:LED0603-RD"
+		(property "Footprint" "zudo-bus:LED_LTST-C230_ReverseMount"
 			(at 185.42 50.8 0)
 			(effects
 				(font
@@ -3986,7 +3938,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C125109.html"
 			(at 185.42 58.42 0)
 			(effects
 				(font
@@ -4004,7 +3956,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part" "C5382145"
+		(property "LCSC Part" "C125109"
 			(at 185.42 48.26 0)
 			(effects
 				(font
@@ -4172,7 +4124,7 @@
 		)
 	)
 	(symbol
-		(lib_id "zudo-bus:KT-0603R")
+		(lib_id "zudo-bus:LTST-C230KRKT")
 		(at 185.42 25.4 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4197,7 +4149,7 @@
 				)
 			)
 		)
-		(property "Footprint" "easyeda2kicad:LED0603-RD"
+		(property "Footprint" "zudo-bus:LED_LTST-C230_ReverseMount"
 			(at 185.42 33.02 0)
 			(effects
 				(font
@@ -4206,7 +4158,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Light-Emitting-Diodes-LED_Red-LED-0603_C2286.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C125107.html"
 			(at 185.42 35.56 0)
 			(effects
 				(font
@@ -4224,7 +4176,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part" "C2286"
+		(property "LCSC Part" "C125107"
 			(at 185.42 38.1 0)
 			(effects
 				(font
@@ -4381,8 +4333,8 @@
 		)
 	)
 	(symbol
-		(lib_name "0805W8J0102T5E_1")
-		(lib_id "zudo-bus:0805W8J0102T5E")
+		(lib_name "0805W8F3300T5E_1")
+		(lib_id "zudo-bus:0805W8F3300T5E")
 		(at 199.39 58.42 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4399,7 +4351,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "330"
 			(at 199.39 54.61 0)
 			(effects
 				(font
@@ -4416,7 +4368,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1KR-102-5_C25623.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C17630.html"
 			(at 199.39 68.58 0)
 			(effects
 				(font
@@ -4434,7 +4386,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part" "C25623"
+		(property "LCSC Part" "C17630"
 			(at 199.39 71.12 0)
 			(effects
 				(font
@@ -4667,7 +4619,7 @@
 		)
 	)
 	(symbol
-		(lib_id "zudo-bus:YLED0603YG")
+		(lib_id "zudo-bus:LTST-C230KGKT")
 		(at 186.69 43.18 180)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4692,7 +4644,7 @@
 				)
 			)
 		)
-		(property "Footprint" "easyeda2kicad:LED0603-FD"
+		(property "Footprint" "zudo-bus:LED_LTST-C230_ReverseMount"
 			(at 186.69 35.56 0)
 			(effects
 				(font
@@ -4701,7 +4653,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C125106.html"
 			(at 186.69 43.18 0)
 			(effects
 				(font
@@ -4719,7 +4671,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC Part" "C19171392"
+		(property "LCSC Part" "C125106"
 			(at 186.69 33.02 0)
 			(effects
 				(font

@@ -98,8 +98,8 @@
           "pin": "1",
           "net": "+12V rail",
           "xy_mm": [
-            17.3,
-            24.6
+            22.0,
+            21.0
           ],
           "size_mm": [
             1.5,
@@ -122,8 +122,8 @@
           "pin": "1",
           "net": "-12V rail",
           "xy_mm": [
-            29.7,
-            16.6
+            17.9,
+            18.9
           ],
           "size_mm": [
             1.5,
@@ -146,8 +146,8 @@
           "pin": "1",
           "net": "+5V rail",
           "xy_mm": [
-            23.3,
-            25.2
+            22.0,
+            23.6
           ],
           "size_mm": [
             1.5,
@@ -170,8 +170,8 @@
           "pin": "1",
           "net": "GND",
           "xy_mm": [
-            14.5,
-            12.4
+            9.4,
+            14.2
           ],
           "size_mm": [
             1.5,
@@ -184,7 +184,7 @@
   ],
   "hardware_tested": false,
   "open_checks": [
-    "Check M3 screw-head, washer and standoff clearance in the enclosure; scripts/check-mechanical.py covers the board-side envelopes.",
+    "Check the printed 18 mm leg, its screw and the tape in the enclosure; scripts/check-mechanical.py and scripts/check-case-fit.py cover the calculated clearances.",
     "TP1, TP2 and TP3 measure the protected +12 V, -12 V and +5 V rails after the MOSFETs; TP6 is GND. Measure delivered voltage at the nearest and farthest connector as well.",
     "Use insulated probes; continuity and rail isolation must be checked before applying power."
   ]

@@ -100,13 +100,14 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, target)
 
-    for name in ['zudo-bus.kicad_pcb', 'zudo-bus.kicad_sch', 'rail.kicad_sch', 'in-out.kicad_sch', 'zudo-bus.kicad_pro', 'fp-lib-table', 'sym-lib-table',
+    for name in ['zudo-bus.kicad_pcb', 'zudo-bus.kicad_sch', 'rail.kicad_sch', 'in-out.kicad_sch', 'zudo-bus.kicad_pro', 'zudo-bus.kicad_dru', 'fp-lib-table', 'sym-lib-table',
                  'components/bom.csv', 'components/placements.json', 'components/sources.json', 'components/review-notes.json',
                  'doc/src/content/docs/overview/integration.md', 'doc/src/content/docs/overview/power-budget.md',
                  'doc/src/content/docs/overview/bench-acceptance.md', 'manufacturing/ORDER-NOTES.md',
-                 'manufacturing/r6-review.md', 'doc/src/content/docs/overview/case-fit.md', 'mechanical/case-fit.json',
+                 'manufacturing/r7-review.md', 'doc/src/content/docs/overview/case-fit.md', 'mechanical/case-fit.json',
+                 'mechanical/adhesive-leg/spec.json',
                  'scripts/check-case-fit.py', 'scripts/jlcpcb_sexpr.py', 'scripts/check-mechanical.py',
-                 'scripts/check-silkscreen.py', 'scripts/silk-logo.py', 'manufacturing/silkscreen/silk-fixer-policy.json',
+                 'scripts/check-silkscreen.py', 'scripts/silk-logo.py', 'scripts/silk-stripes.py', 'manufacturing/silkscreen/silk-fixer-policy.json',
                  'scripts/power-budget.py', 'scripts/test-power-budget.py', 'scripts/components.py', 'scripts/check-alternate-population.py',
                  'scripts/export-jlcpcb.py', 'scripts/verify-jlcpcb.py',
                  'scripts/test-jlcpcb.py', 'manufacturing/requirements.txt', 'manufacturing/README.md',
@@ -164,7 +165,7 @@ def main():
         metadata[ref] = {'x_mm': pcb.ToMM(pos.x), 'y_mm': pcb.ToMM(pos.y),
                          'rotation': fp.GetOrientationDegrees() % 360,
                          'side': 'Bottom' if fp.IsFlipped() else 'Top',
-                         'technology': 'THT' if any(p.GetDrillSize().x for p in fp.Pads()) else 'SMD',
+                         'technology': 'THT' if any(p.GetAttribute() == pcb.PAD_ATTRIB_PTH for p in fp.Pads()) else 'SMD',
                          'lcsc': wanted[ref]['LCSC Part']}
     require([e['Designator'] for e in excluded] == population['excluded_pcb_features'],
             'Board-only population differs from manufacturing/population.json')

@@ -24,9 +24,9 @@ Bus board for distributing power from zudo-pd USB-PD power supply to Eurorack mo
 
 - **Input**: The same screw terminals at both ends (+12V, -12V, +5V, GND); feed one end only
 - **Output**: Multiple 16-pin IDC headers (Eurorack standard)
-- **Size**: 220 × 46 mm, lies flat across the 40HP [zudo-case](https://github.com/Takazudo/zudo-case)
+- **Size**: 212 × 46 mm, hangs component side down on printed legs across the 40HP [zudo-case](https://github.com/Takazudo/zudo-case)
 - **Capacity**: 12 module connections; electrical load limits remain subject to validation
-- **Indicators**: LED status for each power rail
+- **Indicators**: LED status for each power rail, visible from the back
 
 ### Features
 
@@ -41,6 +41,7 @@ Bus board for distributing power from zudo-pd USB-PD power supply to Eurorack mo
 - `/doc/` - zudo-circuit-doc documentation site **<- Main documentation**
 - `/components/` - Reviewed component facts, purchasing BOM, fitted pin maps and hashed source PDFs
 - `/.claude/skills/component-*/` - Reusable skills for all 16 purchasing parts and board features
+- `/mechanical/adhesive-leg/` - 3D-printed mounting leg, STL and STEP
 - `/scripts/components.py` - Generate or verify the skills, catalog and BOM against the KiCad files
 - `/__inbox/` - Working directory (gitignored, temporary files)
 

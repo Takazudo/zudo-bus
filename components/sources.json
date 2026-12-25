@@ -1,4 +1,34 @@
 {
+  "C125106": {
+    "manufacturer": "Lite-On",
+    "mpn": "LTST-C230KGKT",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/88d5f1a1f00912c67227d2d1bd0572f4.pdf?productCode=C125106",
+    "local_path": "components/sources/C125106.pdf",
+    "sha256": "834818e21233a84249699621e5c7b8653ee0a74fa8824c24838b0e33b912cea8",
+    "page_count": 6,
+    "retrieved_on": "2026-12-25",
+    "identity_source": "https://www.lcsc.com/product-detail/C125106.html"
+  },
+  "C125107": {
+    "manufacturer": "Lite-On",
+    "mpn": "LTST-C230KRKT",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/cf37e35ae11a8ff066e5cc002dd1bf84.pdf?productCode=C125107",
+    "local_path": "components/sources/C125107.pdf",
+    "sha256": "e25c4b142f821b513b5af45086d038eee6657d87b9c5230beaff2a9ee4184cab",
+    "page_count": 6,
+    "retrieved_on": "2026-12-25",
+    "identity_source": "https://www.lcsc.com/product-detail/C125107.html"
+  },
+  "C125109": {
+    "manufacturer": "Lite-On",
+    "mpn": "LTST-C230TBKT",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/1786676e0c657a66996349cecd2902db.pdf?productCode=C125109",
+    "local_path": "components/sources/C125109.pdf",
+    "sha256": "893dd0310ce69bcf2d6ea2b7b9e9b2a6532fa50af42bcbd8ef6b5e4c7a10dfec",
+    "page_count": 9,
+    "retrieved_on": "2026-12-25",
+    "identity_source": "https://www.lcsc.com/product-detail/C125109.html"
+  },
   "C14663": {
     "manufacturer": "YAGEO",
     "mpn": "CC0603KRX7R9BB104",
@@ -39,35 +69,15 @@
     "retrieved_on": "2026-12-11",
     "identity_source": "https://www.lcsc.com/product-detail/C17520.html"
   },
-  "C19171392": {
-    "manufacturer": "YONGYUTAI",
-    "mpn": "YLED0603YG",
-    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8603110051368755200",
-    "local_path": "components/sources/C19171392.pdf",
-    "sha256": "1c592577fc582c498de531eb62edbe840d552daed9ebcc893bb9a02bd66b4fdb",
-    "page_count": 7,
-    "retrieved_on": "2026-09-20",
-    "identity_source": "https://jlcpcb.com/partdetail/C19171392"
-  },
-  "C2286": {
-    "manufacturer": "Hubei KENTO Elec",
-    "mpn": "KT-0603R",
-    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8550723991833485312",
-    "local_path": "components/sources/C2286.pdf",
-    "sha256": "118728d09c94bb2902f52079b27b5e0e52d75ddf3a6188fd20f24e99d6c9df4f",
-    "page_count": 8,
-    "retrieved_on": "2026-09-20",
-    "identity_source": "https://jlcpcb.com/partdetail/C2286"
-  },
-  "C25623": {
-    "manufacturer": "UNI ROYAL Uniroyal Elec",
-    "mpn": "0805W8J0102T5E",
-    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588882091857612800",
-    "local_path": "components/sources/C25623.pdf",
+  "C17630": {
+    "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
+    "mpn": "0805W8F3300T5E",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17630",
+    "local_path": "components/sources/C25804.pdf",
     "sha256": "11cd644d5d8a34a6d12775afb80bf58d8fc11f0c3b700dbd0f7a59942ceaa5ef",
     "page_count": 9,
-    "retrieved_on": "2026-09-20",
-    "identity_source": "https://jlcpcb.com/partdetail/C25623"
+    "retrieved_on": "2026-12-25",
+    "identity_source": "https://www.lcsc.com/product-detail/C17630.html"
   },
   "C25804": {
     "manufacturer": "UNI-ROYAL(Uniroyal Elec)",
@@ -118,16 +128,6 @@
     "page_count": 1,
     "retrieved_on": "2026-09-20",
     "identity_source": "https://jlcpcb.com/partdetail/C4749189"
-  },
-  "C5382145": {
-    "manufacturer": "Foshan NationStar Optoelectronics",
-    "mpn": "NCD1608A1",
-    "url": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8603165916616683520",
-    "local_path": "components/sources/C5382145.pdf",
-    "sha256": "eb772657a1037de7fd9493973b85dd0319bd624089011057a1f40a194ed0fdac",
-    "page_count": 9,
-    "retrieved_on": "2026-09-20",
-    "identity_source": "https://jlcpcb.com/partdetail/C5382145"
   },
   "C8465": {
     "manufacturer": "Ningbo Kangnex Elec",

@@ -34,6 +34,24 @@ def require(ok, message):
         raise ValueError(message)
 
 
+def cutout_points(ref, fp, ox, oy):
+    """End points of every Edge.Cuts line and arc of a footprint, in plot coordinates."""
+    at = only(fp, 'at')
+    turn = math.radians(float(at[3]) if len(at) > 3 else 0)
+    points = []
+    for shape in [s for s in fp[1:] if isinstance(s, list) and s[0].startswith('fp_')]:
+        layer = nodes(shape, 'layer')
+        if not layer or layer[0][1] != 'Edge.Cuts':
+            continue
+        require(shape[0] in ('fp_line', 'fp_arc'), 'Unexpected cutout geometry: ' + ref)
+        for end in ('start', 'end'):
+            x, y = map(float, only(shape, end)[1:3])
+            # KiCad turns counterclockwise on a Y-down sheet.
+            points.append((float(at[1]) + x * math.cos(turn) + y * math.sin(turn) - ox,
+                           oy - float(at[2]) - y * math.cos(turn) + x * math.sin(turn)))
+    return points
+
+
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -254,7 +272,7 @@ def verify(release, archived=False, config_path=POPULATION):
             rotation = (rotation + correction['offset_degrees']) % 360
         require(math.isclose(float(row['Rotation']), rotation, abs_tol=.0001), 'Wrong rotation: ' + ref)
         require(row['Layer'] == side, 'Wrong side: ' + ref)
-        mounting = 'THT' if any(nodes(p, 'drill') for p in nodes(fp, 'pad')) else 'SMD'
+        mounting = 'THT' if any(p[2] == 'thru_hole' for p in nodes(fp, 'pad')) else 'SMD'
         technology[mounting] += 1
         if mounting == 'THT':
             tht[ref] = bom[ref]
@@ -305,11 +323,14 @@ def verify(release, archived=False, config_path=POPULATION):
     for via in nodes(board, 'via'):
         at = only(via, 'at')
         expected_pth.append((float(at[1]) - ox, oy - float(at[2]), float(only(via, 'drill')[1])))
-    expected_npth = []
+    expected_npth, cutouts = [], {}
     for ref, fp in footprints.items():
-        if not ref.startswith('H'):
-            continue
         at = only(fp, 'at')
+        if not ref.startswith('H'):
+            require(all(pad[2] != 'np_thru_hole' for pad in nodes(fp, 'pad')), 'Unexpected non-plated hole: ' + ref)
+            if points := cutout_points(ref, fp, ox, oy):
+                cutouts[ref] = points
+            continue
         for pad in nodes(fp, 'pad'):
             require(pad[2] == 'np_thru_hole' and list(map(float, only(pad, 'at')[1:3])) == [0, 0], 'Unexpected mounting-hole geometry')
             expected_npth.append((float(at[1]) - ox, oy - float(at[2]), float(only(pad, 'drill')[1])))
@@ -331,8 +352,14 @@ def verify(release, archived=False, config_path=POPULATION):
     else:
         board_w, board_h = population['outline_mm']
         left, top = population.get('outline_origin_mm', [0, 0])
-        require(len(stack.outline.objects) == 4 and endpoints == {
-            (round(x - ox, 4), round(oy - y, 4)) for x in (left, left + board_w) for y in (top, top + board_h)}, 'Outline is not a plain rectangle')
+        corners = [(x - ox, oy - y) for x in (left, left + board_w) for y in (top, top + board_h)]
+        wanted = corners * 2 + [p for points in cutouts.values() for p in points]
+        actual = [(getattr(o, x), getattr(o, y)) for o in stack.outline.objects for x, y in [('x1', 'y1'), ('x2', 'y2')]]
+        require(len(actual) == len(wanted), 'Outline is not a rectangle with the LED cutouts')
+        for point in wanted:
+            nearest = min(actual, key=lambda p: math.dist(p, point))
+            require(math.dist(nearest, point) <= .001, 'Outline or cutout differs from PCB')
+            actual.remove(nearest)
     for side in ['top', 'bottom']:
         svg = str(stack.to_pretty_svg(side=side))
         (release / f'pcb/gerber-{side}.svg').write_text(svg)
@@ -352,7 +379,7 @@ def verify(release, archived=False, config_path=POPULATION):
               'coordinates_sides_rotations': 'PASS', 'pad_net_mapping': 'PASS', 'gerber_zip_parse': 'PASS',
               **({'edge_slots': 'PASS', 'cover_mesh': 'PASS'} if slotted else {'rectangular_outline': 'PASS'}),
               'separate_plated_nonplated_drills': 'PASS',
-              'drill_positions_and_diameters': 'PASS', 'drill_counts': {'PTH': len(expected_pth), 'NPTH': len(expected_npth)},
+              'drill_positions_and_diameters': 'PASS', 'drill_counts': {'PTH': len(expected_pth), 'NPTH': len(expected_npth)}, **({'milled_cutouts': sorted(cutouts)} if cutouts else {}),
               'excellon_position_comparison_tolerance_mm': .000501,
               'excellon_tool_comparison_tolerance_mm': .000501,
               'outline_bounds_mm_including_stroke': [width, height], 'population': manifest['population'],

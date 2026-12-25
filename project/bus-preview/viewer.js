@@ -150,6 +150,10 @@ async function init() {
   );
   for (const [x, y, width, height, rotation] of data.holes)
     shape.holes.push(holePath({ x, y, width, height, rotation }));
+  for (const loop of data.cutouts)
+    shape.holes.push(
+      new THREE.Path(loop.map(([x, y]) => new THREE.Vector2(x, -y))),
+    );
   const board = mesh(
     new THREE.ExtrudeGeometry(shape, {
       depth: data.thickness,

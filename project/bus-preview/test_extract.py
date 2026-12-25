@@ -27,6 +27,7 @@ class Preview(unittest.TestCase):
         self.assertEqual(self.data['thickness'], 1.6)
         self.assertEqual(sorted(set(self.data['outline'])), [(left, top), (left, bottom), (right, top), (right, bottom)])
         self.assertEqual(len(self.data['holes']), sum(bool(pad.drill) for fp in self.board.footprints for pad in fp.pads) + self.data['counts']['via'])
+        self.assertEqual(len(self.data['cutouts']), 3)
         self.assertEqual([l['layer'] for l in self.data['copper']], ['F.Cu', 'B.Cu'])
         for layer in self.data['copper']:
             for primitive in ['path', 'circle']:
@@ -68,17 +69,26 @@ class Preview(unittest.TestCase):
                 points = [(dx+x*math.cos(a)-y*math.sin(a), dy+x*math.sin(a)+y*math.cos(a), z+dz)
                           for mesh in self.data['models'][p['name']] for x,y,z in mesh['points']]
                 bottom = min(z for x,y,z in points)
-                if fp.pads[0].drill:
+                pads = fp.pads
+                if fp.edges:
+                    # Reverse-mount LED: the pads carry the substrate and the lens reaches into the cutout.
+                    self.assertTrue(-1.6 < bottom < -.5)
+                    for x, y, z in points:
+                        if z < -.001:
+                            corner = math.hypot(max(abs(x) - .5, 0), max(abs(y) - .75, 0))
+                            self.assertLess(corner, .5 - .2, 'lens too close to the 2.0 x 2.5 mm cutout with 0.5 mm corners')
+                elif pads[0].drill:
                     tips = [(x,y) for x,y,z in points if z < bottom+.03]
-                    for pad in fp.pads:
+                    for pad in pads:
                         near = [(x,y) for x,y in tips if math.hypot(x-pad.x,y+pad.y)<pad.drill/2]
                         self.assertTrue(near)
                         x,y = zip(*near)
                         self.assertAlmostEqual((min(x)+max(x))/2, pad.x, delta=.01)
                         self.assertAlmostEqual((min(y)+max(y))/2, -pad.y, delta=.01)
-                else:
-                    self.assertAlmostEqual(bottom, 0, delta=.001)
-                    for pad in fp.pads:
+                if not pads[0].drill:
+                    if not fp.edges:
+                        self.assertAlmostEqual(bottom, 0, delta=.001)
+                    for pad in pads:
                         self.assertTrue(any(abs(x-pad.x)<max(pad.w,pad.h)/2 and
                                             abs(y+pad.y)<max(pad.w,pad.h)/2 and z<.2
                                             for x,y,z in points))

@@ -109,6 +109,7 @@ class Footprint:
     padbox: tuple | None
     pads: list = field(default_factory=list)
     models: list = field(default_factory=list)
+    edges: list = field(default_factory=list)  # Edge.Cuts segments in board coordinates
 
 
 @dataclass
@@ -183,7 +184,7 @@ def _footprint(node) -> Footprint:
     attr = kid(node, 'attr')
     sheet = kid(node, 'sheetname')
     court = fab = padbox = None
-    pads = []
+    pads, edges = [], []
     for c in node[1:]:
         if not isinstance(c, list) or not c:
             continue
@@ -194,6 +195,10 @@ def _footprint(node) -> Footprint:
                 court = _graphic_box(c, court)
             elif ln.endswith('Fab'):
                 fab = _graphic_box(c, fab)
+            elif ln == 'Edge.Cuts':
+                for x1, y1, x2, y2 in _edge_segments(c):
+                    (dx1, dy1), (dx2, dy2) = rot(x1, y1, r), rot(x2, y2, r)
+                    edges.append((x + dx1, y + dy1, x + dx2, y + dy2))
         elif c[0] == 'pad':
             pat = kid(c, 'at')
             px, py = float(pat[1]), float(pat[2])
@@ -235,11 +240,11 @@ def _footprint(node) -> Footprint:
                        'hidden': 'hide' in model or bool(kid(model, 'hide'))})
     return Footprint(node[1], side, x, y, r, props, list(attr[1:]) if attr else [],
                      sheet[1] if sheet else '', tuple(court) if court else None,
-                     tuple(fab) if fab else None, tuple(padbox) if padbox else None, pads, models)
+                     tuple(fab) if fab else None, tuple(padbox) if padbox else None, pads, models, edges)
 
 
 def _edge_segments(node):
-    t = node[0]
+    t = node[0].replace('fp_', 'gr_')
     if t == 'gr_line':
         s, e = kid(node, 'start'), kid(node, 'end')
         return [(float(s[1]), float(s[2]), float(e[1]), float(e[2]))]

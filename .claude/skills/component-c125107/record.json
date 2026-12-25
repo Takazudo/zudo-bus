@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "lcsc": "C125107",
+  "manufacturer": "Lite-On",
+  "mpn": "LTST-C230KRKT",
+  "role": "LED1 indicates the negative 12 V rail. Its light leaves through the back of the board.",
+  "source": {
+    "manufacturer": "Lite-On",
+    "mpn": "LTST-C230KRKT",
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/cf37e35ae11a8ff066e5cc002dd1bf84.pdf?productCode=C125107",
+    "local_path": "components/sources/C125107.pdf",
+    "sha256": "e25c4b142f821b513b5af45086d038eee6657d87b9c5230beaff2a9ee4184cab",
+    "page_count": 6,
+    "retrieved_on": "2026-12-25",
+    "identity_source": "https://www.lcsc.com/product-detail/C125107.html"
+  },
+  "reviewed_page_locators": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "facts": [
+    "Lite-On LTST-C230KRKT: red (AlInGaP), clear lens, 130 degree viewing angle, 54 mcd typical at 20 mA.",
+    "Reverse mount: the pads are on the lens side of the 3.2 x 1.6 mm substrate, and the 1.50 x 1.60 mm lens points down into the PCB. Total height is 1.1 mm.",
+    "30 mA maximum DC forward current, 5 V reverse rating, Vf 2.0 V typical and 2.4 V maximum at 20 mA."
+  ],
+  "design_decisions": [
+    "The board hangs component side down, so a reverse-mount part shines towards the user.",
+    "The project footprint has a 2.0 x 2.5 mm milled cutout with 0.5 mm corner radius and 1.4 x 1.6 mm pads. The lens corners clear the cutout by 0.24 mm at nominal size. The datasheet shows a 2.1 x 2.3 mm cutout and 1.5 x 1.6 mm pads; ours are shortened to keep the copper 0.25 mm from the cutout.",
+    "Pin 1 is the cathode and pin 2 the anode in symbol, footprint and supplier library. The silkscreen bar marks the cathode end.",
+    "On the negative rail the cathode is on -12V and the anode goes through R1 to ground."
+  ],
+  "open_checks": [
+    "Look at the light through the cutout with the back up in a lit room and in the case. The visible brightness is an estimate until then.",
+    "Compare the cathode mark with the JLCPCB placement preview. The rotation correction of 0 rests on the supplier library footprint."
+  ],
+  "related_parts": [
+    "C17520"
+  ],
+  "hardware_tested": false,
+  "placements": [
+    {
+      "reference": "LED1",
+      "value": "Red",
+      "symbol": "zudo-bus:LTST-C230KRKT",
+      "footprint": "zudo-bus:LED_LTST-C230_ReverseMount",
+      "pins": {
+        "1": "-12V rail",
+        "2": "Net-(LED1-A)"
+      },
+      "pads": [
+        {
+          "pin": "1",
+          "net": "-12V rail",
+          "xy_mm": [
+            12.81,
+            -0.35
+          ],
+          "size_mm": [
+            1.4,
+            1.6
+          ],
+          "drill_mm": 0.0
+        },
+        {
+          "pin": "2",
+          "net": "Net-(LED1-A)",
+          "xy_mm": [
+            12.81,
+            3.55
+          ],
+          "size_mm": [
+            1.4,
+            1.6
+          ],
+          "drill_mm": 0.0
+        }
+      ]
+    }
+  ]
+}

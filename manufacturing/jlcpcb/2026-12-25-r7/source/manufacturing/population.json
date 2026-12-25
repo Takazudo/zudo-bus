@@ -1,0 +1,90 @@
+{
+  "description": "Reviewed assembly population for JLCPCB exports. Update 'current' together with components/bom.csv when a reviewed revision changes the fitted parts or board-only features. Archived packages keep the population they were released with. 'reference_package' names the archived package that a clean export of the current design must reproduce (scripts/compare-export.py); set it to null while the design differs from every archived package. 'outline_mm' is the routed board size and 'outline_origin_mm' its upper-left corner in KiCad coordinates, [0, 0] when absent. 'slotted_edge_and_cover' marks the r2-r4 boards with two right-edge slots and a resin FASTON cover. 'handoff_checks' is false for packages released before the 2 oz stackup and bundle-link checks existed. 'cpl_rotations' lists CPL angles that must appear in the export, as an independent regression check on jlcpcb-rotation-corrections.json.",
+  "current": {
+    "reference_package": "2026-12-25-r7",
+    "fitted_parts": 59,
+    "bom_lines": 16,
+    "outline_mm": [212, 46],
+    "outline_origin_mm": [0, -2],
+    "slotted_edge_and_cover": false,
+    "handoff_checks": true,
+    "cpl_rotations": { "Q1": 180, "Q2": 0, "Q3": 180 },
+    "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "H11", "H12", "TP1", "TP2", "TP3", "TP6"]
+  },
+  "archived": {
+    "2026-09-20": {
+      "fitted_parts": 52,
+      "bom_lines": 19,
+      "outline_mm": [203, 39],
+      "slotted_edge_and_cover": true,
+      "handoff_checks": false,
+      "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "TP1", "TP2", "TP3", "TP4", "TP5", "TP6"],
+      "handoff_sha256": "5fc3dd9536fc9a06ba09391e534d94e63c6e8bcc413bf636af359b1c1aa7c5d3",
+      "board_sha256": "b3445bca7d01f1c2f7f252a6923941639253bea113fc0bad2e0eb387c73be19e"
+    },
+    "2026-09-20-r2": {
+      "fitted_parts": 52,
+      "bom_lines": 19,
+      "outline_mm": [203, 39],
+      "slotted_edge_and_cover": true,
+      "handoff_checks": false,
+      "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "TP1", "TP2", "TP3", "TP4", "TP5", "TP6"],
+      "handoff_sha256": "6e5d484f33520299b1ea5676243cef9b2fb3718ff416a767a5eb79308343dcde",
+      "board_sha256": "b3445bca7d01f1c2f7f252a6923941639253bea113fc0bad2e0eb387c73be19e"
+    },
+    "2026-12-11-r3": {
+      "fitted_parts": 49,
+      "bom_lines": 17,
+      "outline_mm": [203, 39],
+      "slotted_edge_and_cover": true,
+      "handoff_checks": false,
+      "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "TP1", "TP2", "TP3", "TP6"],
+      "handoff_sha256": "17bf2cfa29492be06b319b29f5c402878c62b1bb4b64caac4a2bd47f755ca0bb",
+      "board_sha256": "d3fc35f886de5f3f11c73b83777ec4b4ddca2f5c35198bc8ff1a7ab10e16dfb9"
+    },
+    "2026-12-11-r4": {
+      "fitted_parts": 49,
+      "bom_lines": 17,
+      "outline_mm": [203, 39],
+      "slotted_edge_and_cover": true,
+      "handoff_checks": true,
+      "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "TP1", "TP2", "TP3", "TP6"],
+      "handoff_sha256": "736527bf674f3c68086c79d4b6171a743516b7fdeca592056b3b04fe735d6e4d",
+      "board_sha256": "c6eb452d95385b6f0cbe26783ccb0d597abfc24153822e78b4ff1fea70257232"
+    },
+    "2026-12-24-r5": {
+      "fitted_parts": 59,
+      "bom_lines": 16,
+      "outline_mm": [220, 42],
+      "slotted_edge_and_cover": false,
+      "handoff_checks": true,
+      "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "H11", "H12", "TP1", "TP2", "TP3", "TP6"],
+      "handoff_sha256": "41ab574306ae07f334c89e2d51d3649fd013ea07b3d2ad7458b5de5260c5830c",
+      "board_sha256": "fda7d69d27fcd0296c4f07fe7d148da82c62e2da502958362d9f6b8f2efda321"
+    },
+    "2026-12-25-r6": {
+      "fitted_parts": 59,
+      "bom_lines": 16,
+      "outline_mm": [220, 46],
+      "outline_origin_mm": [0, -2],
+      "slotted_edge_and_cover": false,
+      "handoff_checks": true,
+      "cpl_rotations": { "Q1": 180, "Q2": 0, "Q3": 180 },
+      "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "H11", "H12", "TP1", "TP2", "TP3", "TP6"],
+      "handoff_sha256": "9f668cf88eb9bf929edf6b32d6290d09650aea8cf630812a8facbe6a9b5dae51",
+      "board_sha256": "b2a658bda4bcc34a80b22ba9e40837b081c22ca8724481db71cf5b55a23cb1d0"
+    },
+    "2026-12-25-r6b": {
+      "fitted_parts": 59,
+      "bom_lines": 16,
+      "outline_mm": [220, 46],
+      "outline_origin_mm": [0, -2],
+      "slotted_edge_and_cover": false,
+      "handoff_checks": true,
+      "cpl_rotations": { "Q1": 180, "Q2": 0, "Q3": 180 },
+      "excluded_pcb_features": ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9", "H10", "H11", "H12", "TP1", "TP2", "TP3", "TP6"],
+      "handoff_sha256": "a5738705ef33258d125028c5006a590e318986ea56ab81998e366d88fdb2162c",
+      "board_sha256": "9c3f98e231b5497fc867aafbff601b2f04558a0b6cc64e40449e53cc7473f33a"
+    }
+  }
+}

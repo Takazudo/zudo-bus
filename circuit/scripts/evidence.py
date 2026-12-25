@@ -12,19 +12,19 @@ INTEGRATION = "circuit-spec-integration"
 
 
 FUNCTIONS = {
+    "c125106": "Indicator LED",
+    "c125107": "Indicator LED",
+    "c125109": "Indicator LED",
     "c14663": "Header bypass capacitor",
     "c15850": "Rail bulk capacitor",
     "c16072": "Positive twelve volt polarity protection",
     "c17520": "Indicator resistor",
-    "c19171392": "Indicator LED",
-    "c2286": "Indicator LED",
-    "c25623": "Indicator resistor",
+    "c17630": "Indicator resistor",
     "c25804": "Gate resistor",
     "c260889": "Gate clamp",
     "c347462": "Five volt polarity protection",
     "c353317": "Twelve volt transient suppressor",
     "c4749189": "Shrouded Eurorack IDC output",
-    "c5382145": "Indicator LED",
     "c8465": "Screw terminal input",
     "c87410": "Negative twelve volt polarity protection",
     "c908214": "Five volt transient suppressor",

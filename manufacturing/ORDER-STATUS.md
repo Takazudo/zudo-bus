@@ -1,10 +1,10 @@
-# r6 is ready to order as a prototype
+# r7 is ready to order as a prototype
 
-The r6 package `2026-12-25-r6b` is the only one to use for a new order: twelve headers, 220 × 46 mm, the same screw terminals at both ends. Follow the [order notes](ORDER-NOTES.md). The [design and supplier review](r6-review.md) lists what was closed on paper. No r6 order has been placed. Physical evidence is tracked in [issue 11](https://github.com/Takazudo/zudo-bus/issues/11).
+The r7 package `2026-12-25-r7` is the only one to use for a new order: twelve headers, 212 × 46 mm, the same screw terminals at both ends. Follow the [order notes](ORDER-NOTES.md). The [design and supplier review](r7-review.md) lists what was closed on paper. No r7 order has been placed. Physical evidence is tracked in [issue 11](https://github.com/Takazudo/zudo-bus/issues/11).
 
-## r3, r4 and r5: do not order
+## r3 to r6: do not order
 
-All three were prepared but never ordered. Their CPL places Q1–Q3 a quarter turn wrong. See [superseded packages](jlcpcb/SUPERSEDED.md).
+They were prepared but never ordered. The CPL of r3, r4 and r5 places Q1–Q3 a quarter turn wrong. r6 is the older, longer board without the back labels. See [superseded packages](jlcpcb/SUPERSEDED.md).
 
 ## r2 (2026-09-20): order placed
 

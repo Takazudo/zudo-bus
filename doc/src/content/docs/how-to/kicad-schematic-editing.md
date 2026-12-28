@@ -1,12 +1,14 @@
 ---
-title: 'KiCad Schematic File Editing'
+title: 'Edit KiCad schematic files'
+description: 'Add connections, labels and wires to a schematic file with a script.'
+sidebar_position: 3
 ---
 
-> The coordinates and references in these examples are illustrative. Use the [circuit diagrams](/docs/overview/circuit-diagrams/) for this board's connections. Use the KiCad GUI for complex schematic changes.
+> The coordinates and references in these examples are illustrative. Use the [circuit diagrams](../design/circuit-diagrams.mdx) for this board's connections. Use the KiCad GUI for complex schematic changes.
 
 Guide for programmatically editing KiCad schematic files (`.kicad_sch`) to add connections, labels, and wires.
 
-## File Format Overview
+## File format overview
 
 KiCad schematic files use S-expression format (similar to Lisp). The main structure:
 
@@ -38,7 +40,7 @@ KiCad schematic files use S-expression format (similar to Lisp). The main struct
 
 Wires create electrical connections between two points. Use wires to connect component pins directly.
 
-### Wire Format
+### Wire format
 
 ```lisp
 (wire
@@ -53,7 +55,7 @@ Wires create electrical connections between two points. Use wires to connect com
 )
 ```
 
-### Wire Properties
+### Wire properties
 
 | Property       | Description                                              |
 | -------------- | -------------------------------------------------------- |
@@ -62,7 +64,7 @@ Wires create electrical connections between two points. Use wires to connect com
 | `stroke.type`  | Line type (`default`, `dash`, `dot`, etc.)               |
 | `uuid`         | Unique identifier for the wire                           |
 
-### Wire Example
+### Wire example
 
 Connect two points at (100, 50) and (150, 50):
 
@@ -79,11 +81,11 @@ Connect two points at (100, 50) and (150, 50):
 )
 ```
 
-## Global Labels
+## Global labels
 
 Global labels connect nets by name across the entire schematic. Components with the same label name are electrically connected.
 
-### Global Label Format
+### Global label format
 
 ```lisp
 (global_label "GND rail"
@@ -108,7 +110,7 @@ Global labels connect nets by name across the entire schematic. Components with 
 )
 ```
 
-### Global Label Properties
+### Global label properties
 
 | Property                    | Description                                                             |
 | --------------------------- | ----------------------------------------------------------------------- |
@@ -120,7 +122,7 @@ Global labels connect nets by name across the entire schematic. Components with 
 | `uuid`                      | Unique identifier                                                       |
 | `property "Intersheetrefs"` | Inter-sheet reference display                                           |
 
-### Shape Selection Guide
+### Shape selection guide
 
 | Shape           | Use Case                          |
 | --------------- | --------------------------------- |
@@ -129,11 +131,11 @@ Global labels connect nets by name across the entire schematic. Components with 
 | `bidirectional` | I/O pins, data buses              |
 | `passive`       | Passive components (R, C, L)      |
 
-## Local Labels
+## Local labels
 
 Local labels connect nets within the same sheet only.
 
-### Local Label Format
+### Local label format
 
 ```lisp
 (label "FB"
@@ -148,11 +150,11 @@ Local labels connect nets within the same sheet only.
 )
 ```
 
-## Power Symbols
+## Power symbols
 
 Power symbols represent power nets (VCC, GND, etc.) and are special global labels.
 
-### Power Symbol Format
+### Power symbol format
 
 ```lisp
 (symbol
@@ -184,11 +186,11 @@ Power symbols represent power nets (VCC, GND, etc.) and are special global label
 )
 ```
 
-## Symbol Positioning
+## Symbol positioning
 
 Symbols (components) can be repositioned by modifying their `(at X Y rotation)` property.
 
-### Symbol Format
+### Symbol format
 
 ```lisp
 (symbol
@@ -216,7 +218,7 @@ Symbols (components) can be repositioned by modifying their `(at X Y rotation)` 
 )
 ```
 
-### Symbol Position Properties
+### Symbol position properties
 
 | Property            | Description                                             |
 | ------------------- | ------------------------------------------------------- |
@@ -225,7 +227,7 @@ Symbols (components) can be repositioned by modifying their `(at X Y rotation)` 
 | `fields_autoplaced` | `yes` = KiCad auto-positions labels relative to symbol  |
 | Property `at`       | Each property (Reference, Value, etc.) has own position |
 
-### Rotation Values
+### Rotation values
 
 | Rotation | Description           | Pin orientation             |
 | -------- | --------------------- | --------------------------- |
@@ -234,7 +236,7 @@ Symbols (components) can be repositioned by modifying their `(at X Y rotation)` 
 | 180      | Flipped horizontal    | Horizontal, pins right/left |
 | 270      | 90° clockwise         | Vertical, pins down/up      |
 
-### Moving a Symbol
+### Moving a symbol
 
 To move a symbol:
 
@@ -265,7 +267,7 @@ After:
 )
 ```
 
-### Batch Repositioning Strategy
+### Batch repositioning strategy
 
 For reorganizing an entire schematic:
 
@@ -290,7 +292,7 @@ Global labels connect to pins by **position**, not just by name. When moving a c
 - Fine-tuning individual component positions
 - Generating new schematics from scratch
 
-### Grid Alignment
+### Grid alignment
 
 KiCad uses 2.54mm (100 mil) grid by default. Recommended positions:
 
@@ -305,7 +307,7 @@ Common grid values:
 - 1.27mm = 50 mil (fine grid)
 - 5.08mm = 200 mil (coarse grid)
 
-## Coordinate System
+## Coordinate system
 
 - Origin (0, 0) is at top-left
 - X increases to the right
@@ -313,7 +315,7 @@ Common grid values:
 - Units are millimeters (mm)
 - ERC reports use mils (1 mil = 0.0254 mm)
 
-### Converting ERC Mils to Schematic mm
+### Converting ERC mils to schematic mm
 
 ```
 mm = mils × 0.0254
@@ -321,7 +323,7 @@ mm = mils × 0.0254
 
 Example: ERC position (3100, 8600) mils = (78.74, 218.44) mm
 
-## Component Pin Positions
+## Component pin positions
 
 To find pin positions from component center:
 
@@ -329,7 +331,7 @@ To find pin positions from component center:
 2. Find pin offset from symbol center
 3. Calculate: `pin_position = component_center + pin_offset`
 
-### Common Symbol Pin Offsets
+### Common symbol pin offsets
 
 **Capacitor (CC0603KRX7R9BB104):**
 
@@ -341,7 +343,7 @@ To find pin positions from component center:
 - Pin 1 (left): center_x - 3.81 mm
 - Pin 2 (right): center_x + 3.81 mm
 
-## UUID Generation
+## UUID generation
 
 Each element needs a unique UUID. Format: `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`
 
@@ -350,7 +352,7 @@ Generate unique UUIDs for new elements. Common approaches:
 - Use standard UUID v4 generation
 - Create sequential UUIDs with prefix (e.g., `w0000001-...` for wires)
 
-## Insertion Location
+## Insertion location
 
 Add new elements before the `(sheet_instances` section at the end of the file:
 
@@ -371,7 +373,7 @@ Add new elements before the `(sheet_instances` section at the end of the file:
 )
 ```
 
-## Best Practices
+## Best practices
 
 1. **Back up before editing** - Save a copy of the schematic before programmatic edits
 
@@ -387,7 +389,7 @@ Add new elements before the `(sheet_instances` section at the end of the file:
 
 7. **Always use wires between pins and labels** - Never place labels directly on pins
 
-### Wire Between Pin and Label Rule
+### Wire between pin and label rule
 
 **IMPORTANT**: Always add a short wire between component pins and labels.
 
@@ -428,7 +430,7 @@ Example wire + label for a capacitor pin:
 )
 ```
 
-## Example: Connect Capacitor to Power Rail
+## Example: Connect capacitor to power rail
 
 Given capacitor C1 at position (100, 200) with pins at X ± 5.08mm:
 
@@ -499,11 +501,11 @@ Given capacitor C1 at position (100, 200) with pins at X ± 5.08mm:
 )
 ```
 
-## Schematic Layout Organization
+## Schematic layout organization
 
 Organize schematic components into logical blocks for readability.
 
-### Recommended Layout Structure
+### Recommended layout structure
 
 The project splits the circuit into two sheets. Keep new parts in the matching group.
 
@@ -514,7 +516,7 @@ The project splits the circuit into two sheets. Keep new parts in the matching g
 | `in-out.kicad_sch` | Indicators and test points    | LED1–LED3, R1–R3, TP1–TP3, TP6           |
 | `rail.kicad_sch`   | Headers and bypass capacitors | J101–J112, C101–C112, C201–C212          |
 
-### Signal Flow Direction
+### Signal flow direction
 
 Arrange components following signal/power flow:
 
@@ -524,7 +526,7 @@ LEFT → RIGHT: Input → Protection → Distribution → Output
 TOP → BOTTOM: Inputs → Protection → Headers
 ```
 
-### Spacing Guidelines
+### Spacing guidelines
 
 | Component Type   | Horizontal Spacing | Vertical Spacing |
 | ---------------- | ------------------ | ---------------- |
@@ -533,7 +535,7 @@ TOP → BOTTOM: Inputs → Protection → Headers
 | Large (IDC 16p)  | 40-50mm            | 30-40mm          |
 | Block separation | 30-50mm            | 30-50mm          |
 
-### Position Calculation Example
+### Position calculation example
 
 For 8 IDC headers in 2 rows:
 
@@ -546,13 +548,13 @@ J1: (50, 250)     J2: (95, 250)    J3: (140, 250)   J4: (185, 250)
 J5: (50, 285)     J6: (95, 285)    J7: (140, 285)   J8: (185, 285)
 ```
 
-## Wiring Best Practices - Label Direction Rules
+## Wiring best practices - label direction rules
 
-### Core Principle: Labels Point OUTWARD
+### Core principle: Labels point OUTWARD
 
 For readable schematics, labels should extend **outward** from components, not overlap with them.
 
-### Label Rotation Values
+### Label rotation values
 
 | Rotation | Direction    | Arrow Points |
 | -------- | ------------ | ------------ |
@@ -561,9 +563,9 @@ For readable schematics, labels should extend **outward** from components, not o
 | 90       | Points UP    | ↑            |
 | 270      | Points DOWN  | ↓            |
 
-### Component Type Wiring Patterns
+### Component type wiring patterns
 
-#### 1. Two-Pin Horizontal Components (LEDs, Resistors, Diodes)
+#### 1. Two-pin horizontal components (LEDs, resistors, diodes)
 
 Both pins on same Y axis - labels extend outward from both sides:
 
@@ -582,16 +584,16 @@ Both pins on same Y axis - labels extend outward from both sides:
 [LED1_R1 ←]───[Pin1]═══[LED1]═══[Pin2]───[→ GND rail]
 ```
 
-#### 2. Headers and Screw Terminals
+#### 2. Headers and screw terminals
 
-Point every label away from the component body. For J101–J112 and the screw terminals, take the pin nets from the [circuit diagrams](/docs/overview/circuit-diagrams/).
+Point every label away from the component body. For J101–J112 and the screw terminals, take the pin nets from the [circuit diagrams](../design/circuit-diagrams.mdx).
 
 | Pin Side | Label Direction | Rotation |
 | -------- | --------------- | -------- |
 | Left     | Points LEFT     | 180      |
 | Right    | Points RIGHT    | 0        |
 
-### Wire Length Standard
+### Wire length standard
 
 Use consistent wire length for visual clarity:
 
@@ -600,7 +602,7 @@ Use consistent wire length for visual clarity:
 | Pin to Label      | 5.08mm      | Standard connection |
 | Component spacing | 2.54mm grid | Alignment           |
 
-### Label Position Calculation
+### Label position calculation
 
 For a component at position (X, Y):
 
@@ -622,9 +624,9 @@ wire: (pin_x, Y) → (label_x, Y)
 label: (label_x, Y) rotation=0
 ```
 
-### Common Mistakes to Avoid
+### Common mistakes to avoid
 
-#### 1. Labels Overlapping Components
+#### 1. Labels overlapping components
 
 **Wrong:**
 
@@ -640,7 +642,7 @@ label: (label_x, Y) rotation=0
              ↑ Wire separates label from component
 ```
 
-#### 2. Adjacent Labels Same Direction
+#### 2. Adjacent labels same direction
 
 When multiple components are close together horizontally:
 
@@ -658,14 +660,14 @@ When multiple components are close together horizontally:
        Adequate spacing between components
 ```
 
-#### 3. Duplicate Labels
+#### 3. Duplicate labels
 
 Don't create duplicate labels when fixing orientation:
 
 - **Replace** the existing label, don't add a new one
 - Check label count before and after edits
 
-### Fixing Overlapping Labels Checklist
+### Fixing overlapping labels checklist
 
 1. **Identify the component type** (2-pin horizontal, header, etc.)
 2. **Determine correct label directions** based on pin positions
@@ -673,7 +675,7 @@ Don't create duplicate labels when fixing orientation:
 4. **Verify wire connections** - each label needs a wire to its pin
 5. **Test in KiCad** - run ERC to verify electrical connections
 
-### Quick Reference Table
+### Quick reference table
 
 | Component            | Left Pin | Right Pin | Notes              |
 | -------------------- | -------- | --------- | ------------------ |
@@ -683,18 +685,18 @@ Don't create duplicate labels when fixing orientation:
 | Header (pins right)  | N/A      | → (0)     | All pins same side |
 | IDC Header           | ← (180)  | → (0)     | Pins both sides    |
 
-## Flipping Label Direction (File Format)
+## Flipping label direction (file format)
 
 When you need to change a label's pointing direction without moving its position, you must change THREE properties together:
 
-### Label Direction Formula
+### Label direction formula
 
 | Visual Direction | rotation | justify | Intersheetrefs Position   |
 | ---------------- | -------- | ------- | ------------------------- |
 | Points LEFT ←    | 0        | left    | +5.08 (to RIGHT of label) |
 | Points RIGHT →   | 180      | right   | -5.08 (to LEFT of label)  |
 
-### Example: Flip Label from LEFT to RIGHT
+### Example: Flip label from LEFT to RIGHT
 
 **Before (pointing LEFT):**
 
@@ -732,14 +734,14 @@ When you need to change a label's pointing direction without moving its position
 )
 ```
 
-### Key Points
+### Key points
 
 1. **All three changes are required** - changing only rotation or justify alone won't work correctly
 2. **Intersheetrefs offset is always ±5.08mm** from the label position
 3. **The label position (at X Y) stays the same** - only the direction flips
 4. **Note the Intersheetrefs rotation stays 0** - only its position changes
 
-### Quick Reference for Flipping
+### Quick reference for flipping
 
 To flip **LEFT → RIGHT**:
 

@@ -42,14 +42,28 @@ class Page(HTMLParser):
             url = urlsplit(value)
             if url.path == "/pj/zudo-bus" or url.path.startswith("/pj/zudo-bus/"):
                 raise ValueError(f"{self.path}: obsolete shop base: {value}")
-            target = DIST / unquote(url.path.lstrip("/"))
-            if not target.is_file() and not (target / "index.html").is_file():
+            if not is_built(url.path):
                 raise ValueError(f"{self.path}: missing {value}")
             if url.path == "/docs/assembly/" and url.query:
                 self.refs.append(self.part_link(url))
 
 
+def is_built(path):
+    target = DIST / unquote(path.lstrip("/"))
+    return target.is_file() or (target / "index.html").is_file()
+
+
+def check_redirects():
+    rules = [line.split() for line in (PUBLIC / "_redirects").read_text().splitlines() if line.strip()]
+    for source, target, _ in rules:
+        if target.startswith("/") and not is_built(urlsplit(target).path):
+            raise ValueError(f"_redirects: {source} points at missing {target}")
+        if is_built(source.removesuffix("/*")):
+            raise ValueError(f"_redirects: {source} is still a built page")
+
+
 def main():
+    check_redirects()
     for path in PUBLIC.rglob("*"):
         if path.is_file() and (DIST / path.relative_to(PUBLIC)).read_bytes() != path.read_bytes():
             raise ValueError(f"Changed public bytes: {path}")

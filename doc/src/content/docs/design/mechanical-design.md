@@ -1,8 +1,10 @@
 ---
-title: 'Mechanical Design'
+title: 'Mechanical design'
+description: 'Outline, connector and fixing positions, labels on the back, and hardware clearances.'
+sidebar_position: 3
 ---
 
-The board is a plain rectangle of **212 × 46 mm**, 1.6 mm thick. It is mounted **component side down** on twelve [printed legs](/docs/overview/mounting-legs/), so the back is the face you see. The [case fit](/docs/overview/case-fit/) page has the clearances in the 40HP zudo-case.
+The board is a plain rectangle of **212 × 46 mm**, 1.6 mm thick. It is mounted **component side down** on twelve [printed legs](../build/mounting-legs.md), so the back is the face you see. The [case fit](../verification/case-fit.md) page has the clearances in the 40HP zudo-case.
 
 - **Headers:** J101–J106 face the lower long edge and J107–J112 the upper one, at 30 mm pitch.
 - **Screw terminals:** P1/P2 at the left end and P7/P8 at the right end, seen from the component side. P1 and P7 take wires from the upper long edge, P2 and P8 from the lower one. Their screws face the case floor once the board is mounted.
@@ -38,7 +40,7 @@ The terminals, the three LEDs and the MOSFETs of the reverse-polarity protection
 
 The DEALON DW254P-2X8-L0 header has a molded shroud. The header mouths stay 1.8 mm inside the board edge, and the screw terminals 2 mm. JLCPCB can therefore add straight V-cut rails to both long edges for assembly.
 
-The manufacturer drawing gives a 27.94 mm nominal body length for 16 pins, 2.54 mm row and pin pitch, 0.64 mm square pins and 1.02 mm PCB holes. The STEP model is a visual aid. The [drawing and component record](/docs/components/records/c4749189/) control dimensions.
+The manufacturer drawing gives a 27.94 mm nominal body length for 16 pins, 2.54 mm row and pin pitch, 0.64 mm square pins and 1.02 mm PCB holes. The STEP model is a visual aid. The [drawing and component record](../components/records/c4749189/index.mdx) control dimensions.
 
 ## M3 hardware clears the copper
 

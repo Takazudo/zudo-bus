@@ -1,13 +1,14 @@
 ---
 title: 'Case fit'
-sidebar_position: 9
+description: 'Calculated clearances in both 40HP zudo-case versions.'
+sidebar_position: 2
 ---
 
 **r7 fits both 40HP zudo-case versions in the calculated check, component side down on 18 mm legs.** No board has been placed in a real case yet. The check uses nominal CAD dimensions and assumed plug, wire, screw and tape sizes.
 
 ## Fit the board before the rail frame
 
-The board is 212 × 46 mm and the space between the side walls is 226.4 mm. The bases of the two end legs stand 1.5 mm out of the board, so the assembly is 215 mm long. Once the rail frame is in, its side frames cover the ends of the board, so put the board in first. The [printed legs](https://zudo-bus.zudolab.dev/docs/overview/mounting-legs/) stick to the case floor. No drilling is needed.
+The board is 212 × 46 mm and the space between the side walls is 226.4 mm. The bases of the two end legs stand 1.5 mm out of the board, so the assembly is 215 mm long. Once the rail frame is in, its side frames cover the ends of the board, so put the board in first. The [printed legs](https://zudo-bus.zudolab.dev/docs/build/mounting-legs/) stick to the case floor. No drilling is needed.
 
 ## Case dimensions used
 

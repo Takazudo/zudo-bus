@@ -1,7 +1,7 @@
 ---
 title: 'Earlier revisions'
 description: 'What is still needed for the r2 boards ordered in September 2026, and why r3 to r6 must not be ordered.'
-sidebar_position: 11
+sidebar_position: 3
 ---
 
 **Use r7 for any new order.** Only r2 was ever ordered. This page keeps what is needed to inspect and test those boards. Every other page describes r7.
@@ -39,7 +39,7 @@ Three r2 legends mislead. "USE +5V IN DIRECT" is not direct, because that path s
 
 **External +5 V is expected to fail under load.** At 0.5 A about 3.45–3.50 V reaches the headers, because D6 and D8 together drop about 1.3 V. The ±12 V rails also lose more than 0.2 V in their diodes, and 1.2 A on +12 V exceeds the 1 A rating of D2. The AMS1117 output uses a ceramic capacitor, while the manufacturer discusses stability with solid tantalum. No +5 V load rating has been verified.
 
-Use the [bench acceptance](/docs/overview/bench-acceptance/) matrix with these changes, a current-limited supply and dummy loads:
+Use the [bench acceptance](../verification/bench-acceptance.md) matrix with these changes, a current-limited supply and dummy loads:
 
 | Row   | On r2                                                                                                                                      |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------ |

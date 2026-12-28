@@ -19,6 +19,7 @@ import pcbnew as pcb
 
 from components import natural, footprint_id
 from jlcpcb_sexpr import nodes, only, sexpr
+from package_paths import live_path
 
 ROOT = Path(__file__).resolve().parents[1]
 LAYERS = 'F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts,F.Paste,B.Paste'
@@ -94,7 +95,7 @@ def main():
     original_hashes = {}
 
     def snapshot(relative):
-        path = ROOT / relative
+        path = ROOT / live_path(relative)
         original_hashes[str(relative)] = digest(path)
         target = dest / 'source' / relative
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -109,7 +110,7 @@ def main():
                  'scripts/check-case-fit.py', 'scripts/jlcpcb_sexpr.py', 'scripts/check-mechanical.py',
                  'scripts/check-silkscreen.py', 'scripts/silk-logo.py', 'scripts/silk-stripes.py', 'manufacturing/silkscreen/silk-fixer-policy.json',
                  'scripts/power-budget.py', 'scripts/test-power-budget.py', 'scripts/components.py', 'scripts/check-alternate-population.py',
-                 'scripts/export-jlcpcb.py', 'scripts/verify-jlcpcb.py',
+                 'scripts/export-jlcpcb.py', 'scripts/verify-jlcpcb.py', 'scripts/package_paths.py',
                  'scripts/test-jlcpcb.py', 'manufacturing/requirements.txt', 'manufacturing/README.md',
                  'manufacturing/jlcpcb-rotation-corrections.json', 'manufacturing/population.json',
                  'scripts/compare-export.py', 'scripts/test-archived-packages.py']:
@@ -236,7 +237,7 @@ def main():
                 'stock_checked': False, 'physical_hardware_tested': False, 'order_submitted': False}
     (dest / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     for relative, expected in original_hashes.items():
-        require(digest(ROOT / relative) == expected, 'Working source changed during export: ' + relative)
+        require(digest(ROOT / live_path(relative)) == expected, 'Working source changed during export: ' + relative)
     print(json.dumps(manifest['population'], indent=2))
     print('Export complete. Run verify-jlcpcb.py before using this package.')
 

@@ -39,18 +39,19 @@ const site = zudoDoc({
   docSources: [],
   chromeBindingsModule: './src/chrome-bindings.tsx',
   headerNav: [
+    { label: 'Overview', path: '/docs/overview', categoryMatch: 'overview' },
+    { label: 'Build', path: '/docs/build', categoryMatch: 'build' },
     {
-      label: 'Project',
-      path: '/docs/overview',
+      label: 'Design',
+      path: '/docs/design',
       children: [
-        { label: 'Project index', path: '/docs/overview', categoryMatch: 'overview' },
-        { label: 'Guides', path: '/docs/how-to', categoryMatch: 'how-to' },
-        { label: 'Design notes', path: '/docs/inbox', categoryMatch: 'inbox' },
-        { label: 'Learning', path: '/docs/learning', categoryMatch: 'learning' },
+        { label: 'Design', path: '/docs/design', categoryMatch: 'design' },
+        { label: 'KiCad files', path: '/docs/how-to', categoryMatch: 'how-to' },
       ],
     },
+    { label: 'Verification', path: '/docs/verification', categoryMatch: 'verification' },
     { label: 'Components', path: '/docs/components', categoryMatch: 'components' },
-    { label: '3D assembly', path: '/docs/assembly' },
+    { label: '3D assembly', path: '/docs/assembly', categoryMatch: 'assembly' },
   ],
   headerRightItems: [
     { type: 'component', component: 'github-link' },

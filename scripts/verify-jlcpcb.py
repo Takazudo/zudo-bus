@@ -23,6 +23,7 @@ import resvg_py
 import trimesh
 
 from jlcpcb_sexpr import nodes, only, sexpr
+from package_paths import live_path
 
 ROOT = Path(__file__).resolve().parents[1]
 POPULATION = ROOT / 'manufacturing/population.json'
@@ -187,7 +188,7 @@ def verify(release, archived=False, config_path=POPULATION):
         check_order(release, manifest)
     for path, sha in manifest['source_hashes'].items():
         if not archived:
-            require(digest(ROOT / path) == sha, 'Working source changed since export: ' + path)
+            require(digest(ROOT / live_path(path)) == sha, 'Working source changed since export: ' + path)
         if path != 'zudo-bus.kicad_pcb':
             require(digest(release / 'source' / path) == sha, 'Source snapshot changed: ' + path)
     require(digest(release / 'raw/zudo-bus-before-refill.kicad_pcb') == manifest['source_hashes']['zudo-bus.kicad_pcb'], 'Pre-refill PCB mismatch')

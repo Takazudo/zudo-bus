@@ -2,6 +2,7 @@ import { defineChromeBindings } from '@takazudo/zudo-doc/chrome-bindings';
 import { circuitDocMdxExtras } from '@takazudo/zudo-circuit-doc/mdx-extras';
 import { encodeState, initialState, type StageDefinition } from '@takazudo/zudo-model-stage';
 import pins from '../../.circuit-cache/pads.json';
+import sidebars from './sidebars';
 
 const viewer = '/docs/assembly/';
 // encodeState leaves out defaults, and the board's own definition changes none of them.
@@ -81,12 +82,12 @@ function EvidenceAnchor({ id }: { id: string }) {
       <>
         {anchor}
         <p id="bench-acceptance-sequence">
-          <a href="/docs/overview/integration/#bench-acceptance-sequence">
+          <a href="/docs/verification/integration/#bench-acceptance-sequence">
             Bench acceptance sequence
           </a>
         </p>
         <p id="reusable-records">
-          <a href="/docs/overview/integration/#reusable-records">Reusable records</a>
+          <a href="/docs/verification/integration/#reusable-records">Reusable records</a>
         </p>
       </>
     );
@@ -128,6 +129,7 @@ function EvidenceAnchor({ id }: { id: string }) {
 }
 
 export const chromeBindings = defineChromeBindings({
+  sidebarsConfig: sidebars,
   homeExtras: () => (
     <a class="text-fg underline hover:text-accent" href={viewer}>
       Interactive assembly

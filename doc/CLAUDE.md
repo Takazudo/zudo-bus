@@ -1,9 +1,13 @@
 # Editing the zudo-bus site
 
 Write English Markdown or MDX in `doc/src/content/docs/`. Give every document
-a frontmatter title and, when needed, a numeric `sidebar_position`. Use
-`index.mdx` for category landings. The zudo-doc host in `doc/zfb.config.ts` owns navigation.
-Use `/docs/overview/` for site routes and `/orders/...` for public downloads.
+a frontmatter `title`, `description` and numeric `sidebar_position`. Use
+`index.mdx` for category landings. `doc/zfb.config.ts` owns the header and
+`doc/src/sidebars.ts` gives each category its own sidebar. Link between pages
+with relative `.md`/`.mdx` paths and use `/orders/...` for public downloads.
+Before adding or moving a page, or changing what a page is for, read
+[AUTHORING.md](AUTHORING.md). Four pages in `verification/` are copied into
+order packages and have their own link rule there.
 The default theme is used without overriding the theme pack. The artifact is
 served at the domain root with Workers Static Assets.
 

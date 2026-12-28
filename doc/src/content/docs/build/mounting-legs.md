@@ -1,7 +1,7 @@
 ---
-title: 'Mounting legs'
+title: 'Print and mount the legs'
 description: 'Print twelve 18 mm legs and mount the board with the component side down.'
-sidebar_position: 10
+sidebar_position: 2
 ---
 
 **Print twelve legs, one for each screw hole.** The board hangs from them with the component side down, so the labels on the back stay readable. The legs have not been printed for this board or tested on it. Print one first and try it.

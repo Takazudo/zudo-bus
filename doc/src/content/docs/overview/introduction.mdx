@@ -1,0 +1,35 @@
+---
+title: 'What zudo-bus is'
+description: 'A bus board that distributes one regulated three-rail supply to twelve Eurorack modules.'
+sidebar_position: 1
+---
+
+zudo-bus distributes regulated +12 V, −12 V and +5 V from one protected supply to twelve Eurorack headers. **The design is an untested prototype.**
+
+[![Assembled r7 board with twelve shrouded headers and screw terminals at both ends](/assets/bus-preview/assembled.png)](../assembly/index.mdx)
+
+Open the [interactive 3D assembly](../assembly/index.mdx) to inspect both copper faces, find a reference or separate the parts. The models illustrate placement. Verify physical clearance on a sample.
+
+## Key facts
+
+| Item     | r7                                                                                                                                                      |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Size     | 212 × 46 mm, across a 40HP [zudo-case](../verification/case-fit.md)                                                                                     |
+| Outputs  | Twelve shrouded 16-pin headers                                                                                                                          |
+| Input    | The same screw terminals at both ends. **Wire only one end.**                                                                                           |
+| Mounting | Component side down on [printed legs](../build/mounting-legs.md). The rail LEDs, voltages and cable direction are readable on the back.                 |
+| Supply   | Regulated +12 V, −12 V and +5 V. **Each rail requires protection at the source.** The board has no fuse and no local regulator.                         |
+| Load     | PD15 is the design target. PD20 remains a calculation only. [Check source and harness losses](../verification/power-budget.md) before choosing modules. |
+
+## From order to case
+
+1. [Order the boards](../build/ordering.md) with the listed JLCPCB options.
+1. Print the [mounting legs](../build/mounting-legs.md), and prepare the [supply wires](../build/power-wiring.md).
+1. Inspect the boards and follow the [bench procedure](../verification/bench-acceptance.md).
+1. [Mount the board](../build/mounting-legs.md#mount-the-board) only after that. The terminals and test points face the case floor afterwards.
+
+To review the design first, read the [circuit diagrams](../design/circuit-diagrams.mdx) and the [purchased components](../components/index.mdx).
+
+## Inspect the layers
+
+![Exploded assembly separating components from the PCB](/assets/bus-preview/exploded.png)

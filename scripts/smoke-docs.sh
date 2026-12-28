@@ -19,6 +19,12 @@ check / 200
 check /docs/assembly/ 200
 check /assets/bus-preview/bus-3d.html 301 "$origin/docs/assembly/"
 check /assets/bus-preview/bus-3d 301 "$origin/docs/assembly/"
+check /docs/overview/ordering/ 301 "$origin/docs/build/ordering/"
+check /docs/overview/mounting-legs/ 301 "$origin/docs/build/mounting-legs/"
+check /docs/overview/case-fit 301 "$origin/docs/verification/case-fit/"
+check /docs/inbox/current-status/ 301 "$origin/docs/overview/current-status/"
+check /docs/build/ordering/ 200
+check /docs/verification/bench-acceptance/ 200
 check /models/zudo-bus.stage.json 200
 check /models/zudo-bus.glb 200
 check /docs/components/records/c4749189/ 200

@@ -17,12 +17,9 @@ and ZFB, uses the zudo-doc default theme, and deploys on pushes to `main` via
 
 ### Current Documentation (Use These)
 - `/doc/src/content/docs/` - **Primary documentation** (zudo-doc/ZFB-based, organized)
-  - `overview/` - Project overview and specifications
-  - `assembly/` - Interactive 3D assembly page
+  - `/doc/AUTHORING.md` says what each category contains. Read it before adding or moving a page, or changing what a page is for. Do not copy its category rules here
   - `components/` - Generated component records
-  - `learning/` - Design learning notes
-  - `how-to/` - How-to guides
-  - `inbox/` - Current status and project notes
+  - `overview/current-status.md` - Current status
   - `overview/earlier-revisions.md` - The only page for r2–r6. Every other page describes the current revision
 - `/doc/public/` - **Documentation assets** (images, PDFs, SVGs)
 - `/__inbox/` - **Temporary files** (gitignored, use for working files)
@@ -31,7 +28,7 @@ and ZFB, uses the zudo-doc default theme, and deploys on pushes to `main` via
 
 ### Component records and validation
 
-Load `.claude/skills/component-cNNN/SKILL.md` for the exact LCSC part being changed. Each bundle contains source evidence, fitted pin maps, design decisions and unresolved checks. Load related component records when changing a shared protection or regulator path. `components/review-notes.json` is maintained research; `scripts/components.py --write` generates skills, fitted data and the purchasing BOM. Run `pnpm circuit:generate` for public component pages. Run `--check` with KiCad's Python after changes, plus ERC and PCB DRC with zone refill and schematic parity. See `doc/src/content/docs/overview/validation.md` for commands.
+Load `.claude/skills/component-cNNN/SKILL.md` for the exact LCSC part being changed. Each bundle contains source evidence, fitted pin maps, design decisions and unresolved checks. Load related component records when changing a shared protection or regulator path. `components/review-notes.json` is maintained research; `scripts/components.py --write` generates skills, fitted data and the purchasing BOM. Run `pnpm circuit:generate` for public component pages. Run `--check` with KiCad's Python after changes, plus ERC and PCB DRC with zone refill and schematic parity. See `doc/src/content/docs/verification/validation.md` for commands.
 
 Current schematic/netlist and source-backed records supersede historical planning notes. The board remains untested. In particular, TVS diodes follow the reverse-polarity MOSFETs, external regulated +5 V and per-rail source protection are required, and the C4749189 connector maps pins 1–2 to -12 V. The 212 × 46 mm board hangs component side down on twelve printed legs (`mechanical/adhesive-leg/`), so the back is the face people read. Run `scripts/check-case-fit.py` after moving parts, holes or the outline, `scripts/check-silkscreen.py` after touching labels, and `scripts/silk-stripes.py` after moving a header. `zudo-bus.kicad_dru` relaxes the edge clearance at the LED cutouts only. Do not infer a board current rating or ceramic-capacitor stability from nominal part ratings.
 
@@ -140,8 +137,8 @@ For simple reads/validation, the `.kicad_sch` file structure:
 ### Schematic-Documentation Sync
 
 When updating schematic in KiCad:
-1. Update `doc/src/content/docs/overview/circuit-diagrams.mdx` with new connections
-2. Update `doc/src/content/docs/overview/bom.md` if components change
+1. Update `doc/src/content/docs/design/circuit-diagrams.mdx` with new connections
+2. Regenerate `doc/src/content/docs/design/bom.md` with `scripts/components.py --write` if components change
 3. Commit both files together with descriptive message
 
 ### KiCad Schematic Tweak Skill

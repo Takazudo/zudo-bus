@@ -1,13 +1,14 @@
 ---
-title: Power budget
-sidebar_position: 8
+title: 'Power budget'
+description: 'Calculated voltage loss and copper heating for each supply and each feed end.'
+sidebar_position: 1
 ---
 
 **r7 meets the PD15 and PD20 bus allocation in the model from either end.** The source and harness can still leave too little voltage at a module. PD20 remains a screen. No board measurements, supplier approvals or fault qualifications have been recorded.
 
 ## Claimed modes and acceptance criteria
 
-Use one regulated supply with per-rail overcurrent protection. The targets in [issue #4](https://github.com/Takazudo/zudo-bus/issues/4) apply to the whole supply, including other loads. Wire J6.1 GND to P1.1, J6.2 −12 V to P1.2, J7.1 +5 V to P2.1 and J7.2 +12 V to P2.2 at the left end. P7 and P8 at the right end have the same pins and are the alternative. Feed one end only. Check the wires with a meter first: the protection does not stop [every wiring mistake](https://zudo-bus.zudolab.dev/docs/overview/circuit-diagrams/).
+Use one regulated supply with per-rail overcurrent protection. The targets in [issue #4](https://github.com/Takazudo/zudo-bus/issues/4) apply to the whole supply, including other loads. Wire J6.1 GND to P1.1, J6.2 −12 V to P1.2, J7.1 +5 V to P2.1 and J7.2 +12 V to P2.2 at the left end. P7 and P8 at the right end have the same pins and are the alternative. Feed one end only. Check the wires with a meter first: the protection does not stop [every wiring mistake](https://zudo-bus.zudolab.dev/docs/design/circuit-diagrams/).
 
 | Mode | Source                                   | +12 V | −12 V |  +5 V |
 | ---- | ---------------------------------------- | ----: | ----: | ----: |

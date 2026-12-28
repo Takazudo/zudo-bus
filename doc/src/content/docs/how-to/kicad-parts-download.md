@@ -1,5 +1,7 @@
 ---
-title: 'Download KiCad Footprints and Symbols'
+title: 'Download KiCad footprints and symbols'
+description: 'Get a starting symbol, footprint and 3D model from an LCSC part number.'
+sidebar_position: 2
 ---
 
 Use [easyeda2kicad.py](https://github.com/uPesy/easyeda2kicad.py) to fetch a starting symbol, footprint and 3D model from an LCSC part number. **Check every download against the manufacturer drawing.** The land pattern and the pin map can both be wrong.
@@ -13,7 +15,7 @@ pip install easyeda2kicad
 easyeda2kicad --lcsc_id C16072 --symbol --footprint --3d
 ```
 
-LCSC numbers for the fitted parts are in the [Bill of Materials](/docs/overview/bom/). The files arrive in your KiCad documents folder:
+LCSC numbers for the fitted parts are in the [bill of materials](../design/bom.md). The files arrive in your KiCad documents folder:
 
 ```text
 ~/Documents/Kicad/easyeda2kicad/
@@ -34,4 +36,4 @@ LCSC numbers for the fitted parts are in the [Bill of Materials](/docs/overview/
 - Compare pad size, pitch, drill and courtyard with the drawing.
 - Compare every symbol pin number and name with the datasheet.
 - Check the 3D model's position and rotation.
-- Add the source PDF and the reviewed facts under `components/`. Then follow the [project workflow](/docs/how-to/kicad-workflow/).
+- Add the source PDF and the reviewed facts under `components/`. Then follow the [project workflow](./kicad-workflow.md).

@@ -9,12 +9,14 @@ A bus board for distributing power from USB-PD power supply to Eurorack modular 
 The site uses [zudo-circuit-doc](https://github.com/Takazudo/zudo-circuit-doc)
 and the default [zudo-doc](https://github.com/zudolab/zudo-doc) theme.
 
-- [Project index](https://zudo-bus.zudolab.dev/docs/overview/)
+- [What zudo-bus is](https://zudo-bus.zudolab.dev/docs/overview/introduction/)
+- [Order, print and wire](https://zudo-bus.zudolab.dev/docs/build/)
 - [Component evidence](https://zudo-bus.zudolab.dev/docs/components/)
 - [Interactive 3D assembly](https://zudo-bus.zudolab.dev/docs/assembly/)
 
 Run `pnpm install --frozen-lockfile --strict-peer-dependencies` and `pnpm dev`
-from the repository root to edit the site locally.
+from the repository root to edit the site locally. Read
+[`doc/AUTHORING.md`](doc/AUTHORING.md) before adding or moving a page.
 
 ## Project Overview
 

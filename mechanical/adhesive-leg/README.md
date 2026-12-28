@@ -1,6 +1,6 @@
 # Printed leg for the back-up mounted board
 
-One leg per screw hole, twelve per board. The board hangs component side down, 18 mm above the case floor. Print settings, screws and mounting steps are on the [mounting legs](https://zudo-bus.zudolab.dev/docs/overview/mounting-legs/) page. **This leg has not been printed for zudo-bus or fitted to a board.** The owner has print-tested its screw bore on another part.
+One leg per screw hole, twelve per board. The board hangs component side down, 18 mm above the case floor. Print settings, screws and mounting steps are on the [mounting legs](https://zudo-bus.zudolab.dev/docs/build/mounting-legs/) page. **This leg has not been printed for zudo-bus or fitted to a board.** The owner has print-tested its screw bore on another part.
 
 The geometry is the leg of [zudo-pd at commit ea94388](https://github.com/Takazudo/zudo-pd/tree/ea94388/3dp-files/adhesive-leg), unchanged. zudo-bus adds the twelve-leg plate and a smaller geometry check. `reference-bore.json` is a byte copy.
 

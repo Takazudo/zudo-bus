@@ -26,16 +26,16 @@ const url = origin + base;
 const sha = (data) => createHash("sha256").update(data).digest("hex");
 const routes = {
   landing: ["", "zudo-bus"],
-  project: ["docs/overview/", "zudo-bus"],
+  project: ["docs/overview/introduction/", "untested prototype"],
   assembly: ["docs/assembly/", "Interactive 3D assembly"],
   catalog: ["docs/components/catalog/", "C4749189"],
   connector: ["docs/components/records/c4749189/", "DW254P-2X8-L0"],
   q3: ["docs/components/records/c347462/", "AO4409"],
-  ordering: ["docs/overview/ordering/", "70 µm"],
-  budget: ["docs/overview/power-budget/", "PD15"],
-  bench: ["docs/overview/bench-acceptance/", "PD15"],
+  ordering: ["docs/build/ordering/", "70 µm"],
+  budget: ["docs/verification/power-budget/", "PD15"],
+  bench: ["docs/verification/bench-acceptance/", "PD15"],
   earlier: ["docs/overview/earlier-revisions/", "Use r7 for any new order"],
-  casefit: ["docs/overview/case-fit/", "226.4"],
+  casefit: ["docs/verification/case-fit/", "226.4"],
 };
 let browser;
 try {
@@ -173,6 +173,33 @@ try {
     await result.click();
     await page.waitForURL(/\/records\/c4749189/);
     await page.goto(url);
+  }
+  for (const width of [1440, 375]) {
+    await page.setViewportSize({ width, height: 812 });
+    for (const section of [
+      "overview",
+      "build",
+      "design",
+      "how-to",
+      "verification",
+      "components",
+      "assembly",
+    ]) {
+      await page.goto(url + "docs/" + section + "/");
+      if (width === 375)
+        await page
+          .getByRole("button", { name: "Open sidebar", exact: true })
+          .click();
+      const links = page.locator('aside a[href^="/docs/"]:visible');
+      await links.first().waitFor();
+      const paths = await links.evaluateAll((all) =>
+        all.map((a) => a.pathname + "/"),
+      );
+      assert(
+        paths.every((path) => path.startsWith("/docs/" + section + "/")),
+        width + " " + section + " sidebar shows " + paths,
+      );
+    }
   }
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(url + routes.ordering[0]);

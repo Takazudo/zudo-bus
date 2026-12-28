@@ -1,16 +1,17 @@
 ---
 title: 'Order the boards'
 description: 'Every JLCPCB option for an r7 prototype order, on one page.'
+sidebar_position: 1
 ---
 
 **r7 is ready for a prototype order at JLCPCB.** Follow this page from top to bottom. No r7 order has been placed and no board has been tested.
 
-[![Assembled r7 board with twelve shrouded headers and screw terminals at both ends](/assets/bus-preview/assembled.png)](/docs/assembly/)
+[![Assembled r7 board with twelve shrouded headers and screw terminals at both ends](/assets/bus-preview/assembled.png)](../assembly/index.mdx)
 
 ## 1. Download three files
 
-| Upload             | File                                                               |
-| ------------------ | ------------------------------------------------------------------ |
+| Upload             | File                                                                |
+| ------------------ | ------------------------------------------------------------------- |
 | PCB fabrication    | [Gerber and drill ZIP](/orders/2026-12-25-r7b/zudo-bus-gerbers.zip) |
 | Assembly parts     | [BOM CSV](/orders/2026-12-25-r7b/bom.csv)                           |
 | Assembly positions | [CPL CSV](/orders/2026-12-25-r7b/cpl.csv)                           |
@@ -93,12 +94,12 @@ An independent parser drew these from the fabrication ZIP. It draws the LED wind
 1. Break off the two edge rails if they are attached. Support the board along the cut.
 1. Inspect the header housings for heat damage. JLCPCB's wave soldering usually runs at 240–260 °C, and the header drawing allows 220 °C for 4 seconds.
 1. Compare Q1–Q3, D9 and the LEDs with the table above.
-1. **Check the supply wires with a meter before connecting modules.** The board does not stop [+5 V and +12 V swapped, or GND swapped with any other wire](/docs/overview/circuit-diagrams/).
-1. Follow [bench acceptance](/docs/overview/bench-acceptance/) with a current-limited supply.
-1. Mount the board component side down on the twelve [printed legs](/docs/overview/mounting-legs/). They are not part of this order.
+1. **Check the supply wires with a meter before connecting modules.** The board does not stop [+5 V and +12 V swapped, or GND swapped with any other wire](../design/circuit-diagrams.mdx).
+1. Follow [bench acceptance](../verification/bench-acceptance.md) with a current-limited supply.
+1. Mount the board component side down on the twelve [printed legs](./mounting-legs.md). They are not part of this order.
 
-Use one PD15 supply at one end. PD20 and chained boards are [calculations only](/docs/overview/power-budget/).
+Use one PD15 supply at one end. PD20 and chained boards are [calculations only](../verification/power-budget.md).
 
 ## Do not order an earlier package
 
-r3, r4 and r5 place Q1–Q3 a quarter turn wrong. r6 has the correct angles but is the older, longer board. See [earlier revisions](/docs/overview/earlier-revisions/).
+r3, r4 and r5 place Q1–Q3 a quarter turn wrong. r6 has the correct angles but is the older, longer board. See [earlier revisions](../overview/earlier-revisions.md).

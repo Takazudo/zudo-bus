@@ -38,7 +38,7 @@ python -m venv .venv && .venv/bin/pip install -r manufacturing/requirements.txt
 .venv/bin/python scripts/test-jlcpcb.py manufacturing/jlcpcb/NEW-RELEASE
 ```
 
-The exporter refuses to overwrite an existing folder. Independent verification checks source/snapshot hashes, fitted identities, coordinates, rotations, pad nets, exclusions, population, ERC/DRC, ZIP contents, Gerber parsing, the board outline and, for r2–r4, the edge slots and cover mesh. The exporter also runs the silkscreen check and the [case-fit screen](https://zudo-bus.zudolab.dev/docs/overview/case-fit/). Verification renders the actual Gerbers before creating the handoff ZIP and SHA256SUMS. ZIP members carry a fixed timestamp so repackaging is byte-reproducible. Review both rendered sides before ordering. Current configured DRC checks do not establish full vendor DFM acceptance.
+The exporter refuses to overwrite an existing folder. Independent verification checks source/snapshot hashes, fitted identities, coordinates, rotations, pad nets, exclusions, population, ERC/DRC, ZIP contents, Gerber parsing, the board outline and, for r2–r4, the edge slots and cover mesh. The exporter also runs the silkscreen check and the [case-fit screen](https://zudo-bus.zudolab.dev/docs/verification/case-fit/). Verification renders the actual Gerbers before creating the handoff ZIP and SHA256SUMS. ZIP members carry a fixed timestamp so repackaging is byte-reproducible. Review both rendered sides before ordering. Current configured DRC checks do not establish full vendor DFM acceptance.
 
 ## Archived packages stay immutable
 

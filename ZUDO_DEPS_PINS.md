@@ -1,6 +1,6 @@
 # zudo-bus documentation dependency pins
 
-Reviewed 2026-12-11. Node 24 and pnpm 11.5.2 use one root `pnpm-lock.yaml`.
+Reviewed 2026-12-28. Node 26 LTS (>=26.15.0) and pnpm 11.5.2 use one root `pnpm-lock.yaml`.
 The retired Docusaurus workspace and nested formatter had no registry pins
 under the first-party scope. The old formatter lock and documentation-only
 lock were retired with their manifests. The new workspace uses Prettier in
@@ -10,10 +10,10 @@ both packages, including the KiCad BOM formatter.
 
 | Repository and channel | Immutable commit | Upstream paths | Local paths and differences |
 | --- | --- | --- | --- |
-| Takazudo/zudo-circuit-doc stable create-zudo-circuit-doc 0.2.4 | 42e01403f69c5552bd71707a7635edbfc495b4ae | packages/create-zudo-circuit-doc/templates/default | Root and doc manifests, pnpm-workspace.yaml, circuit.config.ts, circuit/, doc/pages, doc/scripts/check-links.js, doc/src/styles, doc/src/chrome-bindings.tsx, doc/public favicons, doc/tsconfig.json, doc/zfb.config.ts. Sumi, manual generated input, no raw skills, Netlify subpath, fitted pad links. |
-| Takazudo/zudo-circuit-doc stable ^0.5.0 | d687680aa31b9be7a9cb7e99e1a9265e24fe13de | packages/circuit-doc | Both manifests and root lock. Asynchronous route, MDX extras and runtime-owned projection. |
-| Takazudo/zudo-front-builder stable 8.3.1 | d1abffada1026b880037a33cb5fe664a67a83558 | packages/zfb, packages/zfb-runtime, crates/zfb-md-wasm/npm | Exact host pins and root lock. Keep compiler, runtime and WASM together. |
-| zudolab/zudo-doc stable 15.x | f7d47ad06eec04f792d45501be843d99f1949d16 | packages/zudo-doc, packages/doc-history-server | Exact 15.0.3 pins and root lock. Sumi and history bindings retained. |
+| Takazudo/zudo-circuit-doc main (scaffold after create-zudo-circuit-doc 0.2.4) | 1a1fa15921cb7e6af1da392a58ef82775b356af1 | packages/create-zudo-circuit-doc/templates/default | Root and doc manifests, pnpm-workspace.yaml, circuit.config.ts, circuit/, doc/pages, doc/scripts/check-links.js, doc/src/styles, doc/src/chrome-bindings.tsx, doc/public favicons, doc/tsconfig.json, doc/zfb.config.ts. Default Graphite theme, manual generated input, `agentResources: false`, `docSources: []`, CAD disabled, Cloudflare root route, fitted pad links. The docs route stub, index route, link checker, global CSS and tsconfig equal the scaffold. |
+| Takazudo/zudo-circuit-doc stable ^0.7.1 | 4cb5b10f52c7e0193257555858471ba8792bb5a7 | packages/circuit-doc | Both manifests and root lock. Asynchronous route, MDX extras and runtime-owned projection. |
+| Takazudo/zudo-front-builder stable 10.2.0 | 7987a0f144005cfa8093beb65595a8c2c8fb489c | packages/zfb, packages/zfb-runtime, crates/zfb-md-wasm/npm | Exact host pins and root lock. Keep compiler, runtime and WASM together. |
+| zudolab/zudo-doc stable 19.3.1 | 6f88e7ef8561109a99a3a8340de627f79868f8ed | packages/zudo-doc, packages/doc-history-server | Exact 19.3.1 pins and root lock. History bindings retained. |
 | Takazudo/zudo-pd main | 01356b8397dfa374002388df7883791248eb1f6c | circuit/publication/matrix.json, doc/.htmlvalidate.json, doc/zfb.config.ts, circuit/scripts/site-navigation-browser-smoke.mjs | Publication matrix, HTML gate, theme settings and scripts/test-site-browser.mjs adapted for one project, production prefix, Netlify and Playwright. |
 | Takazudo/zudo-pd main | 01356b8397dfa374002388df7883791248eb1f6c | project/pd-preview/{kicad_pcb.py,extract.py,shell.html,viewer.js,build.mjs,test_extract.py,test_browser.mjs} | project/bus-preview counterparts. Full single board, contained model conversion and right-edge protective cover. |
 
@@ -33,12 +33,17 @@ both packages, including the KiCad BOM formatter.
 
 ## Compatibility decision
 
-The resolver proposed zudo-doc and history 16.0.1. That family requires
-Node 26.13.1 or newer for zudo-doc. Circuit 0.5.0 requires Node 24 and
-zudo-doc ^15.0.1, so the newest mutually supported pair is 15.0.3.
-The published 15.0.1 to 15.0.3 diff updates the subpath search and history
-plugins, route context and ZFB peer floor. No theme stylesheet changed.
-The history package changed metadata and changelog only. The ZFB 8.1.2
-to 8.3.1 diff updates the native CLI, lockstep peer and WASM binaries,
-with no removed host export found. Stable scaffold pins produced no
-prerelease graduation or stale-tag warnings.
+zudo-circuit-doc 0.7.1 peers on zudo-doc ^19.3.1 and ZFB ^10.2.0 and needs
+Node 26.15.0 or newer, so the site moved to one family: zudo-doc and history
+server 19.3.1, and ZFB, runtime and md-wasm 10.2.0. These were the newest
+published versions on the review date. Skipped families: circuit 0.6 with
+zudo-doc 19.1.1 / ZFB 10.0.1, and zudo-doc 16 to 18.
+
+Two host changes came with it. Runtime 0.7 needs the evidence marker of every
+integration rule, so the `rule-` special case in `EvidenceAnchor` was removed.
+The generated component pages say "Declared fit" and mark manual placements
+as unverified. The doc-host manifest admits `diff` 10 and `@types/node` 26,
+as the scaffold does.
+
+CI installs Node 26.15.1. `workerd` stays unbuilt, because static publishing
+does not start it.

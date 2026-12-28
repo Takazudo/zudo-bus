@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=24 <25"
+    "node": ">=26.15.0"
   },
   "scripts": {
     "dev": "zudo-circuit-doc generate --config ../circuit.config.ts && run-parallel dev:zfb dev:history dev:circuit dev:sources",
@@ -21,20 +21,20 @@
     "check:html": "html-validate \"dist/**/*.html\""
   },
   "dependencies": {
-    "@takazudo/zfb": "8.3.1",
-    "@takazudo/zfb-runtime": "8.3.1",
-    "@takazudo/zfb-md-wasm": "8.3.1",
-    "@takazudo/zudo-doc": "15.0.3",
-    "@takazudo/zudo-doc-history-server": "15.0.3",
-    "@takazudo/zudo-circuit-doc": "^0.5.0",
+    "@takazudo/zfb": "10.2.0",
+    "@takazudo/zfb-runtime": "10.2.0",
+    "@takazudo/zfb-md-wasm": "10.2.0",
+    "@takazudo/zudo-doc": "19.3.1",
+    "@takazudo/zudo-doc-history-server": "19.3.1",
+    "@takazudo/zudo-circuit-doc": "^0.7.1",
     "zod": "^4.3.6",
-    "diff": "^8.0.4 || ^9.0.0",
+    "diff": "^8.0.4 || ^9.0.0 || ^10.0.0",
     "three": "0.185.1",
     "mermaid": "11.15.0"
   },
   "devDependencies": {
     "typescript": "^7.0.2",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.6.12",
     "prettier": "^3.7.4",
     "html-validate": "^10.0.0"
   }

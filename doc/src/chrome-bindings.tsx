@@ -50,8 +50,6 @@ function PinDiagram({ designator, points }: { designator: string; points: Placem
 }
 
 function EvidenceAnchor({ id }: { id: string }) {
-  // ZFB already gives the integration rule's h2 the same fragment ID.
-  if (id.startsWith('rule-')) return null;
   const anchor = circuitDocMdxExtras.EvidenceAnchor({ id });
   if (id === 'integration-index') {
     return (

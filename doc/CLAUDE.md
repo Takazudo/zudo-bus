@@ -25,7 +25,9 @@ Keep raw skills, internal notes and PDF copies out of public assets. Review
 Manufacturer mirrors retain their SHA-256 and reviewed page locators. Their
 claims do not acquire a primary-source PASS from the migration. The pad
 diagrams in `src/chrome-bindings.tsx` show actual fitted pad centers. Use the
-assembly viewer to inspect placement. Neither view validates physical fit.
+assembly page to inspect placement. Neither view validates physical fit.
+That page shows `<ModelStage>` with two generated files in `doc/public/models/`.
+Read `project/bus-preview/README.md` before changing the model or its links.
 
 ## Verify before pushing
 
@@ -33,7 +35,7 @@ Run `pnpm circuit:doctor`, `pnpm circuit:check`, `pnpm check` before generation
 to detect drift, then `pnpm previews:3d:check`, `GEN_DOC_HISTORY=1 pnpm build`
 and `pnpm check:site`. Use a full-history checkout for history builds. Run
 `pnpm test:site:browser` and `pnpm test:bus-preview:browser` with Playwright
-Chromium installed. The site test serves the built tree at the domain root. Use `pnpm dev` for editing.
+Chromium installed. Both serve the built tree at the domain root, so build first. Use `pnpm dev` for editing.
 If the board changes, refresh the silkscreen artwork with KiCad's Python and
 `project/bus-preview/silkscreen.py`. If a board or model changes, regenerate with
 `pnpm previews:3d:generate`, review registration and update the screenshots before accepting the change.

@@ -179,7 +179,7 @@ jobs:
       - name: Build circuit documentation
         uses: ./.github/actions/build-doc
 
-      - name: Exercise standalone site and offline WebGL
+      - name: Exercise the built site and its 3D viewer
         run: |
           pnpm exec playwright install --with-deps chromium
           pnpm test:site:browser

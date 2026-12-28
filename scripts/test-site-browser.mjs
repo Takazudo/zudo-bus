@@ -8,12 +8,11 @@ import {
   readdirSync,
   writeFileSync,
 } from "node:fs";
-import { createServer } from "node:http";
-import { extname, resolve, sep } from "node:path";
+import { resolve } from "node:path";
 import { chromium } from "playwright";
+import { serveDist } from "./serve-dist.mjs";
 
 const base = "/";
-const dist = resolve("doc/dist");
 const out = process.env.BUS_UI_OUTPUT || "/tmp/bus-ui";
 mkdirSync(out, { recursive: true });
 const report = {
@@ -22,42 +21,7 @@ const report = {
   downloads: {},
   errors: [],
 };
-const mime = {
-  ".html": "text/html",
-  ".css": "text/css",
-  ".js": "text/javascript",
-  ".mjs": "text/javascript",
-  ".json": "application/json",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".woff2": "font/woff2",
-  ".wasm": "application/wasm",
-  ".webp": "image/webp",
-  ".jpg": "image/jpeg",
-};
-const server = createServer((req, res) => {
-  try {
-    const path = decodeURIComponent(
-      new URL(req.url, "http://localhost").pathname,
-    );
-    assert(path.startsWith(base));
-    const file = resolve(
-      dist,
-      path.slice(base.length),
-      extname(path) ? "" : "index.html",
-    );
-    assert(file.startsWith(dist + sep));
-    const data = readFileSync(file);
-    res.writeHead(200, {
-      "Content-Type": mime[extname(file)] || "application/octet-stream",
-    });
-    res.end(data);
-  } catch {
-    res.writeHead(404).end();
-  }
-});
-await new Promise((done) => server.listen(0, "127.0.0.1", done));
-const origin = "http://127.0.0.1:" + server.address().port;
+const { origin, close } = await serveDist();
 const url = origin + base;
 const sha = (data) => createHash("sha256").update(data).digest("hex");
 const routes = {
@@ -107,9 +71,9 @@ try {
       (await page.locator("body").innerText()).includes(expected),
       id + " missing " + expected,
     );
-    if (["assembly", "project", "ordering"].includes(id)) {
+    if (["project", "ordering"].includes(id)) {
       await page
-        .locator('a[href$="/assets/bus-preview/bus-3d.html"]:visible')
+        .locator('main a[href$="/docs/assembly/"]:visible')
         .first()
         .waitFor();
       await page
@@ -221,27 +185,15 @@ try {
   assert(Array.isArray((await revisions.json()).entries));
   await page.getByRole("button", { name: "Close history panel" }).click();
   await page.goto(url + routes.q3[0]);
-  const part = page.locator('a[href$="bus-3d.html?ref=Q3"]').first();
+  const part = page.locator('a[href*="stage-assembly=selected:Q3;"]').first();
   assert.equal(
     await page.locator('svg[aria-label^="Q3 pad centers"] circle').count(),
     8,
   );
   await part.click();
-  await page.waitForFunction(
-    () => document.querySelector("#part-ref")?.textContent === "Q3",
-    null,
-    { timeout: 30000 },
-  );
-  for (const height of [501, 500]) {
-    await page.setViewportSize({ width: 900, height });
-    const bounds = await page.locator("#viewport").boundingBox();
-    assert(bounds?.height > 100 && bounds?.width > 100);
-    assert.equal(
-      await page.locator(".subtitle").first().isVisible(),
-      height > 500,
-    );
-    await page.screenshot({ path: out + "/viewer-900-" + height + ".png" });
-  }
+  await page
+    .locator(".zcd-stage__inspector", { hasText: "AO4409" })
+    .waitFor({ timeout: 30000 });
   await page.goBack();
   await page.waitForURL(/records\/c347462/);
   const orders = readdirSync("doc/public/orders", {
@@ -254,7 +206,8 @@ try {
     );
   for (const path of [
     ...orders,
-    "assets/bus-preview/bus-3d.html",
+    "models/zudo-bus.glb",
+    "models/zudo-bus.stage.json",
   ]) {
     const r = await page.request.get(url + path);
     assert(r.ok(), path);
@@ -280,5 +233,5 @@ try {
 } finally {
   writeFileSync(out + "/report.json", JSON.stringify(report, null, 2));
   await browser?.close();
-  server.close();
+  close();
 }

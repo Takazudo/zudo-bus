@@ -2,7 +2,7 @@
 import json
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 DIST = Path("doc/dist")
 PUBLIC = Path("doc/public")
@@ -12,7 +12,7 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.path = path
-        self.refs = set()
+        self.refs = []
         self.ids = []
         self.feed(path.read_text())
         self.close()
@@ -21,6 +21,15 @@ class Page(HTMLParser):
         for fragment in fragments:
             if self.ids.count(fragment) != 1:
                 raise ValueError(f"{self.path}: expected exactly one #{fragment}")
+
+    def part_link(self, url):
+        """The part that a link into the 3D viewer selects."""
+        state, = parse_qs(url.query, strict_parsing=True)["stage-assembly"]
+        entries = dict(entry.split(":") for entry in state.split(";"))
+        camera = [float(value) for value in entries["camera"].split(",")]
+        if url.fragment != "assembly" or set(entries) != {"selected", "camera"} or len(camera) != 6:
+            raise ValueError(f"{self.path}: unexpected viewer link {url.geturl()}")
+        return entries["selected"]
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
@@ -36,8 +45,8 @@ class Page(HTMLParser):
             target = DIST / unquote(url.path.lstrip("/"))
             if not target.is_file() and not (target / "index.html").is_file():
                 raise ValueError(f"{self.path}: missing {value}")
-            if url.path.endswith("/bus-preview/bus-3d.html") and url.query.startswith("ref="):
-                self.refs.add(url.query[4:])
+            if url.path == "/docs/assembly/" and url.query:
+                self.refs.append(self.part_link(url))
 
 
 def main():
@@ -45,7 +54,7 @@ def main():
         if path.is_file() and (DIST / path.relative_to(PUBLIC)).read_bytes() != path.read_bytes():
             raise ValueError(f"Changed public bytes: {path}")
     placements = json.loads(Path("components/placements.json").read_text())
-    found = 0
+    found = []
     for path in DIST.rglob("index.html"):
         page = Page(path)
         code = path.parent.name.upper()
@@ -56,12 +65,14 @@ def main():
         if code in placements:
             page.require_fragments("verified-component-facts", "decisions-for-this-board",
                                    "open-checks--hardware-untested", "fitted-pin-map")
-            expected = {item["reference"] for item in placements[code]}
-            if page.refs != expected:
+            expected = sorted(item["reference"] for item in placements[code])
+            if sorted(page.refs) != expected:
                 raise ValueError(f"{path}: expected viewer references {expected}, got {page.refs}")
-            found += len(expected)
-    if found != 59:
-        raise ValueError(f"Expected all 59 fitted placements, found {found}")
+            found += expected
+    if len(found) != 59:
+        raise ValueError(f"Expected all 59 fitted placements, found {len(found)}")
+    if set(json.loads((DIST / "models/zudo-bus.stage.json").read_text())["parts"]) != set(found):
+        raise ValueError("The 3D model and the component records name different parts")
     print("All fitted viewer links, site paths and public file bytes verified.")
 
 

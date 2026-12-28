@@ -29,7 +29,7 @@ Open `zudo-bus.kicad_pro` at the repository root. Relative library paths depend 
 
 1. Edit `components/review-notes.json` for changed parts.
 2. Run `scripts/components.py --write` with KiCad's Python, then `pnpm circuit:generate`. Never edit the generated pages by hand.
-3. Run `pnpm previews:3d:generate`. Refresh the pictures with `pnpm test:bus-preview:browser --capture`.
+3. Run `pnpm previews:3d:generate`. Then run `pnpm build`, and refresh the pictures with `pnpm test:bus-preview:browser --capture`.
 4. Update the [circuit diagrams](/docs/overview/circuit-diagrams/) and other affected pages. Commit them with the design change.
 
 ## Check and export

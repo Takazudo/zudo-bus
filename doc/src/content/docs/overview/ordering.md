@@ -5,7 +5,7 @@ description: 'Every JLCPCB option for an r7 prototype order, on one page.'
 
 **r7 is ready for a prototype order at JLCPCB.** Follow this page from top to bottom. No r7 order has been placed and no board has been tested.
 
-[![Assembled r7 board with twelve shrouded headers and screw terminals at both ends](/assets/bus-preview/assembled.png)](/assets/bus-preview/bus-3d.html)
+[![Assembled r7 board with twelve shrouded headers and screw terminals at both ends](/assets/bus-preview/assembled.png)](/docs/assembly/)
 
 ## 1. Download three files
 

@@ -1,9 +1,34 @@
 import { defineChromeBindings } from '@takazudo/zudo-doc/chrome-bindings';
 import { circuitDocMdxExtras } from '@takazudo/zudo-circuit-doc/mdx-extras';
+import { encodeState, initialState, type StageDefinition } from '@takazudo/zudo-model-stage';
 import pins from '../../.circuit-cache/pads.json';
 
-const viewer = '/assets/bus-preview/bus-3d.html';
+const viewer = '/docs/assembly/';
+// encodeState leaves out defaults, and the board's own definition changes none of them.
+const stage: StageDefinition = { version: 1, title: 'zudo-bus', sources: [{ id: 'bus' }] };
 type Placement = { ref: string; points: [string, number, number][] };
+
+/** Opens the assembly with this part selected, and in view above or beside its card. */
+function partLink(ref: string, points: Placement['points']) {
+  const xs = points.map(([, x]) => x);
+  const ys = points.map(([, , y]) => y);
+  const [left, right, top, bottom] = [
+    Math.min(...xs),
+    Math.max(...xs),
+    Math.min(...ys),
+    Math.max(...ys),
+  ];
+  const height = 28 + 2 * Math.max(right - left, bottom - top);
+  const state = encodeState({ ...initialState(stage), selected: ref }, stage, {
+    // On a phone the card covers the lower 60% of the view, so aim below the part. The camera
+    // stands plumb over it, because a taller neighbor would hide it from any other side.
+    target: [(left + right) / 2, -(top + bottom) / 2 - height * 0.3, 0],
+    azimuth: 0,
+    elevation: 0.15,
+    height,
+  });
+  return `${viewer}?stage-assembly=${state}#assembly`;
+}
 
 function PinDiagram({ designator, points }: { designator: string; points: Placement['points'] }) {
   const xs = points.map(([, x]) => x);
@@ -43,7 +68,7 @@ function PinDiagram({ designator, points }: { designator: string; points: Placem
       </svg>
       <figcaption>
         Pad centers in board orientation, viewed from above. Symbols omit land dimensions.{' '}
-        <a href={viewer + '?ref=' + designator}>Find {designator} in the assembly</a>
+        <a href={partLink(designator, points)}>Find {designator} in the assembly</a>
       </figcaption>
     </figure>
   );

@@ -9,7 +9,7 @@ served at the domain root with Workers Static Assets.
 
 ## Keep records reproducible
 
-Run commands at the repository root with Node 24.22.1, pnpm 11.5.2, Python 3.12+
+Run commands at the repository root with Node 26.15.1, pnpm 11.5.2, Python 3.12+
 and KiCad 10. Start with `pnpm install --frozen-lockfile --strict-peer-dependencies`.
 Use KiCad's Python for `scripts/components.py --write` after reviewing parts,
 then run `pnpm circuit:generate`. Commit generated pages under

@@ -18,7 +18,7 @@ sudo apt-get install -y --no-install-recommends kicad kicad-footprints kicad-sym
 scripts/setup-kicad-libraries.sh
 ```
 
-The exporter first runs `scripts/components.py --check`, which formats generated pages with the documentation's locked Prettier, so also run `pnpm install --frozen-lockfile` at the root (Node 24, pnpm 11.5.2).
+The exporter first runs `scripts/components.py --check`, which formats generated pages with the documentation's locked Prettier, so also run `pnpm install --frozen-lockfile` at the root (Node 26, pnpm 11.5.2).
 
 On macOS use the KiCad app's Python (`/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/3.9/bin/python3`) instead of `/usr/bin/python3`. Export with a Python that can import `pcbnew`:
 

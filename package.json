@@ -5,7 +5,7 @@
   "type": "module",
   "packageManager": "pnpm@11.5.2",
   "engines": {
-    "node": ">=24 <25"
+    "node": ">=26.15.0"
   },
   "scripts": {
     "dev": "python3 circuit/scripts/evidence.py && pnpm --dir doc dev",
@@ -21,9 +21,9 @@
     "test:site:browser": "node scripts/test-site-browser.mjs"
   },
   "devDependencies": {
-    "@takazudo/zfb": "8.3.1",
-    "@takazudo/zudo-circuit-doc": "^0.5.0",
-    "@takazudo/zudo-doc": "15.0.3",
+    "@takazudo/zfb": "10.2.0",
+    "@takazudo/zudo-circuit-doc": "^0.7.1",
+    "@takazudo/zudo-doc": "19.3.1",
     "cf": "1.1.0",
     "esbuild": "^0.28.0",
     "playwright": "^1.58.0",

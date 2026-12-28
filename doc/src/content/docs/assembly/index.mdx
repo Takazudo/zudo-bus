@@ -1,14 +1,18 @@
 ---
 title: Interactive 3D assembly
-description: Inspect the zudo-bus r7 PCB and components.
+description: Turn the zudo-bus r7 board around, take it apart, and find each component.
+wide: true
+hide_toc: true
 ---
 
-[Open the interactive 3D viewer](/assets/bus-preview/bus-3d.html)
+<ModelStage src="/models/zudo-bus.stage.json" id="assembly" title="zudo-bus r7" height="44rem" />
 
-[![Assembled zudo-bus r7, with twelve shrouded outputs and screw terminals at both ends](/assets/bus-preview/assembled.png)](/assets/bus-preview/bus-3d.html)
+Drag to rotate the board. Choose a scene above the view, or open **Layers** to search for a part. Select a part to see its value and a link to its component record.
 
-The viewer opens with the component side up. The mounted board hangs the other way round, on [printed legs](/docs/overview/mounting-legs/) that the model does not show. Rotate and zoom to inspect either face of the PCB. Use the reference selector to locate a component, and the exploded view to separate the parts. The viewer is self-contained and can also be saved for offline use.
+**Assembled** shows the component side. The mounted board hangs the other way round, on [printed legs](/docs/overview/mounting-legs/) that the model does not show. **Mounted face** is the side you then read.
 
-![Exploded zudo-bus r7 assembly](/assets/bus-preview/exploded.png)
+The model shows placement, not verified fit. Parts and copper use illustrative colors, and the exploded distances have no meaning. See the [mechanical design](/docs/overview/mechanical-design/), [case fit](/docs/overview/case-fit/) and [prototype checks](/docs/overview/bench-acceptance/) before building.
 
-The model shows placement, not verified fit. See the [mechanical design](/docs/overview/mechanical-design/), [case fit](/docs/overview/case-fit/) and [prototype checks](/docs/overview/bench-acceptance/) before building.
+## Model sources
+
+The board, copper and silkscreen come from the KiCad design. Most package models are illustrative and belong to this project. The SOIC-8, SOD-123 and SOD-323 meshes are made from the [KiCad 10.0.0 library](https://gitlab.com/kicad/libraries/kicad-packages3D/-/tree/10.0.0), © KiCad, under [CC BY-SA 4.0 with a design exception](https://gitlab.com/kicad/libraries/kicad-packages3D/-/blob/10.0.0/LICENSE.md).

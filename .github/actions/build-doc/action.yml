@@ -1,5 +1,5 @@
 name: Build circuit documentation
-description: Verify the manual evidence projection, site and self-contained assembly
+description: Verify the manual evidence projection, site and 3D model
 runs:
   using: composite
   steps:

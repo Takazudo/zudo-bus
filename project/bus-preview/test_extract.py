@@ -30,11 +30,12 @@ class Preview(unittest.TestCase):
         self.assertEqual(len(self.data['cutouts']), 3)
         self.assertEqual([l['layer'] for l in self.data['copper']], ['F.Cu', 'B.Cu'])
         for layer in self.data['copper']:
-            for primitive in ['path', 'circle']:
-                self.assertIn('<'+primitive, layer['svg'])
+            self.assertEqual(len(layer['vias']), self.data['counts']['via'])
+            self.assertGreaterEqual(len(layer['pads']), sum(pad.kind == 'thru_hole' for fp in self.board.footprints
+                                                            for pad in fp.pads))
         self.assertGreater(self.data['counts']['filled_polygon'], 0)
-        self.assertGreaterEqual(sum(l['svg'].count('<polygon') for l in self.data['copper']),
-                                self.data['counts']['filled_polygon'])
+        self.assertEqual(sum(len(l['polygons']) for l in self.data['copper']), self.data['counts']['filled_polygon'])
+        self.assertEqual(sum(len(l['lines']) for l in self.data['copper']), self.data['counts']['segment'])
 
     def test_silkscreen(self):
         cache = json.loads((HERE / 'stock/silkscreen.json').read_text())

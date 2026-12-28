@@ -1,0 +1,1708 @@
+{
+  "version": 1,
+  "title": "zudo-bus r7",
+  "sources": [
+    {
+      "id": "bus",
+      "url": "zudo-bus.glb"
+    }
+  ],
+  "partPattern": "^([^~]+)",
+  "layers": [
+    {
+      "id": "components",
+      "label": "Components",
+      "match": "components",
+      "explode": [
+        0,
+        0,
+        30
+      ]
+    },
+    {
+      "id": "front-silkscreen",
+      "label": "Front silkscreen",
+      "match": "front-silkscreen",
+      "explode": [
+        0,
+        0,
+        12
+      ]
+    },
+    {
+      "id": "front-copper",
+      "label": "Front copper",
+      "match": "front-copper",
+      "explode": [
+        0,
+        0,
+        6
+      ]
+    },
+    {
+      "id": "board",
+      "label": "Board",
+      "match": "board",
+      "explode": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "back-copper",
+      "label": "Back copper",
+      "match": "back-copper",
+      "explode": [
+        0,
+        0,
+        -6
+      ]
+    },
+    {
+      "id": "back-silkscreen",
+      "label": "Back silkscreen",
+      "match": "back-silkscreen",
+      "explode": [
+        0,
+        0,
+        -12
+      ]
+    }
+  ],
+  "parts": {
+    "C1": {
+      "label": "CL21A106KAYNNNE",
+      "facts": [
+        [
+          "Value",
+          "10uF"
+        ],
+        [
+          "Maker",
+          "Samsung Electro Mechanics"
+        ],
+        [
+          "LCSC",
+          "C15850"
+        ],
+        [
+          "PCB position",
+          "17.55, 24.2 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c15850/",
+      "linkLabel": "Component record"
+    },
+    "C101": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "42.62, 26.9 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C102": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "72.62, 26.9 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C103": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "102.62, 26.9 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C104": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "132.62, 26.9 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C105": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "162.62, 26.9 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C106": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "192.62, 26.9 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C107": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "27.38, 15.1 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C108": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "57.379999, 15.1 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C109": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "87.38, 15.1 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C110": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "117.38, 15.1 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C111": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "147.38, 15.1 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C112": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "177.38, 15.1 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C201": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "35, 26.9 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C202": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "65, 26.9 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C203": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "95, 26.9 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C204": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "125, 26.9 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C205": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "155, 26.9 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C206": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "185, 26.9 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C207": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "35, 15.1 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C208": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "65, 15.1 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C209": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "95, 15.1 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C210": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "125, 15.1 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C211": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "155, 15.1 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C212": {
+      "label": "CC0603KRX7R9BB104",
+      "facts": [
+        [
+          "Value",
+          "0.1uF"
+        ],
+        [
+          "Maker",
+          "YAGEO"
+        ],
+        [
+          "LCSC",
+          "C14663"
+        ],
+        [
+          "PCB position",
+          "185, 15.1 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c14663/",
+      "linkLabel": "Component record"
+    },
+    "C3": {
+      "label": "CL21A106KAYNNNE",
+      "facts": [
+        [
+          "Value",
+          "10uF"
+        ],
+        [
+          "Maker",
+          "Samsung Electro Mechanics"
+        ],
+        [
+          "LCSC",
+          "C15850"
+        ],
+        [
+          "PCB position",
+          "23.06, 11.1 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c15850/",
+      "linkLabel": "Component record"
+    },
+    "C4": {
+      "label": "CL21A106KAYNNNE",
+      "facts": [
+        [
+          "Value",
+          "10uF"
+        ],
+        [
+          "Maker",
+          "Samsung Electro Mechanics"
+        ],
+        [
+          "LCSC",
+          "C15850"
+        ],
+        [
+          "PCB position",
+          "22.65, 30 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c15850/",
+      "linkLabel": "Component record"
+    },
+    "D1": {
+      "label": "SMF12CA",
+      "facts": [
+        [
+          "Value",
+          "SMF12CA_C353317"
+        ],
+        [
+          "Maker",
+          "Shandong Jingdao Microelectronics"
+        ],
+        [
+          "LCSC",
+          "C353317"
+        ],
+        [
+          "PCB position",
+          "12.3, 22.15 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c353317/",
+      "linkLabel": "Component record"
+    },
+    "D3": {
+      "label": "SMF12CA",
+      "facts": [
+        [
+          "Value",
+          "SMF12CA_C353317"
+        ],
+        [
+          "Maker",
+          "Shandong Jingdao Microelectronics"
+        ],
+        [
+          "LCSC",
+          "C353317"
+        ],
+        [
+          "PCB position",
+          "20.8, 11.9 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c353317/",
+      "linkLabel": "Component record"
+    },
+    "D5": {
+      "label": "SMF5.0CA",
+      "facts": [
+        [
+          "Value",
+          "SMF5.0CA_C908214"
+        ],
+        [
+          "Maker",
+          "FUXINSEMI"
+        ],
+        [
+          "LCSC",
+          "C908214"
+        ],
+        [
+          "PCB position",
+          "21.7, 27.2 mm"
+        ],
+        [
+          "Model",
+          "Generic KiCad package"
+        ]
+      ],
+      "href": "/docs/components/records/c908214/",
+      "linkLabel": "Component record"
+    },
+    "D9": {
+      "label": "BZT52C15S-7-F",
+      "facts": [
+        [
+          "Value",
+          "BZT52C15S-7-F"
+        ],
+        [
+          "Maker",
+          "Diodes Incorporated"
+        ],
+        [
+          "LCSC",
+          "C260889"
+        ],
+        [
+          "PCB position",
+          "18.7, 15.4 mm"
+        ],
+        [
+          "Model",
+          "Generic KiCad package"
+        ]
+      ],
+      "href": "/docs/components/records/c260889/",
+      "linkLabel": "Component record"
+    },
+    "J101": {
+      "label": "DW254P-2X8-L0",
+      "facts": [
+        [
+          "Value",
+          "DW254P-2X8-L0"
+        ],
+        [
+          "Maker",
+          "DEALON"
+        ],
+        [
+          "LCSC",
+          "C4749189"
+        ],
+        [
+          "PCB position",
+          "35, 30.21 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c4749189/",
+      "linkLabel": "Component record"
+    },
+    "J102": {
+      "label": "DW254P-2X8-L0",
+      "facts": [
+        [
+          "Value",
+          "DW254P-2X8-L0"
+        ],
+        [
+          "Maker",
+          "DEALON"
+        ],
+        [
+          "LCSC",
+          "C4749189"
+        ],
+        [
+          "PCB position",
+          "65, 30.21 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c4749189/",
+      "linkLabel": "Component record"
+    },
+    "J103": {
+      "label": "DW254P-2X8-L0",
+      "facts": [
+        [
+          "Value",
+          "DW254P-2X8-L0"
+        ],
+        [
+          "Maker",
+          "DEALON"
+        ],
+        [
+          "LCSC",
+          "C4749189"
+        ],
+        [
+          "PCB position",
+          "95, 30.21 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c4749189/",
+      "linkLabel": "Component record"
+    },
+    "J104": {
+      "label": "DW254P-2X8-L0",
+      "facts": [
+        [
+          "Value",
+          "DW254P-2X8-L0"
+        ],
+        [
+          "Maker",
+          "DEALON"
+        ],
+        [
+          "LCSC",
+          "C4749189"
+        ],
+        [
+          "PCB position",
+          "125, 30.21 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c4749189/",
+      "linkLabel": "Component record"
+    },
+    "J105": {
+      "label": "DW254P-2X8-L0",
+      "facts": [
+        [
+          "Value",
+          "DW254P-2X8-L0"
+        ],
+        [
+          "Maker",
+          "DEALON"
+        ],
+        [
+          "LCSC",
+          "C4749189"
+        ],
+        [
+          "PCB position",
+          "155, 30.21 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c4749189/",
+      "linkLabel": "Component record"
+    },
+    "J106": {
+      "label": "DW254P-2X8-L0",
+      "facts": [
+        [
+          "Value",
+          "DW254P-2X8-L0"
+        ],
+        [
+          "Maker",
+          "DEALON"
+        ],
+        [
+          "LCSC",
+          "C4749189"
+        ],
+        [
+          "PCB position",
+          "185, 30.21 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c4749189/",
+      "linkLabel": "Component record"
+    },
+    "J107": {
+      "label": "DW254P-2X8-L0",
+      "facts": [
+        [
+          "Value",
+          "DW254P-2X8-L0"
+        ],
+        [
+          "Maker",
+          "DEALON"
+        ],
+        [
+          "LCSC",
+          "C4749189"
+        ],
+        [
+          "PCB position",
+          "35, 11.79 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c4749189/",
+      "linkLabel": "Component record"
+    },
+    "J108": {
+      "label": "DW254P-2X8-L0",
+      "facts": [
+        [
+          "Value",
+          "DW254P-2X8-L0"
+        ],
+        [
+          "Maker",
+          "DEALON"
+        ],
+        [
+          "LCSC",
+          "C4749189"
+        ],
+        [
+          "PCB position",
+          "65, 11.79 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c4749189/",
+      "linkLabel": "Component record"
+    },
+    "J109": {
+      "label": "DW254P-2X8-L0",
+      "facts": [
+        [
+          "Value",
+          "DW254P-2X8-L0"
+        ],
+        [
+          "Maker",
+          "DEALON"
+        ],
+        [
+          "LCSC",
+          "C4749189"
+        ],
+        [
+          "PCB position",
+          "95, 11.79 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c4749189/",
+      "linkLabel": "Component record"
+    },
+    "J110": {
+      "label": "DW254P-2X8-L0",
+      "facts": [
+        [
+          "Value",
+          "DW254P-2X8-L0"
+        ],
+        [
+          "Maker",
+          "DEALON"
+        ],
+        [
+          "LCSC",
+          "C4749189"
+        ],
+        [
+          "PCB position",
+          "125, 11.79 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c4749189/",
+      "linkLabel": "Component record"
+    },
+    "J111": {
+      "label": "DW254P-2X8-L0",
+      "facts": [
+        [
+          "Value",
+          "DW254P-2X8-L0"
+        ],
+        [
+          "Maker",
+          "DEALON"
+        ],
+        [
+          "LCSC",
+          "C4749189"
+        ],
+        [
+          "PCB position",
+          "155, 11.79 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c4749189/",
+      "linkLabel": "Component record"
+    },
+    "J112": {
+      "label": "DW254P-2X8-L0",
+      "facts": [
+        [
+          "Value",
+          "DW254P-2X8-L0"
+        ],
+        [
+          "Maker",
+          "DEALON"
+        ],
+        [
+          "LCSC",
+          "C4749189"
+        ],
+        [
+          "PCB position",
+          "185, 11.79 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c4749189/",
+      "linkLabel": "Component record"
+    },
+    "LED1": {
+      "label": "LTST-C230KRKT",
+      "facts": [
+        [
+          "Value",
+          "Red"
+        ],
+        [
+          "Maker",
+          "Lite-On"
+        ],
+        [
+          "LCSC",
+          "C125107"
+        ],
+        [
+          "PCB position",
+          "12.81, 1.6 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c125107/",
+      "linkLabel": "Component record"
+    },
+    "LED2": {
+      "label": "LTST-C230KGKT",
+      "facts": [
+        [
+          "Value",
+          "Green"
+        ],
+        [
+          "Maker",
+          "Lite-On"
+        ],
+        [
+          "LCSC",
+          "C125106"
+        ],
+        [
+          "PCB position",
+          "16.129999, 1.6 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c125106/",
+      "linkLabel": "Component record"
+    },
+    "LED3": {
+      "label": "LTST-C230TBKT",
+      "facts": [
+        [
+          "Value",
+          "Blue"
+        ],
+        [
+          "Maker",
+          "Lite-On"
+        ],
+        [
+          "LCSC",
+          "C125109"
+        ],
+        [
+          "PCB position",
+          "19.44, 1.6 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c125109/",
+      "linkLabel": "Component record"
+    },
+    "P1": {
+      "label": "WJ500V-5.08-2P",
+      "facts": [
+        [
+          "Value",
+          "WJ500V-5.08-2P-14-00A"
+        ],
+        [
+          "Maker",
+          "Ningbo Kangnex Elec"
+        ],
+        [
+          "LCSC",
+          "C8465"
+        ],
+        [
+          "PCB position",
+          "6.2, 5.7 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c8465/",
+      "linkLabel": "Component record"
+    },
+    "P2": {
+      "label": "WJ500V-5.08-2P",
+      "facts": [
+        [
+          "Value",
+          "WJ500V-5.08-2P-14-00A"
+        ],
+        [
+          "Maker",
+          "Ningbo Kangnex Elec"
+        ],
+        [
+          "LCSC",
+          "C8465"
+        ],
+        [
+          "PCB position",
+          "6.2, 36.3 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c8465/",
+      "linkLabel": "Component record"
+    },
+    "P7": {
+      "label": "WJ500V-5.08-2P",
+      "facts": [
+        [
+          "Value",
+          "WJ500V-5.08-2P-14-00A"
+        ],
+        [
+          "Maker",
+          "Ningbo Kangnex Elec"
+        ],
+        [
+          "LCSC",
+          "C8465"
+        ],
+        [
+          "PCB position",
+          "205.8, 5.7 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c8465/",
+      "linkLabel": "Component record"
+    },
+    "P8": {
+      "label": "WJ500V-5.08-2P",
+      "facts": [
+        [
+          "Value",
+          "WJ500V-5.08-2P-14-00A"
+        ],
+        [
+          "Maker",
+          "Ningbo Kangnex Elec"
+        ],
+        [
+          "LCSC",
+          "C8465"
+        ],
+        [
+          "PCB position",
+          "205.8, 36.3 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c8465/",
+      "linkLabel": "Component record"
+    },
+    "Q1": {
+      "label": "AO4407A",
+      "facts": [
+        [
+          "Value",
+          "AO4407A"
+        ],
+        [
+          "Maker",
+          "Alpha & Omega Semicondutor"
+        ],
+        [
+          "LCSC",
+          "C16072"
+        ],
+        [
+          "PCB position",
+          "12.35, 27.8 mm"
+        ],
+        [
+          "Model",
+          "Generic KiCad package"
+        ]
+      ],
+      "href": "/docs/components/records/c16072/",
+      "linkLabel": "Component record"
+    },
+    "Q2": {
+      "label": "AO4468",
+      "facts": [
+        [
+          "Value",
+          "AO4468"
+        ],
+        [
+          "Maker",
+          "Alpha & Omega Semicondutor"
+        ],
+        [
+          "LCSC",
+          "C87410"
+        ],
+        [
+          "PCB position",
+          "14.3, 11.5 mm"
+        ],
+        [
+          "Model",
+          "Generic KiCad package"
+        ]
+      ],
+      "href": "/docs/components/records/c87410/",
+      "linkLabel": "Component record"
+    },
+    "Q3": {
+      "label": "AO4409",
+      "facts": [
+        [
+          "Value",
+          "AO4409"
+        ],
+        [
+          "Maker",
+          "UMW(Youtai Semiconductor Co., Ltd.)"
+        ],
+        [
+          "LCSC",
+          "C347462"
+        ],
+        [
+          "PCB position",
+          "17.7, 33.9 mm"
+        ],
+        [
+          "Model",
+          "Generic KiCad package"
+        ]
+      ],
+      "href": "/docs/components/records/c347462/",
+      "linkLabel": "Component record"
+    },
+    "R1": {
+      "label": "0805W8F2201T5E",
+      "facts": [
+        [
+          "Value",
+          "2.2k"
+        ],
+        [
+          "Maker",
+          "UNI-ROYAL(Uniroyal Elec)"
+        ],
+        [
+          "LCSC",
+          "C17520"
+        ],
+        [
+          "PCB position",
+          "11.9, 16.25 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c17520/",
+      "linkLabel": "Component record"
+    },
+    "R2": {
+      "label": "0805W8F2201T5E",
+      "facts": [
+        [
+          "Value",
+          "2.2k"
+        ],
+        [
+          "Maker",
+          "UNI-ROYAL(Uniroyal Elec)"
+        ],
+        [
+          "LCSC",
+          "C17520"
+        ],
+        [
+          "PCB position",
+          "11.9, 18.4 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c17520/",
+      "linkLabel": "Component record"
+    },
+    "R3": {
+      "label": "0805W8F3300T5E",
+      "facts": [
+        [
+          "Value",
+          "330"
+        ],
+        [
+          "Maker",
+          "UNI-ROYAL(Uniroyal Elec)"
+        ],
+        [
+          "LCSC",
+          "C17630"
+        ],
+        [
+          "PCB position",
+          "22.2, 17 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c17630/",
+      "linkLabel": "Component record"
+    },
+    "R4": {
+      "label": "0603WAF1002T5E",
+      "facts": [
+        [
+          "Value",
+          "10k"
+        ],
+        [
+          "Maker",
+          "UNI-ROYAL(Uniroyal Elec)"
+        ],
+        [
+          "LCSC",
+          "C25804"
+        ],
+        [
+          "PCB position",
+          "8.6, 26.7 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c25804/",
+      "linkLabel": "Component record"
+    },
+    "R5": {
+      "label": "0603WAF1002T5E",
+      "facts": [
+        [
+          "Value",
+          "10k"
+        ],
+        [
+          "Maker",
+          "UNI-ROYAL(Uniroyal Elec)"
+        ],
+        [
+          "LCSC",
+          "C25804"
+        ],
+        [
+          "PCB position",
+          "17.9, 11.4 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c25804/",
+      "linkLabel": "Component record"
+    },
+    "R6": {
+      "label": "0603WAF1002T5E",
+      "facts": [
+        [
+          "Value",
+          "10k"
+        ],
+        [
+          "Maker",
+          "UNI-ROYAL(Uniroyal Elec)"
+        ],
+        [
+          "LCSC",
+          "C25804"
+        ],
+        [
+          "PCB position",
+          "15.9, 28.65 mm"
+        ],
+        [
+          "Model",
+          "Illustrative project WRL"
+        ]
+      ],
+      "href": "/docs/components/records/c25804/",
+      "linkLabel": "Component record"
+    }
+  },
+  "views": [
+    {
+      "id": "component-side",
+      "label": "Component side",
+      "direction": [
+        0.25,
+        -0.8,
+        1
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "assembled",
+      "label": "Assembled",
+      "view": "component-side"
+    },
+    {
+      "id": "mounted-face",
+      "label": "Mounted face",
+      "view": "back"
+    },
+    {
+      "id": "exploded",
+      "label": "Exploded",
+      "view": "component-side",
+      "explode": 1
+    },
+    {
+      "id": "copper",
+      "label": "Copper",
+      "view": "front",
+      "layers": {
+        "components": "hide",
+        "front-silkscreen": "hide",
+        "back-silkscreen": "hide",
+        "board": "ghost"
+      }
+    }
+  ]
+}

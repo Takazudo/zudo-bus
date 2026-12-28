@@ -15,7 +15,8 @@ both packages, including the KiCad BOM formatter.
 | Takazudo/zudo-front-builder stable 10.2.0 | 7987a0f144005cfa8093beb65595a8c2c8fb489c | packages/zfb, packages/zfb-runtime, crates/zfb-md-wasm/npm | Exact host pins and root lock. Keep compiler, runtime and WASM together. |
 | zudolab/zudo-doc stable 19.3.1 | 6f88e7ef8561109a99a3a8340de627f79868f8ed | packages/zudo-doc, packages/doc-history-server | Exact 19.3.1 pins and root lock. History bindings retained. |
 | Takazudo/zudo-pd main | 01356b8397dfa374002388df7883791248eb1f6c | circuit/publication/matrix.json, doc/.htmlvalidate.json, doc/zfb.config.ts, circuit/scripts/site-navigation-browser-smoke.mjs | Publication matrix, HTML gate, theme settings and scripts/test-site-browser.mjs adapted for one project, production prefix, Netlify and Playwright. |
-| Takazudo/zudo-pd main | 01356b8397dfa374002388df7883791248eb1f6c | project/pd-preview/{kicad_pcb.py,extract.py,shell.html,viewer.js,build.mjs,test_extract.py,test_browser.mjs} | project/bus-preview counterparts. Full single board, contained model conversion and right-edge protective cover. |
+| Takazudo/zudo-pd main | 01356b8397dfa374002388df7883791248eb1f6c | project/pd-preview/{kicad_pcb.py,extract.py,test_extract.py} | project/bus-preview counterparts. Full single board and contained model conversion. The page and viewer of zudo-pd are no longer used. |
+| Takazudo/zudo-circuit-doc stable @takazudo/zudo-model-stage 0.2.0 | ec9428c098cab1de95528d719067da0cbe545c07 | packages/model-stage | Viewer of the assembly page. Both manifests: the model build validates the stage definition, and the part links use `encodeState`. `three` in the root manifest must equal the exact version that this package pins (0.187.0). |
 
 ## Update procedure
 
@@ -26,7 +27,8 @@ both packages, including the KiCad BOM formatter.
    `npm exec --package=create-zudo-circuit-doc@0.2.4 -- create-zudo-circuit-doc <empty-dir> --name zudo-bus --title zudo-bus --agent none --no-git --no-install --yes`.
    Manually compare the paths above. Keep the original evidence audit, all
    historical downloads, the site prefix and the project-specific bindings.
-   Compare the viewer sources separately and recheck model licensing.
+   Compare the extraction sources separately and recheck model licensing.
+   After a viewer update, match `three`, rebuild the model and run its browser test.
 3. Update pins together and install with strict peers. Check a fresh frozen
    install, run the gates in doc/CLAUDE.md and inspect the rendered output at
    mobile and desktop widths. Record the newly verified commit and review date.

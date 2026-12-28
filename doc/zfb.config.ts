@@ -32,7 +32,7 @@ const site = zudoDoc({
   imageEnlarge: true,
   tocToggle: true,
   assetViewer: true,
-  assetViewerExclude: ['component-previews/**', 'bus-preview/**'],
+  assetViewerExclude: ['component-previews/**', 'bus-preview/**', 'models/**'],
   assetViewerIndex: false,
   assetViewerIndexing: false,
   strictContentBridge: true,

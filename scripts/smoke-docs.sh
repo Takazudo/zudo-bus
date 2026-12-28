@@ -17,7 +17,9 @@ check() {
 }
 check / 200
 check /docs/assembly/ 200
-check '/assets/bus-preview/bus-3d.html?ref=Q3' 307 "$origin/assets/bus-preview/bus-3d?ref=Q3"
-check '/assets/bus-preview/bus-3d?ref=Q3' 200
+check /assets/bus-preview/bus-3d.html 301 "$origin/docs/assembly/"
+check /assets/bus-preview/bus-3d 301 "$origin/docs/assembly/"
+check /models/zudo-bus.stage.json 200
+check /models/zudo-bus.glb 200
 check /docs/components/records/c4749189/ 200
 check /missing-doc-smoke-test/ 404

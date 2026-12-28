@@ -31,15 +31,11 @@
     },
     {
       "path": "assets/bus-preview/assembled.png",
-      "reason": "Offline board preview and reviewed assembly views. Geometry is illustrative."
-    },
-    {
-      "path": "assets/bus-preview/bus-3d.html",
-      "reason": "Offline board preview and reviewed assembly views. Geometry is illustrative."
+      "reason": "Reviewed pictures of the assembly in the 3D viewer. Geometry is illustrative."
     },
     {
       "path": "assets/bus-preview/exploded.png",
-      "reason": "Offline board preview and reviewed assembly views. Geometry is illustrative."
+      "reason": "Reviewed pictures of the assembly in the 3D viewer. Geometry is illustrative."
     },
     {
       "path": "favicon-16x16.png",
@@ -68,6 +64,14 @@
     {
       "path": "img/social-card.png",
       "reason": "Open Graph and Twitter social card for the standalone documentation site."
+    },
+    {
+      "path": "models/zudo-bus.glb",
+      "reason": "3D model of our own board, built by project/bus-preview/build.mjs. Geometry is illustrative."
+    },
+    {
+      "path": "models/zudo-bus.stage.json",
+      "reason": "Stage definition of the 3D assembly, built by project/bus-preview/build.mjs."
     },
     {
       "path": "orders/2026-12-25-r7b/ORDER-NOTES.txt",

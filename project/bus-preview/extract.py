@@ -15,10 +15,6 @@ def num(v):
     return 0 if value == 0 else value
 
 
-def fmt(v):
-    return f'{num(v):g}'
-
-
 def layers_of(names, copper):
     if '*.Cu' in names:
         return set(copper)
@@ -32,46 +28,37 @@ def pad_position(fp, pad):
     return num(fp.x + x), num(fp.y + y)
 
 
-def copper_svg(board, bounds):
-    """Project source copper as SVG; coordinates remain native KiCad Y-down mm."""
-    x0, y0, x1, y1 = bounds
-    out = {layer: [] for layer in board.copper}
-    for layer in board.copper:
-        for polygon in board.zones.get(layer, []):
-            coords = ' '.join(f'{fmt(x)},{fmt(y)}' for x, y in polygon)
-            out[layer].append(f'<polygon points="{coords}"/>')
-        for a, b, c, d, w in board.segments.get(layer, []):
-            out[layer].append(f'<path d="M{fmt(a)} {fmt(b)}L{fmt(c)} {fmt(d)}" fill="none" stroke-width="{fmt(w)}"/>')
+def copper_primitives(board):
+    """Source copper per layer as numbers; coordinates remain native KiCad Y-down mm.
+
+    line: x1, y1, x2, y2, width. pad: x, y, width, height, angle, shape, corner ratio, polygon.
+    via: x, y, diameter.
+    """
+    def points(values):
+        return [[num(x), num(y)] for x, y in values]
+
+    out = {layer: dict(polygons=[], lines=[], pads=[], vias=[]) for layer in board.copper}
+    for layer, target in out.items():
+        target['polygons'] = [points(polygon) for polygon in board.zones.get(layer, [])]
+        target['lines'] = [[num(v) for v in segment] for segment in board.segments.get(layer, [])]
         for arc in board.arcs.get(layer, []):
-            coords = ' '.join(f'{fmt(x)},{fmt(y)}' for x, y in _arc_points(*arc[:6], step_deg=5))
-            out[layer].append(f'<polyline points="{coords}" fill="none" stroke-width="{fmt(arc[6])}"/>')
+            path = points(_arc_points(*arc[:6], step_deg=5))
+            target['lines'] += [[*a, *b, num(arc[6])] for a, b in zip(path, path[1:])]
     for fp in board.footprints:
         for p in fp.pads:
             if p.kind == 'np_thru_hole':
                 continue
-            x, y = pad_position(fp, p)
-            tx = f'translate({fmt(x)} {fmt(y)}) rotate({fmt(-p.angle)})'
-            if p.shape == 'circle':
-                shape = f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="{fmt(p.w / 2)}"/>'
-            else:
-                radius = min(p.w, p.h) / 2 if p.shape == 'oval' else min(p.w, p.h) * p.rratio if p.shape == 'roundrect' else 0
-                shape = (f'<rect transform="{tx}" x="{fmt(-p.w / 2)}" y="{fmt(-p.h / 2)}" '
-                         f'width="{fmt(p.w)}" height="{fmt(p.h)}" rx="{fmt(radius)}"/>')
-                if p.shape == 'custom' and p.poly:
-                    coords = ' '.join(f'{fmt(a)},{fmt(b)}' for a, b in p.poly)
-                    shape += f'<polygon transform="{tx}" points="{coords}"/>'
+            if p.shape not in ('circle', 'rect', 'roundrect', 'oval', 'custom'):
+                raise ValueError(f'Unsupported pad shape {p.shape}')
             for layer in layers_of(p.layers, board.copper):
-                out[layer].append(shape)
+                out[layer]['pads'].append([*pad_position(fp, p), num(p.w), num(p.h), num(p.angle), p.shape,
+                                           num(p.rratio), points(p.poly or [])])
     for x, y, size, drill, layers in board.vias:
         # Through vias are present on every copper layer between their endpoints.
         indices = [board.copper.index(x) for x in layers if x in board.copper]
         for layer in board.copper[min(indices):max(indices) + 1] if indices else []:
-            out[layer].append(f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="{fmt(size / 2)}"/>')
-    return [{'layer': layer, 'svg':
-             f'<svg xmlns="http://www.w3.org/2000/svg" width="{fmt((x1-x0)*16)}" height="{fmt((y1-y0)*16)}" '
-             f'viewBox="{fmt(x0)} {fmt(y0)} {fmt(x1-x0)} {fmt(y1-y0)}">'
-             '<g fill="#94702f" stroke="#94702f" stroke-width="0" stroke-linecap="round" stroke-linejoin="round">'
-             + ''.join(out[layer]) + '</g></svg>'} for layer in board.copper]
+            out[layer]['vias'].append([num(x), num(y), num(size)])
+    return [dict(layer=layer, **primitives) for layer, primitives in out.items()]
 
 
 def read_wrl(source):
@@ -187,7 +174,7 @@ def extract():
     return dict(parts=sorted(parts,key=lambda p:p['ref']), models=models, inputs=inputs,
                 revision=board.revision, silkscreen=silk,
                 thickness=board.thickness, bounds=bounds, outline=outline, holes=holes, cutouts=cutouts,
-                copper=copper_svg(board, bounds), counts=board.counts)
+                copper=copper_primitives(board), counts=board.counts)
 
 
 if __name__ == '__main__':

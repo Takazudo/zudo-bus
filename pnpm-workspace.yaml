@@ -10,3 +10,5 @@ allowBuilds:
 
   # Static publishing does not start Workerd or need its installer.
   workerd: false
+trustPolicyExclude:
+  - '@takazudo/*'
